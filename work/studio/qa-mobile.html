@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>qa</title>
+<style>body{margin:0;background:#888;font:14px sans-serif}#w{display:flex;gap:10px;padding:8px}iframe{border:0;background:#fff;flex:none}b{position:fixed;bottom:4px;left:8px;background:#000;color:#fff;padding:4px 8px}</style></head>
+<body><div id="w"></div><b id="lab"></b>
+<script>
+var q=new URLSearchParams(location.search),s=q.get('s')||'bakery',w=+(q.get('w')||390),h=+(q.get('h')||844),n=+(q.get('n')||4),p=+(q.get('p')||0);
+var W=document.getElementById('w');document.getElementById('lab').textContent=s+' w'+w+' page '+p;
+for(var i=0;i<n;i++){(function(i){var f=document.createElement('iframe');f.width=w;f.height=h;f.src='../'+s+'/?qa='+Date.now();
+f.onload=function(){setTimeout(function(){try{var d=f.contentDocument.documentElement;d.style.scrollBehavior='auto';f.contentWindow.scrollTo(0,(p*n+i)*(h-60));}catch(e){}},900)};W.appendChild(f);})(i)}
+</script></body></html>
