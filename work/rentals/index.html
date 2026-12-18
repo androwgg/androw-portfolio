@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>مسكن للشقق المفروشة | شقق للإيجار الشهري في الرياض</title>
+<meta name="description" content="شقق مفروشة للإيجار الشهري في النرجس والملقا والياسمين والعليا بالرياض. فلتر حسب الحي والغرف والميزانية، قارن الشقق، واطلب معاينة بكود الشقة.">
+<meta name="theme-color" content="#0d4f52">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d4f52'/%3E%3Cpath d='M14 16h36v32H14zM14 32h20M34 16v32' fill='none' stroke='%23efe6d8' stroke-width='4'/%3E%3C/svg%3E">
+<script>document.documentElement.className='js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafbfb; --card:#fff; --ink:#13201f; --muted:#4e5e5c; --teal:#0d4f52; --teal-d:#093b3d;
+  --tint:#eef4f3; --sand:#efe6d8; --sand-d:#e3d7c3; --line:#d5dcdb; --field:#6f807d; --err:#a33a14;
+  --r:10px; --r-s:6px; --wrap:1240px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{font-family:"Tajawal",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.7;font-variant-numeric:tabular-nums}
+/* fallback only: the script sets the real bar height + 16px as inline padding */
+body.has-bar{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+@media (min-width:640px){body.has-bar{padding-bottom:calc(120px + env(safe-area-inset-bottom))}}
+a{color:var(--teal)}
+button,input,select{font:inherit;color:inherit}
+svg{display:block}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+[hidden]{display:none!important}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+.en{font-family:"Tajawal",system-ui,sans-serif;letter-spacing:.02em}
+.skip{position:absolute;top:-60px;right:16px;z-index:100;background:var(--teal);color:#fff;padding:10px 16px;border-radius:var(--r-s);text-decoration:none;font-weight:700}
+.skip:focus{top:12px}
+
+/* header */
+.top{border-bottom:1px solid var(--line);background:var(--card)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:1.12rem;min-height:44px}
+.brand svg{width:34px;height:34px}
+.brand small{display:block;font-weight:400;font-size:.8rem;color:var(--muted);line-height:1.2}
+.nav{display:flex;gap:4px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--r-s);text-decoration:none;color:var(--ink);font-weight:500;transition:background .15s}
+.nav a:hover{background:var(--tint)}
+@media (max-width:719px){.nav{display:none}}
+
+/* hero */
+.hero{padding:28px 0 20px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--muted);border:1px solid var(--line);background:var(--card);border-radius:var(--r-s);padding:3px 10px}
+h1{font-size:clamp(1.7rem,1.1rem + 2.2vw,2.55rem);line-height:1.3;font-weight:700;margin:12px 0 10px;letter-spacing:-.01em;max-width:22ch}
+.fact{display:flex;align-items:flex-start;gap:10px;font-size:1.08rem;font-weight:500}
+.fact svg{width:22px;height:22px;flex:none;margin-top:3px;color:var(--teal)}
+.lede{color:var(--muted);margin-top:6px;max-width:62ch}
+
+/* filters */
+.filters{background:var(--sand);border-radius:var(--r);padding:18px clamp(14px,2.4vw,24px) 16px;border:1px solid var(--sand-d)}
+.filters h2{font-size:1rem;font-weight:700;margin-bottom:10px}
+.f-row{display:grid;gap:14px 20px;align-items:end}
+.f-main{grid-template-columns:1fr}
+.f-more{grid-template-columns:1fr;margin-top:14px}
+@media (min-width:640px){.f-main{grid-template-columns:1fr 1fr}.f-main .f-budget{grid-column:1/-1}.f-more{grid-template-columns:1fr 1fr}}
+@media (min-width:1024px){.f-main{grid-template-columns:.9fr 1.35fr 1.3fr}.f-main .f-budget{grid-column:auto}.f-more{grid-template-columns:.9fr 1.35fr .8fr auto}}
+.field label,.field legend,.lbl{display:block;font-size:.9rem;font-weight:700;margin-bottom:6px}
+fieldset{border:0;min-width:0}
+select,input[type=text]{width:100%;min-height:46px;border:1px solid var(--field);border-radius:var(--r-s);background:#fff;padding:0 12px;font-size:1rem}
+select{appearance:none;-webkit-appearance:none;padding-left:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2313201f' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 12px center;background-size:12px 8px}
+select:hover,input[type=text]:hover{border-color:var(--ink)}
+.seg{display:flex;border:1px solid var(--field);border-radius:var(--r-s);background:#fff;overflow:hidden}
+.seg label{flex:1;position:relative;margin:0;font-size:.95rem;font-weight:500}
+.seg label+label{border-inline-start:1px solid var(--line)}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 8px;transition:background .15s,color .15s;white-space:nowrap}
+.seg input:checked+span{background:var(--teal);color:#fff;font-weight:700}
+.seg input:checked+span::before{content:"";width:9px;height:5px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg) translateY(-2px)}
+.seg input:focus-visible+span{outline:3px solid var(--ink);outline-offset:-4px}
+.seg label:hover input:not(:checked)+span{background:var(--tint)}
+.budget-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.budget-head label{margin:0}
+output{font-weight:700;color:var(--teal)}
+input[type=range]{width:100%;height:44px;accent-color:var(--teal);cursor:pointer;background:transparent}
+.scale{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:-6px}
+.checks{display:flex;gap:10px;flex-wrap:wrap}
+.check{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;border:1px solid var(--field);border-radius:var(--r-s);background:#fff;cursor:pointer;font-weight:500}
+.check input{width:20px;height:20px;accent-color:var(--teal);margin:0}
+.check:has(input:checked){border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.more-toggle{display:none}
+html.js .more-toggle{display:inline-flex}
+@media (max-width:639px){html.js .f-more[data-open=false]{display:none}}
+@media (min-width:640px){html.js .more-toggle{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:var(--r-s);border:1px solid var(--teal);background:var(--teal);color:#fff;font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer;transition:background .15s,color .15s;white-space:nowrap}
+.btn:hover{background:var(--teal-d);border-color:var(--teal-d)}
+.btn:active{transform:scale(.98)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-2{background:#fff;color:var(--teal)}
+.btn-2:hover{background:var(--tint);color:var(--teal-d)}
+.btn-link{background:transparent;border-color:transparent;color:var(--teal);padding:0 10px;text-decoration:underline;text-underline-offset:3px}
+.btn-link:hover{background:rgba(13,79,82,.08);border-color:transparent}
+.more-toggle{margin-top:12px}
+
+/* results */
+.results{padding:28px 0 12px}
+.res-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin-bottom:16px}
+.res-head h2{font-size:1.35rem}
+.count{color:var(--muted);font-weight:500}
+.count b{color:var(--ink)}
+.grid{display:grid;gap:18px;grid-template-columns:1fr;list-style:none}
+@media (min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.card.is-cmp{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+.plan{background:var(--tint);padding:14px 14px 10px;border-bottom:1px solid var(--line);position:relative}
+.plan svg{width:100%;height:auto}
+.plan .cap{font-size:.76rem;color:var(--muted);margin-top:4px}
+.newtag{position:absolute;top:10px;left:10px;background:#fff;color:var(--teal);border:1px solid var(--teal);font-size:.78rem;font-weight:700;padding:1px 8px;border-radius:var(--r-s)}
+.body{padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:1.06rem;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.code{font-weight:700;color:var(--teal);letter-spacing:.04em}
+.card h3 .dist{font-weight:500;color:var(--ink)}
+.specs{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;color:var(--muted);font-size:.93rem}
+.specs b{color:var(--ink);font-weight:700}
+.furn{font-size:.9rem;color:var(--muted)}
+.price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.price strong{font-size:1.5rem;line-height:1.2}
+.price span{color:var(--muted);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:.84rem;background:var(--tint);border:1px solid #d6e3e1;border-radius:var(--r-s);padding:2px 8px;color:var(--ink)}
+.chip svg{width:12px;height:12px;color:var(--teal)}
+.actions{display:flex;gap:10px;margin-top:auto;padding-top:6px}
+.cmp{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;border:1px solid var(--field);border-radius:var(--r-s);cursor:pointer;font-weight:500;background:#fff}
+.cmp input{width:20px;height:20px;accent-color:var(--teal);margin:0}
+.cmp:has(input:checked){border-color:var(--teal);color:var(--teal);font-weight:700}
+.actions .btn{flex:1}
+.empty{background:var(--card);border:1px dashed var(--field);border-radius:var(--r);padding:26px 20px;text-align:center}
+.empty h3{font-size:1.1rem;margin-bottom:6px}
+.empty p{color:var(--muted);margin-bottom:14px}
+.empty .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* info */
+.info{padding:36px 0 40px;display:grid;gap:22px}
+@media (min-width:900px){.info{grid-template-columns:1.5fr 1fr}}
+.info h2{font-size:1.25rem;margin-bottom:14px}
+.steps{list-style:none;display:grid;gap:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:var(--r-s);background:var(--teal);color:#fff;font-weight:700}
+.steps b{display:block}
+.steps p{color:var(--muted);font-size:.95rem}
+.office{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.office dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px}
+.office dt{color:var(--muted)}
+.office dd{font-weight:500}
+.office .btn{margin-top:16px;width:100%}
+
+/* footer */
+footer{border-top:1px solid var(--line);background:var(--card);padding:22px 0;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;align-items:center}
+footer strong{color:var(--ink)}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 16px}
+footer nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+
+/* compare bar */
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:40;background:var(--card);border-top:2px solid var(--teal);box-shadow:0 -6px 20px rgba(19,32,31,.08);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.bar[hidden]{display:none}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.bar-lbl{font-weight:700;white-space:nowrap;flex:none}
+.bar-codes{display:none}
+.picks{display:flex;flex-wrap:wrap;gap:6px;list-style:none;flex:1;min-width:0}
+.pick{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--teal);border-radius:var(--r-s);padding-inline-start:10px;font-weight:700;color:var(--teal);background:var(--tint)}
+.pick button{display:grid;place-items:center;width:44px;height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer;border-radius:var(--r-s)}
+.pick button:hover{background:#dbe8e6}
+.pick svg{width:14px;height:14px}
+.bar-btns{display:flex;gap:8px;flex:none}
+.bar-msg{flex-basis:100%;font-size:.9rem;color:var(--err);font-weight:500;line-height:1.5}
+.bar-msg:empty{display:none}
+/* mobile: one compact row = count, codes (truncated), compare, clear icon */
+@media (max-width:639px){
+  .bar{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .bar .wrap{gap:6px 8px}
+  .bar-lbl .m-vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .picks{display:none}
+  .bar-codes{display:block;flex:1 1 0;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:right;font-weight:700;color:var(--teal);font-size:.95rem}
+  .bar-btns .btn{padding:0 12px}
+  .bar-btns .bt-txt{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #cmp-clear{width:46px;padding:0}
+}
+
+/* dialogs */
+dialog{border:0;border-radius:var(--r);padding:0;background:var(--card);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;box-shadow:0 24px 60px rgba(19,32,31,.25)}
+dialog.wide{width:min(900px,calc(100vw - 24px))}
+dialog::backdrop{background:rgba(19,32,31,.55)}
+.dlg{padding:20px clamp(16px,3vw,26px) 22px}
+.dlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.dlg-head h2{font-size:1.25rem;line-height:1.4}
+.x{display:grid;place-items:center;width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:var(--r-s);background:#fff;cursor:pointer}
+.x:hover{background:var(--tint)}
+.x svg{width:16px;height:16px}
+.sum{background:var(--tint);border-radius:var(--r-s);padding:10px 12px;margin-bottom:16px;font-size:.95rem}
+.vform{display:grid;gap:16px}
+.radios{display:flex;gap:10px;flex-wrap:wrap}
+.radios .check{flex:1;min-width:150px}
+.err{color:var(--err);font-size:.9rem;font-weight:500;margin-top:6px}
+.err:empty{display:none}
+[aria-invalid=true]{border-color:var(--err)!important;box-shadow:inset 0 0 0 1px var(--err)}
+.note{font-size:.88rem;color:var(--muted)}
+.consent{display:flex;align-items:flex-start;gap:10px;font-size:.93rem;line-height:1.6;cursor:pointer;padding:4px 0;min-height:44px}
+.consent input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--teal)}
+.dlg-actions{display:flex;flex-wrap:wrap;gap:10px}
+.dlg-actions .btn:first-child{flex:1}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-s)}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:.95rem}
+th,td{padding:10px 12px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--tint);color:var(--teal);font-weight:700}
+tbody th{font-weight:500;color:var(--muted);white-space:nowrap}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+td.no{color:var(--muted)}
+.best{display:inline-block;margin-inline-start:6px;font-size:.78rem;font-weight:700;color:var(--teal);border:1px solid var(--teal);border-radius:var(--r-s);padding:0 6px}
+td .btn{min-height:44px;padding:0 12px;font-size:.92rem}
+
+.static{list-style:none;display:grid;gap:8px;margin-top:12px}
+.static li{background:var(--card);border:1px solid var(--line);border-radius:var(--r-s);padding:10px 12px}
+.nojs{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:16px}
+html:not(.js) .needs-js{display:none}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#results">تخطَّ إلى الشقق</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cmp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></g></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#h1">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#0d4f52"/><path d="M8 9h18v16H8zM8 17h10M18 9v16" fill="none" stroke="#efe6d8" stroke-width="2"/></svg>
+      <span>مسكن<small>شقق مفروشة، إيجار شهري</small></span>
+    </a>
+    <nav class="nav" aria-label="أقسام الصفحة">
+      <a href="#results">الشقق</a>
+      <a href="#how">طريقة المعاينة</a>
+      <a href="#office">المكتب</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" aria-labelledby="h1">
+    <p class="tag">نموذج تجريبي: الاسم والأسعار والشقق للتوضيح فقط</p>
+    <h1 id="h1">شقق مفروشة للإيجار الشهري في الرياض</h1>
+    <p class="fact"><svg aria-hidden="true"><use href="#i-cal"/></svg><span>عقود شهرية من 3 أشهر، والمعاينة بموعد من السبت إلى الخميس.</span></p>
+    <p class="lede">بدل 20 صورة على الواتساب: اختر الحي والغرف والميزانية، قارن حتى 3 شقق، واطلب معاينة الشقة بكودها.</p>
+  </section>
+
+  <div class="wrap">
+    <noscript>
+      <div class="nojs">
+        <p><strong>الفلاتر والمقارنة تحتاج تفعيل <span lang="en" dir="ltr">JavaScript</span>.</strong> هذه قائمة الشقق كاملة، ولطلب معاينة أرسل كود الشقة على <a href="https://wa.me/966500000000" target="_blank" rel="noopener">واتساب<span class="vh"> (يفتح في نافذة جديدة)</span></a>.</p>
+        <ul class="static">
+          <li><strong><span lang="en" dir="ltr">RN-101</span></strong>، حي النرجس: غرفة نوم واحدة، حمام واحد، 62 م²، الدور 1، مفروشة بالكامل. <strong>4,300 ريال شهريًا</strong>، أقل مدة 3 أشهر. موقف، مصعد، مطبخ مجهز، غسالة.</li>
+          <li><strong><span lang="en" dir="ltr">RN-104</span></strong>، حي النرجس: غرفتا نوم، حمامان، 98 م²، الدور 2، مفروشة بالكامل. <strong>6,600 ريال شهريًا</strong>، أقل مدة 3 أشهر. موقف، مصعد، مطبخ مجهز، غسالة، قريب من مترو الرياض.</li>
+          <li><strong><span lang="en" dir="ltr">RN-108</span></strong>، حي النرجس: 3 غرف نوم، حمامان، 140 م²، أرضي، مفروشة بالكامل. <strong>9,200 ريال شهريًا</strong>، أقل مدة 6 أشهر. موقف، مطبخ مجهز، غسالة.</li>
+          <li><strong><span lang="en" dir="ltr">RN-112</span></strong>، حي النرجس: 4 غرف نوم، 3 حمامات، 185 م²، الدور 1، مفروشة جزئيًا. <strong>11,800 ريال شهريًا</strong>، أقل مدة 6 أشهر. موقف، مصعد، مطبخ مجهز.</li>
+          <li><strong><span lang="en" dir="ltr">ML-203</span></strong>، حي الملقا: غرفة نوم واحدة، حمام واحد، 58 م²، الدور 3، مفروشة بالكامل. <strong>4,800 ريال شهريًا</strong>، أقل مدة 3 أشهر. مصعد، مطبخ مجهز، غسالة، قريب من مترو الرياض.</li>
+          <li><strong><span lang="en" dir="ltr">ML-207</span></strong>، حي الملقا: غرفتا نوم، حمامان، 105 م²، الدور 1، مفروشة جزئيًا. <strong>5,900 ريال شهريًا</strong>، أقل مدة 3 أشهر. موقف، مصعد، مطبخ مجهز.</li>
+          <li><strong><span lang="en" dir="ltr">ML-211</span></strong>، حي الملقا: 3 غرف نوم، 3 حمامات، 150 م²، الدور 2، مفروشة بالكامل. <strong>10,400 ريال شهريًا</strong>، أقل مدة 3 أشهر. موقف، مصعد، مطبخ مجهز، غسالة، قريب من مترو الرياض.</li>
+          <li><strong><span lang="en" dir="ltr">YS-302</span></strong>، حي الياسمين: غرفة نوم واحدة، حمام واحد، 55 م²، الدور 2، مفروشة جزئيًا. <strong>3,700 ريال شهريًا</strong>، أقل مدة 3 أشهر. مصعد، مطبخ مجهز.</li>
+          <li><strong><span lang="en" dir="ltr">YS-305</span></strong>، حي الياسمين: غرفتا نوم، حمام واحد، 88 م²، أرضي، مفروشة بالكامل. <strong>5,600 ريال شهريًا</strong>، أقل مدة 3 أشهر. موقف، مطبخ مجهز، غسالة.</li>
+          <li><strong><span lang="en" dir="ltr">YS-309</span></strong>، حي الياسمين: 3 غرف نوم، حمامان، 132 م²، الدور 1، مفروشة جزئيًا. <strong>8,100 ريال شهريًا</strong>، أقل مدة 6 أشهر. موقف، مصعد، مطبخ مجهز.</li>
+          <li><strong><span lang="en" dir="ltr">YS-314</span></strong>، حي الياسمين: 4 غرف نوم، 3 حمامات، 200 م²، أرضي، مفروشة بالكامل. <strong>13,500 ريال شهريًا</strong>، أقل مدة 6 أشهر. موقف، مطبخ مجهز، غسالة.</li>
+          <li><strong><span lang="en" dir="ltr">OL-401</span></strong>، حي العليا: غرفة نوم واحدة، حمام واحد، 60 م²، الدور 5، مفروشة بالكامل. <strong>5,400 ريال شهريًا</strong>، أقل مدة 3 أشهر. مصعد، مطبخ مجهز، غسالة، قريب من مترو الرياض.</li>
+          <li><strong><span lang="en" dir="ltr">OL-406</span></strong>، حي العليا: غرفتا نوم، حمامان، 95 م²، الدور 4، مفروشة بالكامل. <strong>7,600 ريال شهريًا</strong>، أقل مدة 3 أشهر. موقف، مصعد، مطبخ مجهز، غسالة، قريب من مترو الرياض.</li>
+          <li><strong><span lang="en" dir="ltr">OL-410</span></strong>، حي العليا: 3 غرف نوم، حمامان، 128 م²، الدور 6، مفروشة جزئيًا. <strong>9,800 ريال شهريًا</strong>، أقل مدة 6 أشهر. موقف، مصعد، قريب من مترو الرياض.</li>
+        </ul>
+      </div>
+    </noscript>
+
+    <form class="filters needs-js" id="filters" aria-labelledby="f-title" novalidate>
+      <h2 id="f-title">ابحث عن شقتك</h2>
+      <div class="f-row f-main">
+        <div class="field">
+          <label for="f-d">الحي</label>
+          <select id="f-d" name="d">
+            <option value="all">كل الأحياء</option>
+            <option value="nr">النرجس</option>
+            <option value="ml">الملقا</option>
+            <option value="ys">الياسمين</option>
+            <option value="ol">العليا</option>
+          </select>
+        </div>
+        <fieldset class="field">
+          <legend>غرف النوم</legend>
+          <div class="seg">
+            <label><input type="radio" name="r" value="all" checked><span>الكل</span></label>
+            <label><input type="radio" name="r" value="1"><span>1</span></label>
+            <label><input type="radio" name="r" value="2"><span>2</span></label>
+            <label><input type="radio" name="r" value="3"><span>3</span></label>
+            <label><input type="radio" name="r" value="4"><span>4+</span></label>
+          </div>
+        </fieldset>
+        <div class="field f-budget">
+          <div class="budget-head"><label for="f-max">أعلى إيجار شهري</label><output id="f-max-out" for="f-max">حتى 13,500 ريال</output></div>
+          <input type="range" id="f-max" name="max" min="4000" max="13500" step="500" value="13500">
+          <div class="scale" aria-hidden="true"><span id="f-min">4,000</span><span id="f-top">13,500 ريال</span></div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-2 more-toggle" id="more-btn" aria-expanded="false" aria-controls="more">فلاتر أكثر: التأثيث والمميزات والترتيب</button>
+      <div class="f-row f-more" id="more" data-open="false">
+        <div class="field">
+          <label for="f-fu">التأثيث</label>
+          <select id="f-fu" name="fu">
+            <option value="all">الكل</option>
+            <option value="full">مفروشة بالكامل</option>
+            <option value="part">مفروشة جزئيًا</option>
+          </select>
+        </div>
+        <fieldset class="field">
+          <legend>مميزات مطلوبة</legend>
+          <div class="checks">
+            <label class="check"><input type="checkbox" name="p" id="f-p">موقف</label>
+            <label class="check"><input type="checkbox" name="e" id="f-e">مصعد</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="f-s">الترتيب</label>
+          <select id="f-s" name="s">
+            <option value="cheap">الأرخص أولًا</option>
+            <option value="area">الأكبر مساحة</option>
+            <option value="new">الأحدث</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-2" id="clear">مسح الفلاتر</button>
+      </div>
+    </form>
+  </div>
+
+  <section class="results wrap needs-js" id="results" aria-labelledby="res-title">
+    <div class="res-head">
+      <h2 id="res-title" tabindex="-1">الشقق المتاحة</h2>
+      <p class="count" id="count" aria-live="polite" aria-atomic="true"></p>
+    </div>
+    <ul class="grid" id="grid"></ul>
+    <div class="empty" id="empty" hidden>
+      <h3>لا توجد شقة بهذه الشروط</h3>
+      <p id="empty-msg"></p>
+      <div class="row">
+        <button type="button" class="btn" id="raise" hidden></button>
+        <button type="button" class="btn btn-2" id="clear2">مسح الفلاتر</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap info">
+    <section id="how" aria-labelledby="how-title">
+      <h2 id="how-title">كيف تتم المعاينة</h2>
+      <ol class="steps">
+        <li><div><b>اختر الشقة بكودها</b><p>كل شقة لها كود مثل <span lang="en" dir="ltr" class="code">RN-104</span>، وهو الذي نعتمد عليه في الموعد والعقد.</p></div></li>
+        <li><div><b>حدد اليوم والفترة</b><p>المعاينة من السبت إلى الخميس، صباحًا أو مساءً. يوم الجمعة المكتب مغلق.</p></div></li>
+        <li><div><b>نؤكد الموعد على واتساب</b><p>يرد عليك المكتب بتأكيد الساعة، والعقد بعد المعاينة، وأقل مدة 3 أشهر أو 6 أشهر حسب الشقة.</p></div></li>
+      </ol>
+    </section>
+    <section class="office" id="office" aria-labelledby="office-title">
+      <h2 id="office-title">المكتب</h2>
+      <dl>
+        <dt>المكان</dt><dd>حي الملقا، الرياض</dd>
+        <dt>الدوام</dt><dd>السبت إلى الخميس، 10 ص إلى 10 م</dd>
+        <dt>الجمعة</dt><dd>مغلق</dd>
+        <dt>الأحياء</dt><dd>النرجس، الملقا، الياسمين، العليا</dd>
+      </dl>
+      <a class="btn btn-2" href="https://wa.me/966500000000" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>اسأل المكتب على واتساب<span class="vh"> (يفتح في نافذة جديدة)</span></a>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>مسكن للشقق المفروشة</strong>، الرياض. نموذج تجريبي: الاسم والشقق والأسعار للتوضيح فقط.</p>
+    <nav aria-label="روابط الموقع">
+      <a href="../../privacy/">سياسة الخصوصية</a>
+      <a href="../../terms/">الشروط</a>
+      <a href="../../">أعمال أخرى</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="bar needs-js" id="bar" hidden>
+  <div class="wrap">
+    <span class="bar-lbl" id="bar-lbl">للمقارنة</span>
+    <span class="bar-codes" id="bar-codes" lang="en" dir="ltr"></span>
+    <ul class="picks" id="picks" aria-labelledby="bar-lbl"></ul>
+    <div class="bar-btns">
+      <button type="button" class="btn" id="cmp-now"><svg aria-hidden="true"><use href="#i-cmp"/></svg>قارن الآن</button>
+      <button type="button" class="btn btn-2" id="cmp-clear"><svg aria-hidden="true"><use href="#i-x"/></svg><span class="bt-txt">إلغاء الكل</span></button>
+    </div>
+    <p class="bar-msg" id="bar-msg" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
+<dialog class="wide" id="dlg-cmp" aria-labelledby="cmp-title">
+  <div class="dlg">
+    <div class="dlg-head">
+      <h2 id="cmp-title">مقارنة الشقق</h2>
+      <button type="button" class="x" data-close><svg aria-hidden="true"><use href="#i-x"/></svg><span class="vh">إغلاق</span></button>
+    </div>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-labelledby="cmp-title"><table id="cmp-table"></table></div>
+  </div>
+</dialog>
+
+<dialog id="dlg-view" aria-labelledby="view-title">
+  <div class="dlg">
+    <div class="dlg-head">
+      <h2 id="view-title">اطلب معاينة</h2>
+      <button type="button" class="x" data-close><svg aria-hidden="true"><use href="#i-x"/></svg><span class="vh">إغلاق</span></button>
+    </div>
+    <p class="sum" id="view-sum"></p>
+    <form class="vform" id="vform" novalidate>
+      <div class="field">
+        <label for="v-name">اسمك</label>
+        <input type="text" id="v-name" name="name" maxlength="40" autocomplete="name" aria-describedby="v-name-err" required>
+        <p class="err" id="v-name-err"></p>
+      </div>
+      <div class="field">
+        <label for="v-day">اليوم المفضل</label>
+        <select id="v-day" name="day"></select>
+      </div>
+      <fieldset class="field" aria-describedby="v-t-err">
+        <legend>الفترة</legend>
+        <div class="radios">
+          <label class="check"><input type="radio" name="t" value="am">صباحًا (10 إلى 1)</label>
+          <label class="check"><input type="radio" name="t" value="pm">مساءً (5 إلى 9)</label>
+        </div>
+        <p class="err" id="v-t-err"></p>
+      </fieldset>
+      <div class="field">
+        <label class="consent"><input type="checkbox" id="v-ok" name="ok" aria-describedby="v-ok-err" required><span>أوافق على إرسال اسمي وموعد المعاينة إلى المكتب على واتساب ليرد على طلبي، حسب <a href="../../privacy/">سياسة الخصوصية</a>.</span></label>
+        <p class="err" id="v-ok-err"></p>
+      </div>
+      <p class="note">الطلب يُرسل من واتساب جوالك إلى المكتب. هذه الصفحة لا تحفظ اسمك ولا ترسله لأي جهة.</p>
+      <div class="dlg-actions">
+        <a class="btn" id="v-send" href="https://wa.me/966500000000" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>أرسل طلب المعاينة على واتساب<span class="vh"> (يفتح في نافذة جديدة)</span></a>
+        <button type="button" class="btn btn-2" data-close>إلغاء</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+document.documentElement.classList.add('js');
+var WA='https://wa.me/966500000000';
+var DIST={nr:'النرجس',ml:'الملقا',ys:'الياسمين',ol:'العليا'};
+var FEAT=[['p','موقف'],['e','مصعد'],['k','مطبخ مجهز'],['w','غسالة'],['m','قريب من مترو الرياض']];
+var FURN={full:'مفروشة بالكامل',part:'مفروشة جزئيًا'};
+/* sample data: c code, d district, r bedrooms, b baths, a area m2, f floor (0 = ground), fu furnishing, pr monthly SAR, mm min months, ft features, n listing order (higher = newer) */
+var U=[
+  {c:'RN-101',d:'nr',r:1,b:1,a:62,f:1,fu:'full',pr:4300,mm:3,ft:'pekw',n:3},
+  {c:'RN-104',d:'nr',r:2,b:2,a:98,f:2,fu:'full',pr:6600,mm:3,ft:'pekwm',n:12},
+  {c:'RN-108',d:'nr',r:3,b:2,a:140,f:0,fu:'full',pr:9200,mm:6,ft:'pkw',n:7},
+  {c:'RN-112',d:'nr',r:4,b:3,a:185,f:1,fu:'part',pr:11800,mm:6,ft:'pek',n:1},
+  {c:'ML-203',d:'ml',r:1,b:1,a:58,f:3,fu:'full',pr:4800,mm:3,ft:'ekwm',n:14},
+  {c:'ML-207',d:'ml',r:2,b:2,a:105,f:1,fu:'part',pr:5900,mm:3,ft:'pek',n:9},
+  {c:'ML-211',d:'ml',r:3,b:3,a:150,f:2,fu:'full',pr:10400,mm:3,ft:'pekwm',n:11},
+  {c:'YS-302',d:'ys',r:1,b:1,a:55,f:2,fu:'part',pr:3700,mm:3,ft:'ek',n:5},
+  {c:'YS-305',d:'ys',r:2,b:1,a:88,f:0,fu:'full',pr:5600,mm:3,ft:'pkw',n:13},
+  {c:'YS-309',d:'ys',r:3,b:2,a:132,f:1,fu:'part',pr:8100,mm:6,ft:'pek',n:4},
+  {c:'YS-314',d:'ys',r:4,b:3,a:200,f:0,fu:'full',pr:13500,mm:6,ft:'pkw',n:8},
+  {c:'OL-401',d:'ol',r:1,b:1,a:60,f:5,fu:'full',pr:5400,mm:3,ft:'ekwm',n:10},
+  {c:'OL-406',d:'ol',r:2,b:2,a:95,f:4,fu:'full',pr:7600,mm:3,ft:'pekwm',n:6},
+  {c:'OL-410',d:'ol',r:3,b:2,a:128,f:6,fu:'part',pr:9800,mm:6,ft:'pem',n:2}
+];
+var BY={};U.forEach(function(u){BY[u.c]=u;});
+var NEWEST=U.slice().sort(function(a,b){return b.n-a.n;}).slice(0,3).map(function(u){return u.c;});
+var STEP=500,MIN=Math.ceil(Math.min.apply(null,U.map(function(u){return u.pr;}))/STEP)*STEP,MAX=Math.ceil(Math.max.apply(null,U.map(function(u){return u.pr;}))/STEP)*STEP;
+
+function $(id){return document.getElementById(id);}
+function own(o,k){return Object.prototype.hasOwnProperty.call(o,k);}
+/* make text well-formed (no lone surrogates) before encoding, and cut by code points */
+function wf(t){
+  t=String(t);if(t.toWellFormed)return t.toWellFormed();
+  var o='',i,c,d;
+  for(i=0;i<t.length;i++){
+    c=t.charCodeAt(i);
+    if(c>=0xD800&&c<=0xDBFF){d=t.charCodeAt(i+1);if(d>=0xDC00&&d<=0xDFFF){o+=t.charAt(i)+t.charAt(i+1);i++;}else o+='\uFFFD';}
+    else if(c>=0xDC00&&c<=0xDFFF)o+='\uFFFD';
+    else o+=t.charAt(i);
+  }
+  return o;
+}
+function enc(t){return encodeURIComponent(wf(t));}
+function cut(t,n){return Array.from(wf(t)).slice(0,n).join('');}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function num(n){return Number(n).toLocaleString('en-US');}
+function has(u,k){return u.ft.indexOf(k)>-1;}
+function floorTxt(f){return f===0?'أرضي':'الدور '+f;}
+function rooms(n){return n===1?'غرفة نوم واحدة':n===2?'غرفتا نوم':n+' غرف نوم';}
+function baths(n){return n===1?'حمام واحد':n===2?'حمامان':n+' حمامات';}
+function months(n){return n+' أشهر';}
+function units(n){return n===1?'شقة واحدة':n===2?'شقتان':n<=10?n+' شقق':n+' شقة';}
+function plural(n){
+  if(n===0)return 'لا توجد شقق مطابقة';
+  if(n===1)return 'شقة واحدة مطابقة';
+  if(n===2)return 'شقتان مطابقتان';
+  if(n<=10)return n+' شقق مطابقة';
+  return n+' شقة مطابقة';
+}
+function icon(id){var NS='http://www.w3.org/2000/svg';var s=document.createElementNS(NS,'svg');s.setAttribute('aria-hidden','true');var u=document.createElementNS(NS,'use');u.setAttribute('href','#'+id);s.appendChild(u);return s;}
+
+/* floor plan drawn from the unit's data */
+function plan(u){
+  var NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('viewBox','0 0 200 130');svg.setAttribute('role','img');
+  var parts=['صالة',rooms(u.r),'مطبخ',baths(u.b)];
+  svg.setAttribute('aria-label','مخطط تقريبي للشقة '+u.c+': '+parts.join('، ')+'، المساحة '+u.a+' متر مربع');
+  function rect(x,y,w,h,label,fill){
+    var r=document.createElementNS(NS,'rect');
+    r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',h);
+    r.setAttribute('fill',fill||'#fff');r.setAttribute('stroke','#0d4f52');r.setAttribute('stroke-width','1.1');
+    svg.appendChild(r);
+    var t=document.createElementNS(NS,'text');
+    t.setAttribute('x',x+w/2);t.setAttribute('y',y+h/2+3.5);t.setAttribute('text-anchor','middle');
+    t.setAttribute('font-size',w<40?'9.5':'10.5');t.setAttribute('fill','#13201f');t.setAttribute('font-family','Tajawal, system-ui, sans-serif');
+    t.textContent=label;svg.appendChild(t);
+  }
+  var X=6,Y=6,LW=122,RX=128,RW=66,TOP=64,H=118;
+  var nTop=Math.min(u.r,3),w=LW/nTop,i;
+  for(i=0;i<nTop;i++)rect(X+LW-(i+1)*w,Y,w,TOP,'نوم '+(i+1));
+  if(u.r>=4){rect(RX,Y,RW,50,'نوم 4');rect(RX,Y+50,RW,H-50,'صالة','#e3eeec');}
+  else rect(RX,Y,RW,H,'صالة','#e3eeec');
+  var cells=['مطبخ'];for(i=0;i<u.b;i++)cells.push('حمام');
+  var cw=LW/cells.length;
+  cells.forEach(function(c,j){rect(X+LW-(j+1)*cw,Y+TOP,cw,H-TOP,c);});
+  var o=document.createElementNS(NS,'rect');
+  o.setAttribute('x',X);o.setAttribute('y',Y);o.setAttribute('width',LW+RW);o.setAttribute('height',H);
+  o.setAttribute('fill','none');o.setAttribute('stroke','#0d4f52');o.setAttribute('stroke-width','3');svg.appendChild(o);
+  /* entrance: gap in the outer wall of the living room and a door swing */
+  var g=document.createElementNS(NS,'path');
+  g.setAttribute('d','M150 124H168');g.setAttribute('stroke','#eef4f3');g.setAttribute('stroke-width','4');svg.appendChild(g);
+  var d=document.createElementNS(NS,'path');
+  d.setAttribute('d','M150 124V106A18 18 0 0 1 168 124');d.setAttribute('fill','none');d.setAttribute('stroke','#0d4f52');d.setAttribute('stroke-width','1');svg.appendChild(d);
+  return svg;
+}
+
+/* filters */
+var form=$('filters'),fD=$('f-d'),fMax=$('f-max'),fOut=$('f-max-out'),fFu=$('f-fu'),fP=$('f-p'),fE=$('f-e'),fS=$('f-s');
+fMax.min=MIN;fMax.max=MAX;$('f-top').textContent=num(MAX)+' ريال';$('f-min').textContent=num(MIN);
+function readF(){
+  var r=form.querySelector('input[name=r]:checked');
+  var m=parseInt(fMax.value,10);if(isNaN(m))m=MAX;m=Math.min(MAX,Math.max(MIN,m));
+  return {d:fD.value,r:r?r.value:'all',max:m,fu:fFu.value,p:fP.checked,e:fE.checked,s:fS.value};
+}
+function match(u,f,noBudget){
+  if(f.d!=='all'&&u.d!==f.d)return false;
+  if(f.r!=='all'){var n=+f.r;if(n>=4?u.r<4:u.r!==n)return false;}
+  if(!noBudget&&u.pr>f.max)return false;
+  if(f.fu!=='all'&&u.fu!==f.fu)return false;
+  if(f.p&&!has(u,'p'))return false;
+  if(f.e&&!has(u,'e'))return false;
+  return true;
+}
+var SORT={
+  cheap:function(a,b){return a.pr-b.pr||b.a-a.a;},
+  area:function(a,b){return b.a-a.a||a.pr-b.pr;},
+  'new':function(a,b){return b.n-a.n;}
+};
+
+/* compare state */
+var cmp=[];
+var grid=$('grid'),countEl=$('count'),emptyEl=$('empty'),liveT=null;
+
+function card(u){
+  var li=el('li','card'+(cmp.indexOf(u.c)>-1?' is-cmp':''));li.setAttribute('data-code',u.c);
+  var pl=el('div','plan');pl.appendChild(plan(u));
+  pl.appendChild(el('p','cap','مخطط توضيحي، ليس بمقياس رسم'));
+  if(NEWEST.indexOf(u.c)>-1)pl.appendChild(el('span','newtag','أُضيفت حديثًا'));
+  li.appendChild(pl);
+  var b=el('div','body');
+  var h=el('h3');var code=el('span','code',u.c);code.lang='en';code.dir='ltr';h.appendChild(code);h.appendChild(el('span','dist','حي '+DIST[u.d]));b.appendChild(h);
+  var sp=el('ul','specs');
+  [[null,rooms(u.r)],[null,baths(u.b)],[u.a,' م²'],[null,floorTxt(u.f)]].forEach(function(x){var i=el('li');if(x[0]!=null)i.appendChild(el('b',null,String(x[0])));i.appendChild(document.createTextNode(x[1]));sp.appendChild(i);});
+  b.appendChild(sp);
+  b.appendChild(el('p','furn',FURN[u.fu]+'، أقل مدة '+months(u.mm)));
+  var pr=el('p','price');pr.appendChild(el('strong',null,num(u.pr)+' ريال'));pr.appendChild(el('span',null,'شهريًا'));b.appendChild(pr);
+  var ch=el('ul','chips');ch.setAttribute('aria-label','المميزات');
+  FEAT.forEach(function(f){if(has(u,f[0])){var c=el('li','chip');c.appendChild(icon('i-check'));c.appendChild(document.createTextNode(f[1]));ch.appendChild(c);}});
+  b.appendChild(ch);
+  var ac=el('div','actions');
+  var lb=el('label','cmp');var cb=document.createElement('input');cb.type='checkbox';cb.checked=cmp.indexOf(u.c)>-1;cb.setAttribute('data-cmp',u.c);
+  lb.appendChild(cb);lb.appendChild(document.createTextNode('قارن'));var vh=el('span','vh',' الشقة '+u.c);lb.appendChild(vh);
+  ac.appendChild(lb);
+  var vb=el('button','btn');vb.type='button';vb.setAttribute('data-view',u.c);vb.appendChild(icon('i-cal'));vb.appendChild(document.createTextNode('اطلب معاينة'));vb.appendChild(el('span','vh',' للشقة '+u.c));
+  ac.appendChild(vb);b.appendChild(ac);li.appendChild(b);
+  return li;
+}
+
+function render(){
+  var f=readF();
+  fOut.textContent='حتى '+num(f.max)+' ريال';
+  fMax.setAttribute('aria-valuetext','حتى '+num(f.max)+' ريال شهريًا');
+  var list=U.filter(function(u){return match(u,f);}).sort(own(SORT,f.s)?SORT[f.s]:SORT.cheap);
+  grid.textContent='';
+  var frag=document.createDocumentFragment();list.forEach(function(u){frag.appendChild(card(u));});grid.appendChild(frag);
+  grid.hidden=list.length===0;emptyEl.hidden=list.length!==0;
+  if(!list.length){
+    var others=U.filter(function(u){return match(u,f,true);});
+    var raise=$('raise');
+    if(others.length){
+      var need=Math.ceil(Math.min.apply(null,others.map(function(u){return u.pr;}))/STEP)*STEP;
+      var cnt=others.filter(function(u){return u.pr<=need;}).length;
+      $('empty-msg').textContent='أرخص شقة بهذه الشروط إيجارها '+num(Math.min.apply(null,others.map(function(u){return u.pr;})))+' ريال شهريًا. ارفع الميزانية إلى '+num(need)+' ريال لتظهر '+units(cnt)+'.';
+      raise.textContent='ارفع الميزانية إلى '+num(need)+' ريال';raise.setAttribute('data-to',need);raise.hidden=false;
+    }else{
+      var tips=[];
+      if(f.d!=='all')tips.push('حيًا آخر');
+      if(f.r!=='all')tips.push('عدد غرف مختلفًا');
+      if(f.fu!=='all')tips.push('نوع تأثيث آخر');
+      if(f.p)tips.push('إزالة شرط الموقف');
+      if(f.e)tips.push('إزالة شرط المصعد');
+      $('empty-msg').textContent='لا توجد شقة بهذه الشروط حتى بأعلى ميزانية. '+(tips.length?'جرّب '+tips.join('، أو ')+'.':'امسح الفلاتر لعرض كل الشقق.');
+      raise.hidden=true;
+    }
+  }
+  clearTimeout(liveT);
+  liveT=setTimeout(function(){countEl.textContent='';var b=el('b',null,plural(list.length));countEl.appendChild(b);countEl.appendChild(document.createTextNode(' من أصل '+U.length+' شقة'));},list.length===U.length&&!countEl.textContent?0:600);
+}
+
+form.addEventListener('input',render);
+form.addEventListener('change',render);
+form.addEventListener('submit',function(e){e.preventDefault();});
+function clearAll(){form.reset();fMax.value=MAX;render();}
+$('clear').addEventListener('click',function(){clearAll();fD.focus();});
+$('clear2').addEventListener('click',function(){clearAll();fD.focus();});
+$('raise').addEventListener('click',function(){fMax.value=this.getAttribute('data-to');render();$('res-title').focus();});
+var moreBtn=$('more-btn'),more=$('more');
+moreBtn.addEventListener('click',function(){var o=more.getAttribute('data-open')!=='true';more.setAttribute('data-open',o);moreBtn.setAttribute('aria-expanded',o);moreBtn.textContent=o?'إخفاء الفلاتر الإضافية':'فلاتر أكثر: التأثيث والمميزات والترتيب';});
+
+/* compare bar */
+var bar=$('bar'),picks=$('picks'),barMsg=$('bar-msg'),barLbl=$('bar-lbl'),barCodes=$('bar-codes');
+/* keep the page's bottom padding taller than the fixed bar (its height already includes the safe area) */
+function padBar(){document.body.style.paddingBottom=bar.hidden?'':(bar.offsetHeight+16)+'px';}
+if(window.ResizeObserver)new ResizeObserver(padBar).observe(bar);
+window.addEventListener('resize',padBar);
+function msg(t){if(barMsg.textContent!==t)barMsg.textContent=t;padBar();}
+function syncCard(code){
+  var c=grid.querySelector('[data-code="'+code+'"]');if(!c)return;
+  var on=cmp.indexOf(code)>-1;c.classList.toggle('is-cmp',on);
+  var cb=c.querySelector('input[data-cmp]');if(cb)cb.checked=on;
+}
+function updateBar(){
+  picks.textContent='';
+  cmp.forEach(function(code){
+    var li=el('li','pick');var s=el('span',null,code);s.lang='en';s.dir='ltr';li.appendChild(s);
+    var x=el('button');x.type='button';x.setAttribute('data-rm',code);x.setAttribute('aria-label','إزالة '+code+' من المقارنة');x.appendChild(icon('i-x'));li.appendChild(x);
+    picks.appendChild(li);
+  });
+  barLbl.textContent='';barLbl.appendChild(el('span','m-vh','للمقارنة: '));barLbl.appendChild(document.createTextNode(cmp.length+' من 3'));
+  barCodes.textContent=cmp.join(', ');
+  bar.hidden=cmp.length===0;document.body.classList.toggle('has-bar',cmp.length>0);
+  if(!cmp.length)msg('');else padBar();
+}
+grid.addEventListener('change',function(e){
+  var t=e.target;if(!t.hasAttribute('data-cmp'))return;
+  var code=t.getAttribute('data-cmp');
+  if(t.checked){
+    if(cmp.indexOf(code)>-1)return;
+    if(cmp.length>=3){t.checked=false;msg('يمكن مقارنة 3 شقق كحد أقصى. ألغِ اختيار شقة أولًا ثم أضف '+code+'.');return;}
+    cmp.push(code);msg('');
+  }else{cmp=cmp.filter(function(c){return c!==code;});msg('');}
+  syncCard(code);updateBar();
+});
+picks.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-rm]');if(!b)return;
+  var code=b.getAttribute('data-rm');cmp=cmp.filter(function(c){return c!==code;});
+  syncCard(code);updateBar();msg('');
+  if(cmp.length){var nx=picks.querySelector('button');(nx||$('cmp-now')).focus();}else $('res-title').focus();
+});
+$('cmp-clear').addEventListener('click',function(){var old=cmp;cmp=[];old.forEach(syncCard);updateBar();$('res-title').focus();});
+
+/* dialogs */
+var opener=null,skipRestore=false;
+function openDlg(d,from){opener=from||document.activeElement;if(d.showModal)d.showModal();else d.setAttribute('open','');}
+function closeDlg(d){if(d.close)d.close();else{d.removeAttribute('open');d.dispatchEvent(new Event('close'));}}
+[].forEach.call(document.querySelectorAll('dialog'),function(d){
+  d.addEventListener('click',function(e){if(e.target===d)closeDlg(d);if(e.target.closest('[data-close]'))closeDlg(d);});
+  d.addEventListener('close',function(){
+    if(skipRestore){skipRestore=false;return;}
+    if(opener&&document.contains(opener)&&!opener.closest('[hidden]'))opener.focus();else $('res-title').focus();
+  });
+});
+
+var cmpDlg=$('dlg-cmp'),tbl=$('cmp-table');
+$('cmp-now').addEventListener('click',function(){
+  if(cmp.length<2){msg('اختر شقة ثانية على الأقل للمقارنة.');return;}
+  msg('');buildTable();openDlg(cmpDlg,this);
+});
+function buildTable(){
+  var us=cmp.map(function(c){return BY[c];});
+  var minPr=Math.min.apply(null,us.map(function(u){return u.pr;})),maxA=Math.max.apply(null,us.map(function(u){return u.a;}));
+  tbl.textContent='';
+  var th=el('thead'),tr=el('tr');var h0=el('th',null,'البند');h0.scope='col';tr.appendChild(h0);
+  us.forEach(function(u){var h=el('th');h.scope='col';var s=el('span',null,u.c);s.lang='en';s.dir='ltr';h.appendChild(s);tr.appendChild(h);});
+  th.appendChild(tr);tbl.appendChild(th);
+  var tb=el('tbody');
+  function row(label,fn){var r=el('tr');var h=el('th',null,label);h.scope='row';r.appendChild(h);us.forEach(function(u){var td=el('td');fn(u,td);r.appendChild(td);});tb.appendChild(r);}
+  row('الحي',function(u,td){td.textContent=DIST[u.d];});
+  row('غرف النوم',function(u,td){td.textContent=rooms(u.r);});
+  row('الحمامات',function(u,td){td.textContent=baths(u.b);});
+  row('المساحة',function(u,td){td.textContent=u.a+' م²';if(us.length>1&&u.a===maxA)td.appendChild(el('span','best','الأكبر'));});
+  row('الدور',function(u,td){td.textContent=floorTxt(u.f);});
+  row('التأثيث',function(u,td){td.textContent=FURN[u.fu];});
+  row('الإيجار الشهري',function(u,td){td.textContent=num(u.pr)+' ريال';if(us.length>1&&u.pr===minPr)td.appendChild(el('span','best','الأقل'));});
+  row('أقل مدة',function(u,td){td.textContent=months(u.mm);});
+  FEAT.forEach(function(f){row(f[1],function(u,td){var y=has(u,f[0]);td.textContent=y?'نعم':'لا';if(!y)td.className='no';});});
+  row('المعاينة',function(u,td){var b=el('button','btn');b.type='button';b.setAttribute('data-view',u.c);b.textContent='اطلب معاينة';b.appendChild(el('span','vh',' للشقة '+u.c));td.appendChild(b);});
+  tbl.appendChild(tb);
+}
+
+/* viewing request */
+var vDlg=$('dlg-view'),vName=$('v-name'),vDay=$('v-day'),vSend=$('v-send'),vForm=$('vform'),vOk=$('v-ok'),cur=null;
+var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+var MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function pad(n){return n<10?'0'+n:''+n;}
+/* today's date in Riyadh (the office), falling back to the device date */
+function riyadhToday(){
+  try{
+    var o={};new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Riyadh',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value;});
+    var y=+o.year,m=+o.month,d=+o.day;if(y&&m&&d)return [y,m-1,d];
+  }catch(e){}
+  var n=new Date();return [n.getFullYear(),n.getMonth(),n.getDate()];
+}
+function buildDays(){
+  var keep=vDay.value,T=riyadhToday(),first=null,keepOk=false;vDay.textContent='';
+  for(var i=1;i<=7;i++){
+    var dt=new Date(Date.UTC(T[0],T[1],T[2]+i,12));
+    var v=dt.getUTCFullYear()+'-'+pad(dt.getUTCMonth()+1)+'-'+pad(dt.getUTCDate());
+    var t=DAYS[dt.getUTCDay()]+' '+dt.getUTCDate()+' '+MON[dt.getUTCMonth()];
+    var o=el('option',null,t);o.value=v;o.setAttribute('data-label',t);
+    if(dt.getUTCDay()===5){o.disabled=true;o.textContent=t+'، المكتب مغلق';}
+    else{if(!first)first=v;if(v===keep)keepOk=true;}
+    vDay.appendChild(o);
+  }
+  vDay.value=keepOk?keep:first;
+}
+function clean(s){return s.replace(/\s+/g,' ').trim();}
+function tVal(){var r=vForm.querySelector('input[name=t]:checked');return r?r.value:'';}
+function message(){
+  var u=cur,o=vDay.options[vDay.selectedIndex],t=tVal();
+  return 'السلام عليكم، أرغب في موعد معاينة.\n'+
+    'الشقة: '+u.c+' (حي '+DIST[u.d]+'، '+rooms(u.r)+'، '+num(u.pr)+' ريال شهريًا)\n'+
+    'الاسم: '+cut(clean(vName.value),40)+'\n'+
+    'اليوم: '+(o?o.getAttribute('data-label'):'')+'\n'+
+    'الفترة: '+(t==='am'?'صباحًا (10 إلى 1)':t==='pm'?'مساءً (5 إلى 9)':'');
+}
+function dayOk(){var o=vDay.options[vDay.selectedIndex];return !!o&&!o.disabled;}
+function ready(){return !!cur&&clean(vName.value).length>=2&&!!tVal()&&vOk.checked&&dayOk();}
+/* the full message goes in the link only when every check passes, so middle-click or "open in new tab" cannot skip them */
+function setHref(){vSend.href=ready()?WA+'?text='+enc(message()):WA;}
+function validate(){
+  var ok=true,n=clean(vName.value),ne=$('v-name-err'),te=$('v-t-err'),oe=$('v-ok-err'),first=null;
+  if(n.length<2){ne.textContent='اكتب اسمك (حرفين على الأقل).';vName.setAttribute('aria-invalid','true');ok=false;first=vName;}
+  else{ne.textContent='';vName.removeAttribute('aria-invalid');}
+  if(!tVal()){te.textContent='اختر الفترة: صباحًا أو مساءً.';ok=false;if(!first)first=vForm.querySelector('input[name=t]');}
+  else te.textContent='';
+  if(!vOk.checked){oe.textContent='وافق على إرسال بياناتك للمكتب حتى نرسل الطلب.';vOk.setAttribute('aria-invalid','true');ok=false;if(!first)first=vOk;}
+  else{oe.textContent='';vOk.removeAttribute('aria-invalid');}
+  if(!dayOk()){buildDays();}
+  if(first)first.focus();
+  return ok;
+}
+function openView(code,from){
+  cur=own(BY,code)?BY[code]:null;if(!cur)return;
+  $('view-title').textContent='';$('view-title').appendChild(document.createTextNode('اطلب معاينة الشقة '));
+  var s=el('span','code',cur.c);s.lang='en';s.dir='ltr';$('view-title').appendChild(s);
+  $('view-sum').textContent='حي '+DIST[cur.d]+'، '+rooms(cur.r)+'، '+cur.a+' م²، '+num(cur.pr)+' ريال شهريًا، أقل مدة '+months(cur.mm)+'.';
+  $('v-name-err').textContent='';$('v-t-err').textContent='';$('v-ok-err').textContent='';vName.removeAttribute('aria-invalid');vOk.removeAttribute('aria-invalid');
+  buildDays();setHref();openDlg(vDlg,from);vName.focus();
+}
+vForm.addEventListener('input',setHref);
+vForm.addEventListener('change',setHref);
+vForm.addEventListener('submit',function(e){e.preventDefault();vSend.click();});
+vSend.addEventListener('click',function(e){
+  if(!validate()){e.preventDefault();setHref();return;}
+  setHref();
+});
+vSend.addEventListener('auxclick',function(e){if(!ready())e.preventDefault();});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-view]');if(!b)return;
+  var code=b.getAttribute('data-view');
+  if(cmpDlg.open){skipRestore=true;closeDlg(cmpDlg);openView(code,$('cmp-now'));}
+  else openView(code,b);
+});
+
+fMax.value=MAX;
+render();
+})();
+</script>
+</body>
+</html>

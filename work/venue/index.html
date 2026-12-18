@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>قاعات سهيل | قاعة أفراح ومناسبات في الجهراء</title>
+<meta name="description" content="قاعة أفراح ومناسبات في منطقة الجهراء: تقويم الأيام المتاحة للقاعتين، الفترات والباقات، تقدير السعر والعربون، وطلب حجز جاهز على واتساب.">
+<meta name="theme-color" content="#0f2a23">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f2a23'/%3E%3Cpath d='M19 50V30a13 13 0 0 1 26 0v20' fill='none' stroke='%23d9b45f' stroke-width='5'/%3E%3Cpath d='M12 50h40' stroke='%23d9b45f' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f2a23; --bg2:#0b211b; --s1:#13342a; --s2:#183d32;
+  --iv:#f3ecdb; --mu:#c3bca7; --dim:#8f9a8c;
+  --gold:#d9b45f; --gold-d:#c9a24c;
+  --line:rgba(243,236,219,.14); --gl:rgba(217,180,95,.4);
+  --r:8px; --r2:12px; --t:160ms ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{font-family:"Tajawal",system-ui,sans-serif;background:var(--bg);color:var(--iv);font-size:16.5px;line-height:1.75;font-variant-numeric:tabular-nums}
+h1,h2,h3,.brand b{font-family:"El Messiri","Tajawal",serif;font-weight:600;line-height:1.3}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;inset-inline-start:12px;top:-80px;z-index:99;background:var(--gold);color:var(--bg);padding:12px 16px;border-radius:var(--r);font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* header */
+.top{border-bottom:1px solid var(--gl)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:34px;height:34px;stroke:var(--gold);fill:none;stroke-width:2}
+.brand b{font-size:21px;letter-spacing:.2px}
+.brand small{display:block;font-size:12.5px;color:var(--mu);line-height:1.2}
+.nav{display:flex;gap:4px}
+.nav a{text-decoration:none;color:var(--mu);font-size:15px;padding:10px 12px;border-radius:var(--r);min-height:44px;display:inline-flex;align-items:center;transition:color var(--t)}
+.nav a:hover{color:var(--iv)}
+@media (max-width:760px){.nav{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:var(--r);border:1px solid var(--gold);font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;transition:background-color var(--t),color var(--t),border-color var(--t)}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gold);color:var(--bg)}
+.btn-gold:hover{background:var(--gold-d)}
+.btn-line{background:transparent;color:var(--iv);border-color:var(--gl)}
+.btn-line:hover{border-color:var(--gold)}
+.btn[aria-disabled="true"]{background:transparent;color:var(--mu);border:1px dashed var(--gl);cursor:not-allowed}
+
+/* hero */
+.hero{padding:64px 0 56px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;gap:40px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+.tag{display:inline-block;font-size:13.5px;color:var(--mu);border:1px solid var(--gl);border-radius:6px;padding:4px 10px;margin-bottom:22px}
+h1{font-size:clamp(32px,5vw,54px);margin-bottom:18px;letter-spacing:-.2px}
+.lead{font-size:18.5px;color:var(--mu);max-width:36em;margin-bottom:24px}
+.fact{display:flex;gap:12px;align-items:flex-start;border-inline-start:2px solid var(--gold);padding:6px 16px;margin-bottom:30px;font-size:18px;font-weight:500}
+.fact svg{color:var(--gold);margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.brief{background:var(--s1);border:1px solid var(--gl);border-radius:var(--r2);padding:26px}
+.brief h2{font-size:20px;margin-bottom:14px;color:var(--gold)}
+.brief dl div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+.brief dt{color:var(--mu)}
+.brief dd{font-weight:700;text-align:end}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{padding:40px 0}}
+
+/* booking */
+.book{padding:64px 0}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:34px;padding-bottom:18px;border-bottom:1px solid var(--gl)}
+.sec-h h2{font-size:clamp(26px,3.4vw,36px)}
+.sec-h p{color:var(--mu);max-width:34em}
+.grid{display:grid;gap:32px;grid-template-columns:minmax(0,1fr) 350px;align-items:start}
+@media (max-width:1023px){.grid{grid-template-columns:minmax(0,1fr)}}
+.step{margin-bottom:44px}
+fieldset{border:0;min-width:0}
+legend{padding:0;margin-bottom:16px;width:100%}
+.st{display:flex;align-items:baseline;gap:12px;font-size:22px;margin-bottom:16px}
+legend .st{margin-bottom:0}
+.st .n{font-family:"Tajawal",sans-serif;font-size:14px;font-weight:700;color:var(--gold);border:1px solid var(--gl);border-radius:6px;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;transform:translateY(-3px)}
+.hint{color:var(--mu);font-size:15px;margin-top:-6px;margin-bottom:16px}
+
+/* option cards */
+.opts{display:grid;gap:14px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.opts.two,.opts.three{grid-template-columns:1fr}}
+.opt{position:relative;display:block;background:var(--s1);border:1px solid var(--line);border-radius:var(--r2);padding:18px 18px 18px;cursor:pointer;transition:border-color var(--t),background-color var(--t)}
+.opt:hover{border-color:var(--gl)}
+.opt:has(input:checked){border-color:var(--gold);background:var(--s2);box-shadow:inset 0 0 0 1px var(--gold)}
+.opt:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:3px}
+.opt .ol{display:block;cursor:pointer}
+.opt .ol::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.opt:has(input:disabled) .ol{cursor:not-allowed}
+.opt input{position:absolute;inset-inline-end:16px;top:18px;width:20px;height:20px;accent-color:var(--gold);margin:0}
+.opt .ot{display:block;font-family:"El Messiri",serif;font-weight:600;font-size:19px;padding-inline-end:30px;margin-bottom:4px}
+.opt .os{display:block;color:var(--gold);font-weight:700;margin-bottom:10px}
+.opt ul{list-style:none;color:var(--mu);font-size:15px}
+.opt li{position:relative;padding-inline-start:16px;margin-top:3px}
+.opt li::before{content:"";position:absolute;inset-inline-start:0;top:.75em;width:6px;height:1px;background:var(--gold)}
+.plan{display:block;width:100%;height:auto;margin:4px 0 12px;color:var(--mu)}
+.opt:has(input:disabled){cursor:not-allowed;background-image:repeating-linear-gradient(135deg,rgba(243,236,219,.07) 0 2px,transparent 2px 8px)}
+.opt:has(input:disabled) .ot{color:var(--mu)}
+.pst{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.pst.ok{border-color:var(--gl);color:var(--gold)}
+
+/* calendar */
+.calbox{background:var(--s1);border:1px solid var(--gl);border-radius:var(--r2);padding:18px}
+.calnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.calnav button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;background:transparent;border:1px solid var(--line);border-radius:var(--r);cursor:pointer;color:var(--iv);transition:border-color var(--t)}
+.calnav button:hover:not(:disabled){border-color:var(--gold)}
+.calnav button:disabled{color:var(--dim);cursor:not-allowed;border-style:dashed}
+.calnav button:active:not(:disabled){transform:scale(.98)}
+#cal-title{font-family:"El Messiri",serif;font-weight:600;font-size:21px;text-align:center}
+.cal{width:100%;border-collapse:separate;border-spacing:5px;table-layout:fixed}
+.cal th{font-weight:500;font-size:13.5px;color:var(--mu);padding:2px 0 6px}
+.cal th .sm{display:none}
+.cal td{padding:0;vertical-align:top}
+.day{position:relative;width:100%;min-height:70px;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;text-align:start;padding:7px 8px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);cursor:pointer;transition:border-color var(--t),background-color var(--t)}
+.day:hover{border-color:var(--gl)}
+.day .dn{font-weight:700;font-size:16.5px;line-height:1.1}
+.day .mk{font-size:12px;color:var(--mu);line-height:1.2}
+.day .mk .sm{display:none}
+.day .mk svg{width:12px;height:12px;fill:none;stroke:var(--mu);stroke-width:1.6;stroke-linecap:round}
+.pp{display:flex;gap:3px;margin-top:4px}
+.pp i{display:block;flex:1;height:5px;border-radius:2px;border:1px solid var(--gold)}
+.pp i.b{border-color:var(--dim);background:var(--dim)}
+.day.full{background-color:var(--s1);background-image:repeating-linear-gradient(135deg,rgba(243,236,219,.1) 0 2px,transparent 2px 7px);cursor:not-allowed}
+.day.soon{border-style:dashed;border-color:var(--dim);cursor:not-allowed;background:transparent}
+.day.past{cursor:not-allowed;background:transparent;border-color:transparent}
+.day.past .dn{color:var(--dim);font-weight:500}
+.day.today .dn{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.day.sel{border:2px solid var(--gold);background:rgba(217,180,95,.16);padding:6px 7px}
+.day.sel::after{content:"";position:absolute;top:9px;inset-inline-end:8px;width:10px;height:5px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mu)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.lg-b{display:inline-block;width:22px;height:16px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+.lg-b.full{display:inline-flex;align-items:center;justify-content:center;background-color:var(--s1);background-image:repeating-linear-gradient(135deg,rgba(243,236,219,.22) 0 2px,transparent 2px 6px)}
+.lg-b svg{width:10px;height:10px;fill:none;stroke:var(--iv);stroke-width:1.6;stroke-linecap:round}
+.lg-b.soon{border-style:dashed;border-color:var(--dim);background:transparent}
+.lg-b.sel{border:2px solid var(--gold);background:rgba(217,180,95,.16)}
+.lg-p{display:inline-flex;gap:2px;width:26px}
+.lg-p i{flex:1;height:5px;border-radius:2px;border:1px solid var(--gold)}
+.lg-p i.b{border-color:var(--dim);background:var(--dim)}
+.msg{min-height:1.75em;margin-top:10px;font-size:15px;color:var(--iv)}
+.msg:empty{min-height:0;margin:0}
+.chosen{margin:18px 0 12px;font-weight:700}
+.chosen span{color:var(--gold)}
+@media (max-width:600px){
+  .calbox{padding:10px}
+  .cal{border-spacing:3px}
+  .cal th{font-size:12px}
+  .cal th .lg,.day .mk .lg{display:none}
+  .cal th .sm,.day .mk .sm{display:inline}
+  .day{min-height:56px;padding:5px 3px}
+  .day.sel{padding:4px 2px}
+  .day .dn{font-size:15px}
+  .day.sel .dn{font-weight:800}
+  .day .mk{font-size:12px;white-space:nowrap}
+  .day.soon .mk{display:none}
+  .day.sel::after{top:8px;inset-inline-end:4px;width:8px;height:4px}
+  #cal-title{font-size:18px}
+  .calnav button{padding:8px 10px}
+  .calnav .xw{display:none}
+}
+
+/* guests and form */
+.field{margin-top:18px}
+.field label,.lbl{display:block;font-weight:700;margin-bottom:8px}
+.field small{display:block;color:var(--mu);font-size:14.5px;margin-top:6px}
+input[type=text],input[type=number],select,textarea{width:100%;min-height:48px;background:var(--bg2);border:1px solid #7f8b80;border-radius:var(--r);padding:10px 14px;color:var(--iv);transition:border-color var(--t)}
+input[type=number]{max-width:220px}
+textarea{min-height:96px;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:var(--gl)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var(--gold);outline-offset:1px}
+[aria-invalid="true"]{border-color:#e49a7c}
+.err{color:#f0b49c;font-size:15px;margin-top:6px}
+.err:empty{display:none}
+.row2{display:grid;gap:0 18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:600px){.row2{grid-template-columns:1fr}}
+.check{display:flex;gap:12px;align-items:flex-start;margin-top:20px;cursor:pointer;min-height:44px}
+.check input{width:22px;height:22px;margin-top:3px;accent-color:var(--gold);flex:none}
+.check a{color:var(--gold)}
+.send{margin-top:24px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.why{color:var(--mu);font-size:15px}
+.wknote{margin-top:14px;font-size:15px;color:var(--mu);border-inline-start:2px solid var(--gl);padding-inline-start:12px}
+
+/* estimate */
+.est{position:sticky;top:20px;background:var(--s1);border:1px solid var(--gl);border-radius:var(--r2);padding:22px}
+.est h3{font-size:20px;margin-bottom:12px;color:var(--gold)}
+.est dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15.5px}
+.est dt{color:var(--mu)}
+.est dd{text-align:end;font-weight:500}
+.est .calc{margin-top:10px}
+.tot,.dep{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:14px;margin-top:6px;border-top:1px solid var(--gl)}
+.tot strong{font-family:"El Messiri",serif;font-size:27px;color:var(--gold)}
+.dep{border-top:0;padding-top:4px}
+.dep strong{font-size:18px}
+.est .note{margin-top:14px;font-size:14.5px;color:var(--mu);padding:10px 12px;border:1px solid var(--line);border-radius:var(--r)}
+.est .note b{color:var(--iv)}
+.est .btn{width:100%;margin-top:14px}
+@media (max-width:1023px),(max-height:760px){.est{position:static}}
+
+/* info */
+.info{padding:64px 0;border-top:1px solid var(--line)}
+.info .wrap{display:grid;gap:40px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:860px){.info .wrap{grid-template-columns:1fr}}
+.info h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+.info .sub{color:var(--mu);margin-bottom:20px}
+.ck{list-style:none;counter-reset:c}
+.ck li{counter-increment:c;display:grid;grid-template-columns:38px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.ck li::before{content:counter(c);font-weight:700;color:var(--gold);border:1px solid var(--gl);border-radius:6px;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+.ck b,.rules b{display:block;margin-bottom:2px}
+.ck span,.rules span{color:var(--mu);font-size:15.5px}
+.rules{list-style:none;background:var(--s1);border:1px solid var(--gl);border-radius:var(--r2);padding:6px 22px}
+.rules li{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.rules li:first-child{border-top:0}
+.rules svg{color:var(--gold);margin-top:4px}
+
+/* footer */
+footer{border-top:1px solid var(--gl);padding:34px 0 40px;background:var(--bg2)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:flex-start}
+footer b{font-family:"El Messiri",serif;font-size:19px;display:block}
+footer p{color:var(--mu);font-size:14.5px}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 8px}
+footer nav a{color:var(--iv);font-size:15px;padding:10px 8px;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+footer nav a:hover{color:var(--gold)}
+
+/* mobile bar */
+.mbar{display:none}
+@media (max-width:1023px){
+  body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  .mbar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:40;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg2);border-top:1px solid var(--gold)}
+  .mbar span{display:block;font-size:13px;color:var(--mu);line-height:1.2}
+  .mbar strong{font-family:"El Messiri",serif;font-size:21px;line-height:1.35;color:var(--gold)}
+  .mbar .btn{min-height:46px;padding:10px 18px}
+}
+.nojs{background:var(--s2);border:1px solid var(--gl);border-radius:var(--r);padding:14px 16px;margin-bottom:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#main" aria-label="قاعات سهيل، بداية الصفحة">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 34V18a9 9 0 0 1 18 0v16"/><path d="M6 34h28"/><path d="M20 6v3"/></svg>
+      <span><b>قاعات سهيل</b><small>منطقة الجهراء</small></span>
+    </a>
+    <nav class="nav" aria-label="أقسام الصفحة">
+      <a href="#halls">القاعتان</a>
+      <a href="#calendar">الأيام المتاحة</a>
+      <a href="#packages">الباقات</a>
+      <a href="#before">قبل الحجز</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <p class="tag">نموذج تجريبي: الاسم والأسعار للتوضيح فقط</p>
+      <h1 id="h1">قاعة أفراح ومناسبات في الجهراء</h1>
+      <p class="lead">اطّلع على الأيام المتاحة في القاعتين، واختر الفترة والباقة، ثم أرسل طلب الحجز جاهزًا على واتساب بدل السؤال عن كل يوم.</p>
+      <p class="fact"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>الحجز قبل المناسبة بثلاثة أسابيع على الأقل، والعربون 25% من الإجمالي.</span></p>
+      <div class="acts">
+        <a class="btn btn-gold" href="#calendar">اعرض الأيام المتاحة</a>
+        <a class="btn btn-line" href="#rules">اقرأ شروط القاعة</a>
+      </div>
+    </div>
+    <div class="brief">
+      <h2>الحجز باختصار</h2>
+      <dl>
+        <div><dt>القاعة الكبرى</dt><dd>حتى 450 ضيفًا</dd></div>
+        <div><dt>القاعة الصغرى</dt><dd>حتى 160 ضيفًا</dd></div>
+        <div><dt>فترة العصر</dt><dd>4:00 إلى 8:00 مساءً</dd></div>
+        <div><dt>فترة المساء</dt><dd>9:00 مساءً إلى 1:00 ليلًا</dd></div>
+        <div><dt>أقرب يوم يمكن حجزه</dt><dd id="nearest">بعد 21 يومًا من اليوم</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="book" aria-labelledby="book-h">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 id="book-h">طلب الحجز</h2>
+      <p>أربع خطوات، والتقدير يتغيّر مع كل اختيار. لا يُحجز شيء قبل تأكيدنا على واتساب.</p>
+    </div>
+    <noscript><p class="nojs">التقويم والتقدير يحتاجان تفعيل جافاسكربت. الأسعار والشروط موجودة في الصفحة، ويمكنك إرسال التاريخ لنا على واتساب.</p></noscript>
+    <div class="grid">
+      <div>
+        <fieldset class="step" id="halls">
+          <legend><h3 class="st"><span class="n">1</span>اختر القاعة</h3></legend>
+          <div class="opts two">
+            <div class="opt">
+              <input type="radio" name="hall" value="big" id="hall-big" checked aria-describedby="hall-big-d">
+              <label class="ol" for="hall-big"><span class="ot">القاعة الكبرى</span><span class="os">حتى 450 ضيفًا · إيجار 1,600 دينار</span></label>
+              <svg class="plan" viewBox="0 0 240 92" aria-hidden="true"><rect x="1" y="1" width="238" height="90" rx="6" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="92" y="6" width="56" height="12" rx="2" fill="none" stroke="#d9b45f"/><path d="M120 22v64" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 4"/><g fill="none" stroke="currentColor" stroke-opacity=".6"><circle cx="30" cy="34" r="7"/><circle cx="56" cy="34" r="7"/><circle cx="82" cy="34" r="7"/><circle cx="30" cy="58" r="7"/><circle cx="56" cy="58" r="7"/><circle cx="82" cy="58" r="7"/><circle cx="43" cy="80" r="5"/><circle cx="69" cy="80" r="5"/><circle cx="158" cy="34" r="7"/><circle cx="184" cy="34" r="7"/><circle cx="210" cy="34" r="7"/><circle cx="158" cy="58" r="7"/><circle cx="184" cy="58" r="7"/><circle cx="210" cy="58" r="7"/><circle cx="171" cy="80" r="5"/><circle cx="197" cy="80" r="5"/></g></svg>
+              <ul id="hall-big-d"><li>مسرح وكوشة ثابتة وإضاءة للمسرح</li><li>حاجز متحرك يقسم القاعة عند الحاجة</li><li>غرفة تجهيز للعروس ومدخل خاص</li></ul>
+            </div>
+            <div class="opt">
+              <input type="radio" name="hall" value="small" id="hall-small" aria-describedby="hall-small-d">
+              <label class="ol" for="hall-small"><span class="ot">القاعة الصغرى</span><span class="os">حتى 160 ضيفًا · إيجار 750 دينار</span></label>
+              <svg class="plan" viewBox="0 0 240 92" aria-hidden="true"><rect x="40" y="1" width="160" height="90" rx="6" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="100" y="6" width="40" height="11" rx="2" fill="none" stroke="#d9b45f"/><g fill="none" stroke="currentColor" stroke-opacity=".6"><circle cx="78" cy="38" r="7"/><circle cx="104" cy="38" r="7"/><circle cx="136" cy="38" r="7"/><circle cx="162" cy="38" r="7"/><circle cx="78" cy="66" r="7"/><circle cx="104" cy="66" r="7"/><circle cx="136" cy="66" r="7"/><circle cx="162" cy="66" r="7"/></g></svg>
+              <ul id="hall-small-d"><li>مسرح صغير وشاشة عرض</li><li>نظام صوت مناسب للخطوبة والتخرج</li><li>مدخل مستقل عن القاعة الكبرى</li></ul>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="step" id="calendar">
+          <h3 class="st"><span class="n">2</span>اختر اليوم والفترة</h3>
+          <p class="hint">التقويم يعرض أيام <span id="hall-name">القاعة الكبرى</span>. الخميس والجمعة عليهما طلب أكثر.</p>
+          <div class="calbox">
+            <div class="calnav">
+              <button type="button" id="cal-prev" aria-label="الشهر السابق"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="xw">الشهر </span>السابق</button>
+              <div id="cal-title">التقويم</div>
+              <button type="button" id="cal-next" aria-label="الشهر التالي"><span class="xw">الشهر </span>التالي<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            </div>
+            <table class="cal" role="grid" aria-labelledby="cal-title" aria-describedby="cal-help">
+              <thead><tr>
+                <th scope="col"><span class="lg">السبت</span><span class="sm">سبت</span></th>
+                <th scope="col"><span class="lg">الأحد</span><span class="sm">أحد</span></th>
+                <th scope="col"><span class="lg">الاثنين</span><span class="sm">اثنين</span></th>
+                <th scope="col"><span class="lg">الثلاثاء</span><span class="sm">ثلاثاء</span></th>
+                <th scope="col"><span class="lg">الأربعاء</span><span class="sm">أربعاء</span></th>
+                <th scope="col"><span class="lg">الخميس</span><span class="sm">خميس</span></th>
+                <th scope="col"><span class="lg">الجمعة</span><span class="sm">جمعة</span></th>
+              </tr></thead>
+              <tbody id="cal-body"><tr><td colspan="7"><p class="msg">يظهر التقويم بعد تحميل الصفحة. بدونه أرسل لنا التاريخ على واتساب ونرد بالمتاح.</p></td></tr></tbody>
+            </table>
+            <p id="cal-help" class="vh">استخدم الأسهم للتنقل بين الأيام، وHome وEnd لبداية الأسبوع ونهايته، وPage Up وPage Down للشهر السابق والتالي، ثم Enter للاختيار.</p>
+            <div class="legend">
+              <span><span class="lg-p" aria-hidden="true"><i></i><i></i></span>الشريط الأيمن للعصر والأيسر للمساء: مفرّغ متاح، ممتلئ محجوز</span>
+              <span><span class="lg-b full" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6"/></svg></span>محجوز بالكامل</span>
+              <span><span class="lg-b soon" aria-hidden="true"></span>إطار متقطع: قريب جدًا، لا يُحجز</span>
+              <span><span class="lg-b sel" aria-hidden="true"></span>اليوم المختار</span>
+            </div>
+            <p class="msg" id="cal-msg"></p>
+          </div>
+
+          <p class="chosen">اليوم المختار: <span id="chosen">لم تختر يومًا بعد</span></p>
+          <fieldset>
+            <legend class="lbl">الفترة</legend>
+            <div class="opts two">
+              <label class="opt">
+                <input type="radio" name="period" value="aft" disabled>
+                <span class="ot">عصرًا</span>
+                <span class="os">4:00 إلى 8:00 مساءً</span>
+                <span class="pst" id="ps-aft">اختر يومًا أولًا</span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="period" value="eve" disabled>
+                <span class="ot">مساءً</span>
+                <span class="os">9:00 مساءً إلى 1:00 ليلًا</span>
+                <span class="pst" id="ps-eve">اختر يومًا أولًا</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <fieldset class="step" id="packages">
+          <legend><h3 class="st"><span class="n">3</span>اختر الباقة وعدد الضيوف</h3></legend>
+          <div class="opts three">
+            <div class="opt">
+              <input type="radio" name="pkg" value="hall" id="pkg-hall" aria-describedby="pkg-hall-d">
+              <label class="ol" for="pkg-hall"><span class="ot">قاعة فقط</span><span class="os">إيجار القاعة فقط</span></label>
+              <ul id="pkg-hall-d"><li>الطاولات والكراسي والمفارش</li><li>الصوت والإضاءة</li><li>فريق تنظيم وتنظيف</li></ul>
+            </div>
+            <div class="opt">
+              <input type="radio" name="pkg" value="hosp" id="pkg-hosp" checked aria-describedby="pkg-hosp-d">
+              <label class="ol" for="pkg-hosp"><span class="ot">قاعة وضيافة</span><span class="os">الإيجار + 9 دنانير للضيف</span></label>
+              <ul id="pkg-hosp-d"><li>كل ما في باقة القاعة</li><li>عشاء بوفيه</li><li>قهوة وشاي وعصائر طوال الحفل</li></ul>
+            </div>
+            <div class="opt">
+              <input type="radio" name="pkg" value="full" id="pkg-full" aria-describedby="pkg-full-d">
+              <label class="ol" for="pkg-full"><span class="ot">الباقة الكاملة</span><span class="os">الإيجار + 14 دينارًا للضيف + 650 دينار</span></label>
+              <ul id="pkg-full-d"><li>ضيافة بوفيه موسّعة</li><li>كوشة وتنسيق ورد</li><li>تصوير فوتوغرافي 5 ساعات</li></ul>
+            </div>
+          </div>
+          <p class="wknote">مساء الخميس والجمعة: تُضاف 20% على إيجار القاعة.</p>
+          <div class="field">
+            <label for="guests">عدد الضيوف التقريبي</label>
+            <input type="number" id="guests" inputmode="numeric" min="30" max="450" step="1" value="200" aria-describedby="g-hint g-msg">
+            <small id="g-hint">من 30 إلى 450 ضيفًا في القاعة الكبرى.</small>
+            <p class="err" id="g-msg"></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" id="request">
+          <legend><h3 class="st"><span class="n">4</span>بيانات الطلب</h3></legend>
+          <div class="row2">
+            <div class="field">
+              <label for="name">الاسم</label>
+              <input type="text" id="name" autocomplete="name" maxlength="60" aria-describedby="name-err">
+              <p class="err" id="name-err"></p>
+            </div>
+            <div class="field">
+              <label for="occ">نوع المناسبة</label>
+              <select id="occ">
+                <option>عرس</option>
+                <option>خطوبة</option>
+                <option>حفل تخرج</option>
+                <option>مناسبة عائلية</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="note">ملاحظة (اختياري)</label>
+            <textarea id="note" maxlength="300" aria-describedby="note-h"></textarea>
+            <small id="note-h">مثل يوم بديل إذا كان يومك محجوزًا، أو طلب خاص بالكوشة.</small>
+          </div>
+          <label class="check">
+            <input type="checkbox" id="consent" aria-describedby="consent-err">
+            <span>أوافق على استخدام الاسم وتفاصيل المناسبة للرد على طلب الحجز فقط. <a href="../../privacy/" target="_blank" rel="noopener">سياسة الخصوصية<span class="vh"> (تفتح في نافذة جديدة)</span></a></span>
+          </label>
+          <p class="err" id="consent-err"></p>
+          <div class="send">
+            <a class="btn btn-gold" id="send" href="https://wa.me/96500000000" target="_blank" rel="noopener" aria-describedby="why"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l1.6-4A8 8 0 1 1 9 18.4z"/><path d="M9 10h6M9 13h4"/></svg>أرسل طلب الحجز على واتساب<span class="vh" id="nw"> (يفتح في نافذة جديدة)</span></a>
+            <p class="why" id="why">الرسالة تُكتب جاهزة، وتراجعها قبل الإرسال.</p>
+          </div>
+        </fieldset>
+      </div>
+
+      <aside class="est" aria-labelledby="est-h">
+        <h3 id="est-h">التقدير المبدئي</h3>
+        <div>
+          <dl>
+            <div><dt>القاعة</dt><dd id="e-hall">القاعة الكبرى</dd></div>
+            <div><dt>التاريخ</dt><dd id="e-date">لم يُحدد</dd></div>
+            <div><dt>الفترة</dt><dd id="e-per">لم تُحدد</dd></div>
+            <div><dt>الباقة</dt><dd id="e-pkg">قاعة وضيافة</dd></div>
+            <div><dt>الضيوف</dt><dd id="e-g">200</dd></div>
+          </dl>
+          <dl class="calc">
+            <div><dt>إيجار القاعة</dt><dd id="e-rent">1,600 دينار</dd></div>
+            <div id="r-wk" hidden><dt>إضافة مساء الخميس والجمعة</dt><dd id="e-wk"></dd></div>
+            <div id="r-food"><dt id="e-food-l">الضيافة (200 × 9 دينار)</dt><dd id="e-food">1,800 دينار</dd></div>
+            <div id="r-flat" hidden><dt>الكوشة والتصوير</dt><dd id="e-flat">650 دينار</dd></div>
+          </dl>
+          <div class="tot"><span>الإجمالي التقديري</span><strong id="e-total">3,400 دينار</strong></div>
+          <div class="dep"><span>العربون 25%</span><strong id="e-dep">850 دينار</strong></div>
+        </div>
+        <p class="vh" id="live" role="status" aria-live="polite"></p>
+        <p class="note"><b>السعر النهائي بعد تأكيد القاعة.</b> الأسعار هنا نموذج للتوضيح.</p>
+        <a class="btn btn-line" href="#request">انتقل لبيانات الطلب</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="info" aria-label="قبل الحجز وشروط القاعة">
+  <div class="wrap">
+    <div id="before">
+      <h2>قبل الحجز</h2>
+      <p class="sub">جهّز هذه الأشياء، ويكون الرد على طلبك أسرع.</p>
+      <ol class="ck">
+        <li><div><b>عدد الضيوف التقريبي</b><span>يحدد القاعة المناسبة وتكلفة الضيافة. الفرق البسيط يُعدَّل قبل المناسبة بأسبوع.</span></div></li>
+        <li><div><b>الباقة</b><span>قاعة فقط، أو مع الضيافة، أو الباقة الكاملة بالكوشة والتصوير.</span></div></li>
+        <li><div><b>العربون</b><span>25% من الإجمالي خلال 3 أيام من تأكيد القاعة، وإلا يُفتح اليوم لغيرك.</span></div></li>
+        <li><div><b>يوم بديل</b><span>اكتبه في الملاحظة إذا كان يومك الأول عليه طلب كثير.</span></div></li>
+      </ol>
+    </div>
+    <div id="rules">
+      <h2>شروط القاعة</h2>
+      <p class="sub">شروط تجريبية للتوضيح، وتُرسل كاملة مع تأكيد الحجز.</p>
+      <ul class="rules">
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>الصوت يتوقف 12:30 بعد منتصف الليل</b><span>والقاعة تُسلَّم الساعة 1:00 في فترة المساء.</span></div></li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg><div><b>لا ضيافة من خارج القاعة</b><span>يُسمح فقط بالقهوة والحلويات المغلفة.</span></div></li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20V9l5-4 5 4v11"/></svg><div><b>التجهيز قبل الموعد بساعتين</b><span>لفريق الكوشة والورد والتصوير الخاص بك.</span></div></li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><div><b>العربون يُخصم من الإجمالي</b><span>ويُرد كاملًا إذا أُلغي الحجز قبل المناسبة بـ 30 يومًا أو أكثر، لذلك عربون الحجز الذي يتم قبل المناسبة بأقل من 30 يومًا لا يُرد.</span></div></li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><div><b>التدخين ممنوع داخل القاعة</b><span>توجد منطقة مخصصة عند المدخل.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b>قاعات سهيل</b>
+      <p>قاعة أفراح ومناسبات، منطقة الجهراء.</p>
+      <p>نموذج تجريبي: الاسم والأسعار والشروط للتوضيح فقط.</p>
+    </div>
+    <nav aria-label="روابط التذييل">
+      <a href="../../privacy/">سياسة الخصوصية</a>
+      <a href="../../terms/">الشروط</a>
+      <a href="../../">أعمال أخرى</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="mbar" role="region" aria-label="ملخص التقدير">
+  <div><span>الإجمالي التقديري</span><strong id="m-total">3,400 دينار</strong></div>
+  <a class="btn btn-gold" href="#request">أكمل الطلب</a>
+</div>
+
+<script>
+(function(){
+'use strict';
+var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+var NOTICE=21,DEP=0.25,WK=0.20,MIN_G=30,WA='https://wa.me/96500000000';
+var HALLS={big:{name:'القاعة الكبرى',cap:450,rent:1600},small:{name:'القاعة الصغرى',cap:160,rent:750}};
+var PKGS={hall:{name:'قاعة فقط',pg:0,flat:0},hosp:{name:'قاعة وضيافة',pg:9,flat:0},full:{name:'الباقة الكاملة',pg:14,flat:650}};
+var PER={aft:{name:'عصرًا',time:'4:00 إلى 8:00 مساءً'},eve:{name:'مساءً',time:'9:00 مساءً إلى 1:00 ليلًا'}};
+
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function money(n){return n.toLocaleString('en-US')+' دينار'}
+/* small counts: 3-10 دنانير, 11-99 دينارًا */
+function dinars(n){return n+' '+(n>=3&&n<=10?'دنانير':(n>=11&&n<=99?'دينارًا':'دينار'))}
+function enc(t){t=String(t);
+  if(t.toWellFormed)t=t.toWellFormed();
+  else{var o='';for(var i=0;i<t.length;i++){var c=t.charCodeAt(i);
+    if(c>=0xD800&&c<=0xDBFF){var d=t.charCodeAt(i+1);if(d>=0xDC00&&d<=0xDFFF){o+=t[i]+t[i+1];i++}else o+='\uFFFD'}
+    else if(c>=0xDC00&&c<=0xDFFF)o+='\uFFFD';else o+=t[i]}t=o}
+  return encodeURIComponent(t)}
+function cut(t,n){return Array.from(t).slice(0,n).join('')}
+function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+function addMonths(d,k){var y=d.getFullYear(),m=d.getMonth()+k,last=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(d.getDate(),last))}
+function key(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function fromKey(k){var p=k.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function same(a,b){return !!a&&!!b&&key(a)===key(b)}
+function sameMonth(a,y,m){return a.getFullYear()===y&&a.getMonth()===m}
+function col(d){return (d.getDay()+1)%7}
+function fmt(d,yr){return DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]+(yr?' '+d.getFullYear():'')}
+function isWk(d){var w=d.getDay();return w===4||w===5}
+
+/* deterministic bookings: same date + hall always gives the same answer */
+function hash(s){var h=2166136261>>>0;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}
+  h^=h>>>16;h=Math.imul(h,2246822507)>>>0;h^=h>>>13;h=Math.imul(h,3266489909)>>>0;h^=h>>>16;return h>>>0}
+function rnd(s){return hash(s)/4294967296}
+function booked(d,hall){var k=key(d)+'|'+hall,wk=isWk(d);
+  return {aft:rnd(k+'|a')<(wk?0.42:0.16),eve:rnd(k+'|e')<(wk?0.74:0.28)}}
+
+/* "today" in Kuwait time, falls back to the visitor's date */
+function kwToday(){var n=new Date();
+  try{var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kuwait',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(n),o={};
+    p.forEach(function(x){o[x.type]=x.value});
+    if(o.year&&o.month&&o.day)return new Date(+o.year,+o.month-1,+o.day);
+  }catch(e){}
+  return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
+var today=kwToday();
+var minD=addDays(today,NOTICE);
+var rStart=new Date(today.getFullYear(),today.getMonth(),1);
+var rEnd=new Date(today.getFullYear(),today.getMonth()+7,0);
+
+var hall='big',pkg='hosp',period=null,sel=null;
+var focusD=minD,view={y:minD.getFullYear(),m:minD.getMonth()};
+
+var tb=$('#cal-body'),title=$('#cal-title'),prev=$('#cal-prev'),next=$('#cal-next'),calMsg=$('#cal-msg');
+var gIn=$('#guests'),gMsg=$('#g-msg'),gHint=$('#g-hint');
+var send=$('#send'),why=$('#why'),nameIn=$('#name'),occ=$('#occ'),note=$('#note'),consent=$('#consent');
+
+$('#nearest').textContent=fmt(minD,true);
+
+function state(d){
+  if(d<today)return {kind:'past'};
+  if(d<minD)return {kind:'soon'};
+  var bk=booked(d,hall);
+  return {kind:bk.aft&&bk.eve?'full':bk.eve?'aft':bk.aft?'eve':'free',bk:bk};
+}
+var MK={free:['متاح','متاح'],aft:['عصرًا فقط','عصر'],eve:['مساءً فقط','مساء'],full:['محجوز','x'],soon:['قريب جدًا','']};
+
+function cell(d){
+  var td=document.createElement('td');td.setAttribute('role','gridcell');
+  var b=document.createElement('button');b.type='button';b.className='day';b.tabIndex=-1;
+  var k=key(d),st=state(d);b.setAttribute('data-k',k);
+  var dn=document.createElement('span');dn.className='dn';dn.textContent=d.getDate();b.appendChild(dn);
+  var lbl=fmt(d,false);
+  if(same(d,today)){b.classList.add('today');lbl+='، اليوم';b.setAttribute('aria-current','date')}
+  if(st.kind==='past'){b.classList.add('past');lbl+='، مضى';b.setAttribute('aria-disabled','true')}
+  else{
+    var mk=document.createElement('span');mk.className='mk';
+    var a=document.createElement('span');a.className='lg';a.textContent=MK[st.kind][0];
+    var s=document.createElement('span');s.className='sm';
+    if(MK[st.kind][1]==='x'){var sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('viewBox','0 0 12 12');sv.setAttribute('aria-hidden','true');
+      var ph=document.createElementNS('http://www.w3.org/2000/svg','path');ph.setAttribute('d','M3 3l6 6M9 3l-6 6');sv.appendChild(ph);s.appendChild(sv)}
+    else s.textContent=MK[st.kind][1];
+    mk.appendChild(a);mk.appendChild(s);b.appendChild(mk);
+    if(st.kind==='soon'){b.classList.add('soon');b.setAttribute('aria-disabled','true');lbl+='، قريب جدًا، الحجز قبل المناسبة بـ 21 يومًا على الأقل'}
+    else{
+      var pp=document.createElement('span');pp.className='pp';
+      var ia=document.createElement('i'),ie=document.createElement('i');
+      if(st.bk.aft)ia.className='b';if(st.bk.eve)ie.className='b';
+      pp.appendChild(ia);pp.appendChild(ie);b.appendChild(pp);
+      lbl+='، عصرًا '+(st.bk.aft?'محجوز':'متاح')+'، مساءً '+(st.bk.eve?'محجوز':'متاح');
+      if(st.kind==='full'){b.classList.add('full');b.setAttribute('aria-disabled','true')}
+    }
+  }
+  var isSel=same(d,sel);
+  if(isSel){b.classList.add('sel');lbl+='، اليوم المختار'}
+  td.setAttribute('aria-selected',isSel?'true':'false');
+  b.setAttribute('aria-label',lbl);
+  td.appendChild(b);return td;
+}
+
+function render(){
+  var y=view.y,m=view.m;
+  title.textContent=MONTHS[m]+' '+y;
+  prev.disabled=(y===rStart.getFullYear()&&m===rStart.getMonth());
+  next.disabled=(y===rEnd.getFullYear()&&m===rEnd.getMonth());
+  if(!sameMonth(focusD,y,m)){
+    if(sel&&sameMonth(sel,y,m))focusD=sel;
+    else if(sameMonth(minD,y,m))focusD=minD;
+    else focusD=new Date(y,m,1);
+  }
+  tb.textContent='';
+  var first=new Date(y,m,1),off=col(first),nd=new Date(y,m+1,0).getDate();
+  var tr=document.createElement('tr'),i;
+  for(i=0;i<off;i++){var e=document.createElement('td');e.setAttribute('role','gridcell');tr.appendChild(e)}
+  for(var dd=1;dd<=nd;dd++){
+    if(tr.children.length===7){tb.appendChild(tr);tr=document.createElement('tr')}
+    tr.appendChild(cell(new Date(y,m,dd)));
+  }
+  while(tr.children.length<7){var e2=document.createElement('td');e2.setAttribute('role','gridcell');tr.appendChild(e2)}
+  tb.appendChild(tr);
+  var fb=btnFor(focusD);if(fb)fb.tabIndex=0;
+}
+function btnFor(d){return tb.querySelector('button[data-k="'+key(d)+'"]')}
+
+function moveTo(n,doFocus){
+  if(n<rStart)n=rStart;if(n>rEnd)n=rEnd;
+  var old=btnFor(focusD);focusD=n;
+  if(!sameMonth(n,view.y,view.m)){view={y:n.getFullYear(),m:n.getMonth()};render()}
+  else{if(old)old.tabIndex=-1;var nb=btnFor(n);if(nb)nb.tabIndex=0}
+  var b=btnFor(n);if(b&&doFocus!==false)b.focus();
+}
+
+/* one polite live region: short sentences only, totals debounced */
+var live=$('#live'),liveT=0,saidTotal=null,curTotal=null,curDep=0,pendingG='';
+function totalLine(){return 'الإجمالي التقديري '+money(curTotal)+'، والعربون '+money(curDep)+'.'}
+function sayNow(msg){clearTimeout(liveT);
+  var t=msg||'';
+  if(curTotal!==saidTotal){t+=(t?' ':'')+totalLine();saidTotal=curTotal}
+  pendingG='';
+  if(t){live.textContent='';live.textContent=t}}
+function sayLater(){clearTimeout(liveT);liveT=setTimeout(function(){
+  var t=pendingG;pendingG='';
+  if(curTotal!==saidTotal){t+=(t?' ':'')+totalLine();saidTotal=curTotal}
+  if(t)live.textContent=t},600)}
+
+function otherHall(){return hall==='big'?'small':'big'}
+function pick(d){
+  var st=state(d);
+  if(st.kind==='past'){calMsg.textContent='هذا اليوم مضى، اختر يومًا قادمًا.';sayNow(calMsg.textContent);return}
+  if(st.kind==='soon'){calMsg.textContent='الحجز قبل المناسبة بثلاثة أسابيع على الأقل. أقرب يوم يمكن حجزه: '+fmt(minD,true)+'.';sayNow(calMsg.textContent);return}
+  if(st.kind==='full'){
+    var o=booked(d,otherHall()),t='هذا اليوم محجوز بالكامل في '+HALLS[hall].name+'.';
+    t+=(!o.aft||!o.eve)?' '+HALLS[otherHall()].name+' فيها فترة متاحة في نفس اليوم.':' اختر يومًا آخر.';
+    calMsg.textContent=t;sayNow(t);return;
+  }
+  sel=d;
+  if(period&&st.bk[period])period=null;
+  var t2='اخترت '+fmt(d,true)+'.';
+  if(st.kind==='aft'){period='aft';t2+=' المساء محجوز، فاخترنا لك فترة العصر.'}
+  else if(st.kind==='eve'){period='eve';t2+=' العصر محجوز، فاخترنا لك فترة المساء.'}
+  else if(!period)t2+=' اختر الفترة: عصرًا أو مساءً.';
+  calMsg.textContent=t2;
+  focusD=d;render();var b=btnFor(d);if(b)b.focus();
+  update();sayNow(t2);
+}
+
+tb.addEventListener('click',function(e){
+  var b=e.target.closest('button.day');if(!b)return;
+  var d=fromKey(b.getAttribute('data-k'));
+  var old=btnFor(focusD);if(old)old.tabIndex=-1;focusD=d;b.tabIndex=0;
+  pick(d);
+});
+tb.addEventListener('keydown',function(e){
+  var b=e.target.closest('button.day');if(!b)return;
+  var d=fromKey(b.getAttribute('data-k')),n=null;
+  var rtl=document.documentElement.dir==='rtl';
+  switch(e.key){
+    case 'ArrowLeft':n=addDays(d,rtl?1:-1);break;
+    case 'ArrowRight':n=addDays(d,rtl?-1:1);break;
+    case 'ArrowUp':n=addDays(d,-7);break;
+    case 'ArrowDown':n=addDays(d,7);break;
+    case 'Home':n=addDays(d,-col(d));break;
+    case 'End':n=addDays(d,6-col(d));break;
+    case 'PageUp':n=addMonths(d,-1);break;
+    case 'PageDown':n=addMonths(d,1);break;
+    default:return;
+  }
+  e.preventDefault();moveTo(n);
+});
+function shiftMonth(k){
+  var d=new Date(view.y,view.m+k,1);
+  if(d<rStart||d>rEnd)return;
+  view={y:d.getFullYear(),m:d.getMonth()};render();sayNow(title.textContent);
+  if(prev.disabled&&document.activeElement===prev)next.focus();
+  if(next.disabled&&document.activeElement===next)prev.focus();
+}
+prev.addEventListener('click',function(){shiftMonth(-1)});
+next.addEventListener('click',function(){shiftMonth(1)});
+
+/* guests */
+function readGuests(fixed){
+  var cap=HALLS[hall].cap,raw=gIn.value.trim(),v=raw===''?NaN:Math.floor(Number(raw)),msg='';
+  var did=fixed?'عدّلنا العدد إلى ':'حسبنا على ';
+  if(!isFinite(v)){v=MIN_G;msg=fixed?'لم يكن العدد رقمًا صحيحًا، فعدّلناه إلى '+MIN_G+'.':'اكتب عدد الضيوف بالأرقام. التقدير محسوب على '+MIN_G+' مؤقتًا.'}
+  else if(v<MIN_G){msg='أقل عدد للحجز '+MIN_G+' ضيفًا، ف'+did+MIN_G+'.';v=MIN_G}
+  else if(v>cap){msg=HALLS[hall].name+' تتسع حتى '+cap+' ضيفًا، ف'+did+cap+'.'+(hall==='small'?' للعدد الأكبر اختر القاعة الكبرى.':'');v=cap}
+  return {v:v,msg:msg,bad:!!msg&&!fixed};
+}
+gIn.addEventListener('input',function(){update()});
+gIn.addEventListener('change',function(){var r=readGuests(true);gIn.value=r.v;update(r.msg)});
+
+$$('input[name=hall]').forEach(function(r){r.addEventListener('change',function(){
+  hall=r.value;var h=HALLS[hall];
+  $('#hall-name').textContent=h.name;
+  gIn.max=h.cap;gHint.textContent='من '+MIN_G+' إلى '+h.cap+' ضيفًا في '+h.name+'.';
+  var t='';
+  if(sel){var st=state(sel);
+    if(st.kind==='full'){t=fmt(sel,true)+' محجوز بالكامل في '+h.name+'، اختر يومًا آخر.';sel=null;period=null}
+    else if(period&&st.bk[period]){t='فترة '+PER[period].name+' محجوزة في '+h.name+' في اليوم المختار، اختر الفترة الأخرى.';period=null}
+  }
+  calMsg.textContent=t;
+  var gm='';
+  if(Number(gIn.value)>h.cap){gIn.value=h.cap;gm=h.name+' تتسع حتى '+h.cap+' ضيفًا، فعدّلنا العدد إلى '+h.cap+'.'}
+  render();update(gm,true);sayNow((t+' '+gm).trim());
+})});
+$$('input[name=pkg]').forEach(function(r){r.addEventListener('change',function(){pkg=r.value;update(null,true);sayNow('')})});
+$$('input[name=period]').forEach(function(r){r.addEventListener('change',function(){period=r.value;update(null,true);sayNow('')})});
+[nameIn,occ,note,consent].forEach(function(el){el.addEventListener('input',function(){clearErr(el);update(null,true)});el.addEventListener('change',function(){update(null,true)})});
+function clearErr(el){if(el===nameIn&&nameIn.value.trim()){nameIn.removeAttribute('aria-invalid');$('#name-err').textContent=''}
+  if(el===consent&&consent.checked){$('#consent-err').textContent=''}}
+
+function setT(id,t){var el=$('#'+id);if(el.textContent!==t)el.textContent=t}
+/* quiet: the caller announces itself (or nothing changes the total) */
+function update(extraMsg,quiet){
+  var h=HALLS[hall],p=PKGS[pkg],g=readGuests();
+  var gm=typeof extraMsg==='string'&&extraMsg?extraMsg:g.msg;
+  if(gMsg.textContent!==gm){gMsg.textContent=gm;if(!quiet&&gm)pendingG=gm}
+  gIn.setAttribute('aria-invalid',g.bad&&!(typeof extraMsg==='string'&&extraMsg)?'true':'false');
+
+  /* period radios */
+  var bk=sel?state(sel).bk:null;
+  ['aft','eve'].forEach(function(k){
+    var r=$('input[name=period][value='+k+']'),ps=$('#ps-'+k);
+    if(!sel){r.disabled=true;r.checked=false;ps.textContent='اختر يومًا أولًا';ps.className='pst'}
+    else if(bk[k]){r.disabled=true;r.checked=false;ps.textContent='محجوز';ps.className='pst'}
+    else{r.disabled=false;r.checked=(period===k);ps.textContent='متاح';ps.className='pst ok'}
+  });
+  setT('chosen',sel?fmt(sel,true)+(period?'، '+PER[period].name:''):'لم تختر يومًا بعد');
+
+  var rent=h.rent,wk=(sel&&period==='eve'&&isWk(sel))?Math.round(rent*WK):0;
+  var food=p.pg*g.v,flat=p.flat,total=rent+wk+food+flat,dep=Math.round(total*DEP);
+  setT('e-hall',h.name);setT('e-date',sel?fmt(sel,true):'لم يُحدد');
+  setT('e-per',period?PER[period].name+' ('+PER[period].time+')':'لم تُحدد');
+  setT('e-pkg',p.name);setT('e-g',String(g.v));
+  setT('e-rent',money(rent));
+  $('#r-wk').hidden=!wk;setT('e-wk',wk?money(wk):'');
+  $('#r-food').hidden=!food;setT('e-food-l','الضيافة ('+g.v+' ضيفًا × '+dinars(p.pg)+')');setT('e-food',money(food));
+  $('#r-flat').hidden=!flat;setT('e-flat',money(flat));
+  setT('e-total',money(total));setT('e-dep',money(dep));setT('m-total',money(total));
+  curTotal=total;curDep=dep;
+  if(saidTotal===null)saidTotal=total;
+  if(!quiet)sayLater();
+
+  /* send button: the full WhatsApp link exists only when every check passes */
+  var nm=cut(nameIn.value.replace(/\s+/g,' ').trim(),60),nt=cut(note.value.replace(/\s+/g,' ').trim(),300);
+  var miss=!sel?'day':!period?'period':!nm?'name':!consent.checked?'consent':'';
+  if(miss){
+    send.setAttribute('aria-disabled','true');
+    send.setAttribute('href',miss==='day'||miss==='period'?'#calendar':'#request');
+    send.removeAttribute('target');send.removeAttribute('rel');$('#nw').hidden=true;
+    setT('why',{day:'اختر اليوم من التقويم أولًا، ثم الفترة، ويتفعّل الزر.',period:'اختر الفترة (عصرًا أو مساءً) ويتفعّل الزر.',name:'اكتب اسمك في بيانات الطلب ويتفعّل الزر.',consent:'وافق على استخدام بياناتك للرد على الطلب ويتفعّل الزر.'}[miss]);
+    return;
+  }
+  send.removeAttribute('aria-disabled');send.setAttribute('target','_blank');send.setAttribute('rel','noopener');$('#nw').hidden=false;
+  setT('why','الرسالة تُكتب جاهزة بكل التفاصيل، وتراجعها في واتساب قبل الإرسال.');
+  var lines=['السلام عليكم، أرغب بحجز في قاعات سهيل:',
+    'القاعة: '+h.name,
+    'المناسبة: '+occ.value,
+    'التاريخ: '+fmt(sel,true),
+    'الفترة: '+PER[period].name+' ('+PER[period].time+')',
+    'الباقة: '+p.name,
+    'عدد الضيوف التقريبي: '+g.v,
+    'التقدير من الموقع: '+money(total)+' (العربون 25%: '+money(dep)+')'];
+  if(nm)lines.push('الاسم: '+nm);
+  if(nt)lines.push('ملاحظة: '+nt);
+  lines.push('أرجو تأكيد توفر القاعة.');
+  send.setAttribute('href',WA+'?text='+enc(lines.join('\n')));
+}
+
+function guard(e){
+  if(send.getAttribute('aria-disabled')!=='true')return;
+  e.preventDefault();
+  if(!sel||!period){
+    calMsg.textContent=!sel?'اختر يومًا متاحًا من التقويم أولًا.':'اختر الفترة: عصرًا أو مساءً.';
+    if(!sel){var b=btnFor(focusD);if(b){document.getElementById('calendar').scrollIntoView();b.focus()}}
+    else{var r=$('input[name=period]:not(:disabled)');if(r)r.focus()}
+    sayNow(calMsg.textContent);return;
+  }
+  if(!nameIn.value.trim()){nameIn.setAttribute('aria-invalid','true');$('#name-err').textContent='اكتب اسمك حتى نرد عليك باسمك.'}
+  if(!consent.checked){$('#consent-err').textContent='وافق على استخدام بياناتك للرد على الطلب أولًا.'}
+  (nameIn.value.trim()?consent:nameIn).focus();
+}
+send.addEventListener('click',guard);
+send.addEventListener('auxclick',guard);
+
+render();update();
+})();
+</script>
+</body>
+</html>
