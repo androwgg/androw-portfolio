@@ -1,0 +1,352 @@
+[
+{
+"slug": "registry",
+"type": "system",
+"tag": [
+"سجل استشارات",
+"Consulting registry"
+],
+"t": [
+"نظام شهادات وتحقق بالـ QR",
+"Certificates with QR verification"
+],
+"d": [
+"شهادات PDF بكود فريد، صفحة تحقق، لوحة تحكم واستيراد Excel",
+"PDF certificates with unique codes, a verify page, an admin panel and Excel import"
+],
+"bg": "#151a21",
+"glow": "#d4b26a",
+"bar": "#232a33",
+"s": [
+"الشهادات",
+"Certificates"
+]
+},
+{
+"slug": "orders",
+"type": "system",
+"tag": [
+"محل حلويات",
+"Cake shop"
+],
+"t": [
+"لوحة طلبات محل تورت",
+"Cake shop orders board"
+],
+"d": [
+"الطلبات بالحالة، الباقي للتحصيل، وطباعة طلبات اليوم",
+"Orders by status, amounts to collect, print today's orders"
+],
+"bg": "#7d1a30",
+"glow": "#f0a3b2",
+"bar": "#f8f5f0",
+"light": 1,
+"s": [
+"طلبات التورت",
+"Cake orders"
+]
+},
+{
+"slug": "menu",
+"type": "site",
+"tag": [
+"مطعم",
+"Restaurant"
+],
+"t": [
+"منيو مطعم مشويات",
+"Grill restaurant menu"
+],
+"d": [
+"منيو بالأسعار، والطلب بيتجمع ويتبعت جاهز على واتساب",
+"A priced menu; the order builds itself and goes to WhatsApp"
+],
+"bg": "#261711",
+"glow": "#d4541a",
+"bar": "#f6efe3",
+"light": 1,
+"s": [
+"منيو المشويات",
+"Grill menu"
+]
+},
+{
+"slug": "venue",
+"type": "site",
+"tag": [
+"قاعة مناسبات",
+"Events hall"
+],
+"t": [
+"قاعة أفراح ومناسبات",
+"Wedding and events hall"
+],
+"d": [
+"تقويم الأيام المتاحة، تقدير السعر والعربون، وطلب حجز",
+"Available days, a price and deposit estimate, a booking request"
+],
+"bg": "#0f2a23",
+"glow": "#d9b45f",
+"bar": "#13342a",
+"s": [
+"قاعة الأفراح",
+"Events hall"
+]
+},
+{
+"slug": "kitchen",
+"type": "site",
+"tag": [
+"ورشة مطابخ",
+"Kitchen workshop"
+],
+"t": [
+"حاسبة سعر لورشة مطابخ",
+"Kitchen workshop price calculator"
+],
+"d": [
+"سعر تقريبي من المقاسات مع رسمة للمطبخ بتتغير وانت بتكتب",
+"An estimate from your measurements with a live kitchen plan"
+],
+"bg": "#2f2925",
+"glow": "#c46a1c",
+"bar": "#ecebe8",
+"light": 1
+},
+{
+"slug": "rentals",
+"type": "site",
+"tag": [
+"شقق مفروشة",
+"Furnished flats"
+],
+"t": [
+"شقق مفروشة للإيجار",
+"Furnished apartments for rent"
+],
+"d": [
+"فلترة الشقق، مقارنة 3 شقق، وطلب معاينة",
+"Filter flats, compare three, request a viewing"
+],
+"bg": "#0d4f52",
+"glow": "#efe6d8",
+"bar": "#fafbfb",
+"light": 1
+},
+{
+"slug": "clinic",
+"type": "site",
+"tag": [
+"عيادة",
+"Clinic"
+],
+"t": [
+"عيادة جلدية وتجميل",
+"Dermatology clinic"
+],
+"d": [
+"الخدمات والمواعيد وحجز كشف",
+"Services, hours and booking a visit"
+],
+"bg": "#0b5d6b",
+"glow": "#7fd6cf",
+"bar": "#e3f2f1",
+"light": 1
+},
+{
+"slug": "gym",
+"type": "site",
+"tag": [
+"جيم",
+"Gym"
+],
+"t": [
+"جيم وحمام سباحة",
+"Gym and pool"
+],
+"d": [
+"الاشتراكات، تابات للجيم والبيسين، ومعرض صور",
+"Memberships, gym and pool tabs, a photo gallery"
+],
+"bg": "#c9261a",
+"glow": "#ff6a4d",
+"bar": "#e8e6e1",
+"light": 1
+},
+{
+"slug": "flowers",
+"type": "site",
+"tag": [
+"ورد وهدايا",
+"Florist"
+],
+"t": [
+"محل ورد وهدايا",
+"Flower and gift shop"
+],
+"d": [
+"بوكيهات حسب الموسم وكتالوج بالصور",
+"Seasonal bouquets and a photo catalogue"
+],
+"bg": "#e9dfcd",
+"glow": "#c4623b",
+"bar": "#f6efe4",
+"light": 1
+},
+{
+"slug": "law",
+"type": "site",
+"tag": [
+"محاماة",
+"Law office"
+],
+"t": [
+"مكتب محاماة",
+"Law office"
+],
+"d": [
+"مجالات العمل ونموذج طلب استشارة",
+"Practice areas and a consultation request form"
+],
+"bg": "#4f141d",
+"glow": "#c9a27a",
+"bar": "#f5f2ec",
+"light": 1
+},
+{
+"slug": "gift",
+"type": "site",
+"tag": [
+"هدايا",
+"Gift shop"
+],
+"t": [
+"هدايا وتغليف",
+"Gift wrapping shop"
+],
+"d": [
+"أنواع التغليف ومنشئ هدية برسالة جاهزة على واتساب",
+"Wrapping styles and a gift builder with a ready WhatsApp message"
+],
+"bg": "#0f4c4a",
+"glow": "#d9b88f",
+"bar": "#fbf6ee",
+"light": 1
+},
+{
+"slug": "carwash",
+"type": "site",
+"tag": [
+"مغسلة سيارات",
+"Car wash"
+],
+"t": [
+"مغسلة سيارات",
+"Car wash"
+],
+"d": [
+"اختيار الحجم والباقة وحجز ميعاد على واتساب",
+"Pick a size and package, book a slot on WhatsApp"
+],
+"bg": "#101412",
+"glow": "#d6ff3a",
+"bar": "#1c221f"
+},
+{
+"slug": "barber",
+"type": "site",
+"tag": [
+"حلاقة",
+"Barber"
+],
+"t": [
+"صالون حلاقة رجالي",
+"Barber shop"
+],
+"d": [
+"الأسعار والمكان وحجز على واتساب",
+"Prices, location and WhatsApp booking"
+],
+"bg": "#1c1b19",
+"glow": "#b87333",
+"bar": "#2a2825"
+},
+{
+"slug": "autobody",
+"type": "site",
+"tag": [
+"ورشة سيارات",
+"Auto body"
+],
+"t": [
+"ورشة سمكرة ودهان",
+"Auto body and paint shop"
+],
+"d": [
+"اختيار الخدمة وإرسال الطلب على واتساب",
+"Pick a service and send the request on WhatsApp"
+],
+"bg": "#1f2226",
+"glow": "#ff7a00",
+"bar": "#2b2f35"
+},
+{
+"slug": "spa",
+"type": "site",
+"tag": [
+"سبا",
+"Spa"
+],
+"t": [
+"سبا للسيدات",
+"Women's spa"
+],
+"d": [
+"الخدمات والخصوصية وحجز على واتساب",
+"Services, a private setting and WhatsApp booking"
+],
+"bg": "#1f2d26",
+"glow": "#b98b6b",
+"bar": "#283a31"
+},
+{
+"slug": "laundry",
+"type": "site",
+"tag": [
+"مغسلة ملابس",
+"Laundry"
+],
+"t": [
+"مغسلة ملابس",
+"Laundry"
+],
+"d": [
+"تحديد القطع وإرسال الطلب على واتساب",
+"Choose items and send the order on WhatsApp"
+],
+"bg": "#f3d47e",
+"glow": "#d63a1e",
+"bar": "#fffdf3",
+"light": 1
+},
+{
+"slug": "language",
+"type": "site",
+"tag": [
+"مركز لغات",
+"Language centre"
+],
+"t": [
+"مركز لغات",
+"Language centre"
+],
+"d": [
+"الكورسات والمستويات وحجز اختبار مستوى",
+"Courses and levels, booking a placement test"
+],
+"bg": "#1a3bb8",
+"glow": "#7d9bff",
+"bar": "#f3f2ee",
+"light": 1
+}
+]
