@@ -261,3 +261,4 @@ footer.site{margin-top:30px;padding-block:24px 36px;border-top:1px solid rgba(25
 .btn:disabled{opacity:.55;cursor:default}
 .vform:not(.compact) .btn{margin-bottom:29px}
 @media (max-width:640px){.vform:not(.compact) .btn{margin-bottom:0}}
+[tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none}
