@@ -2,8 +2,11 @@
 <style>body{margin:0;background:#888;font:14px sans-serif}#w{display:flex;gap:10px;padding:8px}iframe{border:0;background:#fff;flex:none}b{position:fixed;bottom:4px;left:8px;background:#000;color:#fff;padding:4px 8px}</style></head>
 <body><div id="w"></div><b id="lab"></b>
 <script>
-var q=new URLSearchParams(location.search),s=q.get('s')||'bakery',w=+(q.get('w')||390),h=+(q.get('h')||844),n=+(q.get('n')||4),p=+(q.get('p')||0);
-var W=document.getElementById('w');document.getElementById('lab').textContent=s+' w'+w+' page '+p;
-for(var i=0;i<n;i++){(function(i){var f=document.createElement('iframe');f.width=w;f.height=h;f.src='../'+s+'/?qa='+Date.now();
-f.onload=function(){setTimeout(function(){try{var d=f.contentDocument.documentElement;d.style.scrollBehavior='auto';f.contentWindow.scrollTo(0,(p*n+i)*(h-60));}catch(e){}},900)};W.appendChild(f);})(i)}
+var q=new URLSearchParams(location.search),S=['bakery','tutoring','salon','travel','studio'],s=q.get('s')||'bakery',w=+(q.get('w')||390),h=+(q.get('h')||844),n=+(q.get('n')||4),p=+(q.get('p')||0),fr=[];
+var W=document.getElementById('w'),L=document.getElementById('lab');
+function lab(){L.textContent=s+' w'+w+' page '+p}
+function pos(){fr.forEach(function(f,i){try{var d=f.contentDocument.documentElement;d.style.scrollBehavior='auto';f.contentWindow.scrollTo(0,(p*n+i)*(h-60));}catch(e){}});lab()}
+function load(){W.innerHTML='';fr=[];for(var i=0;i<n;i++){var f=document.createElement('iframe');f.width=w;f.height=h;f.src='../'+s+'/?qa='+Date.now();f.onload=function(){setTimeout(pos,900)};W.appendChild(f);fr.push(f)}lab()}
+document.addEventListener('keydown',function(e){if(e.key==='n'){p++;pos()}else if(e.key==='b'){p=Math.max(0,p-1);pos()}else if(/^[1-5]$/.test(e.key)){s=S[+e.key-1];p=0;load()}else if(e.key==='r'){load()}});
+load();
 </script></body></html>
