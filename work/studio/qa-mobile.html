@@ -7,6 +7,6 @@ var W=document.getElementById('w'),L=document.getElementById('lab');
 function lab(){L.textContent=s+' w'+w+' page '+p}
 function pos(){fr.forEach(function(f,i){try{var d=f.contentDocument.documentElement;d.style.scrollBehavior='auto';f.contentWindow.scrollTo(0,(p*n+i)*(h-60));}catch(e){}});lab()}
 function load(){W.innerHTML='';fr=[];for(var i=0;i<n;i++){var f=document.createElement('iframe');f.width=w;f.height=h;f.src='../'+s+'/?qa='+Date.now();f.onload=function(){setTimeout(pos,900)};W.appendChild(f);fr.push(f)}lab()}
-document.addEventListener('keydown',function(e){if(e.key==='n'){p++;pos()}else if(e.key==='b'){p=Math.max(0,p-1);pos()}else if(/^[1-5]$/.test(e.key)){s=S[+e.key-1];p=0;load()}else if(e.key==='r'){load()}});
+document.addEventListener('keydown',function(e){if(e.key==='n'){p++;pos()}else if(e.key==='b'){p=Math.max(0,p-1);pos()}else if(/^[1-5]$/.test(e.key)){s=S[+e.key-1];p=0;load()}else if(e.key==='r'){load()}else if(e.key==='m'){if(n===1){w=390;h=844;n=4}else{w=1440;h=860;n=1}p=0;load()}});
 load();
 </script></body></html>
