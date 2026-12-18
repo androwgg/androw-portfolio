@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7E1D7"/><stop offset="1" stop-color="#EBC2B4"/></linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6CEA4"/><stop offset="0.5" stop-color="#BE945C"/><stop offset="1" stop-color="#DDC193"/></linearGradient>
+  </defs>
+  <!-- soft lid shape -->
+  <path d="M46 132C70 100 106 88 132 90C160 92 184 106 198 124C176 118 150 122 122 134C94 146 68 144 46 132Z" fill="url(#lid)" opacity="0.85"/>
+  <!-- brow made of fine strokes -->
+  <g stroke="#4A3029" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M52 92C58 84 64 80 70 78"/>
+    <path d="M60 88C68 78 76 74 84 72"/>
+    <path d="M70 84C80 72 92 68 102 66"/>
+    <path d="M82 78C94 68 106 64 118 63"/>
+    <path d="M96 72C110 64 124 62 136 64"/>
+    <path d="M112 68C126 64 140 64 152 68"/>
+    <path d="M128 68C142 68 156 72 166 78"/>
+    <path d="M146 72C158 76 168 82 176 90"/>
+    <path d="M160 80C168 86 174 92 180 100"/>
+  </g>
+  <g stroke="#7A5040" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.7">
+    <path d="M66 86C76 76 88 72 98 70"/><path d="M104 70C118 66 132 66 144 68"/><path d="M150 76C160 80 168 86 174 94"/>
+  </g>
+  <!-- closed eye line -->
+  <path d="M48 134C78 152 118 156 150 146C170 140 186 132 198 124" fill="none" stroke="#3B2A24" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M60 128C88 140 124 142 152 134" fill="none" stroke="#D49A88" stroke-width="1" stroke-linecap="round" opacity="0.8"/>
+  <!-- lashes -->
+  <g stroke="#3B2A24" stroke-width="1.6" stroke-linecap="round" fill="none">
+    <path d="M58 140C56 150 50 158 42 164"/>
+    <path d="M70 146C69 158 64 168 56 176"/>
+    <path d="M84 150C84 163 80 174 74 184"/>
+    <path d="M98 153C99 166 97 178 93 190"/>
+    <path d="M112 154C114 168 114 180 112 192"/>
+    <path d="M126 153C130 166 132 178 132 190"/>
+    <path d="M140 150C145 162 149 172 152 184"/>
+    <path d="M154 145C161 155 166 164 172 174"/>
+    <path d="M167 139C175 147 182 154 190 160"/>
+    <path d="M180 132C188 137 196 142 204 145"/>
+  </g>
+  <g stroke="#3B2A24" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.75">
+    <path d="M77 148C75 158 71 166 66 172"/><path d="M105 154C106 164 105 172 103 180"/><path d="M133 152C137 162 140 170 142 178"/><path d="M161 142C167 150 172 156 178 162"/>
+  </g>
+  <!-- spoolie wand -->
+  <g transform="translate(186 196) rotate(-38)">
+    <rect x="-6" y="-2" width="54" height="7" rx="2.5" fill="url(#g)" stroke="#3B2A24" stroke-width="1.2"/>
+    <path d="M-6 1.5H-34" stroke="#3B2A24" stroke-width="1.6"/>
+    <g stroke="#3B2A24" stroke-width="1" stroke-linecap="round">
+      <path d="M-10 -4V7M-14 -5V8M-18 -5V8M-22 -5V8M-26 -4V7M-30 -3V6"/>
+    </g>
+  </g>
+  <g fill="#C9A574">
+    <path d="M200 50l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+  </g>
+</svg>

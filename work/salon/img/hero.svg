@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 520 660" width="520" height="660">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E3DA"/>
+      <stop offset="0.55" stop-color="#F0D2C6"/>
+      <stop offset="1" stop-color="#E7BFB1"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.62" cy="0.36" r="0.5">
+      <stop offset="0" stop-color="#FFF6EE" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FFF6EE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E2C79A"/>
+      <stop offset="0.5" stop-color="#B98F57"/>
+      <stop offset="1" stop-color="#D8BB88"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0.2" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#5A3A30"/>
+      <stop offset="0.6" stop-color="#43291F"/>
+      <stop offset="1" stop-color="#2F1D17"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8E7DC"/>
+      <stop offset="1" stop-color="#F0D3C3"/>
+    </linearGradient>
+    <linearGradient id="drape" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D99C8E"/>
+      <stop offset="1" stop-color="#B9715F"/>
+    </linearGradient>
+    <clipPath id="arch">
+      <path d="M44 660V262A216 216 0 0 1 476 262V660Z"/>
+    </clipPath>
+    <g id="leaf">
+      <path d="M0 0C6 -10 18 -14 30 -12C22 -2 12 3 0 0Z" fill="#F7E4D6" stroke="#9C7448" stroke-width="1.1" stroke-linejoin="round"/>
+      <path d="M2 -1C11 -6 19 -9 27 -11" fill="none" stroke="#9C7448" stroke-width="0.7"/>
+    </g>
+    <g id="bloom">
+      <g fill="#F4CFC3" stroke="#8E5546" stroke-width="1">
+        <ellipse cx="0" cy="-8" rx="5.5" ry="8"/>
+        <ellipse cx="0" cy="-8" rx="5.5" ry="8" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-8" rx="5.5" ry="8" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-8" rx="5.5" ry="8" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-8" rx="5.5" ry="8" transform="rotate(288)"/>
+      </g>
+      <circle r="3.6" fill="#C99A5E" stroke="#7A4E3C" stroke-width="0.8"/>
+    </g>
+  </defs>
+
+  <!-- arch ground -->
+  <path d="M44 660V262A216 216 0 0 1 476 262V660Z" fill="url(#bg)"/>
+  <g clip-path="url(#arch)">
+    <rect x="0" y="0" width="520" height="660" fill="url(#glow)"/>
+    <!-- sun disc -->
+    <circle cx="322" cy="262" r="118" fill="#FBEDE4" opacity="0.75"/>
+    <circle cx="322" cy="262" r="118" fill="none" stroke="url(#gold)" stroke-width="1.2"/>
+    <circle cx="322" cy="262" r="131" fill="none" stroke="#C9A574" stroke-width="0.6" stroke-dasharray="1.5 5"/>
+
+    <!-- back hair mass (behind neck & shoulder) -->
+    <path d="M318 214C324 196 316 170 292 160C262 148 220 160 202 192C188 218 190 250 192 280C194 330 180 370 170 414C160 460 152 508 166 550C178 584 204 602 232 612C218 580 212 548 218 516C226 480 248 456 256 424C262 394 258 364 266 338L282 252Z" fill="url(#hair)"/>
+
+    <!-- drape / garment, high modest neckline -->
+    <path d="M250 446C238 470 196 488 152 508C116 525 92 560 82 660H468C462 584 446 540 408 514C372 490 334 476 318 446C298 458 270 458 250 446Z" fill="url(#drape)"/>
+    <path d="M250 446C270 458 298 458 318 446" fill="none" stroke="#5A3026" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M248 452C268 466 300 466 322 452" fill="none" stroke="#F3D9CC" stroke-width="1" opacity="0.8"/>
+    <g fill="none" stroke="#7E4536" stroke-width="1.1" stroke-linecap="round" opacity="0.75">
+      <path d="M286 472C292 520 300 580 296 650"/>
+      <path d="M330 488C352 530 372 584 380 650"/>
+      <path d="M232 486C214 530 200 586 196 650"/>
+      <path d="M360 498C392 520 418 560 430 610"/>
+    </g>
+    <g fill="none" stroke="#F6DCCF" stroke-width="0.9" stroke-linecap="round" opacity="0.7">
+      <path d="M300 480C308 530 314 590 312 650"/>
+      <path d="M246 494C232 540 222 590 220 650"/>
+    </g>
+
+    <!-- neck + face -->
+    <path d="M262 330C266 300 278 262 296 232C302 222 310 216 318 214C332 230 338 250 337 268C337 276 341 282 346 290C351 298 357 305 357 311C357 316 351 318 345 318C345 322 347 325 346 328C344 331 341 332 341 334C344 337 344 342 340 346C337 349 334 350 334 354C336 362 334 370 326 373C318 376 308 376 303 378C304 396 307 416 312 444C292 456 270 456 252 446C258 420 262 392 262 360Z" fill="url(#skin)"/>
+    <!-- profile line -->
+    <path d="M318 214C332 230 338 250 337 268C337 276 341 282 346 290C351 298 357 305 357 311C357 316 351 318 345 318C345 322 347 325 346 328C344 331 341 332 341 334C344 337 344 342 340 346C337 349 334 350 334 354C336 362 334 370 326 373C318 376 308 376 303 378C304 396 307 416 312 444" fill="none" stroke="#3B2A24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- cheek blush -->
+    <ellipse cx="312" cy="322" rx="17" ry="11" fill="#E8A897" opacity="0.35"/>
+    <!-- lips tint -->
+    <path d="M345 328C342 331 341 333 341 334C344 337 344 342 340 346C342 340 342 336 345 328Z" fill="#B9614F" opacity="0.8"/>
+    <!-- closed eye + lashes -->
+    <path d="M314 282C320 288 328 289 334 285" fill="none" stroke="#3B2A24" stroke-width="1.5" stroke-linecap="round"/>
+    <g stroke="#3B2A24" stroke-width="1.1" stroke-linecap="round">
+      <path d="M318 286L316 291"/>
+      <path d="M322 288L321 293"/>
+      <path d="M326 288L326 293"/>
+      <path d="M330 287L331 292"/>
+    </g>
+    <!-- brow -->
+    <path d="M311 266C318 261 328 261 335 265" fill="none" stroke="#4A3029" stroke-width="2" stroke-linecap="round"/>
+    <!-- jaw hint -->
+    <path d="M296 352C300 364 304 372 312 376" fill="none" stroke="#C99C88" stroke-width="1" stroke-linecap="round"/>
+
+    <!-- front hair: sweeps over crown, behind ear, falls over back -->
+    <path d="M318 214C306 204 286 200 268 206C252 212 244 228 246 248C248 268 262 280 266 300C270 322 262 344 258 368C254 398 240 426 228 458C216 492 212 528 224 560C232 580 246 594 258 604C250 578 248 552 256 524C266 490 284 466 290 432C296 400 290 372 292 346C294 320 290 298 282 278C276 260 280 240 296 230C304 224 312 220 318 214Z" fill="url(#hair)"/>
+    
+    <!-- strand highlights -->
+    <g fill="none" stroke="#D9B98A" stroke-width="0.9" stroke-linecap="round" opacity="0.85">
+      <path d="M306 212C288 204 266 206 256 222C246 240 258 262 266 284C276 312 270 342 264 372C256 410 238 444 232 484C228 516 232 546 246 578"/>
+      <path d="M296 220C280 214 266 220 262 236C258 254 272 276 278 300C284 328 278 358 274 388C268 426 252 460 248 500"/>
+      <path d="M304 182C278 170 244 176 222 196"/>
+      <path d="M210 252C204 292 212 330 202 372C194 410 180 440 176 476"/>
+      <path d="M226 236C222 280 230 318 222 360C216 392 204 420 200 452"/>
+    </g>
+    <g fill="none" stroke="#7A5040" stroke-width="0.8" stroke-linecap="round" opacity="0.9">
+      <path d="M288 226C276 236 276 254 284 272"/>
+      <path d="M240 232C232 270 242 300 236 340"/>
+      <path d="M200 300C192 350 180 390 168 430"/>
+    </g>
+    <!-- small pearl earring peeking -->
+    <circle cx="281" cy="344" r="3.2" fill="#FFF8F0" stroke="#B48C5E" stroke-width="0.9"/>
+  </g>
+
+  <!-- arch hairlines -->
+  <path d="M44 660V262A216 216 0 0 1 476 262V660" fill="none" stroke="url(#gold)" stroke-width="1.6"/>
+  <path d="M60 660V262A200 200 0 0 1 460 262V660" fill="none" stroke="#C9A574" stroke-width="0.7"/>
+  <!-- keystone ornament -->
+  <g transform="translate(260 46)">
+    <path d="M0 -10L6 0L0 10L-6 0Z" fill="#FBF5F0" stroke="url(#gold)" stroke-width="1.2"/>
+    <circle r="1.8" fill="#B98F57"/>
+  </g>
+
+  <!-- botanical sprig, lower right -->
+  <g transform="translate(470 610)">
+    <path d="M0 40C-8 0 -24 -40 -56 -78C-70 -95 -80 -110 -84 -128" fill="none" stroke="#9C7448" stroke-width="1.3" stroke-linecap="round"/>
+    <use xlink:href="#leaf" transform="translate(-14 -24) rotate(-60)"/>
+    <use xlink:href="#leaf" transform="translate(-20 -36) rotate(-150) scale(0.9)"/>
+    <use xlink:href="#leaf" transform="translate(-40 -62) rotate(-70) scale(0.95)"/>
+    <use xlink:href="#leaf" transform="translate(-50 -70) rotate(-160) scale(0.85)"/>
+    <use xlink:href="#leaf" transform="translate(-70 -96) rotate(-85) scale(0.8)"/>
+    <use xlink:href="#leaf" transform="translate(-76 -104) rotate(-170) scale(0.7)"/>
+    <use xlink:href="#bloom" transform="translate(-84 -132) scale(1.15)"/>
+    <use xlink:href="#bloom" transform="translate(-30 -54) scale(0.75)"/>
+  </g>
+  <!-- botanical sprig, lower left -->
+  <g transform="translate(50 620) scale(-1 1)">
+    <path d="M0 30C-6 -6 -20 -40 -46 -70C-58 -84 -66 -96 -68 -110" fill="none" stroke="#9C7448" stroke-width="1.3" stroke-linecap="round"/>
+    <use xlink:href="#leaf" transform="translate(-10 -18) rotate(-55) scale(0.9)"/>
+    <use xlink:href="#leaf" transform="translate(-16 -28) rotate(-150) scale(0.8)"/>
+    <use xlink:href="#leaf" transform="translate(-34 -52) rotate(-70) scale(0.85)"/>
+    <use xlink:href="#leaf" transform="translate(-46 -66) rotate(-165) scale(0.75)"/>
+    <use xlink:href="#bloom" transform="translate(-68 -114) scale(0.95)"/>
+  </g>
+</svg>

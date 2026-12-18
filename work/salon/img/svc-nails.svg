@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <linearGradient id="polish" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D98A7C"/><stop offset="1" stop-color="#A84D45"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.7"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5A3A30"/><stop offset="0.45" stop-color="#3B2A24"/><stop offset="1" stop-color="#2A1A15"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAEBE2"/><stop offset="1" stop-color="#F0D3C3"/></linearGradient>
+    <linearGradient id="nail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C66C5F"/><stop offset="1" stop-color="#A84D45"/></linearGradient>
+  </defs>
+  <!-- bottle -->
+  <g transform="translate(170 118)">
+    <rect x="-13" y="-70" width="26" height="52" rx="4" fill="url(#cap)" stroke="#2A1A15" stroke-width="1.4"/>
+    <path d="M-8 -66V-24" stroke="#8A6A5C" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+    <rect x="-16" y="-20" width="32" height="8" rx="2" fill="#D6B582" stroke="#3B2A24" stroke-width="1.3"/>
+    <path d="M-30 -10H30C36 -10 40 -6 40 0V54C40 62 34 68 26 68H-26C-34 68 -40 62 -40 54V0C-40 -6 -36 -10 -30 -10Z" fill="url(#polish)" stroke="#3B2A24" stroke-width="1.6"/>
+    <path d="M-32 -2V56" stroke="url(#glass)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-22 -4H24" stroke="#F6D6CC" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
+    <rect x="-18" y="18" width="36" height="22" rx="2" fill="none" stroke="#F3DCC6" stroke-width="1" opacity="0.85"/>
+  </g>
+  <!-- hand with sleeve -->
+  <g transform="translate(92 224) rotate(-10) scale(0.92)">
+    <!-- fingers -->
+    <g stroke="#3B2A24" stroke-width="1.5" fill="url(#skin)">
+      <path d="M22 -80V-128C22 -136 36 -136 36 -128V-80Z"/>
+      <path d="M6 -80V-150C6 -159 22 -159 22 -150V-80Z"/>
+      <path d="M-11 -80V-160C-11 -169 6 -169 6 -160V-80Z"/>
+      <path d="M-28 -80V-148C-28 -157 -11 -157 -11 -148V-80Z"/>
+    </g>
+    <g fill="url(#nail)" stroke="#6E3A30" stroke-width="0.9">
+      <path d="M25 -124V-128C25 -133 33 -133 33 -128V-124C31 -122 27 -122 25 -124Z"/>
+      <path d="M9 -146V-150C9 -156 19 -156 19 -150V-146C17 -144 11 -144 9 -146Z"/>
+      <path d="M-8 -156V-160C-8 -166 3 -166 3 -160V-156C1 -154 -6 -154 -8 -156Z"/>
+      <path d="M-25 -144V-148C-25 -154 -14 -154 -14 -148V-144C-16 -142 -23 -142 -25 -144Z"/>
+    </g>
+    <!-- palm -->
+    <path d="M-30 -92C-32 -74 -30 -50 -24 -26H32C38 -54 40 -76 37 -92C24 -88 -18 -88 -30 -92Z" fill="url(#skin)"/>
+    <path d="M-28 -98C-32 -78 -30 -50 -24 -26M36 -98C40 -80 38 -54 32 -26" fill="none" stroke="#3B2A24" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- thumb -->
+    <path d="M-28 -70C-40 -78 -50 -92 -56 -108C-60 -118 -48 -124 -42 -114C-36 -102 -30 -92 -24 -86" fill="url(#skin)" stroke="#3B2A24" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M-52 -110C-54 -116 -48 -120 -45 -115L-47 -111Z" fill="url(#nail)" stroke="#6E3A30" stroke-width="0.8"/>
+    <path d="M-10 -94C-8 -86 -6 -82 -2 -78" fill="none" stroke="#C99C88" stroke-width="1" stroke-linecap="round"/>
+    <!-- sleeve cuff -->
+    <path d="M-34 -30H38L42 10H-38Z" fill="#E7B6A7" stroke="#3B2A24" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M-34 -22H38" stroke="#C9A574" stroke-width="1.2"/>
+    <circle cx="20" cy="-12" r="2.6" fill="#FFF8F0" stroke="#B48C5E" stroke-width="0.8"/>
+  </g>
+  <g fill="#C9A574">
+    <path d="M206 34l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+    <path d="M54 52l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z"/>
+  </g>
+</svg>

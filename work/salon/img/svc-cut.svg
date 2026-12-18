@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6CEA4"/><stop offset="0.5" stop-color="#BE945C"/><stop offset="1" stop-color="#DDC193"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.5" stop-color="#F3E6DF"/><stop offset="1" stop-color="#DCC6BC"/></linearGradient>
+    <linearGradient id="comb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9B7A8"/><stop offset="1" stop-color="#D59584"/></linearGradient>
+  </defs>
+  <!-- comb -->
+  <g transform="translate(118 132) rotate(32)">
+    <rect x="-88" y="-14" width="176" height="24" rx="5" fill="url(#comb)" stroke="#3B2A24" stroke-width="1.5"/>
+    <g stroke="#3B2A24" stroke-width="1.4" stroke-linecap="round">
+      <path d="M-78 10V32M-70 10V32M-62 10V32M-54 10V32M-46 10V32M-38 10V32M-30 10V32M-22 10V32M-14 10V32M-6 10V32"/>
+      <path d="M2 10V26M10 10V26M18 10V26M26 10V26M34 10V26M42 10V26M50 10V26M58 10V26M66 10V26M74 10V26"/>
+    </g>
+    <path d="M-80 -6H80" stroke="#F7DCD2" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+  <!-- scissors -->
+  <g transform="translate(124 112) rotate(-28)">
+    <g stroke="#3B2A24" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M-5 6C-10 -26 -18 -66 -24 -98C-12 -72 0 -34 5 -2Z" fill="url(#steel)" transform="rotate(-6)"/>
+      <path d="M5 6C10 -26 18 -66 24 -98C12 -72 0 -34 -5 -2Z" fill="url(#steel)" transform="rotate(6)"/>
+      <path d="M-4 6L-20 42" fill="none"/>
+      <path d="M4 6L20 42" fill="none"/>
+    </g>
+    <path d="M-2 4L-18 40" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M2 4L18 40" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="-27" cy="60" rx="15" ry="19" transform="rotate(18 -27 60)" fill="none" stroke="#3B2A24" stroke-width="9"/>
+    <ellipse cx="-27" cy="60" rx="15" ry="19" transform="rotate(18 -27 60)" fill="none" stroke="url(#g)" stroke-width="6"/>
+    <ellipse cx="27" cy="60" rx="15" ry="19" transform="rotate(-18 27 60)" fill="none" stroke="#3B2A24" stroke-width="9"/>
+    <ellipse cx="27" cy="60" rx="15" ry="19" transform="rotate(-18 27 60)" fill="none" stroke="url(#g)" stroke-width="6"/>
+    <circle cx="0" cy="2" r="5" fill="#F8EDE4" stroke="#3B2A24" stroke-width="1.4"/>
+    <circle cx="0" cy="2" r="1.6" fill="#B98F57"/>
+  </g>
+  <!-- sparkle accents -->
+  <g fill="#C9A574">
+    <path d="M58 58l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/>
+    <path d="M190 186l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/>
+  </g>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 360" width="480" height="360">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7E6DE"/><stop offset="1" stop-color="#EFD3C8"/></linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6CEA4"/><stop offset="0.5" stop-color="#BE945C"/><stop offset="1" stop-color="#DDC193"/></linearGradient>
+    <linearGradient id="mirror" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#F6ECE6"/><stop offset="1" stop-color="#E9D6CC"/></linearGradient>
+    <linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D99C8E"/><stop offset="1" stop-color="#B46A59"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3C3B4"/><stop offset="1" stop-color="#D6AF9E"/></linearGradient>
+    <g id="lf"><path d="M0 0C5 -8 14 -11 24 -10C18 -2 9 2 0 0Z" fill="#F7E4D6" stroke="#9C7448" stroke-width="1"/></g>
+  </defs>
+  <rect width="480" height="360" rx="0" fill="url(#wall)"/>
+  <!-- wainscot line -->
+  <path d="M0 236H480" stroke="#C9A574" stroke-width="1"/>
+  <path d="M0 242H480" stroke="#C9A574" stroke-width="0.6"/>
+  <rect x="0" y="292" width="480" height="68" fill="url(#floor)"/>
+  <path d="M0 292H480" stroke="#3B2A24" stroke-width="1.2"/>
+  <!-- pendant lamp -->
+  <path d="M340 0V58" stroke="#3B2A24" stroke-width="1.2"/>
+  <path d="M318 78C318 64 328 56 340 56C352 56 362 64 362 78Z" fill="url(#g)" stroke="#3B2A24" stroke-width="1.3"/>
+  <ellipse cx="340" cy="80" rx="8" ry="3" fill="#FFF3DF"/>
+  <path d="M322 92L314 112M340 94V118M358 92L366 112" stroke="#E2C79A" stroke-width="1" stroke-linecap="round" opacity="0.8"/>
+  <!-- arched mirror -->
+  <path d="M150 250V128A70 70 0 0 1 290 128V250Z" fill="url(#g)" stroke="#3B2A24" stroke-width="1.4"/>
+  <path d="M160 244V130A60 60 0 0 1 280 130V244Z" fill="url(#mirror)" stroke="#9C7448" stroke-width="1"/>
+  <path d="M186 214L236 104M206 224L254 120" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+  <!-- console shelf -->
+  <rect x="132" y="250" width="176" height="10" rx="2" fill="#4A3029" stroke="#2A1A15" stroke-width="1.2"/>
+  <path d="M146 260L140 292M294 260L300 292" stroke="#3B2A24" stroke-width="2"/>
+  <!-- items on shelf -->
+  <rect x="168" y="226" width="16" height="24" rx="3" fill="#E9B7A8" stroke="#3B2A24" stroke-width="1.1"/>
+  <rect x="171" y="218" width="10" height="9" rx="2" fill="#3B2A24"/>
+  <rect x="190" y="234" width="22" height="16" rx="3" fill="#F8EDE4" stroke="#3B2A24" stroke-width="1.1"/>
+  <path d="M194 240H208" stroke="#C9A574" stroke-width="1"/>
+  <!-- vase with sprigs -->
+  <path d="M254 250C246 242 246 226 254 218H266C274 226 274 242 266 250Z" fill="#F8EDE4" stroke="#3B2A24" stroke-width="1.2"/>
+  <path d="M256 218C252 206 252 196 256 184C259 176 262 168 262 160M262 218C266 204 270 192 278 180C282 174 286 170 290 168" fill="none" stroke="#9C7448" stroke-width="1.2" stroke-linecap="round"/>
+  <use xlink:href="#lf" transform="translate(255 200) rotate(-110)"/>
+  <use xlink:href="#lf" transform="translate(258 186) rotate(-30) scale(0.9)"/>
+  <use xlink:href="#lf" transform="translate(272 190) rotate(-70) scale(0.9)"/>
+  <use xlink:href="#lf" transform="translate(280 178) rotate(-10) scale(0.8)"/>
+  <circle cx="262" cy="158" r="5" fill="#F4CFC3" stroke="#8E5546" stroke-width="1"/>
+  <circle cx="291" cy="167" r="4" fill="#F4CFC3" stroke="#8E5546" stroke-width="1"/>
+  <!-- velvet chair -->
+  <g transform="translate(372 200)">
+    <path d="M-46 30C-50 -10 -40 -44 0 -48C40 -44 50 -10 46 30Z" fill="url(#velvet)" stroke="#3B2A24" stroke-width="1.4"/>
+    <path d="M-30 20C-32 -8 -24 -32 0 -34C24 -32 32 -8 30 20" fill="none" stroke="#8E4E40" stroke-width="1" opacity="0.8"/>
+    <path d="M-20 -30V18M0 -34V18M20 -30V18" stroke="#8E4E40" stroke-width="0.8" opacity="0.6"/>
+    <path d="M-52 26H52C56 26 58 30 58 34V52C58 56 56 58 52 58H-52C-56 58 -58 56 -58 52V34C-58 30 -56 26 -52 26Z" fill="#E7B6A7" stroke="#3B2A24" stroke-width="1.4"/>
+    <path d="M-50 36C-20 42 20 42 50 36" fill="none" stroke="#F7DCD2" stroke-width="1.2"/>
+    <path d="M-40 58L-44 92M40 58L44 92" stroke="#C9A574" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-40 58L-44 92M40 58L44 92" stroke="#3B2A24" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/>
+  </g>
+  <!-- plant on the left -->
+  <g transform="translate(64 292)">
+    <path d="M-22 0L-18 -34H18L22 0Z" fill="#F8EDE4" stroke="#3B2A24" stroke-width="1.3"/>
+    <path d="M-18 -26H18" stroke="#C9A574" stroke-width="1"/>
+    <path d="M0 -34C-2 -70 -10 -100 -22 -130M0 -34C4 -64 14 -92 28 -116M0 -34C0 -70 2 -110 0 -150" fill="none" stroke="#9C7448" stroke-width="1.3" stroke-linecap="round"/>
+    <use xlink:href="#lf" transform="translate(-4 -60) rotate(-150) scale(1.3)"/>
+    <use xlink:href="#lf" transform="translate(-10 -90) rotate(-120) scale(1.2)"/>
+    <use xlink:href="#lf" transform="translate(-18 -116) rotate(-140) scale(1.1)"/>
+    <use xlink:href="#lf" transform="translate(6 -56) rotate(-40) scale(1.3)"/>
+    <use xlink:href="#lf" transform="translate(14 -84) rotate(-50) scale(1.2)"/>
+    <use xlink:href="#lf" transform="translate(24 -106) rotate(-30) scale(1)"/>
+    <use xlink:href="#lf" transform="translate(0 -96) rotate(-100) scale(1.1)"/>
+    <use xlink:href="#lf" transform="translate(1 -124) rotate(-80) scale(1.1)"/>
+    <use xlink:href="#lf" transform="translate(0 -146) rotate(-95) scale(0.9)"/>
+  </g>
+  <!-- rug -->
+  <ellipse cx="300" cy="326" rx="150" ry="18" fill="#F2D6CB" stroke="#C9A574" stroke-width="1"/>
+  <ellipse cx="300" cy="326" rx="132" ry="12" fill="none" stroke="#C9A574" stroke-width="0.6" stroke-dasharray="2 4"/>
+</svg>

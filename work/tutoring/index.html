@@ -1,0 +1,1485 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سنتر المسار | مجموعات ثانوي وتالتة إعدادي في المنيا</title>
+<meta name="description" content="مجموعات مسائية صغيرة لثانوي وتالتة إعدادي في المنيا: رياضيات وفيزياء وكيمياء وأحياء وعربي وإنجليزي. اختار مجموعتك واحجز مكانك على واتساب.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FAF8F2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B2F6B'/%3E%3Cpath d='M25 24h-6l-6-8H7' fill='none' stroke='%23FFD43B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='25' cy='24' r='2.6' fill='%23fff'/%3E%3Ccircle cx='7' cy='16' r='2.6' fill='%23FFD43B'/%3E%3Cpath d='M7 8h6' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa&family=Caveat:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF8F2;
+  --sheet:#FFFFFF;
+  --ink:#1B2F6B;
+  --ink-deep:#14234F;
+  --text:#1E2742;
+  --muted:#4A5370;
+  --line:#D9DCE5;
+  --line-strong:#B9BFCE;
+  --control:#7E869D;
+  --grid:rgba(27,47,107,.065);
+  --marker:#FFD43B;
+  --marker-hover:#F7C600;
+  --marker-soft:#FFF4C4;
+  --red:#B5302A;
+  --red-line:rgba(200,53,46,.38);
+  --full-bg:#F1F0EB;
+  --radius:10px;
+  --radius-sm:6px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --f-head:"Noto Kufi Arabic", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --f-hand:"Aref Ruqaa", "Noto Naskh Arabic", serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0;color:var(--text);font-family:var(--f-body);font-size:1.0625rem;line-height:1.8;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+  overflow-wrap:break-word;
+}
+img,svg{max-width:100%;height:auto}
+h1,h2,h3,h4{font-family:var(--f-head);color:var(--ink);line-height:1.45;margin:0;letter-spacing:0}
+p{margin:0}
+a{color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--radius-sm);text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+main:focus{outline:none}
+.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* icons */
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:48px;padding:10px 20px;border-radius:var(--radius-sm);
+  font-family:var(--f-head);font-weight:700;font-size:1rem;line-height:1.3;text-decoration:none;cursor:pointer;
+  border:2px solid var(--ink);background:var(--sheet);color:var(--ink);
+  transition:background-color .16s var(--ease),transform .16s var(--ease),box-shadow .16s var(--ease);
+}
+.btn:hover{background:var(--marker-soft)}
+.btn:active{transform:translateY(1px)}
+.btn--primary{background:var(--marker);box-shadow:0 3px 0 var(--ink)}
+.btn--primary:hover{background:var(--marker-hover)}
+.btn--primary:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+.btn--lg{min-height:54px;padding-inline:26px;font-size:1.0625rem}
+.btn[disabled]{cursor:not-allowed;opacity:.55}
+
+/* demo note */
+.demo{background:var(--ink);color:#fff;font-size:.875rem;line-height:1.6;padding-block:8px;text-align:center}
+.demo p{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.demo .ic{width:16px;height:16px;color:var(--marker)}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(250,248,242,.96);border-bottom:1px solid var(--line)}
+.top__in{display:flex;align-items:center;gap:10px;min-height:68px}
+@media (min-width:600px){.top__in{gap:20px}}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-inline-end:auto;min-height:44px}
+.brand svg{width:38px;height:38px;flex:none}
+.brand b{font-family:var(--f-head);font-weight:800;font-size:1.2rem;line-height:1.2;display:block}
+.brand small{display:none;font-size:.78rem;color:var(--muted);line-height:1.3}
+@media (min-width:520px){.brand small{display:block}}
+.nav{display:none}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;text-decoration:none;color:var(--text);font-weight:500;border-radius:var(--radius-sm);transition:background-color .15s var(--ease)}
+.nav a:hover{background:var(--marker-soft)}
+.top .btn{min-height:44px;padding-inline:14px;font-size:.95rem}
+.menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1.5px solid var(--control);background:var(--sheet);border-radius:var(--radius-sm);cursor:pointer;color:var(--ink)}
+.menu-btn .ic{width:22px;height:22px}
+.menu-btn .i-close{display:none}
+.menu-btn[aria-expanded="true"] .i-open{display:none}
+.menu-btn[aria-expanded="true"] .i-close{display:block}
+.mnav{border-top:1px solid var(--line);background:var(--sheet)}
+.mnav ul{list-style:none;margin:0;padding:8px 0 16px}
+.mnav a{display:flex;align-items:center;min-height:48px;padding-inline:4px;text-decoration:none;font-weight:600;color:var(--ink);border-bottom:1px dashed var(--line)}
+@media (prefers-reduced-motion:no-preference){
+  .mnav:not([hidden]){animation:mnavIn .2s var(--ease)}
+}
+@keyframes mnavIn{from{opacity:0;transform:translateY(-6px)}}
+.top-cta-label-long{display:none}
+@media (min-width:420px){.top-cta-label-long{display:inline}.top-cta-label-short{display:none}}
+@media (min-width:980px){
+  .nav{display:block}
+  .menu-btn,.mnav{display:none!important}
+}
+
+/* hero */
+.hero{padding-block:clamp(32px,6vw,72px) clamp(40px,6vw,80px)}
+.hero__grid{display:grid;gap:clamp(28px,5vw,56px);align-items:center}
+.hero__where{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-weight:500;font-size:.95rem;margin-bottom:14px}
+.hero__where .ic{color:var(--red)}
+.hero h1{font-size:clamp(1.8rem,1.2rem + 2.8vw,3rem);font-weight:800;line-height:1.4;max-width:22ch}
+.mark{
+  background-image:linear-gradient(176deg,transparent 0 46%,var(--marker) 46% 90%,transparent 90%);
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;padding-inline:4px;margin-inline:-2px;
+}
+.hero__lead{margin-top:18px;font-size:clamp(1.05rem,1rem + .3vw,1.2rem);color:var(--text);max-width:52ch}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero__facts{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:10px;max-width:52ch}
+.hero__facts li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.hero__facts svg{width:22px;height:22px;flex:none;margin-top:4px}
+.hero__art{position:relative}
+.hero__art svg{display:block;width:100%;height:auto}
+@media (min-width:980px){.hero__grid{grid-template-columns:1fr 1.08fr}}
+@media (prefers-reduced-motion:no-preference){
+  .hero-art{animation:artIn .6s var(--ease) .1s both}
+  .hx-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s var(--ease) .5s forwards}
+  .hx-pop{opacity:0;animation:fadeIn .3s ease-out 1.3s forwards}
+}
+@keyframes artIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadeIn{to{opacity:1}}
+
+/* sections */
+.sec{padding-block:clamp(48px,7vw,88px)}
+.sec__head{max-width:62ch;margin-bottom:clamp(24px,4vw,40px)}
+.sec__head h2{font-size:clamp(1.55rem,1.15rem + 1.6vw,2.2rem);font-weight:800}
+.sec__head p{margin-top:10px;color:var(--muted)}
+.note-hand{font-family:var(--f-hand);color:var(--red);font-size:1.3rem;line-height:1.4}
+
+.sheet{
+  position:relative;background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:0 1px 0 var(--line),0 12px 28px -20px rgba(20,35,79,.35);
+}
+.sheet--margin{padding-inline-start:clamp(28px,5vw,56px)}
+.sheet--margin::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:clamp(14px,2.5vw,30px);width:1.5px;background:var(--red-line)}
+
+/* subjects index */
+.index{list-style:none;margin:0;padding:clamp(8px,2vw,16px) clamp(16px,3vw,32px)}
+.index li{display:grid;grid-template-columns:64px 1fr;gap:6px 18px;padding-block:20px;border-bottom:1px solid var(--line)}
+.index li:last-child{border-bottom:0}
+.index img{width:64px;height:64px;grid-row:span 2}
+.index h3{font-size:1.2rem;font-weight:700;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.index h3 span{font-family:var(--f-body);font-size:.9rem;font-weight:500;color:var(--muted)}
+.index p{color:var(--muted);font-size:1rem}
+.index .meta{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:6px;font-size:.92rem}
+.tag{display:inline-block;border:1px solid var(--line-strong);border-radius:4px;padding:1px 8px;color:var(--text);background:var(--paper);line-height:1.7}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.from{font-weight:600;color:var(--ink);white-space:nowrap}
+@media (min-width:760px){
+  .index li{grid-template-columns:72px minmax(0,1.3fr) minmax(0,1fr) auto;align-items:center;gap:6px 24px}
+  .index img{width:72px;height:72px;grid-row:auto}
+  .index .meta{display:contents}
+  .index .from{text-align:end;min-width:9.5em}
+}
+.index.sheet--margin{padding-inline-start:clamp(36px,6vw,68px)}
+
+/* finder */
+.finder{display:grid;gap:24px;align-items:start}
+@media (min-width:1040px){.finder{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}}
+.steps{padding:clamp(18px,3vw,30px);padding-inline-start:clamp(30px,5vw,60px)}
+.q{border:0;margin:0;padding:0;min-width:0}
+.q + .q{margin-top:26px;padding-top:24px;border-top:1px dashed var(--line-strong)}
+.q legend,.qlabel{display:flex;align-items:center;gap:12px;font-family:var(--f-head);font-weight:700;color:var(--ink);font-size:1.08rem;margin-bottom:14px;padding:0}
+.qn{display:inline-grid;place-items:center;width:34px;height:34px;flex:none;border:2px solid var(--red);color:var(--red);border-radius:50% 46% 52% 48%;font-family:var(--f-head);font-size:.92rem;font-weight:700;line-height:1;transform:rotate(-6deg)}
+.q__sub{font-family:var(--f-body);font-weight:400;color:var(--muted);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:var(--radius-sm);
+  border:1.5px solid var(--control);background:var(--sheet);font-weight:500;line-height:1.4;
+  transition:background-color .15s var(--ease),border-color .15s var(--ease);
+}
+.chip span .ic{width:16px;height:16px;display:none}
+.chip:hover span{border-color:var(--ink)}
+.chip input:checked + span{background:var(--marker);border-color:var(--ink);border-width:2px;font-weight:600;color:var(--ink-deep)}
+.chip input:checked + span .ic{display:block}
+.chip input:focus-visible + span{outline:2px solid var(--ink);outline-offset:3px}
+.subj-ic{width:26px;height:26px;margin-inline-start:-4px}
+.chip input:checked + span .subj-ic{display:block}
+.filters{display:grid;gap:18px}
+@media (min-width:700px){.filters{grid-template-columns:1fr 1fr}}
+.filters .f-label{display:block;font-weight:600;font-size:.95rem;margin-bottom:8px;color:var(--text)}
+.filters fieldset{border:0;margin:0;padding:0;min-width:0}
+.filters legend{padding:0;font-weight:600;font-size:.95rem;margin-bottom:8px;color:var(--text)}
+
+.results{margin-top:28px}
+.results__bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:14px}
+.results__bar h3{font-size:1.15rem}
+.results__count{color:var(--muted);font-size:.95rem}
+.glist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.gcard{
+  position:relative;border:1.5px solid var(--line-strong);border-radius:var(--radius);background:var(--sheet);
+  padding:16px 18px;display:grid;gap:12px;transition:border-color .16s var(--ease),box-shadow .16s var(--ease);
+}
+.gcard::before{content:"";position:absolute;inset-block:10px;inset-inline-start:-1.5px;width:6px;border-radius:0 3px 3px 0;background:transparent;transition:background-color .16s var(--ease)}
+[dir="rtl"] .gcard::before{border-radius:3px 0 0 3px}
+.gcard.is-picked{border-color:var(--ink);border-width:2px;box-shadow:0 10px 24px -18px rgba(20,35,79,.55)}
+.gcard.is-picked::before{background:var(--marker)}
+.gcard__top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:6px 14px}
+.gcard h4{font-size:1.05rem;font-weight:700}
+.gcard__teacher{color:var(--muted);font-size:.95rem;display:flex;align-items:center;gap:6px}
+.gcard__fee{font-family:var(--f-head);font-weight:700;color:var(--ink);white-space:nowrap}
+.gcard__fee small{font-family:var(--f-body);font-weight:400;color:var(--muted);font-size:.85rem}
+.gcard__when{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:500}
+.gcard__when span{display:inline-flex;align-items:center;gap:6px}
+.gcard__when .ic{color:var(--ink)}
+.gcard__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.seats{display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+.seatbar{display:flex;gap:3px}
+.seatbar i{width:11px;height:11px;border-radius:2px;border:1.5px solid var(--ink);background:var(--ink)}
+.seatbar i.free{background:var(--sheet)}
+.gcard .btn{min-height:44px;font-size:.95rem;padding-inline:16px}
+.gcard .btn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.gcard .btn[aria-pressed="true"] .ic{display:block}
+.gcard .btn .ic{display:none;width:18px;height:18px}
+.gcard.is-full{background:var(--full-bg);border-style:dashed}
+.gcard.is-full h4,.gcard.is-full .gcard__when,.gcard.is-full .gcard__fee{color:var(--muted)}
+.gcard.is-full .seatbar i{border-color:var(--muted);background:var(--muted)}
+.stamp{
+  display:inline-block;font-family:var(--f-head);font-weight:800;color:var(--red);border:2px solid var(--red);
+  border-radius:4px;padding:0 10px;font-size:.95rem;line-height:1.8;transform:rotate(-5deg);background:rgba(255,255,255,.7)
+}
+.gcard.is-full.is-picked{border-style:solid}
+.gcard__go{justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink);text-underline-offset:4px}
+@media (min-width:1040px){.gcard__go{display:none}}
+.empty{border:1.5px dashed var(--line-strong);border-radius:var(--radius);padding:22px;background:rgba(255,255,255,.75);display:grid;gap:12px;justify-items:start}
+.empty p{color:var(--muted)}
+
+/* summary */
+.summary{padding:clamp(18px,3vw,28px)}
+.summary h3{font-size:1.2rem;display:flex;align-items:center;gap:10px}
+.summary__empty{margin-top:12px;color:var(--muted);border:1.5px dashed var(--line-strong);border-radius:var(--radius-sm);padding:16px;font-size:.98rem}
+.sumlist{margin:14px 0 0;display:grid;gap:0}
+.sumlist div{display:grid;grid-template-columns:7.2em 1fr;gap:10px;padding-block:8px;border-bottom:1px dashed var(--line)}
+.sumlist dt{color:var(--muted);font-size:.93rem}
+.sumlist dd{margin:0;font-weight:600;color:var(--text)}
+.wait-note{margin-top:12px;background:var(--marker-soft);border-inline-start:4px solid var(--red);padding:10px 14px;border-radius:4px;font-size:.95rem}
+.tt{margin-top:20px}
+.tt h4{font-size:1rem;margin-bottom:10px}
+.tt__grid{
+  display:grid;grid-template-columns:2.6em repeat(6,minmax(0,1fr));grid-template-rows:auto repeat(7,26px);
+  border:1.5px solid var(--ink);border-radius:var(--radius-sm);background:var(--sheet);font-size:.78rem;overflow:hidden;position:relative
+}
+.tt__grid > .d{grid-row:1;text-align:center;padding:4px 2px;font-weight:600;color:var(--ink);border-bottom:1.5px solid var(--ink);background:var(--paper);line-height:1.5}
+.tt__grid > .d:first-child{background:var(--paper)}
+.tt__grid > .h{grid-column:1;color:var(--muted);text-align:center;font-size:.72rem;line-height:1;padding-top:3px;border-top:1px solid var(--line)}
+.tt__grid > .cell{border-top:1px solid var(--line);border-inline-start:1px solid var(--line)}
+.tt__grid > .s{
+  margin:2px;border-radius:4px;background:var(--marker);border:1.5px solid var(--ink);color:var(--ink-deep);
+  font-weight:600;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;padding:2px;font-size:.74rem;z-index:1
+}
+.tt__grid > .s.wait{background:repeating-linear-gradient(135deg,var(--marker-soft) 0 6px,#fff 6px 12px);border-style:dashed}
+.tt__foot{margin-top:8px;color:var(--muted);font-size:.85rem}
+
+.bookform{margin-top:22px;padding-top:20px;border-top:1.5px solid var(--ink);display:grid;gap:16px}
+.field label{display:block;font-weight:600;margin-bottom:6px}
+.field input{
+  width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--control);border-radius:var(--radius-sm);background:var(--sheet);
+  transition:border-color .15s var(--ease)
+}
+.field input:hover{border-color:var(--ink)}
+.field input:focus-visible{outline:2px solid var(--ink);outline-offset:1px;border-color:var(--ink)}
+.field input[aria-invalid="true"]{border-color:var(--red)}
+.field .hint{font-size:.85rem;color:var(--muted);margin-top:4px}
+.err{color:var(--red);font-size:.9rem;font-weight:500;margin-top:6px}
+.err:empty{display:none}
+#phone{direction:ltr;text-align:right}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:.95rem}
+.consent input{width:22px;height:22px;flex:none;margin:3px 0 0;accent-color:var(--ink);cursor:pointer}
+.consent label{cursor:pointer}
+.status{font-size:.95rem;border-radius:var(--radius-sm)}
+.status:not(:empty){padding:12px 14px;border:1.5px solid var(--ink);background:var(--marker-soft)}
+.status.is-error:not(:empty){border-color:var(--red);background:#FDF1EF;color:var(--red)}
+.bookform .btn{width:100%}
+
+/* how */
+.how{display:grid;gap:32px;align-items:start}
+@media (min-width:980px){.how{grid-template-columns:1fr 1fr}}
+.room{padding:clamp(14px,2.5vw,24px)}
+.room svg{display:block;width:100%;height:auto}
+.room figcaption{margin-top:10px;color:var(--muted);font-size:.95rem;text-align:center}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:22px;counter-reset:st}
+.flow li{display:grid;grid-template-columns:44px 1fr;gap:4px 16px;counter-increment:st}
+.flow li::before{
+  content:counter(st);grid-row:span 2;display:grid;place-items:center;width:40px;height:40px;
+  border:2px solid var(--ink);border-radius:50% 46% 52% 48%;font-family:var(--f-head);font-weight:700;color:var(--ink);background:var(--sheet)
+}
+.flow h3{font-size:1.1rem}
+.flow p{color:var(--muted)}
+.report{margin-top:30px;padding:22px 24px;transform:rotate(-1deg)}
+.report h3{font-size:1.05rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.report h3 span{font-family:var(--f-body);font-weight:400;font-size:.85rem;color:var(--muted)}
+.report dl{margin:12px 0 0;display:grid;gap:0}
+.report dl div{display:grid;grid-template-columns:8.5em 1fr;gap:10px;padding-block:7px;border-bottom:1px solid var(--line)}
+.report dt{color:var(--muted);font-size:.95rem}
+.report dd{margin:0;font-weight:600}
+.report .hand{font-family:var(--f-hand);color:var(--red);font-weight:400;font-size:1.2rem;line-height:1.5}
+@media (prefers-reduced-motion:reduce){.report{transform:none}}
+
+/* prices */
+.prices{display:grid;gap:24px;align-items:start}
+@media (min-width:900px){.prices{grid-template-columns:1.2fr 1fr}}
+.ptable-wrap{padding:6px clamp(14px,3vw,26px) 14px;overflow-x:auto}
+table.ptable{width:100%;border-collapse:collapse;min-width:300px}
+.ptable caption{text-align:start;padding:14px 0 6px;color:var(--muted);font-size:.95rem}
+.ptable th,.ptable td{text-align:start;padding:14px 8px;border-bottom:1px solid var(--line)}
+.ptable thead th{font-family:var(--f-head);font-size:.92rem;color:var(--ink);border-bottom:2px solid var(--ink)}
+.ptable tbody th{font-weight:600}
+.ptable td.num{font-family:var(--f-head);font-weight:700;color:var(--ink);white-space:nowrap}
+.ptable tr:last-child th,.ptable tr:last-child td{border-bottom:0}
+.incl{padding:22px 24px}
+.incl h3{font-size:1.1rem;margin-bottom:8px}
+.incl ul{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px}
+.incl li{display:flex;gap:10px;align-items:flex-start}
+.incl li svg{width:20px;height:20px;flex:none;margin-top:5px}
+.incl h3 + ul + h3{margin-top:18px}
+.incl p{color:var(--muted);font-size:.98rem;margin-top:14px}
+
+/* faq */
+.faq{max-width:820px;display:grid;gap:12px}
+.faq details{background:var(--sheet);border:1.5px solid var(--line);border-radius:var(--radius);transition:border-color .16s var(--ease)}
+.faq details[open]{border-color:var(--ink)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 20px;font-family:var(--f-head);font-weight:700;color:var(--ink);font-size:1.02rem;border-radius:var(--radius)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ic{transition:transform .2s var(--ease);flex:none}
+.faq details[open] summary .ic{transform:rotate(45deg)}
+.faq details > div{padding:0 20px 18px;color:var(--muted)}
+
+/* visit */
+.visit{display:grid;gap:24px}
+@media (min-width:900px){.visit{grid-template-columns:1.1fr 1fr}}
+.vcard{padding:24px 26px}
+.vcard dl{margin:0;display:grid;gap:0}
+.vcard dl div{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding-block:12px;border-bottom:1px dashed var(--line)}
+.vcard dl div:last-child{border-bottom:0}
+.vcard dt{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);min-width:7.5em}
+.vcard dd{margin:0}
+.final{padding:28px 26px;background:var(--ink);color:#fff;border-radius:var(--radius);display:grid;gap:14px;align-content:center}
+.final h2{color:#fff;font-size:clamp(1.35rem,1.1rem + 1vw,1.75rem)}
+.final p{color:#E4E8F3}
+.final .btn{justify-self:start}
+.final .btn:focus-visible{outline-color:var(--marker)}
+
+/* footer */
+.foot{margin-top:clamp(40px,6vw,72px);border-top:1.5px solid var(--ink);background:var(--sheet);padding-block:34px 28px;font-size:.95rem}
+.foot__grid{display:grid;gap:22px}
+@media (min-width:820px){.foot__grid{grid-template-columns:1.3fr 1fr 1fr}}
+.foot h2{font-size:1.05rem;margin-bottom:6px}
+.foot p{color:var(--muted)}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:500}
+.foot__demo{margin-top:22px;padding-top:16px;border-top:1px dashed var(--line);color:var(--muted);font-size:.88rem}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">انتقل للمحتوى</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 19.5l1.3-3.9A8 8 0 1 1 8.4 19z"/><path d="M9 10.5h6M9 13.5h4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="M4 13c2 1.4 3.6 3.2 5 5.2C11.6 12 15 7.6 20.5 4" fill="none" stroke="#B5302A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="demo" role="note">
+  <div class="wrap"><p><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>نموذج تجريبي: اسم السنتر والمدرسين والأسعار والمواعيد للتوضيح فقط.</p></div>
+</div>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#main" aria-label="سنتر المسار، أول الصفحة">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#1B2F6B"/><path d="M8 10h24M8 16h24M8 22h24M8 28h24" stroke="#fff" stroke-opacity=".12"/><path d="M31 30h-7l-8-11H9" fill="none" stroke="#FFD43B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="30" r="3" fill="#fff"/><circle cx="9" cy="19" r="3" fill="#FFD43B"/><path d="M9 10h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span><b>سنتر المسار</b><small>مجموعات ثانوي وإعدادي، المنيا</small></span>
+    </a>
+    <nav class="nav" aria-label="روابط الصفحة">
+      <ul>
+        <li><a href="#subjects">المواد</a></li>
+        <li><a href="#finder">لاقي مجموعتك</a></li>
+        <li><a href="#how">نظام الدراسة</a></li>
+        <li><a href="#prices">الاشتراكات</a></li>
+        <li><a href="#visit">المكان والمواعيد</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary" href="#finder"><span class="top-cta-label-long">احجز مكان</span><span class="top-cta-label-short">احجز</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" id="menuBtn">
+      <svg class="ic i-open" aria-hidden="true"><use href="#i-menu"/></svg>
+      <svg class="ic i-close" aria-hidden="true"><use href="#i-close"/></svg>
+      <span class="sr-only">القائمة</span>
+    </button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="روابط الصفحة على الموبايل" hidden>
+    <div class="wrap">
+      <ul>
+        <li><a href="#subjects">المواد</a></li>
+        <li><a href="#finder">لاقي مجموعتك</a></li>
+        <li><a href="#how">نظام الدراسة</a></li>
+        <li><a href="#prices">الاشتراكات</a></li>
+        <li><a href="#faq">أسئلة أولياء الأمور</a></li>
+        <li><a href="#visit">المكان والمواعيد</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="hero__where"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>شارع طه حسين، المنيا</p>
+      <h1 id="heroTitle">مجموعات تقوية ومراجعة لطلاب <span class="mark">ثانوي وتالتة إعدادي</span> في المنيا</h1>
+      <p class="hero__lead">رياضيات وفيزياء وكيمياء وأحياء وعربي وإنجليزي، في مجموعات مسائية صغيرة. امتحان قصير كل أسبوع، وتقرير لولي الأمر على واتساب بالحضور والدرجة.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="#finder">لاقي مجموعتك واحجز</a>
+        <a class="btn btn--lg" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A7%D8%AA%20%D8%B3%D9%86%D8%AA%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%B1." target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>اسأل على واتساب</a>
+      </div>
+      <ul class="hero__facts">
+        <li><svg aria-hidden="true"><use href="#tick"/></svg><span>المجموعة فيها 12 طالب بالكتير، عشان المدرس يتابع كراسة كل واحد.</span></li>
+        <li><svg aria-hidden="true"><use href="#tick"/></svg><span>حصتين في الأسبوع لكل مادة، والحصة ساعتين.</span></li>
+        <li><svg aria-hidden="true"><use href="#tick"/></svg><span>المواعيد من 3 العصر لـ 10 بالليل، من السبت للخميس.</span></li>
+      </ul>
+    </div>
+    <div class="hero__art">
+<svg viewBox="0 0 640 540" class="hero-art" role="img" aria-labelledby="heroArtT" style="direction:ltr">
+<title id="heroArtT">رسم لكراسة مفتوحة فيها رسم بياني لمنحنى تربيعي، ومثلث قائم الزاوية، ودورق كيمياء مع معادلة موزونة، وعليها تصحيح بالقلم الأحمر وخطوط ماركر أصفر</title>
+<defs>
+<pattern id="hxGrid" width="17" height="17" patternUnits="userSpaceOnUse" patternTransform="translate(1 3)">
+<path d="M17 0H0V17" fill="none" stroke="#1B2F6B" stroke-opacity=".1" stroke-width="1"/>
+</pattern>
+</defs>
+<g transform="rotate(-3 320 270)">
+<rect x="40" y="82" width="568" height="398" rx="10" fill="#1B2F6B" fill-opacity=".12" transform="translate(10 12)"/>
+<rect x="38" y="70" width="564" height="404" rx="10" fill="#1B2F6B"/>
+<path d="M46 462V86q0-8 8-8h264v392H54q-8 0-8-8z" fill="#fff"/>
+<path d="M322 78h264q8 0 8 8v376q0 8-8 8H322z" fill="#fff"/>
+<path d="M46 462V86q0-8 8-8h264v392H54q-8 0-8-8z M322 78h264q8 0 8 8v376q0 8-8 8H322z" fill="url(#hxGrid)"/>
+<path d="M52 468h264M326 468h262" stroke="#1B2F6B" stroke-opacity=".25" stroke-width="1"/>
+<path d="M298 80v388M574 80v388" stroke="#C8352E" stroke-opacity=".45" stroke-width="1.5"/>
+<g fill="#E3E6EF"><circle cx="306" cy="98" r="3"/><circle cx="306" cy="130" r="3"/><circle cx="306" cy="162" r="3"/><circle cx="306" cy="194" r="3"/><circle cx="306" cy="226" r="3"/><circle cx="306" cy="258" r="3"/><circle cx="306" cy="290" r="3"/><circle cx="306" cy="322" r="3"/><circle cx="306" cy="354" r="3"/><circle cx="306" cy="386" r="3"/><circle cx="306" cy="418" r="3"/><circle cx="306" cy="450" r="3"/><circle cx="334" cy="98" r="3"/><circle cx="334" cy="130" r="3"/><circle cx="334" cy="162" r="3"/><circle cx="334" cy="194" r="3"/><circle cx="334" cy="226" r="3"/><circle cx="334" cy="258" r="3"/><circle cx="334" cy="290" r="3"/><circle cx="334" cy="322" r="3"/><circle cx="334" cy="354" r="3"/><circle cx="334" cy="386" r="3"/><circle cx="334" cy="418" r="3"/><circle cx="334" cy="450" r="3"/></g>
+<g fill="none" stroke="#1B2F6B" stroke-width="3" stroke-linecap="round"><path d="M306 98c0-10 28-10 28 0M306 130c0-10 28-10 28 0M306 162c0-10 28-10 28 0M306 194c0-10 28-10 28 0M306 226c0-10 28-10 28 0M306 258c0-10 28-10 28 0M306 290c0-10 28-10 28 0M306 322c0-10 28-10 28 0M306 354c0-10 28-10 28 0M306 386c0-10 28-10 28 0M306 418c0-10 28-10 28 0M306 450c0-10 28-10 28 0"/></g>
+<path d="M516 80V58q0-4 4-4h34q4 0 4 4v22" fill="#FFD43B" stroke="#1B2F6B" stroke-width="2"/>
+<path d="M376 106c50-5 120-6 178-2l-1 28c-58-3-120-2-176 2z" fill="#FFD43B" fill-opacity=".8"/>
+<g font-family="Caveat, cursive" font-weight="600" fill="#1B2F6B" xml:space="preserve" style="white-space:pre"><text x="390.5" y="128" font-size="31">y = x</text><text x="440.6" y="115" font-size="19">2</text><text x="449.1" y="128" font-size="31"> - 4x + 3</text></g>
+<path d="M346 120l9 10 17-22" fill="none" stroke="#C8352E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="none" stroke="#1B2F6B" stroke-linecap="round" stroke-linejoin="round">
+<path d="M352 360h222M566 354l8 6-8 6M392 432V168M386 176l6-8 6 8" stroke-width="2.4"/>
+<path d="M426 356v8M460 356v8M494 356v8M528 356v8M388 326h8M388 292h8M388 258h8M388 224h8" stroke-width="2"/>
+<path d="M460 206v202" stroke-width="1.4" stroke-dasharray="5 6" stroke-opacity=".6"/>
+<path class="hx-draw" pathLength="1" d="M380.1 206.2Q460 581.8 539.9 206.2" stroke-width="3.4"/>
+</g>
+<g font-family="Caveat, cursive" font-size="17" fill="#1B2F6B" font-weight="500">
+<text x="426" y="390" text-anchor="middle">1</text><text x="460" y="390" text-anchor="middle">2</text><text x="494" y="390" text-anchor="middle">3</text><text x="528" y="390" text-anchor="middle">4</text>
+<text x="380" y="332" text-anchor="end">1</text><text x="380" y="298" text-anchor="end">2</text><text x="380" y="264" text-anchor="end">3</text>
+<text x="568" y="384" text-anchor="middle" font-size="19">x</text><text x="404" y="178" font-size="19">y</text>
+</g>
+<circle cx="392" cy="258" r="4" fill="#fff" stroke="#1B2F6B" stroke-width="2"/>
+<circle cx="460" cy="394" r="4.5" fill="#1B2F6B"/>
+<g class="hx-pop" fill="none" stroke="#C8352E" stroke-width="2.6"><circle cx="426" cy="360" r="10"/><circle cx="494" cy="360" r="10"/></g>
+<text x="452" y="420" text-anchor="end" font-family="Caveat, cursive" font-size="19" font-weight="600" fill="#1B2F6B">(2, -1)</text>
+<path class="hx-pop" d="M528 432q-34-4-58-30M470 402l12 2M470 402l2 12" fill="none" stroke="#C8352E" stroke-width="2.2" stroke-linecap="round"/>
+<text class="hx-pop" x="548" y="446" text-anchor="middle" direction="rtl" font-family="'Aref Ruqaa', serif" font-size="22" fill="#C8352E">الرأس هنا</text>
+<g fill="none" stroke="#1B2F6B" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M96 142V262H256Z" fill="#FFD43B" fill-opacity=".35"/>
+<path d="M96 248h14v14" stroke-width="2"/>
+</g>
+<path d="M220 262A36 36 0 0 1 227.2 240.4" fill="none" stroke="#C8352E" stroke-width="2.4"/>
+<g font-family="Caveat, cursive" font-size="22" font-weight="600" fill="#1B2F6B">
+<text x="88" y="140" text-anchor="end">A</text><text x="86" y="278" text-anchor="end">C</text><text x="266" y="280">B</text>
+<text x="80" y="210" text-anchor="end">3</text><text x="176" y="288" text-anchor="middle">4</text><text x="186" y="194">5</text>
+</g>
+<text x="196" y="252" font-family="Caveat, cursive" font-size="17" font-weight="600" fill="#C8352E" text-anchor="end">37°</text>
+<path d="M92 300c48-5 120-6 166-2l-1 26c-48-3-116-2-164 2z" fill="#FFD43B" fill-opacity=".8"/>
+<g font-family="Caveat, cursive" font-weight="600" fill="#1B2F6B" xml:space="preserve" style="white-space:pre"><text x="122" y="322" font-size="27">3</text><text x="134.2" y="311" font-size="16">2</text><text x="141.4" y="322" font-size="27"> + 4</text><text x="178.6" y="311" font-size="16">2</text><text x="185.9" y="322" font-size="27"> = 5</text><text x="222.8" y="311" font-size="16">2</text></g>
+<g fill="none" stroke="#1B2F6B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M92 410q10-4 21 0t21 0l12 21q3 7-6 7H86q-9 0-6-7z" fill="#FFD43B" fill-opacity=".9" stroke="none"/>
+<path d="M105 352v32l-27 46q-4 10 7 10h58q11 0 7-10l-27-46v-32M100 352h30"/>
+<path d="M92 410q10-4 21 0t21 0" stroke-width="2"/>
+<circle cx="104" cy="425" r="3" fill="#fff" stroke-width="2"/><circle cx="118" cy="429" r="2.4" fill="#fff" stroke-width="2"/><circle cx="111" cy="418" r="2" fill="#fff" stroke-width="2"/>
+<path d="M134 398h-6M139 408h-6M144 418h-6" stroke="#C8352E" stroke-width="2"/>
+</g>
+<g font-family="Caveat, cursive" font-size="23" font-weight="600" fill="#1B2F6B" xml:space="preserve" style="white-space:pre">
+<text x="168" y="392">2H</text><text x="191.5" y="397" font-size="14">2</text><text x="197.8" y="392"> + O</text><text x="230.7" y="397" font-size="14">2</text>
+<text x="179.4" y="436">2H</text><text x="202.8" y="441" font-size="14">2</text><text x="209.1" y="436">O</text>
+</g>
+<path d="M200 401v14M194 410l6 7 6-7" fill="none" stroke="#1B2F6B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M176 450q12 6 24 0t24 0" fill="none" stroke="#C8352E" stroke-width="2" stroke-linecap="round"/>
+<text x="262" y="438" direction="rtl" text-anchor="middle" font-family="'Aref Ruqaa', serif" font-size="20" fill="#C8352E">موزونة</text>
+</g>
+<g transform="rotate(-10 110 500)">
+<rect x="58" y="486" width="118" height="30" rx="5" fill="#FFD43B" stroke="#1B2F6B" stroke-width="2.4"/>
+<rect x="176" y="486" width="40" height="30" rx="5" fill="#1B2F6B"/>
+<path d="M58 492l-20 4v6l20 4z" fill="#1B2F6B"/>
+<path d="M74 493h58" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-opacity=".7"/>
+</g>
+<g transform="rotate(9 520 34)">
+<rect x="440" y="26" width="132" height="16" rx="3" fill="#C8352E" stroke="#1B2F6B" stroke-width="2"/>
+<rect x="548" y="24" width="34" height="20" rx="3" fill="#1B2F6B"/>
+<path d="M440 28l-18 6 18 6z" fill="#F3E9D8" stroke="#1B2F6B" stroke-width="2" stroke-linejoin="round"/>
+<path d="M427 32.4l-5 1.6 5 1.6z" fill="#1B2F6B"/>
+<path d="M558 24v-6h22" fill="none" stroke="#1B2F6B" stroke-width="2"/>
+</g>
+</svg>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="subjects" aria-labelledby="subjectsTitle">
+  <div class="wrap">
+    <div class="sec__head">
+      <h2 id="subjectsTitle">المواد اللي بنشرحها</h2>
+      <p>كل مادة ليها مدرس ثابت لكل مرحلة، وهو نفسه اللي بيعمل الامتحان الأسبوعي ويصححه. الأسعار دي للمادة الواحدة في الشهر.</p>
+    </div>
+      <ol class="index sheet sheet--margin">
+        <li>
+          <img src="img/math.svg" width="72" height="72" alt="">
+          <div><h3>رياضيات</h3><p>جبر وهندسة وتفاضل وتكامل، وكل درس بيتقفل بمسائل على نمط الامتحان.</p></div>
+          <div class="meta"><span class="tags"><span class="tag">تالتة إعدادي</span><span class="tag">أولى</span><span class="tag">تانية علمي</span><span class="tag">تالتة علمي رياضة</span></span><span class="from">من 220 ج.م</span></div>
+        </li>
+        <li>
+          <img src="img/physics.svg" width="72" height="72" alt="">
+          <div><h3>فيزياء</h3><p>القانون بيتشرح برسمة وتجربة بسيطة قبل المسائل، والوحدات بتتراجع في كل مسألة.</p></div>
+          <div class="meta"><span class="tags"><span class="tag">تانية علمي</span><span class="tag">تالتة علمي</span></span><span class="from">من 300 ج.م</span></div>
+        </li>
+        <li>
+          <img src="img/chemistry.svg" width="72" height="72" alt="">
+          <div><h3>كيمياء</h3><p>وزن المعادلات والحسابات الكيميائية خطوة بخطوة، مع جدول تفاعلات بيتملى في الكراسة.</p></div>
+          <div class="meta"><span class="tags"><span class="tag">تانية علمي</span><span class="tag">تالتة علمي</span></span><span class="from">من 300 ج.م</span></div>
+        </li>
+        <li>
+          <img src="img/biology.svg" width="72" height="72" alt="">
+          <div><h3>أحياء</h3><p>الرسومات بتترسم على السبورة وفي الكراسة، والأسئلة بتركز على الفهم والربط.</p></div>
+          <div class="meta"><span class="tags"><span class="tag">تانية علمي</span><span class="tag">تالتة علمي علوم</span></span><span class="from">من 300 ج.م</span></div>
+        </li>
+        <li>
+          <img src="img/arabic.svg" width="72" height="72" alt="">
+          <div><h3>لغة عربية</h3><p>نحو وبلاغة وقراءة ونصوص، وموضوع تعبير كل أسبوعين بيرجع مصحح بالقلم الأحمر.</p></div>
+          <div class="meta"><span class="tags"><span class="tag">كل الصفوف</span><span class="tag">علمي وأدبي</span></span><span class="from">من 220 ج.م</span></div>
+        </li>
+        <li>
+          <img src="img/english.svg" width="72" height="72" alt="">
+          <div><h3>لغة إنجليزية</h3><p>قواعد وكلمات وقطعة وترجمة، وبرجراف مكتوب كل أسبوع بيتصحح ويرجع بملاحظات.</p></div>
+          <div class="meta"><span class="tags"><span class="tag">كل الصفوف</span><span class="tag">علمي وأدبي</span></span><span class="from">من 220 ج.م</span></div>
+        </li>
+        <li>
+          <img src="img/science.svg" width="72" height="72" alt="">
+          <div><h3>علوم <span>(علوم متكاملة لأولى ثانوي)</span></h3><p>التجارب والرسومات الأساسية، وتدريب على أسئلة الفهم في آخر كل حصة.</p></div>
+          <div class="meta"><span class="tags"><span class="tag">تالتة إعدادي</span><span class="tag">أولى ثانوي</span></span><span class="from">من 220 ج.م</span></div>
+        </li>
+      </ol>
+  </div>
+</section>
+
+<section class="sec" id="finder" aria-labelledby="finderTitle">
+  <div class="wrap">
+    <div class="sec__head">
+      <h2 id="finderTitle">لاقي مجموعتك</h2>
+      <p>اختار الصف والمادة، وهتشوف المجموعات اللي فيها أماكن والمجموعات اللي اتقفلت. لما تختار مجموعة، حصصها هتظهر في جدول الأسبوع، وتقدر تبعت طلب الحجز على واتساب.</p>
+    </div>
+
+    <div class="finder">
+      <div class="steps sheet sheet--margin">
+        <fieldset class="q" id="qGrade">
+          <legend><span class="qn" aria-hidden="true">1</span>الصف الدراسي</legend>
+          <div class="chips" id="gradeChips"></div>
+        </fieldset>
+
+        <fieldset class="q" id="qTrack" hidden>
+          <legend><span class="qn" aria-hidden="true">2</span>الشعبة <span class="q__sub">(المواد بتختلف حسب الشعبة)</span></legend>
+          <div class="chips" id="trackChips"></div>
+        </fieldset>
+
+        <fieldset class="q" id="qSubject">
+          <legend><span class="qn" aria-hidden="true" id="subjectNum">2</span>المادة</legend>
+          <div class="chips" id="subjectChips"></div>
+        </fieldset>
+
+        <div class="q" role="group" aria-labelledby="filtersTitle">
+          <p class="qlabel" id="filtersTitle"><span class="qn" aria-hidden="true" id="filterNum">3</span>المواعيد اللي تناسبك</p>
+          <div class="filters">
+            <fieldset>
+              <legend>الأيام</legend>
+              <div class="chips" id="dayChips"></div>
+            </fieldset>
+            <fieldset>
+              <legend>وقت الحصة</legend>
+              <div class="chips" id="timeChips"></div>
+            </fieldset>
+          </div>
+        </div>
+
+        <div class="results">
+          <div class="results__bar">
+            <h3 id="resultsTitle">المجموعات</h3>
+            <p class="results__count" id="resultsCount" role="status" aria-live="polite"></p>
+          </div>
+          <ul class="glist" id="groupList" aria-labelledby="resultsTitle"></ul>
+          <div class="empty" id="emptyState" hidden>
+            <p id="emptyText">مفيش مجموعات في الأيام أو الوقت ده للمادة دي. جرب تغير الفلتر، أو ابعتلنا على واتساب ونشوفلك ميعاد.</p>
+            <button class="btn" type="button" id="resetFilters">اعرض كل المواعيد</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="summary sheet" aria-labelledby="sumTitle">
+        <h3 id="sumTitle"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>ملخص الطلب</h3>
+        <p class="summary__empty" id="sumEmpty">لسه ما اخترتش مجموعة. اختار من القائمة، وتفاصيلها وحصصها هتظهر هنا.</p>
+        <div id="sumBody" hidden>
+          <dl class="sumlist">
+            <div><dt>الصف</dt><dd id="sGrade"></dd></div>
+            <div><dt>المادة</dt><dd id="sSubject"></dd></div>
+            <div><dt>المجموعة</dt><dd id="sGroup"></dd></div>
+            <div><dt>المدرس</dt><dd id="sTeacher"></dd></div>
+            <div><dt>الأيام</dt><dd id="sDays"></dd></div>
+            <div><dt>الميعاد</dt><dd id="sTime"></dd></div>
+            <div><dt>الاشتراك</dt><dd id="sFee"></dd></div>
+            <div><dt>الأماكن</dt><dd id="sSeats"></dd></div>
+          </dl>
+          <p class="wait-note" id="waitNote" hidden>المجموعة دي اتقفلت. هنسجل الطالب في قائمة الانتظار، ولو فضي مكان هنكلم ولي الأمر على نفس الرقم.</p>
+        </div>
+
+        <div class="tt">
+          <h4 id="ttTitle">حصص الأسبوع</h4>
+          <div class="tt__grid" id="ttGrid" aria-hidden="true"></div>
+          <p class="sr-only" id="ttText">لسه مفيش حصص في الجدول.</p>
+          <p class="tt__foot">الجمعة إجازة. الحصة ساعتين.</p>
+        </div>
+
+        <form class="bookform" id="bookForm" novalidate>
+          <div class="field">
+            <label for="studentName">اسم الطالب</label>
+            <input id="studentName" name="studentName" type="text" autocomplete="name" dir="auto" maxlength="40" aria-describedby="nameErr" required>
+            <p class="err" id="nameErr"></p>
+          </div>
+          <div class="field">
+            <label for="phone">موبايل ولي الأمر</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="16" aria-describedby="phoneHint phoneErr" required>
+            <p class="hint" id="phoneHint">ده الرقم اللي هيوصله التقرير الأسبوعي.</p>
+            <p class="err" id="phoneErr"></p>
+          </div>
+          <div>
+            <div class="consent">
+              <input type="checkbox" id="consent" aria-describedby="consentErr">
+              <label for="consent">موافق إن الاسم والرقم يتبعتوا على واتساب للسنتر عشان يتأكد الحجز بس. الموقع مش بيحفظ أي بيانات.</label>
+            </div>
+            <p class="err" id="consentErr"></p>
+          </div>
+          <button class="btn btn--primary btn--lg" type="submit" id="submitBtn">احجز مكان في المجموعة</button>
+          <div class="status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how" aria-labelledby="howTitle">
+  <div class="wrap">
+    <div class="sec__head">
+      <h2 id="howTitle">الدراسة ماشية إزاي</h2>
+      <p>الفصل صغير والكراسي على شكل حرف U، فكل طالب شايف السبورة، والمدرس بيعدي على كراسة كل واحد في نفس الحصة.</p>
+    </div>
+    <div class="how">
+      <figure class="room sheet" style="margin:0">
+<svg viewBox="0 0 560 420" class="room-art" role="img" aria-labelledby="roomArtT" style="direction:ltr">
+<title id="roomArtT">رسم من فوق لفصل صغير: سبورة وترابيزة المدرس قدام، و12 كرسي على شكل حرف U عشان كل طالب يشوف السبورة والمدرس يشوف كل الكراريس</title>
+<defs><pattern id="rmTile" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#1B2F6B" stroke-opacity=".07"/></pattern></defs>
+<rect x="44" y="44" width="472" height="340" fill="#fff"/>
+<rect x="44" y="44" width="472" height="340" fill="url(#rmTile)"/>
+<path d="M448 384H44V44h472v340h-8" fill="none" stroke="#1B2F6B" stroke-width="8" stroke-linejoin="miter"/>
+<path d="M508 384V326" fill="none" stroke="#1B2F6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M448 384A60 60 0 0 1 508 324" fill="none" stroke="#1B2F6B" stroke-width="1.4" stroke-dasharray="4 4"/>
+<g stroke="#fff" stroke-width="4"><path d="M44 96v44M44 196v44"/></g>
+<g stroke="#1B2F6B" stroke-width="1.6"><path d="M41 96v44M47 96v44M41 196v44M47 196v44"/></g>
+<rect x="176" y="50" width="208" height="14" rx="2" fill="#fff" stroke="#1B2F6B" stroke-width="2.4"/>
+<path d="M190 57h60" stroke="#FFD43B" stroke-width="6" stroke-linecap="round"/>
+<path d="M262 60q16-10 32 0M306 57l12 0M322 57l14 0" stroke="#1B2F6B" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<rect x="244" y="88" width="72" height="30" rx="4" fill="#fff" stroke="#1B2F6B" stroke-width="2.4"/>
+<path d="M256 98h24M256 106h34" stroke="#1B2F6B" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".6"/>
+<path d="M296 94l10 4-10 4z" fill="#C8352E"/>
+<circle cx="280" cy="134" r="10" fill="#C8352E" fill-opacity=".18" stroke="#C8352E" stroke-width="2.2"/><circle cx="280" cy="134" r="4.4" fill="#C8352E"/>
+<rect x="458" y="56" width="50" height="22" rx="3" fill="#fff" stroke="#1B2F6B" stroke-width="2"/>
+<path d="M466 60v14M474 60v14M482 60v14M490 60v14M498 60v14" stroke="#1B2F6B" stroke-width="2" stroke-opacity=".5"/>
+<g fill="none" stroke="#1B2F6B" stroke-width="1.4" stroke-dasharray="2 6" stroke-opacity=".45" stroke-linecap="round">
+<path d="M280 144L120 150M280 144L120 300M280 144L440 150M280 144L440 300M280 144L190 304M280 144L370 304"/>
+</g>
+<rect x="94" y="130" width="26" height="40" rx="4" fill="#fff" stroke="#1B2F6B" stroke-width="2"/>
+<circle cx="80" cy="150" r="9" fill="#1B2F6B" fill-opacity=".18" stroke="#1B2F6B" stroke-width="2"/><circle cx="80" cy="150" r="4" fill="#1B2F6B"/>
+<rect x="94" y="180" width="26" height="40" rx="4" fill="#fff" stroke="#1B2F6B" stroke-width="2"/>
+<circle cx="80" cy="200" r="9" fill="#1B2F6B" fill-opacity=".18" stroke="#1B2F6B" stroke-width="2"/><circle cx="80" cy="200" r="4" fill="#1B2F6B"/>
+<rect x="94" y="230" width="26" height="40" rx="4" fill="#fff" stroke="#1B2F6B" stroke-width="2"/>
+<circle cx="80" cy="250" r="9" fill="#fff" stroke="#1B2F6B" stroke-width="2" stroke-dasharray="3 3"/>
+<rect x="94" y="280" width="26" height="40" rx="4" fill="#fff" stroke="#1B2F6B" stroke-width="2"/>
+<circle cx="80" cy="300" r="9" fill="#1B2F6B" fill-opacity=".18" stroke="#1B2F6B" stroke-width="2"/><circle cx="80" cy="300" r="4" fill="#1B2F6B"/>
+<rect x="440" y="130" width="26" height="40" rx="4" fill="#fff" stroke="#1B2F6B" stroke-width="2"/>
+<circle cx="480" cy="150" r="9" fill="#1B2F6B" fill-opacity=".18" stroke="#1B2F6B" stroke-width="2"/><circle cx="480" cy="150" r="4" fill="#1B2F6B"/>
+<rect x="440" y="180" width="26" height="40" rx="4" fill="#fff" stroke="#1B2F6B" stroke-width="2"/>
+<circle cx="480" cy="200" r="9" fill="#1B2F6B" fill-opacity=".18" stroke="#1B2F6B" stroke-width="2"/><circle cx="480" cy="200" r="4" fill="#1B2F6B"/>
+<rect x="440" y="230" width="26" height="40" rx="4" fill="#fff" stroke="#1B2F6B" stroke-width="2"/>
+<circle cx="480" cy="250" r="9" fill="#fff" stroke="#1B2F6B" stroke-width="2" stroke-dasharray="3 3"/>
+<rect x="440" y="280" width="26" height="40" rx="4" fill="#fff" stroke="#1B2F6B" stroke-width="2"/>
+<circle cx="480" cy="300" r="9" fill="#1B2F6B" fill-opacity=".18" stroke="#1B2F6B" stroke-width="2"/><circle cx="480" cy="300" r="4" fill="#1B2F6B"/>
+<rect x="170" y="306" width="40" height="26" rx="4" fill="#fff" stroke="#1B2F6B" stroke-width="2"/>
+<circle cx="190" cy="348" r="9" fill="#1B2F6B" fill-opacity=".18" stroke="#1B2F6B" stroke-width="2"/><circle cx="190" cy="348" r="4" fill="#1B2F6B"/>
+<rect x="230" y="306" width="40" height="26" rx="4" fill="#fff" stroke="#1B2F6B" stroke-width="2"/>
+<circle cx="250" cy="348" r="9" fill="#1B2F6B" fill-opacity=".18" stroke="#1B2F6B" stroke-width="2"/><circle cx="250" cy="348" r="4" fill="#1B2F6B"/>
+<rect x="290" y="306" width="40" height="26" rx="4" fill="#FFD43B" stroke="#1B2F6B" stroke-width="2"/>
+<circle cx="310" cy="348" r="9" fill="#fff" stroke="#1B2F6B" stroke-width="2" stroke-dasharray="3 3"/>
+<rect x="350" y="306" width="40" height="26" rx="4" fill="#fff" stroke="#1B2F6B" stroke-width="2"/>
+<circle cx="370" cy="348" r="9" fill="#1B2F6B" fill-opacity=".18" stroke="#1B2F6B" stroke-width="2"/><circle cx="370" cy="348" r="4" fill="#1B2F6B"/>
+<path d="M388 404q-36 2-66-38" fill="none" stroke="#C8352E" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M322 366l1 12M322 366l11 4" fill="none" stroke="#C8352E" stroke-width="2.2" stroke-linecap="round"/>
+<text x="418" y="412" text-anchor="middle" direction="rtl" font-family="'Aref Ruqaa', serif" font-size="22" fill="#C8352E">مكانك</text>
+<text x="280" y="30" text-anchor="middle" direction="rtl" font-family="'Aref Ruqaa', serif" font-size="19" fill="#1B2F6B">السبورة</text>
+<text x="214" y="110" text-anchor="middle" direction="rtl" font-family="'Aref Ruqaa', serif" font-size="17" fill="#C8352E">المدرس</text>
+</svg>
+        <figcaption>شكل الفصل من فوق: 12 كرسي بحد أقصى في كل مجموعة.</figcaption>
+      </figure>
+      <div>
+        <ol class="flow">
+          <li><h3>تختار المجموعة وتبعت الطلب</h3><p>من "لاقي مجموعتك" فوق. السنتر بيرد على واتساب ويأكد الميعاد ومكان الطالب.</p></li>
+          <li><h3>حصتين في الأسبوع</h3><p>الحصة ساعتين: شرح، وبعده حل في الكراسة والمدرس بيلف على الطلبة. الواجب بيتسلم الحصة اللي بعدها.</p></li>
+          <li><h3>امتحان قصير كل أسبوع</h3><p>20 دقيقة في أول حصة من الأسبوع، على اللي اتشرح. الورقة بترجع متصححة في نفس الأسبوع.</p></li>
+          <li><h3>تقرير لولي الأمر على واتساب</h3><p>كل خميس: الحضور، ودرجة الامتحان، والواجب، وملاحظة من المدرس. ولو حابب تكلم المدرس، بنحددلك ميعاد.</p></li>
+        </ol>
+        <div class="report sheet" aria-labelledby="repTitle">
+          <h3 id="repTitle">شكل التقرير الأسبوعي <span>(مثال توضيحي)</span></h3>
+          <dl>
+            <div><dt>المادة</dt><dd>فيزياء، تالتة ثانوي</dd></div>
+            <div><dt>الحضور</dt><dd>حصتين من حصتين</dd></div>
+            <div><dt>امتحان الأسبوع</dt><dd>7 من 10</dd></div>
+            <div><dt>الواجب</dt><dd>اتسلم</dd></div>
+            <div><dt>ملاحظة المدرس</dt><dd class="hand">يراجع قانون أوم ومسائل التوصيل على التوازي</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="prices" aria-labelledby="pricesTitle">
+  <div class="wrap">
+    <div class="sec__head">
+      <h2 id="pricesTitle">الاشتراكات</h2>
+      <p>الاشتراك شهري ولكل مادة لوحدها. تقدر تشترك في مادة واحدة أو أكتر، وكل مادة ليها مجموعتها.</p>
+    </div>
+    <div class="prices">
+      <div class="ptable-wrap sheet">
+        <table class="ptable">
+          <caption>الاشتراك الشهري للمادة الواحدة (8 حصص)</caption>
+          <thead><tr><th scope="col">الصف</th><th scope="col">المواد المتاحة</th><th scope="col">في الشهر</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">تالتة إعدادي</th><td>رياضيات، علوم، عربي، إنجليزي</td><td class="num">220 ج.م</td></tr>
+            <tr><th scope="row">أولى ثانوي</th><td>رياضيات، علوم متكاملة، عربي، إنجليزي</td><td class="num">260 ج.م</td></tr>
+            <tr><th scope="row">تانية ثانوي</th><td>علمي: 6 مواد. أدبي: عربي وإنجليزي</td><td class="num">300 ج.م</td></tr>
+            <tr><th scope="row">تالتة ثانوي</th><td>علمي علوم، علمي رياضة، أدبي</td><td class="num">350 ج.م</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="incl sheet">
+        <h3>الاشتراك بيشمل</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#tick"/></svg><span>8 حصص في الشهر، حصتين كل أسبوع.</span></li>
+          <li><svg aria-hidden="true"><use href="#tick"/></svg><span>الامتحان الأسبوعي وتصحيحه.</span></li>
+          <li><svg aria-hidden="true"><use href="#tick"/></svg><span>التقرير الأسبوعي لولي الأمر على واتساب.</span></li>
+        </ul>
+        <h3>مش داخل في الاشتراك</h3>
+        <ul>
+          <li><svg class="ic" aria-hidden="true" style="color:var(--muted)"><use href="#i-info"/></svg><span>المذكرات: كل مذكرة سعرها مكتوب عليها، وشراها اختياري.</span></li>
+        </ul>
+        <p>الدفع أول كل شهر في استقبال السنتر، كاش أو إنستاباي.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="faqTitle">
+  <div class="wrap">
+    <div class="sec__head">
+      <h2 id="faqTitle">أسئلة أولياء الأمور</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>لو الطالب غاب حصة، يعوضها إزاي؟<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div><p>يحضرها مع مجموعة تانية لنفس المدرس في نفس الأسبوع لو فيها مكان. ابعت على واتساب قبلها بيوم واحنا نرتب.</p></div>
+      </details>
+      <details>
+        <summary>ينفع أغير المجموعة في نص الشهر؟<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div><p>أيوه، لو المجموعة التانية فيها مكان، ومن غير أي رسوم زيادة. الاشتراك بيكمل زي ما هو.</p></div>
+      </details>
+      <details>
+        <summary>فيه مراجعات قبل امتحانات آخر السنة؟<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div><p>أيوه، في آخر شهر قبل الامتحانات بنعمل حصص مراجعة لكل مادة. مواعيدها وسعرها بيتعلنوا على جروب المجموعة قبلها بأسبوعين.</p></div>
+      </details>
+      <details>
+        <summary>ولي الأمر يقدر يكلم المدرس؟<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div><p>أيوه. ابعت على واتساب السنتر، وبنحدد مكالمة أو مقابلة قصيرة في السنتر قبل أو بعد حصة المدرس.</p></div>
+      </details>
+      <details>
+        <summary>الحجز على واتساب معناه إن المكان اتحجز خلاص؟<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div><p>الرسالة بتوصل للسنتر بتفاصيل المجموعة. المكان بيتأكد لما السنتر يرد عليك، وبيتثبت بدفع اشتراك أول شهر.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="visit" aria-labelledby="visitTitle">
+  <div class="wrap">
+    <div class="sec__head">
+      <h2 id="visitTitle">المكان والمواعيد</h2>
+    </div>
+    <div class="visit">
+      <div class="vcard sheet">
+        <dl>
+          <div><dt><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>العنوان</dt><dd>شارع طه حسين، المنيا، الدور الأول (عنوان للتوضيح)</dd></div>
+          <div><dt><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>الحصص</dt><dd>من السبت للخميس، من 3:00 العصر لـ 10:00 بالليل. الجمعة إجازة.</dd></div>
+          <div><dt><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>الاستقبال</dt><dd>من 2:00 الضهر، للاستفسار والدفع واستلام المذكرات.</dd></div>
+          <div><dt><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>واتساب</dt><dd><a href="https://wa.me/201000000000" target="_blank" rel="noopener"><span class="ltr">+20 100 000 0000</span></a></dd></div>
+        </dl>
+      </div>
+      <div class="final">
+        <h2>عندك سؤال قبل ما تحجز؟</h2>
+        <p>ابعت على واتساب الصف والمادة، وهنرد عليك بالمجموعات المتاحة والمواعيد.</p>
+        <a class="btn btn--primary btn--lg" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A7%D8%AA%20%D8%B3%D9%86%D8%AA%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%B1." target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>اسأل على واتساب</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <h2>سنتر المسار</h2>
+        <p>مجموعات تقوية ومراجعة لثانوي وتالتة إعدادي. شارع طه حسين، المنيا.</p>
+        <p>الحصص من السبت للخميس، من 3:00 العصر لـ 10:00 بالليل.</p>
+      </div>
+      <nav aria-label="روابط الموقع">
+        <h2>روابط</h2>
+        <ul>
+          <li><a href="../../privacy/">سياسة الخصوصية</a></li>
+          <li><a href="../../terms/">الشروط</a></li>
+          <li><a href="../../">أعمال أخرى</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>تواصل</h2>
+        <ul>
+          <li><a href="https://wa.me/201000000000" target="_blank" rel="noopener">واتساب: <span class="ltr">+20 100 000 0000</span></a></li>
+          <li><a href="#finder">احجز مكان في مجموعة</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot__demo">نموذج تجريبي: سنتر المسار اسم غير حقيقي، والمدرسين والأسعار والمواعيد والعنوان للتوضيح فقط. الموقع مش بيحفظ أي بيانات ومش بيستخدم كوكيز.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var WA_NUMBER = "201000000000";
+  var DAY_FULL = ["السبت", "الحد", "الاتنين", "التلات", "الأربع", "الخميس"];
+  var DAY_SHORT = ["سبت", "حد", "اتنين", "تلات", "أربع", "خميس"];
+  var SET_A = [0, 2, 4];
+  var SET_B = [1, 3, 5];
+  var FIRST_HOUR = 15;
+  var LAST_HOUR = 22;
+  var SESSION_HOURS = 2;
+
+  var SUBJECTS = {
+    math: { name: "رياضيات", icon: "math" },
+    sci: { name: "علوم", icon: "science" },
+    phys: { name: "فيزياء", icon: "physics" },
+    chem: { name: "كيمياء", icon: "chemistry" },
+    bio: { name: "أحياء", icon: "biology" },
+    ar: { name: "لغة عربية", icon: "arabic" },
+    en: { name: "لغة إنجليزية", icon: "english" }
+  };
+
+  var GRADES = {
+    p3: { name: "تالتة إعدادي", fee: 220, subjects: ["math", "sci", "ar", "en"] },
+    s1: { name: "أولى ثانوي", fee: 260, subjects: ["math", "sci", "ar", "en"], sciName: "علوم متكاملة" },
+    s2: { name: "تانية ثانوي", fee: 300, tracks: [
+      { id: "sci", name: "علمي", subjects: ["math", "phys", "chem", "bio", "ar", "en"] },
+      { id: "lit", name: "أدبي", subjects: ["ar", "en"] }
+    ] },
+    s3: { name: "تالتة ثانوي", fee: 350, tracks: [
+      { id: "scis", name: "علمي علوم", subjects: ["phys", "chem", "bio", "ar", "en"] },
+      { id: "scim", name: "علمي رياضة", subjects: ["math", "phys", "chem", "ar", "en"] },
+      { id: "lit", name: "أدبي", subjects: ["ar", "en"] }
+    ] }
+  };
+  var GRADE_ORDER = ["p3", "s1", "s2", "s3"];
+
+  var TEACHERS = {
+    t1: "أ. هاني رشدي", t2: "أ. منى صبحي", t3: "أ. كريم عادل", t4: "أ. ياسر فوزي", t5: "أ. نرمين جرجس",
+    t6: "أ. سارة لطفي", t7: "أ. محمود عبد الحميد", t8: "أ. إيمان سيد", t9: "أ. بيشوي نبيل", t10: "أ. دينا ماهر"
+  };
+
+  var CAP = 12;
+  /* g: grade, s: subject, t: teacher, d: days (0 = Saturday), h: start hour (24h), n: enrolled */
+  var GROUPS = [
+    { g: "s3", s: "math", t: "t1", d: [0, 2], h: 19, n: 12 },
+    { g: "s3", s: "math", t: "t1", d: [1, 5], h: 17, n: 8 },
+    { g: "s3", s: "math", t: "t1", d: [2, 4], h: 15, n: 9 },
+    { g: "s2", s: "math", t: "t1", d: [2, 4], h: 17, n: 7 },
+    { g: "s2", s: "math", t: "t1", d: [3, 5], h: 15, n: 10 },
+    { g: "p3", s: "math", t: "t2", d: [3, 5], h: 17, n: 12 },
+    { g: "p3", s: "math", t: "t2", d: [0, 4], h: 15, n: 9 },
+    { g: "s1", s: "math", t: "t2", d: [0, 4], h: 17, n: 6 },
+    { g: "s1", s: "math", t: "t2", d: [1, 5], h: 15, n: 11 },
+    { g: "s3", s: "phys", t: "t3", d: [3, 5], h: 17, n: 12 },
+    { g: "s3", s: "phys", t: "t3", d: [1, 3], h: 15, n: 10 },
+    { g: "s3", s: "phys", t: "t3", d: [0, 2], h: 19, n: 5 },
+    { g: "s2", s: "phys", t: "t3", d: [0, 2], h: 15, n: 8 },
+    { g: "s2", s: "phys", t: "t3", d: [1, 5], h: 19, n: 4 },
+    { g: "s3", s: "chem", t: "t4", d: [1, 3], h: 19, n: 11 },
+    { g: "s3", s: "chem", t: "t4", d: [0, 2], h: 15, n: 7 },
+    { g: "s3", s: "chem", t: "t4", d: [0, 4], h: 17, n: 9 },
+    { g: "s2", s: "chem", t: "t4", d: [2, 4], h: 19, n: 6 },
+    { g: "s2", s: "chem", t: "t4", d: [1, 3], h: 17, n: 12 },
+    { g: "s3", s: "bio", t: "t5", d: [0, 2], h: 17, n: 10 },
+    { g: "s3", s: "bio", t: "t5", d: [1, 5], h: 19, n: 12 },
+    { g: "s3", s: "bio", t: "t5", d: [1, 5], h: 15, n: 8 },
+    { g: "s2", s: "bio", t: "t5", d: [1, 5], h: 17, n: 5 },
+    { g: "s2", s: "bio", t: "t5", d: [0, 4], h: 15, n: 9 },
+    { g: "p3", s: "sci", t: "t6", d: [0, 2], h: 17, n: 7 },
+    { g: "p3", s: "sci", t: "t6", d: [1, 3], h: 19, n: 10 },
+    { g: "s1", s: "sci", t: "t6", d: [0, 4], h: 19, n: 8 },
+    { g: "s1", s: "sci", t: "t6", d: [1, 3], h: 17, n: 6 },
+    { g: "s3", s: "ar", t: "t7", d: [1, 5], h: 15, n: 9 },
+    { g: "s3", s: "ar", t: "t7", d: [2, 4], h: 19, n: 12 },
+    { g: "s3", s: "ar", t: "t7", d: [3, 5], h: 17, n: 6 },
+    { g: "s2", s: "ar", t: "t7", d: [3, 5], h: 19, n: 8 },
+    { g: "s2", s: "ar", t: "t7", d: [0, 2], h: 17, n: 5 },
+    { g: "p3", s: "ar", t: "t8", d: [3, 5], h: 15, n: 9 },
+    { g: "p3", s: "ar", t: "t8", d: [0, 4], h: 19, n: 4 },
+    { g: "s1", s: "ar", t: "t8", d: [2, 4], h: 15, n: 10 },
+    { g: "s1", s: "ar", t: "t8", d: [1, 5], h: 19, n: 7 },
+    { g: "s3", s: "en", t: "t9", d: [1, 3], h: 15, n: 10 },
+    { g: "s3", s: "en", t: "t9", d: [0, 4], h: 19, n: 8 },
+    { g: "s3", s: "en", t: "t9", d: [2, 4], h: 17, n: 11 },
+    { g: "s2", s: "en", t: "t9", d: [1, 3], h: 19, n: 12 },
+    { g: "s2", s: "en", t: "t9", d: [0, 2], h: 15, n: 6 },
+    { g: "p3", s: "en", t: "t10", d: [1, 3], h: 17, n: 8 },
+    { g: "p3", s: "en", t: "t10", d: [0, 2], h: 19, n: 6 },
+    { g: "s1", s: "en", t: "t10", d: [3, 5], h: 19, n: 9 },
+    { g: "s1", s: "en", t: "t10", d: [2, 4], h: 17, n: 5 }
+  ];
+
+  var LETTERS = ["أ", "ب", "ج", "د", "هـ"];
+  (function labelGroups() {
+    var seen = {};
+    GROUPS.slice().sort(function (a, b) { return (a.d[0] - b.d[0]) || (a.h - b.h); }).forEach(function (grp) {
+      var key = grp.g + "-" + grp.s;
+      seen[key] = (seen[key] || 0) + 1;
+      grp.letter = LETTERS[seen[key] - 1];
+      grp.id = key + "-" + seen[key];
+    });
+  })();
+
+  /* ---------- pure helpers ---------- */
+  function hourLabel(h) {
+    var hh = h > 12 ? h - 12 : h;
+    return hh + ":00";
+  }
+  function timeRange(h) {
+    var end = h + SESSION_HOURS;
+    return "من " + hourLabel(h) + " لـ " + hourLabel(end) + " م";
+  }
+  function daysLabel(d) {
+    return d.map(function (i) { return DAY_FULL[i]; }).join(" و");
+  }
+  function seatsLeft(grp) { return Math.max(0, CAP - grp.n); }
+  function seatsText(left) {
+    if (left <= 0) return "مفيش أماكن";
+    if (left === 1) return "فاضل مكان واحد";
+    if (left === 2) return "فاضل مكانين";
+    if (left <= 10) return "فاضل " + left + " أماكن";
+    return "فاضل " + left + " مكان";
+  }
+  function subjectName(subj, grade) {
+    if (subj === "sci" && GRADES[grade] && GRADES[grade].sciName) return GRADES[grade].sciName;
+    return SUBJECTS[subj] ? SUBJECTS[subj].name : "";
+  }
+  function feeText(grade) { return GRADES[grade].fee + " ج.م في الشهر"; }
+  function subjectsFor(grade, trackId) {
+    var gr = GRADES[grade];
+    if (!gr) return [];
+    if (!gr.tracks) return gr.subjects.slice();
+    var tr = gr.tracks.filter(function (t) { return t.id === trackId; })[0];
+    return tr ? tr.subjects.slice() : [];
+  }
+  function matchesDays(grp, days) {
+    if (days === "a") return grp.d.every(function (x) { return SET_A.indexOf(x) !== -1; });
+    if (days === "b") return grp.d.every(function (x) { return SET_B.indexOf(x) !== -1; });
+    return true;
+  }
+  function matchesTime(grp, time) {
+    if (time === "aft") return grp.h < 17;
+    if (time === "eve") return grp.h >= 17 && grp.h < 19;
+    if (time === "night") return grp.h >= 19;
+    return true;
+  }
+  function findGroups(grade, subj, days, time) {
+    return GROUPS.filter(function (grp) {
+      return grp.g === grade && grp.s === subj && matchesDays(grp, days) && matchesTime(grp, time);
+    }).sort(function (a, b) { return (a.d[0] - b.d[0]) || (a.h - b.h); });
+  }
+  function normalizePhone(raw) {
+    var s = String(raw || "")
+      .replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 0x06F0); })
+      .replace(/[\s\-()\u200e\u200f]/g, "");
+    if (s.indexOf("+20") === 0) s = "0" + s.slice(3);
+    else if (s.indexOf("0020") === 0) s = "0" + s.slice(4);
+    return s;
+  }
+  function validPhone(s) { return /^01[0125][0-9]{8}$/.test(s); }
+  function cleanName(raw) { return String(raw || "").replace(/\s+/g, " ").trim(); }
+  function validName(s) { return s.length >= 3 && s.length <= 40 && /^[\p{L}\p{M}\s.'\-]+$/u.test(s) && (s.match(/\p{L}/gu) || []).length >= 3; }
+  function buildMessage(grp, trackName, name, phone) {
+    var full = seatsLeft(grp) === 0;
+    var gradeLine = GRADES[grp.g].name + (trackName ? " (" + trackName + ")" : "");
+    var lines = [
+      "السلام عليكم،",
+      full ? "عايز أسجل في قائمة الانتظار للمجموعة دي:" : "عايز أحجز مكان في المجموعة دي:",
+      "المادة: " + subjectName(grp.s, grp.g) + "، " + gradeLine,
+      "المجموعة: " + grp.letter + "، مع " + TEACHERS[grp.t],
+      "المعاد: " + daysLabel(grp.d) + "، " + timeRange(grp.h),
+      "اسم الطالب: " + name,
+      "موبايل ولي الأمر: " + phone,
+      "(الطلب من صفحة سنتر المسار)"
+    ];
+    return lines.join("\n");
+  }
+  function waLink(text) { return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text); }
+
+  /* expose pure helpers for testing only when asked */
+  if (typeof window !== "undefined" && window.__MASAR_TEST__) {
+    window.__MASAR__ = { GROUPS: GROUPS, GRADES: GRADES, TEACHERS: TEACHERS, CAP: CAP, findGroups: findGroups, normalizePhone: normalizePhone, validPhone: validPhone, validName: validName, cleanName: cleanName, buildMessage: buildMessage, waLink: waLink, timeRange: timeRange, seatsText: seatsText, subjectsFor: subjectsFor, daysLabel: daysLabel };
+  }
+
+  /* ---------- DOM ---------- */
+  var $ = function (id) { return document.getElementById(id); };
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function icon(id, cls) {
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "ic" + (cls ? " " + cls : ""));
+    svg.setAttribute("aria-hidden", "true");
+    var use = document.createElementNS(NS, "use");
+    use.setAttribute("href", "#" + id);
+    svg.appendChild(use);
+    return svg;
+  }
+
+  var state = { grade: "s3", track: "scis", subject: "phys", days: "all", time: "all", picked: null };
+
+  function chip(name, value, label, checked, extra) {
+    var wrap = el("label", "chip");
+    var input = document.createElement("input");
+    input.type = "radio";
+    input.name = name;
+    input.value = value;
+    input.checked = !!checked;
+    var span = el("span");
+    if (extra) span.appendChild(extra);
+    else span.appendChild(icon("i-check"));
+    span.appendChild(document.createTextNode(label));
+    wrap.appendChild(input);
+    wrap.appendChild(span);
+    return wrap;
+  }
+
+  function renderGrades() {
+    var box = $("gradeChips");
+    box.textContent = "";
+    GRADE_ORDER.forEach(function (key) {
+      box.appendChild(chip("grade", key, GRADES[key].name, state.grade === key));
+    });
+  }
+
+  function currentTrack() {
+    var gr = GRADES[state.grade];
+    if (!gr || !gr.tracks) return null;
+    return gr.tracks.filter(function (t) { return t.id === state.track; })[0] || null;
+  }
+
+  function renderTracks() {
+    var gr = GRADES[state.grade];
+    var fs = $("qTrack");
+    var box = $("trackChips");
+    box.textContent = "";
+    if (!gr.tracks) {
+      fs.hidden = true;
+      $("subjectNum").textContent = "2";
+      $("filterNum").textContent = "3";
+      return;
+    }
+    fs.hidden = false;
+    $("subjectNum").textContent = "3";
+    $("filterNum").textContent = "4";
+    if (!currentTrack()) state.track = gr.tracks[0].id;
+    gr.tracks.forEach(function (t) {
+      box.appendChild(chip("track", t.id, t.name, state.track === t.id));
+    });
+  }
+
+  function renderSubjects() {
+    var box = $("subjectChips");
+    box.textContent = "";
+    var list = subjectsFor(state.grade, state.track);
+    if (list.indexOf(state.subject) === -1) state.subject = null;
+    list.forEach(function (s) {
+      var img = document.createElement("img");
+      img.src = "img/" + SUBJECTS[s].icon + ".svg";
+      img.alt = "";
+      img.width = 26;
+      img.height = 26;
+      img.className = "subj-ic";
+      box.appendChild(chip("subject", s, subjectName(s, state.grade), state.subject === s, img));
+    });
+  }
+
+  function renderFilters() {
+    var days = [["all", "كل الأيام"], ["a", "سبت / اتنين / أربع"], ["b", "حد / تلات / خميس"]];
+    var times = [["all", "أي وقت"], ["aft", "العصر (3 لـ 5)"], ["eve", "المغرب (5 لـ 7)"], ["night", "بالليل (7 وبعدها)"]];
+    var dBox = $("dayChips"), tBox = $("timeChips");
+    dBox.textContent = "";
+    tBox.textContent = "";
+    days.forEach(function (o) { dBox.appendChild(chip("days", o[0], o[1], state.days === o[0])); });
+    times.forEach(function (o) { tBox.appendChild(chip("time", o[0], o[1], state.time === o[0])); });
+  }
+
+  function groupById(id) {
+    for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].id === id) return GROUPS[i];
+    return null;
+  }
+
+  function seatBar(grp) {
+    var bar = el("span", "seatbar");
+    bar.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < CAP; i++) {
+      var s = document.createElement("i");
+      if (i >= grp.n) s.className = "free";
+      bar.appendChild(s);
+    }
+    return bar;
+  }
+
+  function renderResults() {
+    var list = $("groupList");
+    var empty = $("emptyState");
+    var count = $("resultsCount");
+    list.textContent = "";
+    if (!state.subject) {
+      empty.hidden = false;
+      $("emptyText").textContent = "اختار المادة عشان تظهر المجموعات بتاعتها.";
+      $("resetFilters").hidden = true;
+      count.textContent = "";
+      return;
+    }
+    var items = findGroups(state.grade, state.subject, state.days, state.time);
+    var subj = subjectName(state.subject, state.grade);
+    $("resultsTitle").textContent = "مجموعات " + subj + "، " + GRADES[state.grade].name;
+    if (!items.length) {
+      empty.hidden = false;
+      $("emptyText").textContent = "مفيش مجموعات " + subj + " في الأيام أو الوقت ده. جرب تغير الفلتر، أو ابعتلنا على واتساب ونشوفلك ميعاد.";
+      $("resetFilters").hidden = false;
+      count.textContent = "مفيش نتايج بالفلتر ده.";
+      return;
+    }
+    empty.hidden = true;
+    var open = items.filter(function (x) { return seatsLeft(x) > 0; }).length;
+    var full = items.length - open;
+    count.textContent = open === 0 ? "المجموعات دي كلها اتقفلت، وتقدر تسجل في قائمة الانتظار." : ((open === 1 ? "مجموعة واحدة فيها أماكن" : open === 2 ? "مجموعتين فيهم أماكن" : open + " مجموعات فيها أماكن") +
+      (full ? (full === 1 ? "، وواحدة اتقفلت" : "، و" + full + " اتقفلوا") : ""));
+
+    items.forEach(function (grp) {
+      var left = seatsLeft(grp);
+      var isFull = left === 0;
+      var picked = state.picked === grp.id;
+      var li = el("li", "gcard" + (isFull ? " is-full" : "") + (picked ? " is-picked" : ""));
+
+      var top = el("div", "gcard__top");
+      var titleBox = el("div");
+      var h = el("h4", null, "مجموعة " + grp.letter);
+      var teacher = el("p", "gcard__teacher");
+      teacher.appendChild(icon("i-user"));
+      teacher.appendChild(document.createTextNode(TEACHERS[grp.t]));
+      titleBox.appendChild(h);
+      titleBox.appendChild(teacher);
+      top.appendChild(titleBox);
+      if (isFull) {
+        top.appendChild(el("span", "stamp", "اتقفلت"));
+      } else {
+        var fee = el("p", "gcard__fee", GRADES[grp.g].fee + " ج.م ");
+        fee.appendChild(el("small", null, "في الشهر"));
+        top.appendChild(fee);
+      }
+      li.appendChild(top);
+
+      var when = el("p", "gcard__when");
+      var a = el("span"); a.appendChild(icon("i-cal")); a.appendChild(document.createTextNode(daysLabel(grp.d)));
+      var b = el("span"); b.appendChild(icon("i-clock")); b.appendChild(document.createTextNode(timeRange(grp.h)));
+      when.appendChild(a);
+      when.appendChild(b);
+      li.appendChild(when);
+
+      var foot = el("div", "gcard__foot");
+      var seats = el("div", "seats");
+      seats.appendChild(seatBar(grp));
+      seats.appendChild(el("span", null, isFull ? "المجموعة كاملة: " + CAP + " من " + CAP : seatsText(left) + " من " + CAP));
+      foot.appendChild(seats);
+
+      var btn = el("button", "btn");
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", picked ? "true" : "false");
+      btn.appendChild(icon("i-check"));
+      var label = isFull ? (picked ? "هتتسجل في قائمة الانتظار" : "سجلني في قائمة الانتظار") : (picked ? "اخترت المجموعة دي" : "اختار المجموعة دي");
+      btn.appendChild(document.createTextNode(label));
+      btn.setAttribute("aria-label", label + ": مجموعة " + grp.letter + "، " + daysLabel(grp.d) + "، " + timeRange(grp.h));
+      btn.addEventListener("click", function () { pick(picked ? null : grp.id, grp.id); });
+      foot.appendChild(btn);
+      li.appendChild(foot);
+      if (picked) {
+        var go = el("a", "gcard__go", "كمّل بيانات الحجز");
+        go.href = "#bookForm";
+        li.appendChild(go);
+      }
+      list.appendChild(li);
+    });
+  }
+
+  function renderTimetable(grp) {
+    var grid = $("ttGrid");
+    grid.textContent = "";
+    var corner = el("div", "d", "");
+    corner.style.gridColumn = "1";
+    grid.appendChild(corner);
+    DAY_SHORT.forEach(function (d, i) {
+      var c = el("div", "d", d);
+      c.style.gridColumn = String(i + 2);
+      grid.appendChild(c);
+    });
+    for (var h = FIRST_HOUR; h < LAST_HOUR; h++) {
+      var row = h - FIRST_HOUR + 2;
+      var lab = el("div", "h", String(h - 12));
+      lab.style.gridRow = String(row);
+      grid.appendChild(lab);
+      for (var d = 0; d < 6; d++) {
+        var cell = el("div", "cell");
+        cell.style.gridRow = String(row);
+        cell.style.gridColumn = String(d + 2);
+        grid.appendChild(cell);
+      }
+    }
+    var txt = $("ttText");
+    if (!grp) {
+      txt.textContent = "لسه مفيش حصص في الجدول.";
+      return;
+    }
+    var waiting = seatsLeft(grp) === 0;
+    grp.d.forEach(function (d) {
+      var s = el("div", "s" + (waiting ? " wait" : ""), subjectName(grp.s, grp.g));
+      s.style.gridColumn = String(d + 2);
+      s.style.gridRow = (grp.h - FIRST_HOUR + 2) + " / span " + SESSION_HOURS;
+      grid.appendChild(s);
+    });
+    txt.textContent = "حصص المجموعة: " + grp.d.map(function (d) { return DAY_FULL[d] + " " + timeRange(grp.h); }).join("، و") + ".";
+  }
+
+  function renderSummary() {
+    var grp = state.picked ? groupById(state.picked) : null;
+    $("sumEmpty").hidden = !!grp;
+    $("sumBody").hidden = !grp;
+    var btn = $("submitBtn");
+    if (!grp) {
+      btn.textContent = "احجز مكان في المجموعة";
+      renderTimetable(null);
+      return;
+    }
+    var tr = currentTrack();
+    var left = seatsLeft(grp);
+    $("sGrade").textContent = GRADES[grp.g].name + (tr ? "، " + tr.name : "");
+    $("sSubject").textContent = subjectName(grp.s, grp.g);
+    $("sGroup").textContent = "مجموعة " + grp.letter;
+    $("sTeacher").textContent = TEACHERS[grp.t];
+    $("sDays").textContent = daysLabel(grp.d);
+    $("sTime").textContent = timeRange(grp.h);
+    $("sFee").textContent = feeText(grp.g);
+    $("sSeats").textContent = left === 0 ? "المجموعة كاملة (قائمة انتظار)" : seatsText(left) + " من " + CAP;
+    $("waitNote").hidden = left !== 0;
+    btn.textContent = left === 0 ? "سجل في قائمة الانتظار" : "احجز مكان في المجموعة";
+    renderTimetable(grp);
+  }
+
+  function pick(id, focusId) {
+    state.picked = id;
+    clearStatus();
+    renderResults();
+    renderSummary();
+    if (focusId) {
+      var btns = $("groupList").querySelectorAll("button");
+      var items = findGroups(state.grade, state.subject, state.days, state.time);
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].id === focusId && btns[i]) { btns[i].focus(); break; }
+      }
+    }
+  }
+
+  function validatePicked() {
+    if (!state.picked) return;
+    var grp = groupById(state.picked);
+    if (!grp || grp.g !== state.grade || grp.s !== state.subject) state.picked = null;
+  }
+
+  function renderAll() {
+    renderTracks();
+    renderSubjects();
+    validatePicked();
+    renderResults();
+    renderSummary();
+  }
+
+  function clearStatus() {
+    var st = $("formStatus");
+    st.textContent = "";
+    st.classList.remove("is-error");
+  }
+
+  function setErr(inputId, errId, msg) {
+    $(errId).textContent = msg || "";
+    var inp = $(inputId);
+    if (msg) inp.setAttribute("aria-invalid", "true");
+    else inp.removeAttribute("aria-invalid");
+  }
+
+  function onSubmit(e) {
+    e.preventDefault();
+    clearStatus();
+    var st = $("formStatus");
+    var grp = state.picked ? groupById(state.picked) : null;
+    var name = cleanName($("studentName").value);
+    var phone = normalizePhone($("phone").value);
+    var firstBad = null;
+
+    if (!name) { setErr("studentName", "nameErr", "اكتب اسم الطالب."); firstBad = firstBad || "studentName"; }
+    else if (!validName(name)) { setErr("studentName", "nameErr", "الاسم لازم يكون حروف بس، من 3 لـ 40 حرف."); firstBad = firstBad || "studentName"; }
+    else setErr("studentName", "nameErr", "");
+
+    if (!phone) { setErr("phone", "phoneErr", "اكتب رقم موبايل ولي الأمر."); firstBad = firstBad || "phone"; }
+    else if (!validPhone(phone)) { setErr("phone", "phoneErr", "رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015."); firstBad = firstBad || "phone"; }
+    else setErr("phone", "phoneErr", "");
+
+    if (!$("consent").checked) { setErr("consent", "consentErr", "لازم توافق على إرسال البيانات على واتساب عشان نكمل."); firstBad = firstBad || "consent"; }
+    else setErr("consent", "consentErr", "");
+
+    if (!grp) {
+      st.classList.add("is-error");
+      st.textContent = "اختار مجموعة من القائمة الأول.";
+      if (!firstBad) {
+        var b = $("groupList").querySelector("button") || $("subjectChips").querySelector("input");
+        if (b) b.focus();
+      } else {
+        $(firstBad).focus();
+      }
+      return;
+    }
+    if (firstBad) { $(firstBad).focus(); return; }
+
+    var tr = currentTrack();
+    var url = waLink(buildMessage(grp, tr ? tr.name : "", name, phone));
+    window.open(url, "_blank", "noopener");
+    st.textContent = "";
+    st.appendChild(document.createTextNode(seatsLeft(grp) === 0
+      ? "اتفتح واتساب برسالة طلب قائمة الانتظار. ابعت الرسالة والسنتر هيرد عليك. "
+      : "اتفتح واتساب برسالة الحجز. ابعت الرسالة والسنتر هيرد عليك يأكد المكان. "));
+    var a = el("a", null, "لو واتساب ما فتحش، اضغط هنا.");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    st.appendChild(a);
+  }
+
+  function onChange(e) {
+    var t = e.target;
+    if (!t || t.type !== "radio") return;
+    if (t.name === "grade") { state.grade = t.value; state.track = null; renderAll(); }
+    else if (t.name === "track") { state.track = t.value; renderSubjects(); validatePicked(); renderResults(); renderSummary(); }
+    else if (t.name === "subject") { state.subject = t.value; validatePicked(); renderResults(); renderSummary(); }
+    else if (t.name === "days") { state.days = t.value; renderResults(); }
+    else if (t.name === "time") { state.time = t.value; renderResults(); }
+  }
+
+  function initMenu() {
+    var btn = $("menuBtn"), nav = $("mnav");
+    if (!btn || !nav) return;
+    function close() { btn.setAttribute("aria-expanded", "false"); nav.hidden = true; }
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      nav.hidden = open;
+    });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { close(); btn.focus(); }
+    });
+  }
+
+  function init() {
+    var steps = document.querySelector(".steps");
+    if (!steps) return;
+    renderGrades();
+    renderFilters();
+    renderAll();
+    steps.addEventListener("change", onChange);
+    $("resetFilters").addEventListener("click", function () {
+      state.days = "all";
+      state.time = "all";
+      renderFilters();
+      renderResults();
+      var first = $("dayChips").querySelector("input");
+      if (first) first.focus();
+    });
+    $("bookForm").addEventListener("submit", onSubmit);
+    ["studentName", "phone"].forEach(function (id) {
+      $(id).addEventListener("input", function () { $(id).removeAttribute("aria-invalid"); $(id === "phone" ? "phoneErr" : "nameErr").textContent = ""; });
+    });
+    $("consent").addEventListener("change", function () { if ($("consent").checked) setErr("consent", "consentErr", ""); });
+    initMenu();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
