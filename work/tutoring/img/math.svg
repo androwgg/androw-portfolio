@@ -2,6 +2,7 @@
 <path d="M13 60c18-3 46-4 72-2l-1 13c-22-1-48 0-70 2z" fill="#FFD43B" fill-opacity=".85" stroke="none"/>
 <path d="M10 70h78M83 66l5 4-5 4M26 86V10M22 15l4-5 4 5"/>
 <path d="M30 70h0M38 70h0M46 70h0M62 70h0M70 70h0M78 70h0" stroke-width="3.4"/>
+<path d="M45.2 70Q56 89.8 66.8 70z" fill="#FFD43B" fill-opacity=".55" stroke="none"/>
 <path d="M30 22Q56 138 82 22" stroke-width="3"/>
 <circle cx="45.2" cy="70" r="5" stroke="#C8352E" stroke-width="2.2"/>
 <circle cx="66.8" cy="70" r="5" stroke="#C8352E" stroke-width="2.2"/>
