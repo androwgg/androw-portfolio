@@ -8,6 +8,6 @@ Static bilingual (Arabic/English) portfolio. Sample pages use made-up names and 
 
 ## Portfolio page
 
-`index.html` is generated. Edit `tools/template.html` (page) and `tools/projects.json` (one entry per card: slug, type `system` or `site`, Arabic/English tag, title and description, card colours), then run `node tools/build.mjs` (needs `sharp` to read image sizes, otherwise it uses `tools/sizes.json`).
+`index.html` is generated. Edit `tools/page.tpl` (page), `tools/projects.json` (one entry per card: slug, type `system` or `site`, Arabic/English tag, title, description, optional short name `s`, and card colours `bg`, `glow`, `bar`) and `tools/hero.json` (samples in the hero switcher), then run `node tools/build.mjs`. It needs `sharp` to read image sizes (otherwise it uses `tools/sizes.json`), checks every field, and writes the CSP hash of the inline script.
 
-Card previews live in `assets/shots/<slug>-d.webp` (desktop, 1440px page captured to about 4 screens, saved 760px wide) and `<slug>-m.webp` (phone, 390px page, saved 300px wide). On hover, focus or the play button the screenshot scrolls inside its device frame. `tools/hero.json` lists the samples in the hero switcher.
+Card previews are `assets/shots/<slug>-d480|800|1200.webp` (desktop page at 1440px, about 4 screens tall) and `<slug>-m300|520.webp` (phone page at 390px). On hover, focus or the play button the screenshot scrolls inside its device frame. Fonts are self-hosted in `assets/fonts` (Alexandria and IBM Plex Sans Arabic, SIL Open Font License). `_headers` is ignored by GitHub Pages.

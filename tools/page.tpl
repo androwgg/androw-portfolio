@@ -113,7 +113,7 @@ header::before{content:"";position:absolute;inset:0;background:rgba(15,15,14,.6)
 .scr img{position:relative;width:100%;height:auto;transform:translate3d(0,0,0);will-change:transform;transition:transform .7s var(--ease),opacity .4s var(--ease)}
 .js .scr img:not(.ok){opacity:0}
 .stage.run .scr img{transition-timing-function:cubic-bezier(.45,.05,.35,1)}
-.stage.wide{aspect-ratio:16/7;--lw:52;--ll:17;--lt:4.6;--bh:2.1;--pw:13.5;--pr:19;--pt:10.4}
+.stage.wide{aspect-ratio:2/1;--lw:60;--ll:13.5;--lt:5;--bh:2.4;--pw:16;--pr:13.5;--pt:11}
 .play{position:absolute;left:1.6cqw;bottom:1.6cqw;z-index:3;width:44px;height:44px;border-radius:11px;display:grid;place-items:center;cursor:pointer;
   background:rgba(14,14,13,.62);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;opacity:0;transform:translateY(4px);transition:opacity .2s var(--ease),transform .2s var(--ease),background-color .2s}
 .play:hover{background:rgba(14,14,13,.8)}
@@ -143,10 +143,10 @@ h1 em,h2 em{font-style:normal;color:var(--acc)}
 .picks button[aria-pressed="true"]{background:rgba(255,255,255,.1);border-color:var(--bd2);color:var(--ink)}
 .picks i{width:10px;height:10px;border-radius:3px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.45)}
 .picks span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.show-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding-inline:4px;font-size:13px;color:var(--faint)}
+.show-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;margin-top:12px;padding-inline:4px;font-size:13px;color:var(--faint)}
 .hint-t{display:none}@media (hover:none),(pointer:coarse){.hint-f{display:none}.hint-t{display:inline}}
 .stage .open{position:absolute;inset:0;z-index:2}
-.show-foot a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding-inline:4px;border-bottom:1px solid transparent;transition:border-color .2s}
+.show-foot a{white-space:nowrap;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding-inline:4px;border-bottom:1px solid transparent;transition:border-color .2s}
 .show-foot a:hover{border-color:var(--acc)}
 .show-foot svg,.go svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 [dir="ltr"] .show-foot svg,[dir="ltr"] .go svg{transform:scaleX(-1)}

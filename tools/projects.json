@@ -23,6 +23,65 @@
 ]
 },
 {
+"slug": "clinic-desk",
+"type": "system",
+"tag": [
+"عيادات",
+"Clinics"
+],
+"t": [
+"نظام عيادة: حجز ومتابعة مرضى",
+"Clinic system: bookings and patient files"
+],
+"d": [
+"طابور النهارده لكل دكتور، حجز مواعيد من غير تعارض، ملف لكل مريض بالزيارات والروشتة المطبوعة، والحسابات",
+"Today's queue per doctor, clash-free bookings, a file per patient with visits and printed prescriptions, and billing"
+],
+"bg": "#0c3532",
+"glow": "#5fc7b8",
+"bar": "#f3f7f6",
+"light": 1
+},
+{
+"slug": "school-desk",
+"type": "system",
+"tag": [
+"مدرسة",
+"School"
+],
+"t": [
+"نظام مدرسة: حضور ودرجات",
+"School system: attendance and grades"
+],
+"d": [
+"غياب الفصل على رسمة الفصل نفسه، كشف درجات بالتقديرات، ملف لكل طالب، وشهادة شهرية للطباعة",
+"Attendance on a drawing of the classroom, a grade sheet with grade bands, a file per student and a monthly report to print"
+],
+"bg": "#14213d",
+"glow": "#f2c14e",
+"bar": "#f6f4ee",
+"light": 1
+},
+{
+"slug": "gym-desk",
+"type": "system",
+"tag": [
+"جيم",
+"Gym"
+],
+"t": [
+"نظام جيم: اشتراكات ودخول",
+"Gym system: memberships and check-in"
+],
+"d": [
+"استقبال بمسح كارت العضو، اشتراكات وتجديد وتجميد وفلوس باقية على العضو، جدول حصص بالأماكن الفاضية، وتقارير الإيراد والزحمة",
+"Check-in by member card, memberships with renewals, freezes and unpaid balances, a class schedule with open spots, and revenue and crowd reports"
+],
+"bg": "#111315",
+"glow": "#ff5a36",
+"bar": "#1a1d21"
+},
+{
 "slug": "orders",
 "type": "system",
 "tag": [
@@ -47,6 +106,153 @@
 ]
 },
 {
+"slug": "garage-desk",
+"type": "system",
+"tag": [
+"صيانة سيارات",
+"Car service"
+],
+"t": [
+"نظام مركز صيانة سيارات",
+"Car service centre system"
+],
+"d": [
+"لوحة شغل لكل عربية من الاستلام للتسليم، رسمة العربية لتسجيل الخدوش، تقدير بالضريبة وموافقة العميل، وفاتورة مطبوعة",
+"A job board for each car from drop-off to pick-up, a car drawing to log scratches, a quote with tax and customer approval, and a printed invoice"
+],
+"bg": "#1d2126",
+"glow": "#f29d38",
+"bar": "#eceef0",
+"light": 1
+},
+{
+"slug": "market-pos",
+"type": "system",
+"tag": [
+"سوبر ماركت",
+"Supermarket"
+],
+"t": [
+"نظام كاشير ومخزن لماركت",
+"Supermarket till and stock system"
+],
+"d": [
+"بيع بالباركود وفاتورة مطبوعة، مخزن بتنبيه النواقص وطلب توريد، مرتجعات، وتقارير ربح يومية",
+"Barcode sales with a printed receipt, stock with low-item alerts and supplier orders, returns and daily profit reports"
+],
+"bg": "#1d7a40",
+"glow": "#f2d36b",
+"bar": "#f6f4ee",
+"light": 1,
+"s": [
+"كاشير الماركت",
+"Market till"
+]
+},
+{
+"slug": "bakery",
+"type": "site",
+"tag": [
+"مخبز",
+"Bakery"
+],
+"t": [
+"مخبز وكافيه",
+"Bakery and café"
+],
+"d": [
+"جدول الفرن بمواعيد كل دفعة، منيو بالرسومات، وبوكس فطار تجهزه وتحدد ميعاد استلامه",
+"A live oven schedule for each batch, an illustrated menu, and a breakfast box you build with a pickup time"
+],
+"bg": "#6e3d12",
+"glow": "#e49a2e",
+"bar": "#fbf5ea",
+"light": 1
+},
+{
+"slug": "tutoring",
+"type": "site",
+"tag": [
+"سنتر دروس",
+"Tutoring centre"
+],
+"t": [
+"سنتر دروس تقوية",
+"Tutoring centre"
+],
+"d": [
+"تلاقي مجموعتك حسب الصف والمادة والميعاد، وتشوف الأماكن الفاضية وجدول الأسبوع",
+"Find your group by grade, subject and time, and see open places and the weekly schedule"
+],
+"bg": "#1b2f6b",
+"glow": "#ffd43b",
+"bar": "#faf8f2",
+"light": 1
+},
+{
+"slug": "salon",
+"type": "site",
+"tag": [
+"صالون",
+"Salon"
+],
+"t": [
+"صالون تجميل للسيدات",
+"Women's beauty salon"
+],
+"d": [
+"تختاري خدماتك وتعرفي المدة والسعر والأوقات المتاحة، وباقات العروس، عربي وإنجليزي",
+"Pick your services and see the time, price and free slots, plus bridal packages, in Arabic and English"
+],
+"bg": "#2e201b",
+"glow": "#e8b6b0",
+"bar": "#fbf5f0",
+"light": 1
+},
+{
+"slug": "travel",
+"type": "site",
+"tag": [
+"سياحة",
+"Travel"
+],
+"t": [
+"مكتب سياحة",
+"Travel agency"
+],
+"d": [
+"حاسبة تكلفة الرحلة بالبرنامج يوم بيوم، ورحلات جماعية بمواعيد ثابتة، عربي وإنجليزي",
+"A trip cost calculator with a day-by-day programme and group trips on fixed dates, in Arabic and English"
+],
+"bg": "#0e3b43",
+"glow": "#e4572e",
+"bar": "#f6eedf",
+"light": 1,
+"s": [
+"مكتب السياحة",
+"Travel agency"
+]
+},
+{
+"slug": "studio",
+"type": "site",
+"tag": [
+"تصوير",
+"Photography"
+],
+"t": [
+"استوديو تصوير",
+"Photo studio"
+],
+"d": [
+"حاسبة سعر الجلسة وتقويم مواعيد، ونماذج لقطات ومقارنة الخام بالنهائي، عربي وإنجليزي",
+"A session price calculator and booking calendar, sample shots and a raw versus final comparison, in Arabic and English"
+],
+"bg": "#0e0d0c",
+"glow": "#c9905a",
+"bar": "#151311"
+},
+{
 "slug": "dental",
 "type": "site",
 "tag": [
@@ -58,13 +264,17 @@
 "Dental clinic"
 ],
 "d": [
-"رسمة سنان تفاعلية: تختار السنة والعلاج وتشوف التكلفة التقريبية وتحجز كشف",
+"رسمة سنان تفاعلية: تختار السن والعلاج وتشوف التكلفة التقريبية وتحجز كشف",
 "An interactive teeth chart: pick a tooth and a treatment, see the rough cost and book a visit"
 ],
 "bg": "#123a88",
 "glow": "#9cc0ff",
 "bar": "#f7f8f6",
-"light": 1
+"light": 1,
+"s": [
+"عيادة الأسنان",
+"Dental clinic"
+]
 },
 {
 "slug": "strength",
@@ -93,12 +303,12 @@
 "Law firm"
 ],
 "t": [
-"مكتب محاماة وتجهيز ملفات",
-"Law firm with a file checklist"
+"مكتب محاماة وقائمة ورق القضية",
+"Law firm with a case papers list"
 ],
 "d": [
-"جهّز ملفك في 3 خطوات: قائمة الورق المطلوب حسب مسألتك، تتطبع، وطلب ميعاد استشارة",
-"Prepare your file in 3 steps: the papers your case needs, ready to print, and a consultation request"
+"جهّز ملفك في 3 خطوات وتطلع لك قائمة الورق المطلوب لمسألتك تطبعها، وبعدها تطلب ميعاد استشارة",
+"Prepare your file in 3 steps, get a printable list of the papers your case needs, then request a consultation"
 ],
 "bg": "#1f4a3b",
 "glow": "#c9a35a",
@@ -137,8 +347,8 @@
 "Car service centre"
 ],
 "d": [
-"حاسبة صيانة حسب العداد بلوحة عدادات، وحجز موعد على الرافعة، عربي وإنجليزي",
-"A service calculator by mileage on a dashboard and booking a lift slot, in Arabic and English"
+"حاسبة صيانة حسب قراءة العداد، وحجز موعد على الرافعة، عربي وإنجليزي",
+"A mileage-based service calculator with a gauge and booking a lift slot, in Arabic and English"
 ],
 "bg": "#0e4d64",
 "glow": "#f2a20c",
