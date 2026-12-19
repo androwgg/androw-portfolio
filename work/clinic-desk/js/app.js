@@ -292,7 +292,7 @@ function seed() {
   }
   return {
     seedDay: T,
-    clinic: { name: 'عيادات مِسك', address: 'شارع الجمهورية، أمام البنك الأهلي (عنوان وهمي)', phone: '0100 555 0000' },
+    clinic: { name: 'عيادات مِسك', address: 'شارع 10، الدور التاني (عنوان وهمي)', phone: '0100 555 0000' },
     doctors: DOCTORS.map((d) => ({ ...d, off: [...d.off] })), patients, appts, visits, ui: { tips: true },
   };
 }

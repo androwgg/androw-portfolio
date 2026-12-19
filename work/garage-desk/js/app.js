@@ -445,7 +445,7 @@ function seed() {
   for (const c of cars) c.km = Math.max(c.km, ...jobs.filter((j) => j.carId === c.id).map((j) => j.km));
   return {
     seedDay: today(),
-    settings: { name: 'مركز تِرس لصيانة السيارات', short: 'تِرس', address: 'المنطقة الصناعية، شارع 6، المنيا (عنوان وهمي)', phone: '01005550000', rate: 350, nextNo: no + plan.length + 1 },
+    settings: { name: 'مركز تِرس لصيانة السيارات', short: 'تِرس', address: 'المنطقة الصناعية، شارع 6 (عنوان وهمي)', phone: '01005550000', rate: 350, nextNo: no + plan.length + 1 },
     ui: { actor: 'adv' },
     techs: TECHS.map((t) => ({ ...t })), customers, cars, jobs,
   };

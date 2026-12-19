@@ -358,7 +358,7 @@ function seed() {
   products.forEach((p) => { delete p.pop; delete p.low; delete p.baseCost; delete p.daily; });
   return {
     seedDay: T,
-    shop: { name: 'ماركت الرُّكن', address: 'ناصية شارع النصر وشارع المدارس (عنوان وهمي)', phone: '0100 555 0182', float: 500 },
+    shop: { name: 'ماركت الرُّكن', address: 'ناصية شارع 9 وشارع 12 (عنوان وهمي)', phone: '0100 555 0182', float: 500 },
     suppliers: SUPPLIERS.map(({ code, ...s }) => ({ ...s })),
     products, sales, moves, nextNo: no,
   };

@@ -264,7 +264,7 @@ function seed() {
 
   return {
     seedDay: T, nextCode: Math.max(...members.map((m) => Number(m.code.slice(2)))) + 1,
-    gym: { name: GYM.name, address: 'شارع طه حسين، بجوار مدرسة الفرير (عنوان وهمي)', phone: '0100 555 0000' },
+    gym: { name: GYM.name, address: 'شارع 15، الدور الأرضي (عنوان وهمي)', phone: '0100 555 0000' },
     plans, coaches: COACHES.map((c) => ({ ...c })), classes, members, subs, pays, checkins, bookings, ui: { tips: true },
   };
 }
