@@ -398,7 +398,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="row"><a class="btn b1" href="{{WA}}" rel="noopener">{{WAICON}}<span data-en="Message me on WhatsApp">كلمني على واتساب</span></a></div>
     </div>
     <dl class="glass2">
-      <div><dt data-en="WhatsApp">واتساب</dt><dd class="ltr" style="text-align:start">+20 128 636 2323</dd></div>
+      <div><dt data-en="WhatsApp">واتساب</dt><dd class="ltr" style="text-align:start">+20 111 961 9365</dd></div>
       <div><dt data-en="Location">المكان</dt><dd data-en="Minya, Egypt, working with clients anywhere online">المنيا، مصر، وبشتغل مع أي مكان أونلاين</dd></div>
       <div><dt data-en="Languages">اللغات</dt><dd data-en="Arabic and English">عربي وإنجليزي</dd></div>
     </dl>

@@ -17,8 +17,8 @@ for(const p of P){
   p.href=`work/${p.slug}/`;
   if(!fs.existsSync(path.join(root,p.href,'index.html')))throw new Error('no page at '+p.href);
 }
-const WA='https://wa.me/201286362323?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D9%86%D8%AF%D8%B1%D9%88%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%86%D8%B4%D8%A7%D8%B7%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D9%88%D9%82%D8%B9';
-const WAQ='https://wa.me/201286362323?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D9%86%D8%AF%D8%B1%D9%88%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D9%86%D8%B4%D8%A7%D8%B7%D9%8A';
+const WA='https://wa.me/201119619365?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D9%86%D8%AF%D8%B1%D9%88%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%86%D8%B4%D8%A7%D8%B7%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D9%88%D9%82%D8%B9';
+const WAQ='https://wa.me/201119619365?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D9%86%D8%AF%D8%B1%D9%88%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D9%86%D8%B4%D8%A7%D8%B7%D9%8A';
 const WAICON='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.3z"/></svg>';
 const CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg>';
 const PLAY='<svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
