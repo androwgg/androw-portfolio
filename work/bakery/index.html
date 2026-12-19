@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233b2416'/%3E%3Cpath d='M16 27V8' stroke='%23e49a2e' stroke-width='2' stroke-linecap='round'/%3E%3Cg fill='%23e49a2e'%3E%3Cellipse cx='12.6' cy='21' rx='3.6' ry='2' transform='rotate(-35 12.6 21)'/%3E%3Cellipse cx='19.4' cy='21' rx='3.6' ry='2' transform='rotate(35 19.4 21)'/%3E%3Cellipse cx='12.8' cy='16' rx='3.4' ry='1.9' transform='rotate(-35 12.8 16)'/%3E%3Cellipse cx='19.2' cy='16' rx='3.4' ry='1.9' transform='rotate(35 19.2 16)'/%3E%3Cellipse cx='13.2' cy='11.2' rx='3' ry='1.7' transform='rotate(-35 13.2 11.2)'/%3E%3Cellipse cx='18.8' cy='11.2' rx='3' ry='1.7' transform='rotate(35 18.8 11.2)'/%3E%3Cellipse cx='16' cy='7' rx='1.7' ry='2.6'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Marhey:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Marhey:wght@600;700&display=swap">
 <style>
 :root{
   --flour:#fbf5ea; --paper:#f4e9d6; --card:#fdf8ef; --kraft:#e7d0a8; --kraft-d:#d6b886;
@@ -76,6 +76,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .btn-primary:hover{background:var(--crust-h)}
 .btn-sm{min-height:44px;padding:0 16px;font-size:.95rem}
 .btn-block{width:100%}
+.btn[aria-disabled="true"]{opacity:.72;cursor:progress}
 
 /* hero */
 .hero{padding-block:clamp(28px,5vw,64px) clamp(36px,6vw,72px)}
@@ -91,11 +92,15 @@ button,input,textarea,select{font:inherit;color:inherit}
 .facts strong{color:var(--ink);font-weight:600}
 .hero-art{position:relative;margin:0;max-width:640px;justify-self:center;width:100%}
 .hero-art img{width:100%}
-.tag{position:absolute;top:2%;left:50%;transform:translateX(-50%) rotate(-3deg);background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r-s);padding:12px 16px 10px;text-align:center;text-decoration:none;box-shadow:0 3px 0 var(--ink);min-width:184px;max-width:72%;line-height:1.5;transition:transform .16s var(--ease)}
+.tag{position:absolute;top:2%;left:53%;transform:translateX(-50%) rotate(-3deg);background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r-s);padding:12px 16px 10px;text-align:center;text-decoration:none;box-shadow:0 3px 0 var(--ink);min-width:184px;max-width:72%;line-height:1.5;transition:transform .16s var(--ease)}
 .tag::before{content:"";position:absolute;top:7px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;border:1.5px solid var(--ink);background:var(--flour)}
 .tag:hover{transform:translateX(-50%) rotate(-1deg)}
 .tag small{display:block;font-size:.78rem;color:var(--ink-2);margin-top:8px}
 .tag b{display:block;font-family:var(--display);font-weight:600;font-size:1.05rem}
+@media (max-width:639px){
+  .tag{position:relative;top:auto;left:auto;display:block;width:max-content;max-width:min(92%,340px);margin:4px auto 0;transform:rotate(-2deg)}
+  .tag:hover{transform:rotate(-1deg)}
+}
 @media (prefers-reduced-motion:no-preference){
   .hero-copy > *{animation:rise .55s var(--ease) both}
   .hero-copy > :nth-child(2){animation-name:nudge}
@@ -123,12 +128,20 @@ button,input,textarea,select{font:inherit;color:inherit}
 .board-sub{color:var(--chalk-2);margin-block:8px 28px}
 .board-grid{display:grid;gap:28px}
 @media (min-width:900px){.board-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px}}
-.next{border:1.5px dashed rgba(205,187,159,.55);border-radius:var(--r-m);padding:22px;align-self:start}
+.next{border:1.5px dashed rgba(205,187,159,.55);border-radius:var(--r-m);padding:22px;align-self:start;display:flex;flex-direction:column}
+@media (min-width:900px){.next{align-self:stretch}}
+.legend{list-style:none;margin:18px 0 0;padding:14px 0 0;border-top:1px dashed rgba(205,187,159,.35);display:grid;gap:8px;font-size:.9rem;color:var(--chalk-2)}
+.legend li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.legend .bstate{min-width:6.4rem;text-align:center}
+.next-fri{margin-block:14px 18px;color:var(--chalk-2);font-size:.92rem}
+.legend .st-done{color:var(--chalk-2);border-color:rgba(205,187,159,.4)}
+.legend .st-fresh{color:var(--chalk-sage);border-color:var(--chalk-sage)}
+.legend .st-next{background:var(--amber);color:var(--on-crust);font-weight:600}
 .next-label{color:var(--chalk-2);font-size:.95rem}
-.next-time{font-family:var(--display);color:var(--amber);font-size:clamp(2.4rem,2rem + 2vw,3.4rem);line-height:1.2;margin-block:6px 2px}
+.next-time{font-family:var(--display);font-weight:600;color:var(--amber);font-size:clamp(2.4rem,2rem + 2vw,3.4rem);line-height:1.2;margin-block:6px 2px}
 .next-name{font-family:var(--display);font-size:1.35rem;font-weight:600}
 .next-eta{margin-block-start:10px;color:var(--chalk-sage);font-weight:500}
-.now-line{display:flex;align-items:center;gap:8px;margin-block-start:18px;padding-block-start:14px;border-top:1px dashed rgba(205,187,159,.35);color:var(--chalk-2);font-size:.92rem}
+.now-line{display:flex;align-items:center;gap:8px;margin-block-start:auto;padding-block-start:14px;border-top:1px dashed rgba(205,187,159,.35);color:var(--chalk-2);font-size:.92rem}
 .batches{list-style:none;margin:0;padding:0}
 .batch{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:4px 12px;align-items:center;padding-block:11px;border-bottom:1px dashed rgba(205,187,159,.3)}
 .batch > span:empty{display:none}
@@ -171,6 +184,10 @@ button,input,textarea,select{font:inherit;color:inherit}
   .card.wide .card-body{padding-top:26px}
   .card.wide .mi{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
 }
+@media (min-width:1024px){
+  .card.wide .card-body{display:flex;flex-direction:column;justify-content:center}
+  .card.tall .mi{grid-template-columns:minmax(0,1fr);gap:14px}
+}
 .card.note{background:var(--board);color:var(--chalk);border-color:var(--ink);padding:26px 22px;justify-content:center;gap:12px}
 .card.note h3{font-size:1.4rem;color:var(--chalk)}
 .card.note p{color:var(--chalk-2)}
@@ -193,7 +210,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .rules > span{display:inline-flex;align-items:center;gap:6px}
 .rules .i{width:18px;height:18px;color:var(--sage)}
 .presets{display:flex;flex-wrap:wrap;gap:10px;margin-block-end:8px}
-.preset{display:inline-flex;flex-direction:column;align-items:flex-start;min-height:48px;padding:7px 14px;border:1.5px dashed var(--ink);border-radius:var(--r-s);background:var(--flour);cursor:pointer;text-align:start;line-height:1.45;transition:background-color .16s var(--ease),transform .14s var(--ease)}
+.preset{display:inline-flex;flex-direction:column;align-items:flex-start;max-width:100%;min-height:48px;padding:7px 14px;border:1.5px dashed var(--ink);border-radius:var(--r-s);background:var(--flour);cursor:pointer;text-align:start;line-height:1.45;transition:background-color .16s var(--ease),transform .14s var(--ease)}
 .preset:hover{background:var(--tint)}
 .preset:active{transform:translateY(1px)}
 .preset b{font-weight:600}
@@ -204,7 +221,11 @@ button,input,textarea,select{font:inherit;color:inherit}
 .tabs{display:flex;gap:4px;border-bottom:1.5px solid var(--line-strong);overflow-x:auto;scrollbar-width:thin}
 .tab{flex:1 0 auto;min-height:48px;padding:0 14px;border:0;background:none;cursor:pointer;font-weight:500;color:var(--ink-2);border-bottom:3px solid transparent;margin-bottom:-1.5px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:color .16s var(--ease),border-color .16s var(--ease)}
 .tab:hover{color:var(--ink)}
-.tab[aria-selected="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--crust)}
+@media (max-width:479px){
+  .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;gap:0 4px}
+  .tab{padding:0 8px;white-space:normal;text-align:center}
+}
+.tab[aria-selected="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--crust-deep)}
 .tab-count{min-width:22px;height:22px;padding:0 6px;border-radius:4px;background:var(--ink);color:var(--flour);font-size:.78rem;line-height:22px;text-align:center;font-variant-numeric:tabular-nums}
 .tab-count[hidden]{display:none}
 .panel{padding-block-start:10px}
@@ -227,22 +248,26 @@ legend{padding:0;font-weight:600;margin-block-end:10px}
 .slot-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));margin-block-start:6px}
 .opt{position:relative}
 .opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.opt label{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:48px;padding:8px 6px;border:1.5px solid var(--line-strong);border-radius:var(--r-s);background:var(--flour);line-height:1.4;cursor:pointer;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
+.opt label{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:48px;padding:8px 6px;border:1.5px solid var(--muted);border-radius:var(--r-s);background:var(--flour);line-height:1.4;cursor:pointer;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
 .opt label small{color:var(--ink-2);font-size:.8rem}
 .opt input:hover + label{border-color:var(--ink)}
 .opt input:checked + label{background:var(--tint);border:2px solid var(--ink);font-weight:600;box-shadow:0 2px 0 var(--ink)}
 .opt input:focus-visible + label{outline:2px solid var(--crust-deep);outline-offset:3px}
 .opt input:disabled{cursor:not-allowed}
-.opt input:disabled + label{border-style:dashed;color:var(--muted);background:transparent;cursor:not-allowed}
+.opt input:disabled + label{border-style:dashed;border-color:var(--line-strong);color:var(--muted);background:transparent;cursor:not-allowed}
 .opt input:disabled + label small{color:var(--muted)}
 .slot-time{font-variant-numeric:tabular-nums}
 .hint{font-size:.88rem;color:var(--ink-2);margin-block-start:10px}
+.ready-note{display:flex;gap:8px;align-items:flex-start;margin-block-start:12px;padding:10px 12px;border-radius:var(--r-s);background:var(--tint);border-inline-start:3px solid var(--crust-deep);font-size:.92rem;color:var(--ink);line-height:1.6}
+.ready-note .i{width:18px;height:18px;margin-block-start:3px;color:var(--crust-deep)}
+.ready-note[hidden]{display:none}
+[tabindex="-1"]:focus{outline:none}
 .day-block + .day-block{margin-block-start:22px}
 .field{display:grid;gap:6px;margin-block-end:16px}
 .field label{font-weight:600}
 .field .opt-tag{font-weight:400;color:var(--ink-2);font-size:.88rem}
-.input{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line-strong);border-radius:var(--r-s);background:#fffdf8;transition:border-color .14s var(--ease)}
-.input:hover{border-color:var(--ink-2)}
+.input{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--muted);border-radius:var(--r-s);background:#fffdf8;transition:border-color .14s var(--ease)}
+.input:hover{border-color:var(--ink)}
 .input:focus-visible{border-color:var(--ink);outline-offset:2px}
 .input[aria-invalid="true"]{border-color:var(--err);border-width:2px}
 textarea.input{min-height:84px;resize:vertical;line-height:1.7}
@@ -251,7 +276,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
 .err .i{width:18px;height:18px;margin-block-start:2px}
 .err[hidden]{display:none}
 .consent{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1.5px dashed var(--line-strong);border-radius:var(--r-s);background:var(--flour);margin-block-end:8px}
-.consent input{width:22px;height:22px;margin:3px 0 0;flex:none;accent-color:var(--crust-deep);cursor:pointer}
+.consent input{width:24px;height:24px;margin:3px 0 0;flex:none;accent-color:var(--crust-deep);cursor:pointer}
 .consent label{font-size:.95rem;cursor:pointer}
 .form-status{margin-block:14px 0}
 .form-status:empty{display:none}
@@ -280,7 +305,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
 .empty{color:var(--ink-2);font-size:.95rem;padding-block:14px;line-height:1.7}
 .sum{display:flex;justify-content:space-between;align-items:baseline;padding-block:12px 6px;border-top:1.5px dashed var(--line-strong);font-weight:700;font-size:1.15rem}
 .sum .num{font-family:var(--display);font-size:1.5rem}
-.bar{height:8px;border-radius:4px;background:var(--paper);border:1px solid var(--line-strong);overflow:hidden;margin-block:8px 6px}
+.bar{height:8px;border-radius:2px;background:var(--paper);border:1px solid var(--line-strong);overflow:hidden;margin-block:8px 6px}
 .bar span{display:block;height:100%;width:0;background:var(--sage);transition:width .2s var(--ease)}
 .bar.ok span{background:var(--crust)}
 .min-text{font-size:.88rem;color:var(--ink-2)}
@@ -292,6 +317,10 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
 .mbar a{color:var(--on-crust);background:var(--crust);border-radius:var(--r-s);min-height:44px;display:inline-flex;align-items:center;padding:0 14px;font-weight:600;text-decoration:none}
 .mbar a:focus-visible{outline-color:var(--amber)}
 @media (min-width:960px){.mbar{display:none!important}}
+@media (max-width:959px){
+  html.mbar-on{scroll-padding-bottom:88px}
+  html.mbar-on .order{padding-block-end:calc(clamp(48px,7vw,96px) + 76px)}
+}
 
 /* visit */
 .visit-grid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
@@ -307,14 +336,16 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
 .hours th{color:var(--ink-2);padding-inline-end:12px}
 .hours td{font-variant-numeric:tabular-nums}
 .map{margin:0;background:#efe0c2;border:1.5px solid var(--line-strong);border-radius:var(--r-m);overflow:hidden}
-.map svg{display:block;width:100%;height:auto}
+.map > svg{display:block;width:100%;height:auto}
+.map figcaption b{display:flex;gap:8px;align-items:center}
 .map figcaption{padding:16px 18px;border-top:1.5px solid var(--line-strong);background:var(--card);display:grid;gap:6px}
 .map figcaption b{font-weight:700}
 .map figcaption p{color:var(--ink-2);font-size:.95rem}
 .map text{paint-order:stroke;stroke:#efe0c2;stroke-width:5px;stroke-linejoin:round}
-.map .m-lbl{font-family:var(--text);font-size:20px;fill:#3b2416;font-weight:600}
-.map .m-sm{font-family:var(--text);font-size:17px;fill:#6a4a35}
-.map .m-title{font-family:var(--display);font-size:24px;fill:#3b2416;font-weight:600}
+.map .m-lbl{font-family:var(--text);font-size:24px;fill:#3b2416;font-weight:600}
+.map .m-sm{font-family:var(--text);font-size:22px;fill:#5a3d2a;font-weight:500}
+.map .m-title{font-family:var(--display);font-size:30px;fill:#3b2416;font-weight:700}
+.map .m-water{fill:#3e4a2c}
 .visit-cta{display:flex;flex-wrap:wrap;gap:12px;margin-block-start:6px}
 
 /* faq */
@@ -402,7 +433,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
       <div class="hero-copy">
         <p class="hero-where"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>شارع السنابل، متفرع من كورنيش النيل، المنيا</p>
         <h1 id="hero-title">مخبز سنبلة: عيش بلدي وساوردو وكرواسون وفطير طالعين من فرننا كل صبح</h1>
-        <p class="lead">جهّز بوكس الفطار من هنا قبلها بساعة، اختار ميعاد الاستلام، وتلاقيه متغلّف وسخن مستنيك على الكاونتر. ولو عندك وقت، اقعد عندنا مع فنجان قهوة تركي وشريحة كيك.</p>
+        <p class="lead">جهّز بوكس الفطار من هنا قبل ميعاد الاستلام بساعة على الأقل، اختار الساعة اللي تناسبك، وتلاقيه متغلّف وسخن مستنيك على الكاونتر. ولو عندك وقت، اقعد عندنا مع فنجان قهوة تركي وكرواسون لسه طالع من الفرن.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#order"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg>جهّز بوكس الفطار مقدمًا</a>
           <a class="btn" href="#oven"><svg class="i" aria-hidden="true"><use href="#i-flame"/></svg>إيه اللي طالع من الفرن؟</a>
@@ -415,7 +446,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
       </div>
       <figure class="hero-art">
         <img src="img/hero-still-life.svg" width="800" height="660" alt="رسمة مرسومة باليد لرغيف ساوردو مشقوق على لوح خشب، جنبه كرواسونتين وفنجان قهوة سخن بيطلع منه بخار وسنابل قمح وإبريق لبن.">
-        <a class="tag" href="#oven" id="hero-tag"><span id="tag-label">الفرن شغال من 6:30 الصبح</span><b id="tag-main">شوف جدول الدفعات</b></a>
+        <a class="tag" href="#oven" id="hero-tag"><span id="tag-label">الفرن شغال من 6:30 الصبح</span><b id="tag-main">شوف جدول الدفعات</b><span class="sr">، شوف جدول الفرن</span></a>
       </figure>
     </div>
   </section>
@@ -428,30 +459,35 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
         <h2 id="oven-title">طالع من الفرن النهارده</h2>
         <p class="board-sub" id="board-sub">كل صنف ليه ميعاد بيطلع فيه من الفرن. تعالى على الميعاد وخده سخن.</p>
         <div class="board-grid">
-          <div class="next" aria-live="polite" aria-atomic="true" id="next-box">
+          <div class="next" id="next-box">
             <p class="next-label" id="next-label">الدفعة الجاية</p>
             <p class="next-time" id="next-time">6:30 ص</p>
             <p class="next-name" id="next-name">عيش بلدي بالردة</p>
             <p class="next-eta" id="next-eta">أول دفعة كل يوم الساعة 6:30 الصبح.</p>
-            <p class="now-line"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span id="now-line">المواعيد حسب ساعة جهازك.</span></p>
+            <ul class="legend" aria-label="إزاي تقرا الجدول">
+              <li><span class="bstate st-next">الدفعة الجاية</span><span>أقرب صنف هيطلع من الفرن</span></li>
+              <li><span class="bstate st-fresh">لسه طالعة</span><span>طلعت من أقل من نص ساعة</span></li>
+              <li><span class="bstate st-done">طلعت</span><span>موجودة على الكاونتر لحد ما تخلص</span></li>
+            </ul>
+            <p class="next-fri" id="next-fri">يوم الجمعة الفرن بيبدأ متأخر شوية، وأول دفعة بتطلع <span class="num">8:30</span> الصبح.</p>
+            <p class="now-line"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span id="now-line">المواعيد بتوقيت القاهرة.</span></p>
           </div>
           <div>
             <h3 class="sr">جدول دفعات اليوم</h3>
             <ol class="batches" id="batch-list">
               <li class="batch"><time>6:30 ص</time><span class="bname">عيش بلدي بالردة</span><span></span></li>
-              <li class="batch"><time>7:00 ص</time><span class="bname">ساوردو قمح كامل وفينو بالسمسم</span><span></span></li>
-              <li class="batch"><time>7:30 ص</time><span class="bname">كرواسون بالزبدة وبالجبنة</span><span></span></li>
+              <li class="batch"><time>7:00 ص</time><span class="bname">ساوردو قمح كامل وفينو بالسمسم وتوست باللبن</span><span></span></li>
+              <li class="batch"><time>7:30 ص</time><span class="bname">كرواسون سادة بالزبدة وكرواسون جبنة رومي</span><span></span></li>
               <li class="batch"><time>8:00 ص</time><span class="bname">فطير مشلتت</span><span></span></li>
-              <li class="batch"><time>9:00 ص</time><span class="bname">كرواسون شوكولاتة</span><span></span></li>
-              <li class="batch"><time>10:00 ص</time><span class="bname">فطير جبنة وزعتر وفطير بالقشطة</span><span></span></li>
-              <li class="batch"><time>11:00 ص</time><span class="bname">كعك وبسكوت وغريبة</span><span></span></li>
-              <li class="batch"><time>1:00 م</time><span class="bname">كيك الشوكولاتة والبرتقال</span><span></span></li>
+              <li class="batch"><time>8:30 ص</time><span class="bname">كرواسون شوكولاتة</span><span></span></li>
+              <li class="batch"><time>9:00 ص</time><span class="bname">فطيرة جبنة بيضا وزعتر وفطير بالقشطة والعسل</span><span></span></li>
+              <li class="batch"><time>9:30 ص</time><span class="bname">كعك وبسكوت وغريبة</span><span></span></li>
+              <li class="batch"><time>10:00 ص</time><span class="bname">كيك الشوكولاتة والبرتقال</span><span></span></li>
               <li class="batch"><time>4:00 م</time><span class="bname">عيش بلدي، دفعة العصر</span><span></span></li>
-              <li class="batch"><time>6:00 م</time><span class="bname">كرواسون، دفعة المسا</span><span></span></li>
+              <li class="batch"><time>6:00 م</time><span class="bname">كرواسون سادة وجبنة رومي، دفعة المسا</span><span></span></li>
             </ol>
           </div>
         </div>
-        <p class="board-foot">يوم الجمعة الفرن بيبدأ متأخر شوية، وأول دفعة بتطلع <span class="num">8:30</span> الصبح.</p>
       </div>
     </div>
   </section>
@@ -463,10 +499,10 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
         <p>الأسعار بالجنيه المصري للقطعة أو الكمية المكتوبة جنب كل صنف. كل اللي هنا ممكن تطلبه مقدمًا في بوكس الفطار، أو تشتريه من المحل على طول.</p>
       </div>
       <div class="menu-grid">
-        <article class="card wide" aria-labelledby="c-bread">
+        <article class="card wide tall" aria-labelledby="c-bread">
           <div class="card-art"><img src="img/item-bread.svg" width="200" height="160" alt="رسمة رغيف ساوردو مدوّر ورغيفين عيش بلدي بالردة."><h3 class="label" id="c-bread">العيش</h3></div>
           <div class="card-body">
-            <p>بيتخبز على دفعتين: الصبح بدري ودفعة تانية الساعة 4 العصر.</p>
+            <p>العيش البلدي بيطلع مرتين: <span class="num">6:30</span> الصبح و<span class="num">4</span> العصر. الساوردو والفينو والتوست بيطلعوا الساعة <span class="num">7</span> الصبح.</p>
             <ul class="mi">
               <li><span class="mi-name">عيش بلدي بالردة<small>5 أرغفة</small></span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price">15 ج</span></li>
               <li><span class="mi-name">ساوردو قمح كامل<small>رغيف 700 جم</small></span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price">85 ج</span></li>
@@ -550,17 +586,17 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
             <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>الحد الأدنى للطلب المسبق <b class="num">150 ج</b></span></span>
             <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>لحد <span class="num">20</span> من كل صنف</span></span>
           </div>
-          <p class="legend-like" id="presets-title"><b>ابدأ ببوكس جاهز وعدّل عليه</b></p>
+          <p class="legend-like" id="presets-title" tabindex="-1"><b>ابدأ ببوكس جاهز وعدّل عليه</b></p>
           <div class="presets" role="group" aria-labelledby="presets-title">
-            <button type="button" class="preset" data-preset="duo"><b>فطار لاتنين</b><small>عيش، مشلتت، كرواسون، شاي · <span class="num">205 ج</span></small></button>
-            <button type="button" class="preset" data-preset="office"><b>بوكس المكتب لـ 6</b><small>كرواسون، فطير زعتر، قهوة · <span class="num">436 ج</span></small></button>
-            <button type="button" class="preset" data-preset="sweet"><b>حلو للضيوف</b><small>كعك، بسكوت، كيك · <span class="num">340 ج</span></small></button>
+            <button type="button" class="preset" data-preset="duo"><b>فطار لاتنين</b><small>عيش بلدي، مشلتت، 2 كرواسون، 2 شاي · <span class="num">205 ج</span></small></button>
+            <button type="button" class="preset" data-preset="office"><b>بوكس المكتب لـ 6</b><small>6 كرواسون، 3 فطيرة جبنة بيضا وزعتر، 6 قهوة تركي · <span class="num">591 ج</span></small></button>
+            <button type="button" class="preset" data-preset="sweet"><b>حلو للضيوف</b><small>كعك، بسكوت، 4 شرايح كيك · <span class="num">340 ج</span></small></button>
           </div>
           <div class="preset-status" id="preset-status" aria-live="polite"></div>
 
           <div class="tabs" role="tablist" aria-label="أقسام الأصناف" id="tabs">
             <button type="button" role="tab" id="tab-bread" aria-controls="panel-bread" aria-selected="true" class="tab">عيش <span class="tab-count" hidden></span></button>
-            <button type="button" role="tab" id="tab-pastry" aria-controls="panel-pastry" aria-selected="false" tabindex="-1" class="tab">مخبوزات وفطير <span class="tab-count" hidden></span></button>
+            <button type="button" role="tab" id="tab-pastry" aria-controls="panel-pastry" aria-selected="false" tabindex="-1" class="tab">مخبوزات <span class="tab-count" hidden></span></button>
             <button type="button" role="tab" id="tab-sweet" aria-controls="panel-sweet" aria-selected="false" tabindex="-1" class="tab">حلو <span class="tab-count" hidden></span></button>
             <button type="button" role="tab" id="tab-drink" aria-controls="panel-drink" aria-selected="false" tabindex="-1" class="tab">مشروبات <span class="tab-count" hidden></span></button>
           </div>
@@ -585,12 +621,13 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
               <legend>الساعة</legend>
               <div class="slot-grid" id="slot-options"></div>
             </fieldset>
-            <p class="hint" id="slot-hint">الاستلام من <span class="num">7:00</span> الصبح لحد <span class="num">12:00</span> الضهر. طلب النهارده لازم يكون قبل ميعاده بساعة على الأقل، والجمعة الاستلام من <span class="num">9:00</span>.</p>
+            <p class="hint" id="slot-hint">الاستلام من <span class="num">7:00</span> الصبح لحد <span class="num">12:00</span> الضهر. طلب النهارده لازم يكون قبل ميعاد الاستلام بساعة على الأقل، والجمعة الاستلام من <span class="num">9:00</span>. ومينفعش تستلم صنف قبل ميعاد طلوعه من الفرن.</p>
+            <p class="ready-note" id="slot-ready" hidden><svg class="i" aria-hidden="true"><use href="#i-flame"/></svg><span></span></p>
             <p class="err" id="err-slot" hidden><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
           </div>
         </div>
 
-        <div class="receipt-wrap" id="receipt">
+        <div class="receipt-wrap" id="receipt" tabindex="-1">
           <div class="receipt" aria-labelledby="rc-title" role="region">
             <div class="receipt-head">
               <h3 id="rc-title"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg>بوكسك</h3>
@@ -615,7 +652,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
           </div>
           <div class="field">
             <label for="f-phone">رقم الموبايل</label>
-            <input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="01xxxxxxxxx" required aria-describedby="phone-hint err-phone">
+            <input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="01xxxxxxxxx" required aria-describedby="phone-hint err-phone">
             <p class="hint" id="phone-hint" style="margin:0">عشان لو احتجنا نكلمك وقت تجهيز الطلب.</p>
             <p class="err" id="err-phone" hidden><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
           </div>
@@ -656,18 +693,18 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
                 <caption class="sr">مواعيد فتح المحل</caption>
                 <tr><th scope="row">السبت لحد الخميس</th><td><span dir="ltr">7:00</span> ص لـ <span dir="ltr">11:00</span> م</td></tr>
                 <tr><th scope="row">الجمعة</th><td><span dir="ltr">9:00</span> ص لـ <span dir="ltr">11:00</span> م</td></tr>
-                <tr><th scope="row">استلام الطلب المسبق</th><td><span dir="ltr">7:00</span> ص لـ <span dir="ltr">12:00</span> ظهرًا</td></tr>
+                <tr><th scope="row">استلام الطلب المسبق</th><td><span dir="ltr">7:00</span> ص لـ <span dir="ltr">12:00</span> الضهر</td></tr>
               </table></div></div>
             <div class="visit-cta">
               <a class="btn btn-primary" href="https://wa.me/201000000000" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>كلّمنا على واتساب<span class="sr"> (بيفتح في تبويب جديد)</span></a>
-              <a class="btn" href="tel:+201000000000"><span dir="ltr">0100 000 0000</span></a>
+              <a class="btn" href="tel:+201000000000"><span class="sr">اتصل بينا على </span><span dir="ltr">0100 000 0000</span></a>
             </div>
           </div>
         </div>
         <figure class="map">
           <svg viewBox="0 0 560 400" role="img" aria-labelledby="map-t map-d">
             <title id="map-t">خريطة توضيحية للوصول لمخبز سنبلة</title>
-            <desc id="map-d">النيل والكورنيش على يمين الخريطة. من موقف الكورنيش تمشي في شارع السنابل ناحية الغرب، تعدي الميدان الصغير، والمخبز على إيدك اليمين بعده بخطوات.</desc>
+            <desc id="map-d">النيل والكورنيش على يمين الخريطة. من موقف الكورنيش تمشي في شارع السنابل ناحية الغرب، تعدي الميدان الصغير، والمخبز على إيدك اليمين بعده بخطوات، في الناحية الشمالية من الشارع.</desc>
             <defs>
               <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="#c9ab78" stroke-width="1.4"/></pattern>
             </defs>
@@ -694,11 +731,11 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
             <circle cx="187" cy="187" r="30" fill="#c3cfae" stroke="#3b2416" stroke-width="2"/>
             <g fill="#56653f" stroke="#3b2416" stroke-width="1.4"><circle cx="178" cy="180" r="7"/><circle cx="195" cy="178" r="6"/><circle cx="188" cy="195" r="7"/></g>
             <!-- route -->
-            <path d="M405 210 Q300 214 236 212 Q200 210 168 214 L118 214" fill="none" stroke="#9a5512" stroke-width="3.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+            <path d="M398 206 Q300 210 236 210 Q206 218 170 212 Q124 204 108 176" fill="none" stroke="#9a5512" stroke-width="3.5" stroke-dasharray="2 9" stroke-linecap="round"/>
             <!-- bus stop -->
             <g transform="translate(392 222)"><rect x="-14" y="-12" width="28" height="24" rx="4" fill="#e49a2e" stroke="#3b2416" stroke-width="2"/><path d="M-7 -4h14M-7 3h14" stroke="#3b2416" stroke-width="2" stroke-linecap="round"/></g>
             <!-- bakery pin -->
-            <g transform="translate(104 150)">
+            <g transform="translate(104 112)">
               <ellipse cx="0" cy="54" rx="16" ry="5" fill="#3b2416" opacity=".25"/>
               <path d="M0 54 C-6 40 -26 28 -26 4 A26 26 0 0 1 26 4 C26 28 6 40 0 54Z" fill="#e49a2e" stroke="#3b2416" stroke-width="2.4"/>
               <circle cx="0" cy="4" r="15" fill="#fbf5ea" stroke="#3b2416" stroke-width="2"/>
@@ -706,17 +743,17 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
               <g fill="#e49a2e" stroke="#3b2416" stroke-width="1"><ellipse cx="-3.5" cy="8" rx="4" ry="2" transform="rotate(-35 -3.5 8)"/><ellipse cx="3.5" cy="8" rx="4" ry="2" transform="rotate(35 3.5 8)"/><ellipse cx="-3.3" cy="2" rx="3.6" ry="1.8" transform="rotate(-35 -3.3 2)"/><ellipse cx="3.3" cy="2" rx="3.6" ry="1.8" transform="rotate(35 3.3 2)"/><ellipse cx="0" cy="-5" rx="1.8" ry="2.8"/></g>
             </g>
             <!-- labels -->
-            <text class="m-title" x="104" y="232" text-anchor="middle">مخبز سنبلة</text>
-            <text class="m-lbl" x="290" y="192" text-anchor="middle">شارع السنابل</text>
-            <text class="m-sm" x="187" y="236" text-anchor="middle">الميدان الصغير</text>
-            <text class="m-sm" x="392" y="256" text-anchor="middle">موقف الكورنيش</text>
-            <text class="m-lbl" transform="translate(422 92) rotate(-82)" text-anchor="middle">كورنيش النيل</text>
-            <text class="m-lbl" x="512" y="214" text-anchor="middle" fill="#3e4a2c">النيل</text>
+            <text class="m-title" x="104" y="76" text-anchor="middle">مخبز سنبلة</text>
+            <text class="m-lbl" x="282" y="195" text-anchor="middle">شارع السنابل</text>
+            <text class="m-sm" x="187" y="246" text-anchor="middle">الميدان الصغير</text>
+            <text class="m-sm" x="392" y="262" text-anchor="middle">موقف الكورنيش</text>
+            <text class="m-lbl" transform="translate(421 96) rotate(-82)" text-anchor="middle">كورنيش النيل</text>
+            <text class="m-lbl m-water" x="512" y="304" text-anchor="middle">النيل</text>
             <!-- north -->
             <g transform="translate(40 352)"><circle r="20" fill="#fbf5ea" stroke="#3b2416" stroke-width="1.6"/><path d="M0 -14 L6 6 L0 2 L-6 6 Z" fill="#3b2416"/><text class="m-sm" y="-24" text-anchor="middle">ش</text></g>
           </svg>
           <figcaption>
-            <b><svg class="i" aria-hidden="true" style="display:inline;vertical-align:-4px"><use href="#i-walk"/></svg> من موقف الكورنيش: حوالي 3 دقايق مشي</b>
+            <b><svg class="i" aria-hidden="true" focusable="false"><use href="#i-walk"/></svg><span>من موقف الكورنيش: حوالي 3 دقايق مشي</span></b>
             <p>ادخل شارع السنابل من ناحية الكورنيش، عدّي الميدان الصغير، والمخبز على إيدك اليمين تحت التندة البرتقالي.</p>
             <p>الخريطة توضيحية للنموذج والعنوان خيالي.</p>
           </figcaption>
@@ -727,7 +764,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
 
   <section class="sec faq" id="faq" aria-labelledby="faq-title" style="padding-block-start:0">
     <div class="wrap">
-      <div class="sec-head"><h2 id="faq-title">أسئلة بتيجي لنا كتير على واتساب</h2></div>
+      <div class="sec-head"><h2 id="faq-title">أسئلة بتوصلنا كتير على واتساب</h2></div>
       <div class="faq-list">
         <details><summary>فيه توصيل للبيت؟<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>الطلب المسبق استلام من المحل بس. لو محتاج توصيل لمكان قريب، اسألنا في نفس محادثة الطلب ونقولك المتاح.</p></details>
         <details><summary>أقدر أعدّل أو ألغي طلبي؟<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>أيوه، ابعت التعديل على نفس محادثة واتساب قبل ميعاد الاستلام بساعة على الأقل.</p></details>
@@ -770,6 +807,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
 </footer>
 
 <script>
+try { if (window.top !== window.self && window.top.location.origin !== location.origin) document.documentElement.style.display = 'none'; } catch (e) { if (typeof document !== 'undefined') document.documentElement.style.display = 'none'; }
 (function () {
   'use strict';
 
@@ -809,20 +847,33 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
 
   var PRESETS = {
     duo: { name: 'فطار لاتنين', items: { 'baladi': 1, 'meshaltet': 1, 'cr-plain': 2, 'tea-mint': 2 } },
-    office: { name: 'بوكس المكتب لـ 6', items: { 'cr-plain': 3, 'cr-cheese': 3, 'feteer-zaatar': 2, 'turkish': 3 } },
+    office: { name: 'بوكس المكتب لـ 6', items: { 'cr-plain': 3, 'cr-cheese': 3, 'feteer-zaatar': 3, 'turkish': 6 } },
     sweet: { name: 'حلو للضيوف', items: { 'kaak': 1, 'biscuit': 1, 'cake-choc': 2, 'cake-orange': 2 } }
   };
 
+  /* [minute of day, label, item ids that come out in this batch] */
   var BATCHES = {
     normal: [
-      [390, 'عيش بلدي بالردة'], [420, 'ساوردو قمح كامل وفينو بالسمسم'], [450, 'كرواسون بالزبدة وبالجبنة'],
-      [480, 'فطير مشلتت'], [540, 'كرواسون شوكولاتة'], [600, 'فطير جبنة وزعتر وفطير بالقشطة'],
-      [660, 'كعك وبسكوت وغريبة'], [780, 'كيك الشوكولاتة والبرتقال'], [960, 'عيش بلدي، دفعة العصر'], [1080, 'كرواسون، دفعة المسا']
+      [390, 'عيش بلدي بالردة', ['baladi']],
+      [420, 'ساوردو قمح كامل وفينو بالسمسم وتوست باللبن', ['sourdough', 'fino', 'toast']],
+      [450, 'كرواسون سادة بالزبدة وكرواسون جبنة رومي', ['cr-plain', 'cr-cheese']],
+      [480, 'فطير مشلتت', ['meshaltet']],
+      [510, 'كرواسون شوكولاتة', ['cr-choc']],
+      [540, 'فطيرة جبنة بيضا وزعتر وفطير بالقشطة والعسل', ['feteer-zaatar', 'feteer-sweet']],
+      [570, 'كعك وبسكوت وغريبة', ['kaak', 'biscuit', 'ghorayeba']],
+      [600, 'كيك الشوكولاتة والبرتقال', ['cake-choc', 'cake-orange']],
+      [960, 'عيش بلدي، دفعة العصر', ['baladi']],
+      [1080, 'كرواسون سادة وجبنة رومي، دفعة المسا', ['cr-plain', 'cr-cheese']]
     ],
     friday: [
-      [510, 'عيش بلدي بالردة'], [540, 'كرواسون بالزبدة وبالجبنة'], [570, 'فطير مشلتت'],
-      [630, 'ساوردو قمح كامل وفينو بالسمسم'], [690, 'كعك وبسكوت وغريبة'], [780, 'كيك الشوكولاتة والبرتقال'],
-      [960, 'عيش بلدي، دفعة العصر'], [1080, 'كرواسون، دفعة المسا']
+      [510, 'عيش بلدي بالردة', ['baladi']],
+      [540, 'كرواسون سادة وجبنة رومي وكرواسون شوكولاتة', ['cr-plain', 'cr-cheese', 'cr-choc']],
+      [570, 'فطير مشلتت وفطيرة جبنة بيضا وزعتر', ['meshaltet', 'feteer-zaatar']],
+      [600, 'ساوردو قمح كامل وفينو بالسمسم وتوست باللبن', ['sourdough', 'fino', 'toast']],
+      [630, 'فطير بالقشطة والعسل وكعك وبسكوت وغريبة', ['feteer-sweet', 'kaak', 'biscuit', 'ghorayeba']],
+      [660, 'كيك الشوكولاتة والبرتقال', ['cake-choc', 'cake-orange']],
+      [960, 'عيش بلدي، دفعة العصر', ['baladi']],
+      [1080, 'كرواسون سادة وجبنة رومي، دفعة المسا', ['cr-plain', 'cr-cheese']]
     ]
   };
 
@@ -834,7 +885,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function fmtTime(min) {
     var h = Math.floor(min / 60) % 24, m = min % 60;
-    var suffix = h < 12 ? 'ص' : (h === 12 ? 'ظهرًا' : 'م');
+    var suffix = h < 12 ? 'ص' : (h === 12 ? 'الضهر' : 'م');
     var h12 = h % 12 === 0 ? 12 : h % 12;
     return h12 + ':' + pad2(m) + ' ' + suffix;
   }
@@ -866,27 +917,61 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
     return n + ' قطعة';
   }
 
-  function slotsForDay(day, isToday, nowMin) {
-    var out = [], fri = day.getDay() === 5;
+  function batchesFor(d) { return d.getDay() === 5 ? BATCHES.friday : BATCHES.normal; }
+  /* first minute each item comes out of the oven on that weekday (drinks are made at pickup) */
+  function readyMap(day) {
+    var map = {};
+    batchesFor(day).forEach(function (b) {
+      (b[2] || []).forEach(function (id) { if (map[id] == null) map[id] = b[0]; });
+    });
+    return map;
+  }
+  function boxReady(qty, day) {
+    var map = readyMap(day), best = { min: 0, id: null };
+    Object.keys(qty || {}).forEach(function (id) {
+      if (!(qty[id] > 0) || !BY_ID[id] || BY_ID[id].cat === 'drink') return;
+      var r = map[id] != null ? map[id] : SLOT_LAST + SLOT_STEP;
+      if (r > best.min) best = { min: r, id: id };
+    });
+    return best;
+  }
+  function slotsForDay(day, isToday, nowMin, ready) {
+    var out = [], fri = day.getDay() === 5, readyMin = ready ? ready.min : 0;
     for (var m = SLOT_FIRST; m <= SLOT_LAST; m += SLOT_STEP) {
       var reason = '';
       if (fri && m < FRIDAY_OPEN) reason = 'friday';
       else if (isToday && m < nowMin + LEAD_MIN) reason = 'past';
+      else if (m < readyMin) reason = 'oven';
       out.push({ min: m, ok: !reason, reason: reason });
     }
     return out;
   }
-  function dayOptions(now) {
+  function dayOptions(now, qty) {
     var res = [], nowMin = minutesOf(now);
     for (var i = 0; i < 3; i++) {
       var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
-      var slots = slotsForDay(d, i === 0, nowMin);
+      var ready = boxReady(qty, d);
+      var slots = slotsForDay(d, i === 0, nowMin, ready);
       var ok = slots.some(function (s) { return s.ok; });
-      res.push({ offset: i, date: d, key: d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(), slots: slots, ok: ok });
+      res.push({ offset: i, date: d, key: d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(), slots: slots, ok: ok, ready: ready });
     }
     return res;
   }
-  function batchesFor(d) { return d.getDay() === 5 ? BATCHES.friday : BATCHES.normal; }
+  function firstOkSlot(d) {
+    var s = d && d.slots.filter(function (x) { return x.ok; })[0];
+    return s ? s.min : null;
+  }
+  /* default pickup: today if it still has 2+ open slots, otherwise the next open day */
+  function defaultPick(days) {
+    var okDays = days.filter(function (d) { return d.ok; });
+    if (!okDays.length) return { key: null, slot: null };
+    var d = okDays[0];
+    if (d.offset === 0 && d.slots.filter(function (s) { return s.ok; }).length < 2) {
+      var later = okDays.filter(function (x) { return x.offset > 0; })[0];
+      if (later) d = later;
+    }
+    return { key: d.key, slot: firstOkSlot(d) };
+  }
   function ovenStatus(now) {
     var list = batchesFor(now), nowMin = minutesOf(now), nextIdx = -1;
     for (var i = 0; i < list.length; i++) { if (list[i][0] > nowMin) { nextIdx = i; break; } }
@@ -903,13 +988,37 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
     s = String(s || '')
       .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
       .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
-      .replace(/[\s\-().]/g, '');
+      .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\s\-().]/g, '');
     if (s.indexOf('+20') === 0) s = '0' + s.slice(3);
     else if (s.indexOf('0020') === 0) s = '0' + s.slice(4);
+    else if (/^201[0-9]{9}$/.test(s)) s = '0' + s.slice(2);
     return s;
   }
   function validPhone(s) { return /^01[0125][0-9]{8}$/.test(s); }
-  function cleanText(s, max) { return String(s || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max); }
+  function cleanText(s, max) {
+    var t = String(s || '')
+      .replace(/[\u0000-\u001f\u007f-\u009f]+/g, ' ')
+      .replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]+/g, '')
+      .replace(/\s+/g, ' ').trim();
+    return Array.from(t).slice(0, max).join('').trim();
+  }
+  function validName(name) { return (name.match(/\p{L}/gu) || []).length >= 2; }
+  var cairoFmt = null;
+  try {
+    cairoFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' });
+  } catch (e) { cairoFmt = null; }
+  /* wall-clock time in Cairo, as a local Date with the same fields */
+  function nowCairo(base) {
+    var d = base || new Date();
+    if (!cairoFmt || !cairoFmt.formatToParts) return d;
+    try {
+      var p = {};
+      cairoFmt.formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+      var h = parseInt(p.hour, 10) % 24;
+      var out = new Date(parseInt(p.year, 10), parseInt(p.month, 10) - 1, parseInt(p.day, 10), h, parseInt(p.minute, 10));
+      return isNaN(out.getTime()) ? d : out;
+    } catch (e) { return d; }
+  }
   function orderLines(qty) {
     return ITEMS.filter(function (it) { return (qty[it.id] || 0) > 0; })
       .map(function (it) { return { item: it, q: qty[it.id], total: qty[it.id] * it.price }; });
@@ -937,7 +1046,8 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
 
   var api = { fmtTime: fmtTime, fmtMoney: fmtMoney, fmtDate: fmtDate, etaText: etaText, slotsForDay: slotsForDay, dayOptions: dayOptions,
     ovenStatus: ovenStatus, normalizePhone: normalizePhone, validPhone: validPhone, buildMessage: buildMessage, waLink: waLink,
-    orderTotal: orderTotal, orderCount: orderCount, ITEMS: ITEMS, PRESETS: PRESETS, BATCHES: BATCHES, piecesWord: piecesWord, cleanText: cleanText };
+    orderTotal: orderTotal, orderCount: orderCount, ITEMS: ITEMS, PRESETS: PRESETS, BATCHES: BATCHES, piecesWord: piecesWord, cleanText: cleanText,
+    validName: validName, nowCairo: nowCairo, readyMap: readyMap, boxReady: boxReady, defaultPick: defaultPick };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   /* ---------- DOM ---------- */
@@ -960,13 +1070,19 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
     return e;
   }
 
-  var state = { qty: {}, dayKey: null, slot: null, undo: null, sig: '' };
+  var state = { qty: {}, dayKey: null, slot: null, undo: null, sig: '', ovenSig: '', nextKey: null, sending: false };
   var form = $('order-form');
   if (!form) return;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* -- oven board + hero tag -- */
   function renderOven(now) {
     var st = ovenStatus(now);
+    $('now-line').textContent = 'الساعة دلوقتي ' + fmtTime(st.nowMin) + ' بتوقيت القاهرة.';
+    var sig = (st.isFriday ? 'f' : 'n') + ':' + st.rows.map(function (r) { return r.state.charAt(0); }).join('');
+    if (st.nextIdx >= 0) $('next-eta').textContent = etaText(st.rows[st.nextIdx].min - st.nowMin) + '.';
+    if (sig === state.ovenSig) return;
+    state.ovenSig = sig;
     var list = $('batch-list');
     list.textContent = '';
     st.rows.forEach(function (r) {
@@ -977,23 +1093,22 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
       li.appendChild(t);
       li.appendChild(el('span', 'bname', r.name));
       var label = r.state === 'next' ? 'الدفعة الجاية' : r.state === 'fresh' ? 'لسه طالعة' : r.state === 'done' ? 'طلعت' : '';
-      var badge = el('span', label ? 'bstate' : '', label);
-      li.appendChild(badge);
+      li.appendChild(el('span', label ? 'bstate' : '', label));
       list.appendChild(li);
     });
     $('board-sub').textContent = st.isFriday
       ? 'النهارده الجمعة، والفرن بيبدأ متأخر شوية. كل صنف ليه ميعاد بيطلع فيه من الفرن.'
       : 'كل صنف ليه ميعاد بيطلع فيه من الفرن. تعالى على الميعاد وخده سخن.';
-    $('now-line').textContent = 'الساعة دلوقتي ' + fmtTime(st.nowMin) + ' حسب ساعة جهازك.';
-    var tagLabel = $('tag-label'), tagMain = $('tag-main');
+    var tagLabel = $('tag-label'), tagMain = $('tag-main'), nextKey, spoken;
     if (st.nextIdx >= 0) {
       var n = st.rows[st.nextIdx];
       $('next-label').textContent = 'الدفعة الجاية';
       $('next-time').textContent = fmtTime(n.min);
       $('next-name').textContent = n.name;
-      $('next-eta').textContent = etaText(n.min - st.nowMin) + '.';
       tagLabel.textContent = 'الدفعة الجاية ' + fmtTime(n.min);
       tagMain.textContent = n.name;
+      nextKey = 't' + n.min;
+      spoken = 'الدفعة الجاية من الفرن الساعة ' + fmtTime(n.min) + ': ' + n.name + '.';
     } else {
       $('next-label').textContent = 'خلصت دفعات النهارده';
       $('next-time').textContent = fmtTime(st.tomorrowFirst[0]);
@@ -1001,7 +1116,12 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
       $('next-eta').textContent = 'أول دفعة بكرة' + (st.tomorrowIsFriday ? ' (الجمعة)' : '') + ' الساعة ' + fmtTime(st.tomorrowFirst[0]) + '.';
       tagLabel.textContent = 'أول دفعة بكرة ' + fmtTime(st.tomorrowFirst[0]);
       tagMain.textContent = st.tomorrowFirst[1];
+      nextKey = 'tomorrow';
+      spoken = 'خلصت دفعات النهارده. أول دفعة بكرة الساعة ' + fmtTime(st.tomorrowFirst[0]) + '.';
     }
+    /* announce only when the next batch actually changes, never on first paint */
+    if (state.nextKey !== null && state.nextKey !== nextKey) say(spoken);
+    state.nextKey = nextKey;
   }
 
   /* -- items + tabs -- */
@@ -1024,8 +1144,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
         plus.setAttribute('data-delta', '1');
         plus.setAttribute('aria-label', 'زوّد ' + it.name);
         plus.appendChild(icon('i-plus'));
-        var q = el('output', 'st-qty', '0');
-        q.setAttribute('aria-label', 'الكمية');
+        var q = el('span', 'st-qty', '0');
         var minus = el('button', 'st-btn');
         minus.type = 'button';
         minus.setAttribute('data-id', it.id);
@@ -1067,8 +1186,8 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
     if (!BY_ID[id]) return;
     n = Math.max(0, Math.min(MAX_QTY, n));
     if (n === 0) delete state.qty[id]; else state.qty[id] = n;
-    updateOrder();
-    if (announce) {
+    var moved = updateOrder();
+    if (announce && !moved) {
       var it = BY_ID[id];
       say(it.name + ': ' + n + '. الإجمالي ' + fmtMoney(orderTotal(state.qty)) + '.' + (n === MAX_QTY ? ' ده أقصى عدد للصنف.' : ''));
     }
@@ -1093,6 +1212,10 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
     announcer.textContent = '';
     sayTimer = setTimeout(function () { announcer.textContent = msg; }, 60);
   }
+
+  /* any change to the order makes an earlier success link or error list stale */
+  var statusBox = $('form-status');
+  function clearStatus() { if (statusBox.firstChild) statusBox.textContent = ''; }
 
   /* -- presets -- */
   var presetStatus = $('preset-status');
@@ -1119,6 +1242,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
           state.undo = null;
           updateOrder();
           presetStatus.textContent = 'رجعنا اختياراتك اللي قبل البوكس الجاهز.';
+          $('presets-title').focus();
         });
         presetStatus.appendChild(u);
       }
@@ -1131,27 +1255,45 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
     for (var i = 0; i < days.length; i++) if (days[i].key === state.dayKey) return days[i];
     return null;
   }
+  function slotOf(d, min) {
+    if (!d) return null;
+    for (var i = 0; i < d.slots.length; i++) if (d.slots[i].min === min) return d.slots[i];
+    return null;
+  }
+  /* returns a short sentence when the chosen time had to change, or '' */
   function renderPickup(now, force) {
-    days = dayOptions(now);
+    days = dayOptions(now, state.qty);
     var sig = days.map(function (d) { return d.key + ':' + d.slots.map(function (s) { return s.ok ? 1 : 0; }).join(''); }).join('|');
-    var dayValid = days.some(function (d) { return d.key === state.dayKey && d.ok; });
-    var lostSlot = false;
-    if (!dayValid) {
-      if (state.dayKey && state.slot != null) lostSlot = true;
-      var first = days.filter(function (d) { return d.ok; })[0];
-      state.dayKey = first ? first.key : null;
-      state.slot = null;
+    var change = '';
+    if (force) {
+      var dp = defaultPick(days);
+      state.dayKey = dp.key; state.slot = dp.slot;
     } else {
       var cd = currentDay();
-      var still = cd.slots.some(function (s) { return s.min === state.slot && s.ok; });
-      if (state.slot != null && !still) { state.slot = null; lostSlot = true; }
+      var hadChoice = state.dayKey != null && state.slot != null;
+      var cur = slotOf(cd, state.slot);
+      if (!cd || !cd.ok) {
+        var pick = defaultPick(days);
+        state.dayKey = pick.key; state.slot = pick.slot;
+        var nd = currentDay();
+        if (hadChoice) {
+          change = nd && state.slot != null
+            ? 'ميعاد الاستلام اتغير لـ ' + REL_DAY[nd.offset] + ' الساعة ' + fmtTime(state.slot) + '، لأن مفيش ميعاد مناسب فاضل في اليوم اللي كنت مختاره.'
+            : 'مفيش ميعاد استلام متاح دلوقتي للأصناف دي.';
+        }
+      } else if (state.slot != null && (!cur || !cur.ok)) {
+        if (cur && cur.reason === 'oven') {
+          state.slot = firstOkSlot(cd);
+          var it = BY_ID[cd.ready.id];
+          change = 'ميعاد الاستلام اتنقل لـ ' + fmtTime(state.slot) + '، لأن دفعة ' + (it ? it.name : 'الطلب') + ' بتطلع من الفرن الساعة ' + fmtTime(cd.ready.min) + '.';
+        } else {
+          state.slot = null;
+          change = 'الميعاد اللي كنت مختاره فات، اختار ميعاد تاني من المتاح.';
+        }
+      }
     }
-    if (force && state.slot == null && state.dayKey) {
-      var dd = currentDay();
-      var fs = dd && dd.slots.filter(function (s) { return s.ok; })[0];
-      if (fs) state.slot = fs.min;
-    }
-    if (!force && sig === state.sig && !lostSlot) { updatePickLine(); return; }
+    if (change) clearStatus();
+    if (!force && sig === state.sig && !change) { updatePickLine(); return ''; }
     state.sig = sig;
     var active = document.activeElement;
     var refocus = active && (active.name === 'pickup-day' || active.name === 'pickup-slot') ? active.name : null;
@@ -1179,13 +1321,15 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
       var target = document.querySelector('input[name="' + refocus + '"]:checked') || document.querySelector('input[name="' + refocus + '"]:not(:disabled)');
       if (target) target.focus();
     }
-    if (lostSlot) say('الميعاد اللي كنت مختاره فات، اختار ميعاد تاني من المتاح.');
+    if (change) say(change);
     updatePickLine();
+    return change;
   }
   function renderSlots() {
     var sWrap = $('slot-options');
     sWrap.textContent = '';
     var d = currentDay();
+    renderReadyNote(d);
     if (!d) return;
     d.slots.forEach(function (s) {
       var box = el('div', 'opt');
@@ -1200,29 +1344,39 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
       lab.htmlFor = inp.id;
       lab.appendChild(el('span', 'slot-time', fmtTime(s.min)));
       if (!s.ok) {
-        lab.appendChild(el('small', null, s.reason === 'friday' ? 'الجمعة من 9' : 'فات'));
+        lab.appendChild(el('small', null, s.reason === 'friday' ? 'الجمعة من 9' : s.reason === 'oven' ? 'لسه في الفرن' : 'فات'));
       }
       box.appendChild(inp); box.appendChild(lab);
       sWrap.appendChild(box);
     });
+  }
+  /* visible reason when the box holds something that comes out of the oven later than the first pickup slot */
+  function renderReadyNote(d) {
+    var note = $('slot-ready');
+    var blocked = d && d.ready.id && d.slots.some(function (s) { return s.reason === 'oven'; });
+    if (!blocked) { note.hidden = true; return; }
+    var it = BY_ID[d.ready.id];
+    note.querySelector('span').textContent = (d.ready.min > SLOT_LAST)
+      ? 'دفعة ' + it.name + ' مش بتطلع قبل آخر ميعاد استلام في اليوم ده. شيل الصنف ده من البوكس أو اختار يوم تاني.'
+      : 'أقرب استلام للبوكس ده ' + REL_DAY[d.offset] + ' الساعة ' + fmtTime(d.ready.min) + '، لأن دفعة ' + it.name + ' بتطلع من الفرن في الميعاد ده.';
+    note.hidden = false;
   }
   $('day-options').addEventListener('change', function (e) {
     if (e.target.name !== 'pickup-day') return;
     state.dayKey = e.target.value;
     var d = currentDay();
     var keep = d && d.slots.some(function (s) { return s.ok && s.min === state.slot; });
-    if (!keep) {
-      var fs = d && d.slots.filter(function (s) { return s.ok; })[0];
-      state.slot = fs ? fs.min : null;
-    }
+    if (!keep) state.slot = firstOkSlot(d);
     renderSlots();
     hideErr('err-slot');
+    clearStatus();
     updatePickLine();
   });
   $('slot-options').addEventListener('change', function (e) {
     if (e.target.name !== 'pickup-slot') return;
     state.slot = parseInt(e.target.value, 10);
     hideErr('err-slot');
+    clearStatus();
     updatePickLine();
   });
   function updatePickLine() {
@@ -1234,7 +1388,9 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
 
   /* -- receipt + counters -- */
   var orderSection = $('order');
+  /* returns true when the pickup time had to move (that message is announced instead) */
   function updateOrder() {
+    clearStatus();
     var lines = orderLines(state.qty), total = orderTotal(state.qty), count = orderCount(state.qty);
     Array.prototype.forEach.call(document.querySelectorAll('.it'), function (li) {
       var id = li.getAttribute('data-id'), q = state.qty[id] || 0;
@@ -1286,10 +1442,14 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
     $('mbar-total').textContent = fmtMoney(total);
     $('mbar-count').textContent = piecesWord(count);
     updateBar();
+    /* the box decides the earliest pickup time, so pickup options follow it */
+    return days.length ? !!renderPickup(nowCairo(), false) : false;
   }
   var vis = { order: false, receipt: false, s3: false };
   function updateBar() {
-    $('mbar').hidden = !(vis.order && !vis.receipt && !vis.s3 && orderCount(state.qty) > 0);
+    var show = vis.order && !vis.receipt && !vis.s3 && orderCount(state.qty) > 0;
+    $('mbar').hidden = !show;
+    document.documentElement.classList.toggle('mbar-on', show);
   }
   if ('IntersectionObserver' in window) {
     var watched = [[orderSection, 'order'], [$('receipt'), 'receipt'], [document.querySelector('.s3'), 's3']];
@@ -1300,6 +1460,16 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
       updateBar();
     }, { threshold: 0 });
     watched.forEach(function (w) { if (w[0]) io.observe(w[0]); });
+  }
+  var mbarLink = document.querySelector('#mbar a');
+  if (mbarLink) {
+    mbarLink.addEventListener('click', function (e) {
+      var r = $('receipt');
+      if (!r) return;
+      e.preventDefault();
+      if (r.scrollIntoView) r.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
+      try { r.focus({ preventScroll: true }); } catch (err) { r.focus(); }
+    });
   }
 
   /* -- validation + send -- */
@@ -1314,17 +1484,19 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
     if (p) p.hidden = true;
     if (field) field.removeAttribute('aria-invalid');
   }
-  var fName = $('f-name'), fPhone = $('f-phone'), fNotes = $('f-notes'), fConsent = $('f-consent');
-  fName.addEventListener('input', function () { if (cleanText(fName.value, 40).length >= 2) hideErr('err-name', fName); });
-  fPhone.addEventListener('input', function () { if (validPhone(normalizePhone(fPhone.value))) hideErr('err-phone', fPhone); });
-  fConsent.addEventListener('change', function () { if (fConsent.checked) hideErr('err-consent', fConsent); });
+  var fName = $('f-name'), fPhone = $('f-phone'), fNotes = $('f-notes'), fConsent = $('f-consent'), sendBtn = $('send-btn');
+  fName.addEventListener('input', function () { clearStatus(); if (validName(cleanText(fName.value, 40))) hideErr('err-name', fName); });
+  fPhone.addEventListener('input', function () { clearStatus(); if (validPhone(normalizePhone(fPhone.value))) hideErr('err-phone', fPhone); });
+  fNotes.addEventListener('input', clearStatus);
+  fConsent.addEventListener('change', function () { clearStatus(); if (fConsent.checked) hideErr('err-consent', fConsent); });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    renderPickup(new Date(), false);
+    if (state.sending) return;
+    renderPickup(nowCairo(), false);
     var problems = [], firstBad = null;
     var total = orderTotal(state.qty);
-    var status = $('form-status');
+    var status = statusBox;
     status.textContent = '';
     if (!orderCount(state.qty)) {
       showErr('err-items', 'اختار صنف واحد على الأقل من القايمة.');
@@ -1334,13 +1506,14 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
       problems.push('الطلب أقل من الحد الأدنى.'); firstBad = firstBad || document.querySelector('[role="tab"][aria-selected="true"]');
     } else hideErr('err-items');
     var day = currentDay();
-    if (!day || state.slot == null) {
+    var slotInfo = slotOf(day, state.slot);
+    if (!day || state.slot == null || !slotInfo || !slotInfo.ok) {
       showErr('err-slot', 'اختار يوم وساعة الاستلام من المواعيد المتاحة.');
       problems.push('ميعاد الاستلام مش محدد.');
       firstBad = firstBad || document.querySelector('input[name="pickup-slot"]:not(:disabled)') || document.querySelector('input[name="pickup-day"]:not(:disabled)');
     } else hideErr('err-slot');
     var name = cleanText(fName.value, 40);
-    if (name.length < 2) { showErr('err-name', 'اكتب اسمك، حرفين على الأقل.', fName); problems.push('الاسم ناقص.'); firstBad = firstBad || fName; }
+    if (!validName(name)) { showErr('err-name', 'اكتب اسمك، حرفين على الأقل.', fName); problems.push('الاسم ناقص.'); firstBad = firstBad || fName; }
     else hideErr('err-name', fName);
     var phone = normalizePhone(fPhone.value);
     if (!validPhone(phone)) { showErr('err-phone', 'رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.', fPhone); problems.push('رقم الموبايل مش مظبوط.'); firstBad = firstBad || fPhone; }
@@ -1360,6 +1533,10 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
     }
     var msg = buildMessage({ qty: state.qty, day: day, slot: state.slot, name: name, phone: phone, notes: cleanText(fNotes.value, 200) });
     var url = waLink(msg);
+    /* guard against a double press opening WhatsApp twice */
+    state.sending = true;
+    sendBtn.setAttribute('aria-disabled', 'true');
+    setTimeout(function () { state.sending = false; sendBtn.removeAttribute('aria-disabled'); }, 2000);
     window.open(url, '_blank', 'noopener');
     var ok = el('div', 'status-box ok');
     ok.appendChild(el('b', null, 'جهزنا رسالة الطلب في واتساب. دوس إرسال هناك وهنأكد عليك في نفس المحادثة.'));
@@ -1377,7 +1554,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.7}
   buildItems();
   updateOrder();
   function tick(force) {
-    var now = new Date();
+    var now = nowCairo();
     renderOven(now);
     renderPickup(now, force);
   }

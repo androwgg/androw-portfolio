@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230e0d0c'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23efe6d8' stroke-width='2.5'/%3E%3Cpath d='M32 15a17 17 0 0 1 0 34a11 17 0 0 0 0-34z' fill='%23e9a45b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@300;500;600&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@300;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0e0d0c; --bg-2:#151311; --bg-3:#1d1a17; --bg-4:#262220;
@@ -72,6 +72,11 @@ html[lang="en"] .brand b{font-family:var(--lat);font-weight:500;letter-spacing:.
 .nav::-webkit-scrollbar{display:none}
 .nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none;color:var(--muted);font-size:15px;border-radius:var(--r);transition:color .15s}
 .nav a:hover{color:var(--text)}
+.nav a:focus-visible{outline-offset:-3px}
+@media (max-width:999px){
+  .nav{padding-inline-end:28px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent)}
+  [dir="rtl"] .nav{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 32px),transparent)}
+}
 .top-actions{display:flex;gap:8px;margin-inline-start:auto;align-items:center}
 .lang{min-height:44px;min-width:52px;padding:0 12px;border:1px solid var(--ctl);border-radius:var(--r);background:transparent;cursor:pointer;font-family:var(--lat);font-size:14px;letter-spacing:.06em;transition:border-color .15s}
 html[lang="en"] .lang{font-family:var(--ar-text);letter-spacing:0}
@@ -82,8 +87,15 @@ html[lang="en"] .lang{font-family:var(--ar-text);letter-spacing:0}
 
 /* hero */
 .hero{padding-block:36px 56px;position:relative}
-.hero-grid{display:grid;gap:36px;align-items:center}
-@media (min-width:980px){.hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}.hero{padding-block:64px 88px}}
+.hero-grid{display:grid;gap:26px;align-items:center;grid-template-areas:"a" "f" "b"}
+.hero-a{grid-area:a}.hero-b{grid-area:b}.hero-grid .vf{grid-area:f}
+.hero-b .lead{margin-top:0}
+@media (min-width:980px){
+  .hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"a f" "b f";column-gap:56px;row-gap:0;align-items:start}
+  .hero-a{align-self:end}.hero-b{align-self:start;padding-top:20px}
+  .hero-grid .vf{align-self:center}
+  .hero{padding-block:64px 88px}
+}
 .eyebrow{display:flex;align-items:center;gap:12px;color:var(--amber);font-size:14px;font-weight:500;margin-bottom:18px}
 .eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
 .hero h1{font-weight:300;font-size:clamp(30px,5.4vw,52px);line-height:1.4;max-width:16ch}
@@ -118,7 +130,7 @@ section{scroll-margin-top:80px}
 .sec{padding-block:72px;border-top:1px solid var(--line)}
 @media (min-width:980px){.sec{padding-block:104px}}
 .sec-head{display:grid;gap:14px;margin-bottom:40px;max-width:760px}
-.kicker{font-family:var(--lat);font-size:12px;letter-spacing:.24em;color:var(--amber);text-transform:uppercase;direction:ltr;text-align:start}
+.kicker{font-family:var(--lat);font-size:12px;letter-spacing:.24em;color:var(--amber);text-transform:uppercase;text-align:start}
 .sec-head h2{font-size:clamp(26px,3.8vw,38px);font-weight:300}
 html[lang="en"] .sec-head h2{font-weight:500}
 .sec-head p{color:var(--muted)}
@@ -151,6 +163,18 @@ html[lang="en"] .sec-head h2{font-weight:500}
 .dg-label{font-family:var(--ar-text);font-size:13px;fill:#d9cfc1}
 html[lang="en"] .dg-label{font-family:var(--lat);font-size:12.5px}
 .dg-small{font-family:var(--lat);font-size:10.5px;fill:#9c9082;letter-spacing:.08em}
+.dg-num{display:none}
+.dg-num circle{fill:#0e0d0c;stroke:#e9a45b;stroke-width:1.6}
+.dg-num text{font-family:var(--lat);font-size:21px;font-weight:500;fill:#efe6d8}
+.dg-legend{display:none;list-style:none;margin:8px 0 0;padding:4px 8px 0;gap:6px 14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));font-size:14px;color:var(--muted);line-height:1.5}
+.dg-legend li{display:flex;gap:8px;align-items:baseline}
+.dg-legend b{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid var(--amber);border-radius:50%;font-family:var(--lat);font-weight:500;font-size:12px;color:var(--text);line-height:1}
+.dg-legend small{display:block;font-family:var(--lat);font-size:12px;color:var(--faint);letter-spacing:.04em}
+@media (max-width:639px){
+  .diagram .dg-label,.diagram .dg-small,.diagram .dg-lead{display:none}
+  .diagram .dg-num{display:inline}
+  .dg-legend{display:grid}
+}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s}
 .steps li{position:relative;padding:0 0 26px;padding-inline-start:52px;counter-increment:s}
 .steps li::before{content:counter(s,decimal-leading-zero);position:absolute;inset-inline-start:0;top:2px;font-family:var(--lat);font-size:13px;color:var(--amber);letter-spacing:.08em;width:36px;height:36px;border:1px solid var(--line-2);border-radius:50%;display:grid;place-items:center}
@@ -186,9 +210,10 @@ html[lang="en"] .dg-label{font-family:var(--lat);font-size:12.5px}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cmp .raw{clip-path:inset(0 0 0 50%)}
 .cmp .handle{position:absolute;top:0;bottom:0;width:2px;background:var(--text);left:50%;transform:translateX(-50%);pointer-events:none}
-.cmp .handle::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(14,13,12,.78);border:1.5px solid var(--text)}
+.cmp .handle::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:6px;background:rgba(14,13,12,.78);border:1.5px solid var(--text)}
 .cmp .handle svg{position:absolute;top:50%;left:50%;width:22px;height:22px;margin:-11px 0 0 -11px;z-index:1;color:var(--text)}
 .cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cmp{touch-action:pan-y}
 .cmp:focus-within{outline:2px solid var(--amber);outline-offset:3px}
 .tag{position:absolute;top:14px;padding:4px 10px;background:rgba(14,13,12,.78);border:1px solid var(--line-2);border-radius:4px;font-size:13px;pointer-events:none}
 .tag-raw{inset-inline-start:14px}
@@ -227,6 +252,7 @@ legend{padding:0}
 .stepper{display:flex;align-items:stretch;border:1px solid var(--ctl);border-radius:var(--r);max-width:220px;overflow:hidden}
 .stepper button{width:48px;min-height:48px;border:0;background:var(--bg-3);cursor:pointer;display:grid;place-items:center;transition:background-color .15s}
 .stepper button:hover{background:var(--bg-4)}
+.stepper button:focus-visible{outline-offset:-3px}
 .stepper button svg{width:18px;height:18px}
 .stepper input{flex:1;min-width:0;width:60px;text-align:center;border:0;border-inline:1px solid var(--ctl);background:var(--bg);font-family:var(--lat);font-size:17px;-moz-appearance:textfield;appearance:textfield}
 .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
@@ -253,33 +279,51 @@ textarea.textin{min-height:96px;resize:vertical;line-height:1.6}
 .lg-ok{background:var(--bg-4);border:1px solid var(--ctl)}
 .lg-few{background:var(--bg-4);border:1px solid var(--amber)}
 .lg-full{background:repeating-linear-gradient(135deg,#2a2521 0 3px,#1a1715 3px 6px);border:1px solid var(--line)}
+.lg-short{background:repeating-linear-gradient(135deg,#2a2521 0 3px,#1a1715 3px 6px);border:1px dashed var(--faint)}
+.lg-today{background:transparent;border:1px solid var(--line-2);position:relative}
+.lg-today::after{content:"";position:absolute;top:2px;inset-inline-end:2px;width:4px;height:4px;border-radius:50%;background:var(--amber)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .cal .wd{font-size:12px;color:var(--faint);text-align:center;padding-bottom:4px;overflow:hidden;white-space:nowrap}
 .cal .wd .wn{display:none}
 @media (max-width:560px){.cal .wd .wl{display:none}.cal .wd .wn{display:inline}}
-@media (max-width:420px){.wrap{padding-inline:16px}.panel{padding:18px 16px}.cal{margin-inline:-16px;gap:3px}.day{min-height:56px}}
 .day{position:relative;min-height:52px;border:1px solid var(--ctl);background:var(--bg-3);border-radius:4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:4px 2px;font-family:var(--lat);font-size:16px;line-height:1.2;transition:border-color .15s,background-color .15s}
-.day small{font-family:var(--ar-text);font-size:10.5px;color:var(--faint);line-height:1.3;white-space:nowrap;max-width:100%;overflow:hidden}
+.day small{font-family:var(--ar-text);font-size:11.5px;color:var(--faint);line-height:1.15;max-width:100%;overflow:hidden;text-align:center;margin-top:2px}
 html[lang="en"] .day small{font-family:var(--lat)}
 .day:hover:not([aria-disabled="true"]){border-color:var(--faint)}
 .day.few{border-color:rgba(233,164,91,.6)}
 .day[aria-disabled="true"]{cursor:not-allowed;color:#8f8479;background:repeating-linear-gradient(135deg,#221e1b 0 3px,#191614 3px 6px);border-color:var(--line)}
-.day[aria-disabled="true"] small{color:#8c8174}
+.day[aria-disabled="true"] small{color:#978b7d}
 .day.past{background:transparent;border-color:transparent;color:#7a7066}
 .day.past small{display:none}
+.day.short{border-style:dashed;border-color:var(--faint)}
+.day.today-c{background:transparent;border-color:var(--line-2);color:var(--muted)}
+.day.today-c small{color:var(--muted)}
 .day[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:var(--on-amber)}
 .day[aria-pressed="true"] small{color:var(--on-amber)}
-.day.today::before{content:"";position:absolute;top:5px;inset-inline-end:5px;width:5px;height:5px;border-radius:50%;background:var(--amber)}
+.day.today-c::before{content:"";position:absolute;top:5px;inset-inline-end:5px;width:5px;height:5px;border-radius:50%;background:var(--amber)}
+@media (max-width:420px){.wrap{padding-inline:16px}.panel{padding:18px 16px}.cal{margin-inline:-12px;gap:2px}.day{min-height:60px;padding:4px 1px}.day small{font-size:11px}}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-top:8px}
 .slots .opt label{min-height:56px;padding:8px 10px;align-items:center;justify-content:center;text-align:center}
 .slots .opt label b{font-family:var(--lat);font-size:17px}
 .slots .opt input:disabled + label{cursor:not-allowed;opacity:1;color:#8f8479;background:repeating-linear-gradient(135deg,#221e1b 0 3px,#191614 3px 6px);border-color:var(--line)}
-.slots .opt input:disabled + label small{color:#8c8174}
+.slots .opt input:disabled + label small{color:#978b7d}
 .slot-msg{color:var(--muted);font-size:15px;margin-top:4px}
 
 /* summary */
 .summary{position:relative}
-@media (min-width:1040px){.summary{position:sticky;top:92px}}
+@media (min-width:1040px){.summary{position:sticky;top:92px;max-height:calc(100vh - 110px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}}
+html[lang="en"] .total span{order:-1}
+/* mobile live price bar */
+.mbar{position:sticky;bottom:0;z-index:15;margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));background:rgba(29,26,23,.96);border:1px solid var(--line-2);border-radius:var(--r) var(--r) 0 0;box-shadow:0 -10px 24px rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+.mbar-t{display:grid;line-height:1.35;min-width:0}
+.mbar-t b{font-family:var(--lat);font-size:20px;font-weight:500;letter-spacing:-.01em}
+.mbar-t > span{font-size:13px;color:var(--muted)}
+.mbar-t b{display:inline-flex;gap:6px;align-items:baseline}
+.mbar-t b small{font-family:var(--ar-text);font-size:14px;font-weight:400;color:var(--muted)}
+html[lang="en"] .mbar-t b small{font-family:var(--lat);order:-1}
+.mbar .btn{min-height:44px;padding:0 14px;font-size:15px;flex:none}
+@media (min-width:1040px){.mbar{display:none}}
+@media (max-width:1039px){html{scroll-padding-bottom:88px}}
 .ticket{background:var(--bg-3);border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden}
 .ticket-top{padding:22px 22px 18px;border-bottom:1px dashed var(--line-2)}
 .ticket-top .lat{font-size:12px;letter-spacing:.2em;color:var(--amber)}
@@ -316,10 +360,11 @@ html[lang="en"] .day small{font-family:var(--lat)}
 .faq details[open] summary svg{transform:rotate(45deg)}
 .faq details p{color:var(--muted);padding:0 0 20px;max-width:64ch}
 .visit{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r);padding:26px}
-.visit h3{font-size:20px;margin-bottom:14px}
+.visit h2{font-size:20px;margin-bottom:14px}
 .visit dl{margin:0;display:grid;gap:14px}
 .visit dt{color:var(--faint);font-size:14px}
 .visit dd{margin:2px 0 0}
+.visit dd a{display:inline-flex;align-items:center;min-height:44px}
 .visit .btn{margin-top:22px;width:100%}
 
 /* footer */
@@ -361,6 +406,9 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
   .hero .rise:nth-child(3){animation-delay:.14s}
   .hero .rise:nth-child(4){animation-delay:.21s}
   .hero .rise:nth-child(5){animation-delay:.28s}
+  .hero-b .rise:nth-child(1){animation-delay:.14s}
+  .hero-b .rise:nth-child(2){animation-delay:.21s}
+  .hero-b .rise:nth-child(3){animation-delay:.28s}
   .hero .vf{animation:develop .9s var(--ease) .1s both}
   @keyframes rise{from{transform:translateY(12px)}to{transform:none}}
   @keyframes develop{from{opacity:.001;filter:brightness(.4)}to{opacity:1;filter:none}}
@@ -373,7 +421,7 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
 <body>
 <a class="skip" href="#main" data-t="skip">انتقل للمحتوى</a>
 
-<div class="demo" role="note">
+<div class="demo" role="note" id="top">
   <div class="wrap">
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
     <p data-t="demo">نموذج تجريبي: الاسم والعنوان والأسعار والمواعيد للتوضيح فقط. الصور المعروضة رندر توضيحي صُمّم لهذا النموذج، وليست صورًا لعملاء.</p>
@@ -387,9 +435,9 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
       <span><b data-t="brand">استوديو ظِل</b><small>Zill Studio</small></span>
     </a>
     <nav class="nav" aria-label="القائمة الرئيسية" data-t-aria="navAria">
-      <a href="#work" data-t="navWork">الأعمال</a>
       <a href="#services" data-t="navServices">الخدمات</a>
       <a href="#how" data-t="navHow">طريقة العمل</a>
+      <a href="#work" data-t="navWork">الأعمال</a>
       <a href="#book" data-t="navBook">احسب واحجز</a>
       <a href="#faq" data-t="navFaq">أسئلة</a>
     </nav>
@@ -401,13 +449,14 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
 </header>
 
 <main id="main">
-<div id="top"></div>
 <section class="hero" aria-labelledby="h1">
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-a">
       <p class="eyebrow rise" data-t="eyebrow">استوديو تصوير في الرياض</p>
-      <h1 id="h1" class="rise" data-t="h1">تصوير منتجات للمتاجر والمطاعم، وبورتريه <em>وجلسات عائلية</em> في الرياض</h1>
-      <p class="lead rise" data-t="lead">نصوّر منتجك على خلفية بيضاء جاهزة للمتجر أو في ديكور كامل يناسب هويتك، وتستلم الصور معدّلة بمقاسات المتجر والسوشيال خلال 3 إلى 6 أيام عمل. ونغطي المناسبات بالساعة في مكانها.</p>
+      <h1 id="h1" class="rise" data-t="h1" data-t-html>تصوير منتجات للمتاجر والمطاعم، وبورتريه <em>وجلسات عائلية</em> في الرياض</h1>
+    </div>
+    <div class="hero-b">
+      <p class="lead rise" data-t="lead">نصوّر منتجك على خلفية بيضاء جاهزة للمتجر أو في ديكور كامل يناسب هويتك، وتستلم الصور معدّلة بمقاسات المتجر والسوشيال خلال 3 إلى 6 أيام عمل حسب الجلسة. ونغطي المناسبات بالساعة في مكانها.</p>
       <div class="cta-row rise">
         <a class="btn btn-amber" href="#book"><span data-t="heroCta1">احسب سعر جلستك</span>
           <svg class="icon flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -421,14 +470,14 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
     </div>
     <figure class="vf">
       <div style="position:relative">
-        <img src="img/hero.jpg" width="1600" height="1000" alt="زجاجة عطر سوداء لامعة بغطاء ذهبي فوق قاعدة حجر ترافرتين، وحولها كرتان بلون التراكوتا، بإضاءة دافئة على خلفية بنية داكنة" data-t-alt="altHero" fetchpriority="high">
+        <img src="img/hero.jpg" srcset="img/hero-800.jpg 800w, img/hero.jpg 1600w" sizes="(min-width:1240px) 680px, (min-width:980px) 56vw, 100vw" width="1600" height="1000" alt="زجاجة عطر سوداء لامعة بغطاء ذهبي فوق قاعدة حجر ترافرتين، وحولها كرتان بلون التراكوتا، بإضاءة دافئة على خلفية بنية داكنة" data-t-alt="altHero" fetchpriority="high">
         <div class="vf-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <div class="vf-focus" aria-hidden="true"></div>
       </div>
       <div class="readout" aria-hidden="true">
         <span><b>f/8</b> &nbsp;1/160 &nbsp;ISO 100 &nbsp;85mm</span>
         <span>KEY 45° · STRIP · BG</span>
-        <span class="rec">FR 01/08</span>
+        <span class="rec">FR 01/09</span>
       </div>
       <figcaption data-t="heroCap">رندر توضيحي لإعداد إضاءة منتج فاخر: سوفت بوكس رئيسي، ستريب للانعكاس، وضوء دافئ على الخلفية.</figcaption>
     </figure>
@@ -438,7 +487,7 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
 <section class="sec" id="services" aria-labelledby="svcH">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker" aria-hidden="true">Services · 01</p>
+      <p class="kicker" aria-hidden="true"><span dir="ltr">Services · 01</span></p>
       <h2 id="svcH" data-t="svcH">أربع جلسات، وكل واحدة بسعرها الواضح</h2>
       <p data-t="svcP">الأسعار هنا نقطة بداية، وتجد السعر الدقيق لجلستك في الحاسبة أدناه حسب عدد الصور والإضافات.</p>
     </div>
@@ -450,7 +499,7 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
           <h3 data-t="s1h">تصوير منتجات وأطباق</h3>
           <p data-t="s1p">صور لكل منتج من الزوايا التي يحتاجها متجرك: أمامية وجانبية وقريبة للتفاصيل. خلفية بيضاء نظيفة للمتجر، أو ديكور مجهّز بخامات وإكسسوارات للسوشيال والمنيو.</p>
         </div>
-        <p class="price"><b data-t="s1price">من 40 ر.س للصورة</b><span data-t="s1d">التسليم خلال 4 أيام عمل</span></p>
+        <p class="price"><b data-t="s1price">من 40 ر.س للصورة + 150 ر.س تجهيز</b><span data-t="s1d">التسليم من 4 إلى 6 أيام عمل</span></p>
       </li>
       <li>
         <span class="num lat">02</span>
@@ -475,7 +524,7 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
         <svg class="ill" viewBox="0 0 120 96" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="40" width="60" height="38" rx="4"/><path d="M46 40l5-9h18l5 9"/><circle cx="60" cy="59" r="12"/><circle cx="60" cy="59" r="6" opacity=".6"/></g><g fill="none" stroke="#e9a45b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="74" y="24" width="12" height="8" rx="1.5"/><path d="M92 18l8-6M95 28h10M92 37l8 5" opacity=".8"/></g></svg>
         <div>
           <h3 data-t="s4h">تغطية مناسبات</h3>
-          <p data-t="s4p">تخرّج، افتتاح محل، حفل شركة أو مؤتمر. مصوّر يحضر إلى موقعك بالساعة، وتستلم معرض كامل بألوان مضبوطة ورابط تحميل تشاركه مع ضيوفك.</p>
+          <p data-t="s4p">تخرّج، افتتاح محل، حفل شركة أو مؤتمر. مصوّر يحضر إلى موقعك بالساعة، وتستلم معرضًا كاملًا بألوان مضبوطة ورابط تحميل تشاركه مع ضيوفك.</p>
         </div>
         <p class="price"><b data-t="s4price">600 ر.س للساعة</b><span data-t="s4d">أقل حجز ساعتين</span></p>
       </li>
@@ -490,7 +539,7 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
 <section class="sec" id="how" aria-labelledby="howH">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker" aria-hidden="true">Lighting · 02</p>
+      <p class="kicker" aria-hidden="true"><span dir="ltr">Lighting · 02</span></p>
       <h2 id="howH" data-t="howH">كيف نجهّز لقطة المنتج</h2>
       <p data-t="howP">الفرق بين صورة الجوال وصورة الاستوديو في الإضاءة أكثر من الكاميرا. وهذا الإعداد الذي استخدمناه في صورة العطر أعلى الصفحة، مرسومًا من الأعلى.</p>
     </div>
@@ -554,9 +603,27 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
             <text class="dg-label" x="190" y="380" data-t="dgCam">الكاميرا</text>
             <text class="dg-small" x="190" y="398">85mm · f/8 · 1/160</text>
           </g>
-          <path d="M226 304L266 256" stroke="#6b6056" stroke-width="1"/>
+          <path class="dg-lead" d="M226 304L266 256" stroke="#6b6056" stroke-width="1"/>
           <text class="dg-small" x="20" y="428">TOP VIEW · NOT TO SCALE</text>
+          <g class="dg-num" aria-hidden="true" text-anchor="middle">
+            <circle cx="420" cy="22" r="17"/><text x="420" y="29.5">1</text>
+            <circle cx="112" cy="250" r="17"/><text x="112" y="257.5">2</text>
+            <circle cx="510" cy="120" r="17"/><text x="510" y="127.5">3</text>
+            <circle cx="350" cy="148" r="17"/><text x="350" y="155.5">4</text>
+            <circle cx="500" cy="322" r="17"/><text x="500" y="329.5">5</text>
+            <circle cx="244" cy="284" r="17"/><text x="244" y="291.5">6</text>
+            <circle cx="232" cy="378" r="17"/><text x="232" y="385.5">7</text>
+          </g>
         </svg>
+        <ol class="dg-legend" aria-hidden="true">
+          <li><b>1</b><span data-t="dgPaper">خلفية ورق متصلة</span></li>
+          <li><b>2</b><span><span data-t="dgKey">سوفت بوكس رئيسي</span><small dir="ltr">90×120 · 45°</small></span></li>
+          <li><b>3</b><span><span data-t="dgStrip">ستريب للحواف</span><small dir="ltr">30×120</small></span></li>
+          <li><b>4</b><span data-t="dgBg">ضوء الخلفية</span></li>
+          <li><b>5</b><span data-t="dgRef">عاكس أبيض</span></li>
+          <li><b>6</b><span data-t="dgSubj">المنتج</span></li>
+          <li><b>7</b><span><span data-t="dgCam">الكاميرا</span><small dir="ltr">85mm · f/8 · 1/160</small></span></li>
+        </ol>
         <figcaption data-t="dgCap">مخطط توضيحي للإعداد من أعلى، والمقاسات تقريبية.</figcaption>
       </figure>
       <ol class="steps">
@@ -572,7 +639,7 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
 <section class="sec" id="work" aria-labelledby="workH">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker" aria-hidden="true">Contact sheet · 03</p>
+      <p class="kicker" aria-hidden="true"><span dir="ltr">Contact sheet · 03</span></p>
       <h2 id="workH" data-t="workH">نماذج لقطات</h2>
       <p data-t="workP">كل لقطة هنا رندر توضيحي صُمّم لهذا النموذج بنفس منطق الإضاءة الذي نعمل به. اضغط على أي لقطة لتكبيرها.</p>
     </div>
@@ -591,7 +658,7 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
 <section class="sec" id="retouch" aria-labelledby="cmpH">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker" aria-hidden="true">Raw / Final · 04</p>
+      <p class="kicker" aria-hidden="true"><span dir="ltr">Raw / Final · 04</span></p>
       <h2 id="cmpH" data-t="cmpH">من الخام للنهائي</h2>
       <p data-t="cmpP">نفس المنتجات ونفس الكاميرا. الفرق في الإضاءة وتعديل الألوان. حرّك المؤشر أو استخدم الأسهم.</p>
     </div>
@@ -604,9 +671,9 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
           <span class="tag tag-fin" data-t="tagFin">نهائي</span>
           <span class="handle" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
           <label class="sr" for="cmpRange" data-t="cmpLabel">نسبة الصورة الخام الظاهرة</label>
-          <input type="range" id="cmpRange" dir="ltr" min="0" max="100" value="50" step="1">
+          <input type="range" id="cmpRange" dir="ltr" min="0" max="100" value="50" step="1" aria-describedby="cmpDesc">
         </div>
-        <p class="sr" id="cmpDesc" data-t="cmpDescHero">المقارنة: الصورة الخام بفلاش مباشر على خلفية رمادية، والنهائية بإضاءة جانبية دافئة وخلفية بنية.</p>
+        <p class="sr" id="cmpDesc"></p>
       </div>
       <div>
         <div class="chips" role="group" aria-label="اختيار اللقطة للمقارنة" data-t-aria="pairAria">
@@ -622,7 +689,7 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
 <section class="sec" id="book" aria-labelledby="bookH">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker" aria-hidden="true">Quote &amp; booking · 05</p>
+      <p class="kicker" aria-hidden="true"><span dir="ltr">Quote &amp; booking · 05</span></p>
       <h2 id="bookH" data-t="bookH">احسب سعر جلستك واحجز موعدك</h2>
       <p data-t="bookP">اختر نوع الجلسة والإضافات، ويتحدّث السعر ومدة التسليم أمامك مباشرة. بعدها اختر يومًا ووقتًا متاحًا، ونؤكد معك الحجز عبر واتساب.</p>
     </div>
@@ -646,7 +713,7 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
             <div class="field">
               <label for="qProducts" data-t="qProducts">عدد المنتجات</label>
               <div class="stepper"><button type="button" data-step="-1" data-target="qProducts" aria-label="إنقاص عدد المنتجات" data-t-aria="decProducts"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><input type="number" id="qProducts" inputmode="numeric" min="1" max="30" value="6" aria-describedby="qProductsH"><button type="button" data-step="1" data-target="qProducts" aria-label="زيادة عدد المنتجات" data-t-aria="incProducts"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
-              <span class="hint" id="qProductsH" data-t="qProductsH">من 1 إلى 30 منتج في الجلسة.</span>
+              <span class="hint" id="qProductsH" data-t="qProductsH">من منتج واحد إلى 30 منتجًا في الجلسة.</span>
             </div>
             <div class="field">
               <label for="qPer" data-t="qPer">صور لكل منتج</label>
@@ -665,8 +732,8 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
             <fieldset class="field">
               <legend class="lbl" data-t="bgL">الخلفية والديكور</legend>
               <div class="seg">
-                <div class="opt"><input type="radio" name="bg" id="bgPlain" value="plain" checked><label for="bgPlain"><b id="bgPlainL">خلفية بيضاء</b><small id="bgPlainP" class="lat"></small></label></div>
-                <div class="opt"><input type="radio" name="bg" id="bgSet" value="set"><label for="bgSet"><b data-t="bgSet">ديكور مجهّز</b><small id="bgSetP" class="lat"></small></label></div>
+                <div class="opt"><input type="radio" name="bg" id="bgPlain" value="plain" checked><label for="bgPlain"><b id="bgPlainL">خلفية بيضاء</b><small id="bgPlainP"></small></label></div>
+                <div class="opt"><input type="radio" name="bg" id="bgSet" value="set"><label for="bgSet"><b data-t="bgSet">ديكور مجهّز</b><small id="bgSetP"></small></label></div>
               </div>
             </fieldset>
           </div>
@@ -694,6 +761,8 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
             <span><i class="lg-ok"></i><span data-t="lgOk">متاح</span></span>
             <span><i class="lg-few"></i><span data-t="lgFew">مواعيد قليلة</span></span>
             <span><i class="lg-full"></i><span data-t="lgFull">محجوز أو مغلق</span></span>
+            <span><i class="lg-short"></i><span data-t="lgShort">المدة لا تكفي</span></span>
+            <span><i class="lg-today"></i><span data-t="lgToday">اليوم: تواصل عبر واتساب</span></span>
           </div>
           <div id="calHelp" class="sr" data-t="calHelp">استخدم الأسهم للتنقل بين الأيام، ثم Enter أو مسافة للاختيار.</div>
           <div class="cal" id="cal" role="group" aria-label="أيام الأسابيع الأربعة القادمة" aria-describedby="calHelp" data-t-aria="calAria"></div>
@@ -716,8 +785,8 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
             </div>
             <div class="field">
               <label for="fPhone" data-t="fPhone">رقم الجوال</label>
-              <input class="textin" type="tel" id="fPhone" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx" maxlength="16" aria-describedby="fPhoneH fPhoneErr" style="text-align:start">
-              <span class="hint" id="fPhoneH" data-t="fPhoneH">رقم سعودي يبدأ بـ 05، أو بصيغة 9665+.</span>
+              <input class="textin" type="tel" id="fPhone" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx" maxlength="20" aria-describedby="fPhoneH fPhoneErr" style="text-align:start">
+              <span class="hint" id="fPhoneH" data-t="fPhoneH">رقم سعودي يبدأ بـ 05، أو بصيغة 9665+، أو 9 أرقام تبدأ بـ 5.</span>
               <span class="err" id="fPhoneErr"></span>
             </div>
           </div>
@@ -733,9 +802,13 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
             </div>
           </div>
         </div>
+        <div class="mbar">
+          <p class="mbar-t"><b><bdi id="mbTotal">0</bdi><small id="mbCur">ر.س</small></b><span id="mbDel"></span></p>
+          <a class="btn btn-ghost" href="#summary" data-t="mbGo">الملخص والإرسال</a>
+        </div>
       </div>
 
-      <aside class="summary" aria-labelledby="sumH">
+      <aside class="summary" id="summary" aria-labelledby="sumH">
         <div class="ticket">
           <div class="ticket-top">
             <p class="lat">ESTIMATE · ZILL</p>
@@ -749,10 +822,10 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
           </dl>
           <p class="picked" id="picked" aria-live="polite"></p>
           <div class="ticket-foot">
-            <a class="btn btn-amber" id="waBtn" href="https://wa.me/966500000000" target="_blank" rel="noopener">
+            <button type="button" class="btn btn-amber" id="waBtn">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/><path d="M9 9.5c.4 2 2 3.8 4.5 4.6l1.2-1.2 2 .9c-.3 1.3-1.4 2-2.6 1.8C10.8 15 8.9 13.1 8.4 10c-.2-1.2.5-2.3 1.8-2.6l.9 2z" stroke-width="1.2"/></svg>
               <span data-t="send">أرسل الطلب على واتساب</span>
-            </a>
+            </button>
             <p class="form-status" id="formStatus" role="status"></p>
             <p class="fine" data-t="fine">السعر تقديري للنموذج ويتأكد بعد مراجعة التفاصيل. الأسعار شاملة الضريبة.</p>
           </div>
@@ -766,7 +839,7 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
   <div class="wrap two-col">
     <div class="faq">
       <div class="sec-head">
-        <p class="kicker" aria-hidden="true">FAQ · 06</p>
+        <p class="kicker" aria-hidden="true"><span dir="ltr">FAQ · 06</span></p>
         <h2 id="faqH" data-t="faqH">أسئلة تصلنا كثيرًا</h2>
       </div>
       <details><summary><span data-t="q1">هل يلزم حضوري لجلسة تصوير المنتجات؟</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p data-t="a1">لا. يمكنك إرسال المنتجات مع مندوب، ونرسل لك أول لقطتين عبر واتساب لتوافق عليهما قبل أن نكمل الباقي.</p></details>
@@ -777,11 +850,11 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
     </div>
     <div>
       <div class="visit">
-        <h3 data-t="visitH">زيارة الاستوديو</h3>
+        <h2 data-t="visitH">زيارة الاستوديو</h2>
         <dl>
           <div><dt data-t="vAddr">العنوان</dt><dd data-t="vAddrV">حي الملقا، شمال الرياض (عنوان تجريبي)</dd></div>
           <div><dt data-t="vHours">ساعات العمل</dt><dd data-t="vHoursV">السبت إلى الخميس: 10 ص إلى 9 م. الجمعة مغلق.</dd></div>
-          <div><dt data-t="vPark">الوصول</dt><dd data-t="vParkV">مواقف قدام المبنى، والاستوديو في الدور الأرضي.</dd></div>
+          <div><dt data-t="vPark">الوصول</dt><dd data-t="vParkV">مواقف أمام المبنى، والاستوديو في الدور الأرضي.</dd></div>
           <div><dt data-t="vWa">واتساب</dt><dd><a class="lat" href="https://wa.me/966500000000" target="_blank" rel="noopener">+966 50 000 0000</a></dd></div>
         </dl>
         <a class="btn btn-ghost" id="waVisit" href="https://wa.me/966500000000" target="_blank" rel="noopener" data-t="visitBtn">اسأل عن موعد زيارة</a>
@@ -830,7 +903,7 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
       <button type="button" class="lb-btn" data-lb="next" aria-label="اللقطة التالية" data-t-aria="next"><svg class="icon flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>
     <div>
-      <p class="lb-cap" id="lbCap"><b id="lbTitle"></b><span id="lbLight"></span></p>
+      <p class="lb-cap" id="lbCap" aria-live="polite"><b id="lbTitle"></b><span id="lbLight"></span></p>
       <div class="lb-nav">
         <button type="button" class="lb-btn" data-lb="prev" aria-label="اللقطة السابقة" data-t-aria="prev"><svg class="icon flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
         <button type="button" class="lb-btn" data-lb="next" aria-label="اللقطة التالية" data-t-aria="next"><svg class="icon flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -840,6 +913,7 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
 </dialog>
 
 <script>
+try { if (window.top !== window.self && window.top.location.origin !== location.origin) document.documentElement.style.display = "none"; } catch (e) { document.documentElement.style.display = "none"; }
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
@@ -855,7 +929,7 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
     ctaBook: "Book a session",
     eyebrow: "Photography studio in Riyadh",
     h1: "Product photos for online shops and restaurants, plus portraits and <em>family sessions</em> in Riyadh",
-    lead: "We shoot your products on a clean white background ready for your store, or on a styled set that fits your brand. You get edited photos sized for your store and social accounts in 3 to 6 working days. We also cover events by the hour, on location.",
+    lead: "We shoot your products on a clean white background ready for your store, or on a styled set that fits your brand. You get edited photos sized for your store and social accounts in 3 to 6 working days, depending on the session. We also cover events by the hour, on location.",
     heroCta1: "Price your session", heroCta2: "See sample frames",
     fArea: "Area", fAreaV: "Al Malqa, north Riyadh", fHours: "Hours", fHoursV: "Sat to Thu, 10 am to 9 pm", fBook: "Booking", fBookV: "On this page, confirmed on WhatsApp",
     altHero: "A glossy black perfume bottle with a gold cap on a travertine plinth, two terracotta spheres beside it, lit warm against a dark brown backdrop",
@@ -863,7 +937,7 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
     svcH: "Four sessions, each with a clear price",
     svcP: "These prices are a starting point. The calculator below gives the exact estimate for your session based on photo count and extras.",
     s1h: "Products and dishes", s1p: "Every angle your store needs: front, side and close detail. A clean white background for the store, or a styled set with props and textures for social media and menus.",
-    s1price: "From SAR 40 per photo", s1d: "Delivered in 4 working days",
+    s1price: "From SAR 40 per photo + SAR 150 setup", s1d: "Delivered in 4 to 6 working days",
     s2h: "Portraits and business headshots", s2p: "A photo for your LinkedIn, company site and business card. A one-hour session with posing guidance and two lighting setups to choose from.",
     s2price: "SAR 450 per session", s2d: "3 retouched photos included",
     s3h: "Family sessions", s3p: "An hour and a half in the studio for up to 6 people, on a plain backdrop or a styled set, with a comfortable corner for kids to rest between shots.",
@@ -885,21 +959,20 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
     chipsAria: "Filter frames", cAll: "All", cWhite: "White background", cStyled: "Styled products", cFood: "Restaurants and cafes", cLight: "Lighting studies",
     cmpH: "From raw to final", cmpP: "Same products, same camera. The difference is lighting and color work. Drag the handle or use the arrow keys.",
     tagRaw: "Raw", tagFin: "Final", cmpLabel: "How much of the raw image is shown",
-    cmpDescHero: "Comparison: the raw frame uses a direct flash on a grey backdrop; the final uses warm side lighting and a brown backdrop.",
     pairAria: "Choose the comparison frame", pHero: "Perfume", pCafe: "Coffee",
     bookH: "Price your session and book a time",
     bookP: "Choose a session type and extras, and the price and delivery time update as you go. Then pick a free day and time, and we confirm with you on WhatsApp.",
     b1: "Session type", tProd: "Products and dishes", tProdS: "Per photo, in studio", tPort: "Portrait", tPortS: "One-hour session", tFam: "Family", tFamS: "90 minutes, up to 6 people", tEvent: "Event", tEventS: "Hourly, at your venue",
-    b2: "Details and extras", qProducts: "Number of products", qProductsH: "1 to 30 products per session.", qPer: "Photos per product", qPerH: "Front, side, detail and an in-use shot.",
+    b2: "Details and extras", qProducts: "Number of products", qProductsH: "From 1 to 30 products per session.", qPer: "Photos per product", qPerH: "Front, side, detail and an in-use shot.",
     qHours: "Hours of coverage", qHoursH: "From 2 to 10 hours.",
     bgL: "Background and set", bgSet: "Styled set", qExtra: "Extra hours",
     express: "Express delivery",
     decProducts: "Fewer products", incProducts: "More products", decPer: "Fewer photos per product", incPer: "More photos per product",
     decHours: "Fewer hours", incHours: "More hours", decExtra: "Fewer extra hours", incExtra: "More extra hours", decRet: "Fewer retouched photos", incRet: "More retouched photos",
-    b3: "Day and time", lgOk: "Available", lgFew: "Few times left", lgFull: "Booked or closed",
+    b3: "Day and time", lgOk: "Available", lgFew: "Few times left", lgFull: "Booked or closed", lgShort: "Too long for the day", lgToday: "Today: message us on WhatsApp", mbGo: "Summary and send",
     calHelp: "Use the arrow keys to move between days, then Enter or Space to choose.", calAria: "Days in the next four weeks",
     slotsL: "Available times",
-    b4: "Your details for confirmation", fName: "Name", fPhone: "Mobile number", fPhoneH: "A Saudi number starting with 05, or in +9665 format.",
+    b4: "Your details for confirmation", fName: "Name", fPhone: "Mobile number", fPhoneH: "A Saudi number starting with 05, in +9665 format, or 9 digits starting with 5.",
     fNotes: "Notes (optional)", fNotesH: "For example: product types, colors, or a link to your store.",
     consent: "I agree to send my name, number and request details over WhatsApp only to arrange the booking. This page does not store any data.",
     sumH: "Your session", mDur: "Shoot time", mDel: "Delivery", send: "Send request on WhatsApp",
@@ -933,22 +1006,25 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
       lPort: "جلسة بورتريه (ساعة)", lFam: "جلسة عائلية (ساعة ونصف)", lEvent: "تغطية {h} × 600",
       lExtra: "ساعات إضافية × {h}", lRet: "تعديل إضافي × {n}", lExpress: "تسليم سريع",
       lMin: "فرق الحد الأدنى للجلسة",
-      hours: function (h) {
+      // gen: genitive form (after a noun such as "تغطية"); default is the nominative form used after a colon
+      hours: function (h, gen) {
         var whole = Math.floor(h), half = h - whole >= 0.5 ? " ونصف" : "";
         if (whole === 1) return "ساعة" + half;
-        if (whole === 2) return "ساعتين" + half;
+        if (whole === 2) return (gen ? "ساعتين" : "ساعتان") + half;
         return whole + (whole > 10 ? " ساعة" : " ساعات") + half;
       },
-      photos: function (n) { if (n === 1) return "صورة واحدة"; if (n === 2) return "صورتين"; return n + (n > 10 ? " صورة" : " صور"); },
-      products: function (n) { if (n === 1) return "منتج واحد"; if (n === 2) return "منتجين"; return n + (n > 10 ? " منتج" : " منتجات"); },
-      days: function (d) { if (d === 1) return "يوم عمل"; if (d === 2) return "يومين عمل"; return d + " أيام عمل"; },
+      photos: function (n) { if (n === 1) return "صورة واحدة"; if (n === 2) return "صورتان"; return n + (n > 10 ? " صورة" : " صور"); },
+      products: function (n) { if (n === 1) return "منتج واحد"; if (n === 2) return "منتجان"; return n + (n > 10 ? " منتجًا" : " منتجات"); },
+      days: function (d) { if (d === 1) return "يوم عمل واحد"; if (d === 2) return "يوما عمل"; return d + (d > 10 ? " يوم عمل" : " أيام عمل"); },
       range: "من {a} إلى {b}", durInfo: "مدة الجلسة: {d}",
-      closed: "مغلق", full: "محجوز", few: "قليل", ok: "متاح", past: "",
-      todayNote: "اليوم",
+      closed: "مغلق", full: "محجوز", few: "مواعيد قليلة", ok: "متاح", past: "", short: "المدة لا تكفي",
+      shortL: "مدة الجلسة لا تكفي في هذا اليوم", todayNote: "اليوم", todayL: "اليوم، لنفس اليوم تواصل عبر واتساب",
+      todayMsg: "لحجز في نفس اليوم تواصل معنا عبر واتساب مباشرة، وسنخبرك إن كان هناك وقت متاح.",
+      mbDel: "التسليم: {d}", atTime: "، الساعة ",
       chooseDay: "اختر يومًا من التقويم لتظهر الأوقات المتاحة.",
       dayClosed: "الاستوديو مغلق يوم الجمعة.", dayFull: "هذا اليوم محجوز بالكامل، جرّب يومًا آخر.", dayPast: "هذا اليوم مضى.",
       tooLong: "مدة الجلسة أطول من الوقت المتاح في هذا اليوم. جرّب يومًا آخر أو قلّل عدد الصور.",
-      slotsFor: "الأوقات المتاحة يوم {d}:", booked: "محجوز", noRoom: "لا يكفي", until: "حتى {t}",
+      slotsFor: "الأوقات المتاحة يوم {d}:", booked: "محجوز", noRoom: "المدة لا تكفي", until: "حتى {t}",
       dayLabel: "{d}، {s}",
       pickedNone: "لم تختر موعدًا بعد.", picked: "الموعد: {d}، الساعة {t}",
       errDate: "اختر يومًا متاحًا من التقويم.", errSlot: "اختر وقتًا من الأوقات المتاحة.",
@@ -956,12 +1032,13 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
       errConsent: "نحتاج موافقتك على إرسال البيانات عبر واتساب لنكمل الطلب.",
       fixErrors: "بعض البيانات ناقصة. راجع الحقول المعلّمة.", opened: "فُتح واتساب في نافذة جديدة برسالة الطلب. اضغط إرسال هناك.",
       dateCleared: "الموعد الذي اخترته لم يعد يناسب مدة الجلسة الجديدة، اختر موعدًا آخر.",
-      filterAll: "عرض كل اللقطات: {n}.", filterN: "عرض {n} لقطات.",
+      filterAll: "عرض كل اللقطات، وعددها {n}.",
+      filterN: function (n) { if (n === 1) return "عرض لقطة واحدة."; if (n === 2) return "عرض لقطتين."; return "عرض " + n + (n > 10 ? " لقطة." : " لقطات."); },
       frame: "لقطة", lbCount: "{i} / {n}",
       msgHead: "مرحبًا استوديو ظِل، أرغب في حجز جلسة:", msgType: "نوع الجلسة", msgDetails: "التفاصيل", msgDate: "الموعد", msgTotal: "السعر التقديري", msgDelivery: "التسليم", msgName: "الاسم", msgPhone: "الجوال", msgNotes: "ملاحظات",
       visitMsg: "مرحبًا استوديو ظِل، أرغب في معرفة موعد مناسب لزيارة الاستوديو.",
       types: { product: "منتجات وأطباق", portrait: "بورتريه", family: "جلسة عائلية", event: "تغطية مناسبة" },
-      detProd: "{p}، {n} لكل منتج، {bg}", detPort: "{bg}، ساعات إضافية: {x}", detEvent: "تغطية {h}",
+      detProd: "{p}، {n} لكل منتج، {bg}", detPort: "{bg}", detExtra: "، وقت إضافي: {x}", detEvent: "تغطية {h}", detRet: "، تعديل إضافي: {n}", detExpress: "، تسليم سريع",
       cmpRange: "الخام ظاهر بنسبة {v}%"
     },
     en: {
@@ -982,12 +1059,14 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
       products: function (n) { return n === 1 ? "1 product" : n + " products"; },
       days: function (d) { return d === 1 ? "1 working day" : d + " working days"; },
       range: "{a} to {b}", durInfo: "Session length: {d}",
-      closed: "Closed", full: "Booked", few: "Few", ok: "Open", past: "",
-      todayNote: "Today",
+      closed: "Closed", full: "Booked", few: "Few left", ok: "Open", past: "", short: "Too long",
+      shortL: "Too long for this day", todayNote: "Today", todayL: "Today, for same-day sessions message us on WhatsApp",
+      todayMsg: "For a same-day session, message us on WhatsApp directly and we will tell you if there is a free time.",
+      mbDel: "Delivery: {d}", atTime: " at ",
       chooseDay: "Choose a day in the calendar to see times.",
       dayClosed: "The studio is closed on Fridays.", dayFull: "This day is fully booked. Try another day.", dayPast: "This day has passed.",
       tooLong: "This session is longer than the free time on that day. Try another day or fewer photos.",
-      slotsFor: "Free times on {d}:", booked: "Booked", noRoom: "Too short", until: "until {t}",
+      slotsFor: "Free times on {d}:", booked: "Booked", noRoom: "Too long", until: "until {t}",
       dayLabel: "{d}, {s}",
       pickedNone: "No time chosen yet.", picked: "Time: {d} at {t}",
       errDate: "Choose an available day in the calendar.", errSlot: "Choose one of the available times.",
@@ -995,12 +1074,13 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
       errConsent: "Please agree to sending your details over WhatsApp so we can continue.",
       fixErrors: "Some details are missing. Check the marked fields.", opened: "WhatsApp opened in a new tab with your request. Press send there.",
       dateCleared: "Your chosen time no longer fits the new session length. Please pick another.",
-      filterAll: "Showing all {n} frames.", filterN: "Showing {n} frames.",
+      filterAll: "Showing all {n} frames.",
+      filterN: function (n) { return n === 1 ? "Showing 1 frame." : "Showing " + n + " frames."; },
       frame: "Frame", lbCount: "{i} / {n}",
       msgHead: "Hello Zill Studio, I would like to book a session:", msgType: "Session", msgDetails: "Details", msgDate: "Time", msgTotal: "Estimate", msgDelivery: "Delivery", msgName: "Name", msgPhone: "Mobile", msgNotes: "Notes",
       visitMsg: "Hello Zill Studio, I would like to arrange a visit to the studio.",
       types: { product: "Products and dishes", portrait: "Portrait", family: "Family session", event: "Event coverage" },
-      detProd: "{p}, {n} each, {bg}", detPort: "{bg}, extra hours: {x}", detEvent: "{h} of coverage",
+      detProd: "{p}, {n} each, {bg}", detPort: "{bg}", detExtra: ", extra time: {x}", detEvent: "{h} of coverage", detRet: ", extra retouching: {n}", detExpress: ", express delivery",
       cmpRange: "Raw image shown at {v}%"
     }
   };
@@ -1008,18 +1088,22 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
   function fill(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? o[k] : m; }); }
   function fmtNum(n) { return new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(n); }
   function money(n) { return fmtNum(Math.round(n)); }
+  function sar(n) { return lang === "ar" ? money(n) + " ر.س" : "SAR " + money(n); }
+  function setText(el, v) { v = String(v); if (el.textContent !== v) el.textContent = v; }
 
   /* ---------------------------------------------------------------- portfolio data */
   var FRAMES = [
     { src: "hero", w: 1600, h: 1000, cat: "styled", ar: ["عطر على حجر ترافرتين", "سوفت بوكس يسار، ستريب للانعكاس، ضوء دافئ على الخلفية"], en: ["Perfume on travertine", "Softbox left, strip light for the reflection, warm backdrop light"], alt: ["زجاجة عطر سوداء بغطاء ذهبي على قاعدة ترافرتين وكرات تراكوتا، بإضاءة دافئة", "Black perfume bottle with a gold cap on a travertine plinth with terracotta spheres, warm light"] },
-    { src: "white", w: 1600, h: 1000, cat: "white", ar: ["منتجات عناية على خلفية بيضاء", "سوفت بوكس علوي وجانبين، وخلفية مضاءة لبياض نظيف"], en: ["Skincare on white", "Overhead softbox plus two sides, backdrop lit to a clean white"], alt: ["علبة كريم بغطاء ذهبي وزجاجة بمضخة سوداء وأنبوب أخضر فاتح على خلفية بيضاء", "A cream jar with a gold lid, a pump bottle and a pale green tube on a white background"] },
     { src: "cafe", w: 1200, h: 1500, cat: "food", ar: ["قهوة ودونات", "ضوء جانبي كبير يشبه الشباك، وظلال ناعمة"], en: ["Coffee and a doughnut", "Large window-like side light with soft shadows"], alt: ["فنجان قهوة على صحن ودونات بالشوكولاتة على طبق صغير، بإضاءة جانبية دافئة", "A coffee cup on a saucer and a chocolate doughnut on a small plate in warm side light"] },
+    { src: "white", w: 1600, h: 1000, cat: "white", ar: ["منتجات عناية على خلفية بيضاء", "سوفت بوكس علوي وجانبين، وخلفية مضاءة لبياض نظيف"], en: ["Skincare on white", "Overhead softbox plus two sides, backdrop lit to a clean white"], alt: ["علبة كريم بغطاء ذهبي وزجاجة بمضخة سوداء وأنبوب أخضر فاتح على خلفية بيضاء", "A cream jar with a gold lid, a pump bottle and a pale green tube on a white background"] },
     { src: "vases", w: 1200, h: 1500, cat: "styled", ar: ["فازات سيراميك على خشب", "سوفت بوكس كبير يمين، وضوء خلفي خفيف للحواف"], en: ["Ceramic vases on oak", "Large softbox right with a light rim from behind"], alt: ["فازة طويلة بيضاء منقطة وفازة خضراء مستديرة على لوح خشب أمام خلفية خضراء فاتحة", "A tall speckled white vase and a round sage vase on an oak board against a pale green backdrop"] },
-    { src: "dessert", w: 1200, h: 1500, cat: "food", ar: ["ماكرون على طبق", "ضوء رئيسي ناعم، وريم دافئ من الخلف على خلفية داكنة"], en: ["Macarons on a plate", "Soft key light and a warm rim from behind on a dark backdrop"], alt: ["ثلاث قطع ماكرون فوق بعض بألوان الفستق والورد والكراميل وقطعة رابعة بلون التوت بجانبها، على طبق فاتح وخلفية داكنة", "Three stacked macarons in pistachio, rose and caramel with a raspberry one beside them, on a pale plate against a dark backdrop"] },
-    { src: "arch", w: 1600, h: 1000, cat: "styled", ar: ["قوس وأسطوانات", "ضوء منخفض بلون الغروب يرسم ظلال طويلة"], en: ["Arch and plinths", "Low sunset-colored light drawing long shadows"], alt: ["قوس جبسي وأسطوانة ترافرتين فوقها كرة تراكوتا، بضوء منخفض وظلال طويلة على خلفية برتقالية", "A plaster arch and a travertine plinth topped with a terracotta sphere, low light and long shadows on an orange backdrop"] },
     { src: "mono", w: 1200, h: 1500, cat: "light", ar: ["مجسمات أبيض وأسود", "مصدر ضوء صلب واحد لاختبار الظلال الحادة"], en: ["Forms in black and white", "One hard light source to study sharp shadows"], alt: ["مجسمات جبسية بيضاء: أسطوانة ومكعب وكرة فوق بعض، مع كرة داكنة، بالأبيض والأسود", "White plaster forms stacked: a cylinder, a cube and a sphere, with a dark sphere, in black and white"] },
-    { src: "cafe-wide", w: 1600, h: 1000, cat: "food", ar: ["قهوة الصباح، لقطة عرضية", "نفس الإضاءة بعدسة أطول لصورة غلاف"], en: ["Morning coffee, wide", "Same light with a longer lens for a cover image"], alt: ["لقطة عرضية لفنجان قهوة ودونات على أطباق بيضاء وخلفية كريمية", "Wide shot of a coffee cup and a doughnut on white plates against a cream backdrop"] }
+    { src: "rings", w: 1200, h: 1500, cat: "white", ar: ["خواتم على خلفية بيضاء", "سوفت بوكس علوي كبير، وشريطان جانبيان يرسمان حواف الذهب"], en: ["Rings on white", "A large overhead softbox and two side strips drawing the edges of the gold"], alt: ["خاتم ذهبي بحجر أخضر فوق قاعدة أسطوانية بيضاء، وخاتم ذهبي آخر تستقر عليه لؤلؤة، على خلفية بيضاء", "A gold ring with a green stone on a white cylinder plinth, and a second gold ring holding a pearl, on a white background"] },
+    { src: "dessert", w: 1200, h: 1500, cat: "food", ar: ["ماكرون على طبق", "ضوء رئيسي ناعم، وإضاءة حافة دافئة من الخلف على خلفية داكنة"], en: ["Macarons on a plate", "Soft key light and a warm rim light from behind on a dark backdrop"], alt: ["ثلاث قطع ماكرون فوق بعض بألوان الفستق والورد والكراميل وقطعة رابعة بلون التوت بجانبها، على طبق فاتح وخلفية داكنة", "Three stacked macarons in pistachio, rose and caramel with a raspberry one beside them, on a pale plate against a dark backdrop"] },
+    { src: "arch", w: 1600, h: 1000, cat: "styled", ar: ["قوس وأسطوانات", "ضوء منخفض بلون الغروب يرسم ظلالًا طويلة"], en: ["Arch and plinths", "Low sunset-colored light drawing long shadows"], alt: ["قوس جبسي وأسطوانة ترافرتين فوقها كرة تراكوتا، بضوء منخفض وظلال طويلة على خلفية برتقالية", "A plaster arch and a travertine plinth topped with a terracotta sphere, low light and long shadows on an orange backdrop"] },
+    { src: "gels", w: 1200, h: 1500, cat: "light", ar: ["تجربة إضاءة ملوّنة", "مصدران متقابلان بفلتر ألوان: أزرق مخضر وبرتقالي"], en: ["Colored gel study", "Two opposing lights with color gels, teal and orange"], alt: ["مجسمات جبسية بيضاء: أسطوانة فوقها كرة ومكعب وكرة صغيرة، مضاءة بضوء أزرق مخضر من جهة وبرتقالي من الجهة الأخرى", "White plaster forms, a cylinder topped with a sphere, a cube and a small sphere, lit teal from one side and orange from the other"] }
   ];
+
 
   var sheet = $("sheet");
   var frameEls = [];
@@ -1073,7 +1157,7 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
       e.fig.hidden = !show;
       if (show) n++;
     });
-    if (announce) $("filterStatus").textContent = fill(cat === "all" ? t("filterAll") : t("filterN"), { n: n });
+    if (announce) $("filterStatus").textContent = cat === "all" ? fill(t("filterAll"), { n: n }) : t("filterN")(n);
   }
   chips.forEach(function (c) { c.addEventListener("click", function () { applyFilter(c.dataset.filter, true); }); });
 
@@ -1099,15 +1183,23 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
     lbOpener = opener;
     showLb(i);
     if (typeof lb.showModal === "function") lb.showModal(); else lb.setAttribute("open", "");
+    document.documentElement.style.overflow = "hidden";
     $("lbClose").focus();
   }
-  function closeLb() { if (lb.open) { if (typeof lb.close === "function") lb.close(); else lb.removeAttribute("open"); } }
-  lb.addEventListener("close", function () { if (lbOpener) lbOpener.focus(); });
+  function closeLb() {
+    if (lb.open) { if (typeof lb.close === "function") lb.close(); else { lb.removeAttribute("open"); onLbClosed(); } }
+  }
+  function onLbClosed() { document.documentElement.style.overflow = ""; if (lbOpener) lbOpener.focus(); }
+  lb.addEventListener("close", onLbClosed);
   $("lbClose").addEventListener("click", closeLb);
   lb.querySelectorAll("[data-lb]").forEach(function (b) {
     b.addEventListener("click", function () { stepLb(b.dataset.lb === "next" ? 1 : -1); });
   });
-  lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+  // clicks on the dark area around the image close the viewer
+  lb.addEventListener("click", function (e) {
+    var tg = e.target;
+    if (tg === lb || (tg.classList && (tg.classList.contains("lb-stage") || tg.classList.contains("lb-in")))) closeLb();
+  });
   lb.addEventListener("keydown", function (e) {
     var rtl = document.documentElement.dir === "rtl";
     if (e.key === "ArrowRight") { e.preventDefault(); stepLb(rtl ? -1 : 1); }
@@ -1126,11 +1218,11 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
   /* ---------------------------------------------------------------- compare slider */
   var PAIRS = {
     hero: { fin: "hero", raw: "hero-raw",
-      ar: { fin: "اللقطة النهائية: عطر أسود بإضاءة جانبية دافئة وخلفية بنية", raw: "اللقطة الخام: نفس العطر بفلاش مباشر وخلفية رمادية", notes: ["الخام: فلاش على الكاميرا، ظل حاد خلف المنتج، ولون رمادي باهت.", "النهائي: سوفت بوكس جانبي، ستريب يرسم خط لامع على الزجاج، وضوء دافئ يفصل المنتج عن الخلفية."] },
-      en: { fin: "Final frame: black perfume in warm side light on a brown backdrop", raw: "Raw frame: the same perfume with direct flash on a grey backdrop", notes: ["Raw: on-camera flash, a hard shadow behind the product, flat grey color.", "Final: side softbox, a strip light drawing a clean line on the glass, and warm light separating the product from the backdrop."] } },
+      ar: { fin: "اللقطة النهائية: عطر أسود بإضاءة جانبية دافئة وخلفية بنية", raw: "اللقطة الخام: نفس العطر بفلاش مباشر وخلفية رمادية", notes: ["الخام: فلاش على الكاميرا، ظل حاد خلف المنتج، ولون رمادي باهت.", "النهائي: سوفت بوكس جانبي، ستريب يرسم خطًّا لامعًا على الزجاج، وضوء دافئ يفصل المنتج عن الخلفية."], desc: "المقارنة: الصورة الخام بفلاش مباشر على خلفية رمادية، والنهائية بإضاءة جانبية دافئة وخلفية بنية." },
+      en: { fin: "Final frame: black perfume in warm side light on a brown backdrop", raw: "Raw frame: the same perfume with direct flash on a grey backdrop", notes: ["Raw: on-camera flash, a hard shadow behind the product, flat grey color.", "Final: side softbox, a strip light drawing a clean line on the glass, and warm light separating the product from the backdrop."], desc: "Comparison: the raw frame uses a direct flash on a grey backdrop; the final uses warm side lighting and a brown backdrop." } },
     cafe: { fin: "cafe-wide", raw: "cafe-raw",
-      ar: { fin: "اللقطة النهائية: قهوة ودونات بإضاءة جانبية دافئة", raw: "اللقطة الخام: نفس الأطباق بإضاءة علوية مسطحة ولون مائل للأخضر", notes: ["الخام: ضوء علوي صغير، ظلال سوداء تحت الأطباق، وألوان مائلة للأخضر.", "النهائي: ضوء جانبي كبير، ظلال ناعمة، وألوان دافئة تفتح الشهية."] },
-      en: { fin: "Final frame: coffee and doughnut in warm side light", raw: "Raw frame: the same plates under flat overhead light with a green cast", notes: ["Raw: a small overhead light, black shadows under the plates, greenish color.", "Final: a large side light, soft shadows and warm, appetising color."] } }
+      ar: { fin: "اللقطة النهائية: قهوة ودونات بإضاءة جانبية دافئة", raw: "اللقطة الخام: نفس الأطباق بإضاءة علوية مسطحة ولون مائل للأخضر", notes: ["الخام: ضوء علوي صغير، ظلال سوداء تحت الأطباق، وألوان مائلة للأخضر.", "النهائي: ضوء جانبي كبير، ظلال ناعمة، وألوان دافئة تفتح الشهية."], desc: "المقارنة: الصورة الخام بإضاءة علوية مسطحة ولون مائل للأخضر، والنهائية بضوء جانبي كبير وألوان دافئة." },
+      en: { fin: "Final frame: coffee and doughnut in warm side light", raw: "Raw frame: the same plates under flat overhead light with a green cast", notes: ["Raw: a small overhead light, black shadows under the plates, greenish color.", "Final: a large side light, soft shadows and warm, appetizing color."], desc: "Comparison: the raw frame uses flat overhead light with a green cast; the final uses a large side light and warm color." } }
   };
   var pair = "hero", range = $("cmpRange"), cmpRaw = $("cmpRaw"), cmpFin = $("cmpFin"), handle = document.querySelector(".cmp .handle");
   function setCmp(v) {
@@ -1147,17 +1239,46 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
     var P = PAIRS[p], tx = P[lang];
     cmpFin.src = "img/" + P.fin + ".jpg"; cmpRaw.src = "img/" + P.raw + ".jpg";
     cmpFin.alt = tx.fin; cmpRaw.alt = tx.raw;
+    setText($("cmpDesc"), tx.desc);
     document.querySelectorAll(".chip[data-pair]").forEach(function (c) { c.setAttribute("aria-pressed", c.dataset.pair === p ? "true" : "false"); });
     var ul = $("cmpNotes");
     while (ul.firstChild) ul.removeChild(ul.firstChild);
     tx.notes.forEach(function (n) {
-      var li = document.createElement("li");
-      li.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>';
+      var li = document.createElement("li"), NS = "http://www.w3.org/2000/svg";
+      var sv = document.createElementNS(NS, "svg"), pa = document.createElementNS(NS, "path");
+      sv.setAttribute("class", "icon"); sv.setAttribute("viewBox", "0 0 24 24"); sv.setAttribute("aria-hidden", "true");
+      pa.setAttribute("d", "M5 12l4 4 10-10"); sv.appendChild(pa); li.appendChild(sv);
       var s = document.createElement("span"); s.textContent = n; li.appendChild(s);
       ul.appendChild(li);
     });
   }
   range.addEventListener("input", function () { setCmp(range.value); });
+  // touch and pen: drag anywhere on the image (iOS only drags a range input by its thumb)
+  var cmpBox = $("cmp"), drag = null;
+  function cmpFromX(x) {
+    var r = cmpBox.getBoundingClientRect();
+    if (!r.width) return;
+    range.value = String(Math.round((x - r.left) / r.width * 100));
+    setCmp(range.value);
+  }
+  cmpBox.addEventListener("pointerdown", function (e) {
+    if (e.pointerType === "mouse") return; // the native range handles the mouse
+    drag = { x: e.clientX, y: e.clientY, on: false, id: e.pointerId };
+  });
+  cmpBox.addEventListener("pointermove", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag.on) {
+      var dx = Math.abs(e.clientX - drag.x), dy = Math.abs(e.clientY - drag.y);
+      if (dx > 6 && dx > dy) { drag.on = true; try { cmpBox.setPointerCapture(e.pointerId); } catch (err) {} }
+      else return;
+    }
+    cmpFromX(e.clientX);
+  });
+  cmpBox.addEventListener("pointerup", function (e) {
+    if (drag && !drag.on && Math.abs(e.clientX - drag.x) < 6 && Math.abs(e.clientY - drag.y) < 6) cmpFromX(e.clientX);
+    drag = null;
+  });
+  cmpBox.addEventListener("pointercancel", function () { drag = null; });
   document.querySelectorAll(".chip[data-pair]").forEach(function (c) { c.addEventListener("click", function () { setPair(c.dataset.pair); }); });
 
   /* ---------------------------------------------------------------- pricing */
@@ -1197,9 +1318,10 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
       if (s.ret) lines.push(["lRet", { n: s.ret }, s.ret * P.ret]);
       total = P.setup + s.photos * unit + s.ret * P.ret;
       if (total < P.min) { lines.push(["lMin", {}, P.min - total]); total = P.min; }
-      dur = Math.ceil((1 + s.photos / 20) * 2) / 2;
-      del = s.photos > 60 ? 6 : 4;
-      if (s.bg === "set") del += 1;
+      // a styled set takes longer per photo than a white background
+      dur = Math.ceil((1 + s.photos / (s.bg === "set" ? 12 : 20)) * 2) / 2;
+      del = 4 + (s.bg === "set" ? 1 : 0) + (s.photos > 60 ? 1 : 0); // 4 to 6 working days
+
     } else if (s.type === "portrait" || s.type === "family") {
       lines.push([s.type === "portrait" ? "lPort" : "lFam", {}, P.base]);
       total = P.base;
@@ -1213,7 +1335,7 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
       total = s.hours * P.hour;
       if (s.ret) { lines.push(["lRet", { n: s.ret }, s.ret * P.ret]); total += s.ret * P.ret; }
       dur = s.hours;
-      del = 7;
+      del = 6;
     }
     if (s.express) {
       var add = Math.round(total * PRICE.express / 5) * 5;
@@ -1251,12 +1373,27 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
   }
 
   /* ---------------------------------------------------------------- calendar */
-  var cal = $("cal"), today = new Date();
-  today.setHours(0, 0, 0, 0);
-  var start = new Date(today);
-  start.setDate(today.getDate() - ((today.getDay() + 1) % 7)); // back to Saturday
-  var DAYS = [];
-  for (var i = 0; i < 28; i++) { var dd = new Date(start); dd.setDate(start.getDate() + i); DAYS.push(dd); }
+  // "today" is the studio's date in Riyadh, whatever the visitor's own time zone
+  function riyadhToday() {
+    var y = 0, m = 0, d = 0;
+    try {
+      new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Riyadh", year: "numeric", month: "numeric", day: "numeric" })
+        .formatToParts(new Date()).forEach(function (p) {
+          if (p.type === "year") y = Number(p.value); else if (p.type === "month") m = Number(p.value); else if (p.type === "day") d = Number(p.value);
+        });
+    } catch (e) { y = 0; }
+    if (!y || !m || !d) { var n = new Date(); y = n.getFullYear(); m = n.getMonth() + 1; d = n.getDate(); }
+    return new Date(y, m - 1, d);
+  }
+  var cal = $("cal"), today, DAYS = [];
+  function makeDays() {
+    today = riyadhToday();
+    var tom = new Date(today); tom.setDate(today.getDate() + 1);
+    var start = new Date(tom); start.setDate(tom.getDate() - ((tom.getDay() + 1) % 7)); // the Saturday on or before tomorrow
+    DAYS = [];
+    for (var i = 0; i < 28; i++) { var dd = new Date(start); dd.setDate(start.getDate() + i); DAYS.push(dd); }
+  }
+  makeDays();
   var sel = { day: -1, slot: null }, focusIdx = 0;
   function loc() { return lang === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB"; }
   function fmtDate(d, o) { return new Intl.DateTimeFormat(loc(), o).format(d); }
@@ -1303,12 +1440,13 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
   }
   function dayStatus(i, q) {
     var d = DAYS[i];
-    if (d <= today) return { key: "past", usable: false, msg: "dayPast" };
+    if (d < today) return { key: "past", usable: false, msg: "dayPast" };
+    if (+d === +today) return { key: "today", usable: false, msg: "todayMsg" };
     var info = dayInfo(d);
     if (info.closed) return { key: "closed", usable: false, msg: "dayClosed", info: info };
     if (info.full) return { key: "full", usable: false, msg: "dayFull", info: info };
     var fs = freeSlots(info, q.dur, q.onsite), free = fs.filter(function (x) { return x.ok; }).length;
-    if (!free) return { key: "full", usable: false, msg: "tooLong", info: info };
+    if (!free) return { key: "short", usable: false, msg: "tooLong", info: info };
     return { key: free <= 2 ? "few" : "ok", usable: true, info: info, free: free };
   }
   function paintCal(q) {
@@ -1317,19 +1455,22 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
       var st = dayStatus(i, q), d = DAYS[i];
       b.classList.toggle("past", st.key === "past");
       b.classList.toggle("few", st.key === "few");
-      b.classList.toggle("today", +d === +today);
+      b.classList.toggle("short", st.key === "short");
+      b.classList.toggle("today-c", st.key === "today");
       b.setAttribute("aria-disabled", st.usable ? "false" : "true");
       b.setAttribute("aria-pressed", i === sel.day ? "true" : "false");
-      var label = st.key === "past" ? "" : t(st.key === "ok" ? "ok" : st.key);
-      b.lastChild.textContent = label;
+      var label = st.key === "past" ? "" : st.key === "today" ? t("todayNote") : t(st.key);
+      setText(b.lastChild, label);
+      var spoken = st.key === "past" ? t("dayPast") : st.key === "today" ? t("todayL") : st.key === "short" ? t("shortL") : t(st.key);
       var full = fmtDate(d, { weekday: "long", day: "numeric", month: "long" });
-      b.setAttribute("aria-label", fill(t("dayLabel"), { d: full, s: st.key === "past" ? t("dayPast") : t(st.key === "ok" ? "ok" : st.key) }));
+      b.setAttribute("aria-label", fill(t("dayLabel"), { d: full, s: spoken }));
       if (st.usable && firstUsable < 0) firstUsable = i;
     });
     if (sel.day >= 0) focusIdx = sel.day;
-    else if (focusIdx <= 0 || DAYS[focusIdx] <= today) focusIdx = firstUsable >= 0 ? firstUsable : 0;
+    else if (focusIdx <= 0 || DAYS[focusIdx] <= today) focusIdx = firstUsable >= 0 ? firstUsable : firstFuture();
     dayBtns.forEach(function (b, i) { b.tabIndex = i === focusIdx ? 0 : -1; });
   }
+  function firstFuture() { for (var j = 0; j < DAYS.length; j++) if (DAYS[j] > today) return j; return 0; }
   function calKey(e) {
     var i = Number(e.currentTarget.dataset.i), rtl = document.documentElement.dir === "rtl", n = i;
     switch (e.key) {
@@ -1360,26 +1501,35 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
     sel.day = i;
     update();
   }
-  function renderSlots(q) {
+  // the time options are built once and updated in place, so keyboard focus is never lost
+  var slotEls = [];
+  function buildSlots() {
     var box = $("slots");
-    while (box.firstChild) box.removeChild(box.firstChild);
-    if (sel.day < 0) { $("slotMsg").textContent = t("chooseDay"); return; }
-    var d = DAYS[sel.day], info = dayInfo(d), fs = freeSlots(info, q.dur, q.onsite);
-    $("slotMsg").textContent = fill(t("slotsFor"), { d: fmtDate(d, { weekday: "long", day: "numeric", month: "long" }) });
-    fs.forEach(function (x) {
+    SLOTS.forEach(function (s0) {
       var wrap = document.createElement("div"); wrap.className = "opt";
       var inp = document.createElement("input");
-      inp.type = "radio"; inp.name = "slot"; inp.id = "slot" + x.s; inp.value = String(x.s);
-      inp.disabled = !x.ok;
-      if (sel.slot === x.s && x.ok) inp.checked = true;
-      inp.addEventListener("change", function () { sel.slot = x.s; $("slotErr").textContent = ""; update(); });
+      inp.type = "radio"; inp.name = "slot"; inp.id = "slot" + s0; inp.value = String(s0);
+      inp.addEventListener("change", function () { if (inp.checked) { sel.slot = s0; $("slotErr").textContent = ""; update(); } });
       var lab = document.createElement("label"); lab.htmlFor = inp.id;
-      var b = document.createElement("b"); b.textContent = fmtTime(x.s);
-      var sm = document.createElement("small");
-      sm.textContent = x.booked ? t("booked") : (!x.ok ? t("noRoom") : fill(t("until"), { t: fmtTime(x.end) }));
+      var b = document.createElement("b"), sm = document.createElement("small");
       lab.appendChild(b); lab.appendChild(sm);
       wrap.appendChild(inp); wrap.appendChild(lab);
       box.appendChild(wrap);
+      slotEls.push({ inp: inp, b: b, sm: sm });
+    });
+  }
+  function renderSlots(q) {
+    var box = $("slots");
+    if (sel.day < 0) { box.hidden = true; setText($("slotMsg"), t("chooseDay")); return; }
+    box.hidden = false;
+    var d = DAYS[sel.day], info = dayInfo(d), fs = freeSlots(info, q.dur, q.onsite);
+    setText($("slotMsg"), fill(t("slotsFor"), { d: fmtDate(d, { weekday: "long", day: "numeric", month: "long" }) }));
+    fs.forEach(function (x, k) {
+      var e = slotEls[k];
+      e.inp.disabled = !x.ok;
+      e.inp.checked = sel.slot === x.s && x.ok;
+      setText(e.b, fmtTime(x.s));
+      setText(e.sm, x.booked ? t("booked") : (!x.ok ? t("noRoom") : fill(t("until"), { t: fmtTime(x.end) })));
     });
   }
 
@@ -1393,14 +1543,21 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
   function setOptionTexts(s) {
     var P = PRICE[s.type];
     var plain = $("bgPlainL"), pp = $("bgPlainP"), sp = $("bgSetP");
+    // the amount sits in its own <bdi> so the currency never scrambles the sentence around it
+    function priceTo(el, pre, n, post) {
+      while (el.firstChild) el.removeChild(el.firstChild);
+      if (pre) el.appendChild(document.createTextNode(pre));
+      var b = document.createElement("bdi"); b.textContent = sar(n); el.appendChild(b);
+      if (post) el.appendChild(document.createTextNode(" " + post));
+    }
     if (s.type === "product") {
-      plain.textContent = t("white");
-      pp.textContent = (lang === "ar" ? P.white + " ر.س " : "SAR " + P.white + " ") + t("perPhoto");
-      sp.textContent = (lang === "ar" ? P.set + " ر.س " : "SAR " + P.set + " ") + t("perPhoto");
+      setText(plain, t("white"));
+      priceTo(pp, "", P.white, t("perPhoto"));
+      priceTo(sp, "", P.set, t("perPhoto"));
     } else if (s.type !== "event") {
-      plain.textContent = t("plainBg");
-      pp.textContent = lang === "ar" ? "ضمن السعر" : "Included";
-      sp.textContent = "+" + (lang === "ar" ? P.set + " ر.س" : "SAR " + P.set);
+      setText(plain, t("plainBg"));
+      setText(pp, lang === "ar" ? "ضمن السعر" : "Included");
+      priceTo(sp, "+", P.set, "");
     }
     var rk = s.type === "product" ? "retProd" : s.type === "portrait" ? "retPort" : s.type === "family" ? "retFam" : "retEvent";
     $("qRetouchL").textContent = t(rk);
@@ -1424,14 +1581,17 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
       var li = document.createElement("li"), a = document.createElement("span"), b = document.createElement("span");
       var o = {}; for (var k in l[1]) o[k] = l[1][k];
       if (l[0] === "lPhotos") o.n = t("photos")(o.n);
-      if (l[0] === "lEvent") o.h = t("hours")(o.h);
+      if (l[0] === "lEvent") o.h = t("hours")(o.h, true);
       a.textContent = fill(t(l[0]), o);
       b.textContent = money(l[2]);
       li.appendChild(a); li.appendChild(b); ul.appendChild(li);
     });
-    $("mDur").textContent = t("hours")(q.dur);
-    $("mDel").textContent = t("days")(q.del);
-    $("calDur").textContent = fill(t("durInfo"), { d: t("hours")(q.dur) });
+    setText($("mDur"), t("hours")(q.dur));
+    setText($("mDel"), t("days")(q.del));
+    setText($("calDur"), fill(t("durInfo"), { d: t("hours")(q.dur) }));
+    setText($("mbTotal"), money(q.total));
+    setText($("mbCur"), t("cur"));
+    setText($("mbDel"), fill(t("mbDel"), { d: t("days")(q.del) }));
     // keep the chosen date / time valid
     if (sel.day >= 0) {
       var st = dayStatus(sel.day, q);
@@ -1443,13 +1603,17 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
     }
     paintCal(q);
     renderSlots(q);
-    $("picked").textContent = sel.day >= 0 && sel.slot != null
+    setText($("picked"), sel.day >= 0 && sel.slot != null
       ? fill(t("picked"), { d: fmtDate(DAYS[sel.day], { weekday: "long", day: "numeric", month: "long" }), t: fmtTime(sel.slot) })
-      : t("pickedNone");
+      : t("pickedNone"));
     return { s: s, q: q };
   }
 
-  document.querySelectorAll('input[name="type"], input[name="bg"], #express').forEach(function (el) {
+  document.querySelectorAll('input[name="type"]').forEach(function (el) {
+    // retouch counts mean different things per session type, so start again from zero
+    el.addEventListener("change", function () { $("qRetouch").value = "0"; setHidden(); update(); });
+  });
+  document.querySelectorAll('input[name="bg"], #express').forEach(function (el) {
     el.addEventListener("change", function () { setHidden(); update(); });
   });
   ["qProducts", "qPer", "qHours", "qExtra", "qRetouch"].forEach(function (id) {
@@ -1468,14 +1632,20 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
   });
 
   /* ---------------------------------------------------------------- validation + whatsapp */
+  var INVIS = /[\u0000-\u001f\u007f-\u009f\u00ad\u061c\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g;
+  function cleanText(v, max) {
+    return Array.from(String(v || "").replace(/[\t\n\r\f\v]/g, " ").replace(INVIS, "").replace(/\s+/g, " ").trim()).slice(0, max).join("").trim();
+  }
+  function letterCount(v) { var m = v.match(/\p{L}/gu); return m ? m.length : 0; }
   function normPhone(v) {
-    var s = String(v || "")
+    var s = String(v || "").replace(INVIS, "")
       .replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
       .replace(/[۰-۹]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
       .replace(/[\s\-().]/g, "");
     if (s.indexOf("+966") === 0) s = "0" + s.slice(4);
     else if (s.indexOf("00966") === 0) s = "0" + s.slice(5);
     else if (s.indexOf("966") === 0 && s.length === 12) s = "0" + s.slice(3);
+    if (/^5\d{8}$/.test(s)) s = "0" + s;
     return s;
   }
   function validPhone(s) { return /^05\d{8}$/.test(s); }
@@ -1488,15 +1658,15 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
     var bgTxt = s.type === "product" ? (s.bg === "set" ? EN_or("ديكور مجهّز", "styled set") : EN_or("خلفية بيضاء", "white background")) : (s.bg === "set" ? EN_or("ديكور مجهّز", "styled set") : EN_or("خلفية سادة", "plain backdrop"));
     var det;
     if (s.type === "product") det = fill(t("detProd"), { p: t("products")(s.products), n: t("photos")(s.per), bg: bgTxt });
-    else if (s.type === "event") det = fill(t("detEvent"), { h: t("hours")(s.hours) });
-    else det = fill(t("detPort"), { bg: bgTxt, x: s.extra });
-    if (s.ret) det += lang === "ar" ? "، تعديل إضافي: " + s.ret : ", extra retouching: " + s.ret;
-    if (s.express) det += lang === "ar" ? "، تسليم سريع" : ", express delivery";
+    else if (s.type === "event") det = fill(t("detEvent"), { h: t("hours")(s.hours, true) });
+    else { det = fill(t("detPort"), { bg: bgTxt }); if (s.extra) det += fill(t("detExtra"), { x: t("hours")(s.extra) }); }
+    if (s.ret) det += fill(t("detRet"), { n: s.ret });
+    if (s.express) det += t("detExpress");
     L.push(t("msgHead"));
     L.push(t("msgType") + ": " + t("types")[s.type]);
     L.push(t("msgDetails") + ": " + det);
-    L.push(t("msgDate") + ": " + fmtDate(DAYS[sel.day], { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + " " + fmtTime(sel.slot));
-    L.push(t("msgTotal") + ": " + money(q.total) + " " + t("cur"));
+    L.push(t("msgDate") + ": " + fmtDate(DAYS[sel.day], { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + t("atTime") + fmtTime(sel.slot));
+    L.push(t("msgTotal") + ": " + sar(q.total));
     L.push(t("msgDelivery") + ": " + t("days")(q.del));
     L.push(t("msgName") + ": " + name);
     L.push(t("msgPhone") + ": " + phone);
@@ -1505,31 +1675,32 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
   }
   function EN_or(a, e) { return lang === "ar" ? a : e; }
 
-  $("waBtn").addEventListener("click", function (e) {
+  $("waBtn").addEventListener("click", function () {
     var r = update(), bad = [];
     var nameEl = $("fName"), phoneEl = $("fPhone"), consent = $("fConsent");
-    var name = nameEl.value.replace(/\s+/g, " ").trim().slice(0, 60);
+    var name = cleanText(nameEl.value, 60);
     var phone = normPhone(phoneEl.value);
-    var notes = $("fNotes").value.replace(/\s+/g, " ").trim().slice(0, 400);
+    var notes = cleanText($("fNotes").value, 400);
     $("dateErr").textContent = sel.day < 0 ? t("errDate") : "";
     $("slotErr").textContent = sel.day >= 0 && sel.slot == null ? t("errSlot") : "";
     if (sel.day < 0) bad.push(dayBtns[focusIdx]);
     else if (sel.slot == null) bad.push(document.querySelector('#slots input:not(:disabled)') || dayBtns[sel.day]);
-    setErr(nameEl, "fNameErr", name.length < 2 ? t("errName") : "");
-    if (name.length < 2) bad.push(nameEl);
+    var nameOk = letterCount(name) >= 2;
+    setErr(nameEl, "fNameErr", nameOk ? "" : t("errName"));
+    if (!nameOk) bad.push(nameEl);
     setErr(phoneEl, "fPhoneErr", validPhone(phone) ? "" : t("errPhone"));
     if (!validPhone(phone)) bad.push(phoneEl);
     setErr(consent, "fConsentErr", consent.checked ? "" : t("errConsent"));
     if (!consent.checked) bad.push(consent);
     var status = $("formStatus");
     if (bad.length) {
-      e.preventDefault();
       status.className = "form-status";
       status.textContent = t("fixErrors");
       if (bad[0]) bad[0].focus();
       return;
     }
-    this.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(buildMessage(r, name, phone, notes));
+    // opened directly, so the personal details never sit in a link on the page
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(buildMessage(r, name, phone, notes)), "_blank", "noopener");
     status.className = "form-status ok";
     status.textContent = t("opened");
   });
@@ -1540,7 +1711,8 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
 
   /* ---------------------------------------------------------------- language */
   var tEls = document.querySelectorAll("[data-t]"), aEls = document.querySelectorAll("[data-t-aria]"), altEls = document.querySelectorAll("[data-t-alt]");
-  tEls.forEach(function (el) { AR[el.dataset.t] = el.innerHTML; });
+  function isHtml(el) { return el.hasAttribute("data-t-html"); }
+  tEls.forEach(function (el) { if (!(el.dataset.t in AR)) AR[el.dataset.t] = isHtml(el) ? el.innerHTML : el.textContent; });
   aEls.forEach(function (el) { AR["aria:" + el.dataset.tAria] = el.getAttribute("aria-label"); });
   altEls.forEach(function (el) { AR["alt:" + el.dataset.tAlt] = el.getAttribute("alt"); });
   var titles = { ar: document.title, en: "Zill Studio | Product and portrait photography in Riyadh" };
@@ -1549,7 +1721,10 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
     var root = document.documentElement;
     root.lang = l; root.dir = l === "ar" ? "rtl" : "ltr";
     document.title = titles[l];
-    tEls.forEach(function (el) { var k = el.dataset.t; el.innerHTML = l === "ar" ? AR[k] : (EN[k] != null ? EN[k] : AR[k]); });
+    tEls.forEach(function (el) {
+      var k = el.dataset.t, v = l === "ar" ? AR[k] : (EN[k] != null ? EN[k] : AR[k]);
+      if (isHtml(el)) el.innerHTML = v; else el.textContent = v; // only the h1 carries markup (static strings)
+    });
     aEls.forEach(function (el) { var k = el.dataset.tAria; el.setAttribute("aria-label", l === "ar" ? AR["aria:" + k] : (EN[k] || AR["aria:" + k])); });
     altEls.forEach(function (el) { var k = el.dataset.tAlt; el.setAttribute("alt", l === "ar" ? AR["alt:" + k] : (EN[k] || AR["alt:" + k])); });
     var lb2 = $("langBtn");
@@ -1568,9 +1743,25 @@ dialog.lb::backdrop{background:rgba(6,5,5,.94)}
   }
   $("langBtn").addEventListener("click", function () { setLang(lang === "ar" ? "en" : "ar"); });
 
+  // a tab left open past midnight (Riyadh time) moves the calendar on by itself
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState !== "visible") return;
+    var nt = riyadhToday();
+    if (+nt === +today) return;
+    var keep = sel.day >= 0 ? +DAYS[sel.day] : null;
+    makeDays();
+    sel.day = -1;
+    if (keep !== null) DAYS.forEach(function (d, j) { if (+d === keep && d > today) sel.day = j; });
+    if (sel.day < 0) sel.slot = null;
+    focusIdx = 0;
+    buildCal();
+    update();
+  });
+
   // init
   renderFrames();
   applyFilter("all", false);
+  buildSlots();
   buildCal();
   setHidden();
   setPair("hero");

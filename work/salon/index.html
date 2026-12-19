@@ -5,13 +5,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>صالون ندى للسيدات في السالمية | شعر، أظافر، مكياج وتجهيز عرايس</title>
-<meta name="description" content="صالون نسائي في السالمية: قص وصبغة وعناية بالشعر، أظافر، حواجب ورموش، مكياج وباقات عرايس. جهزي موعدك واعرفي المدة والسعر التقديري ثم أرسلي الطلب على واتساب.">
+<title>صالون ندى للسيدات في السالمية | شعر، أظافر، مكياج وتجهيز العرائس</title>
+<meta name="description" content="صالون نسائي في السالمية: قص وصبغة وعناية بالشعر، أظافر، حواجب ورموش، مكياج وباقات العروس. جهزي موعدك واعرفي المدة والسعر التقديري ثم أرسلي الطلب على واتساب.">
 <meta name="theme-color" content="#FBF5F0">
+<script>try{if(window.top!==window.self&&window.top.location.origin!==location.origin){document.documentElement.style.display="none";}}catch(e){document.documentElement.style.display="none";}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F3DCD4'/%3E%3Cpath d='M18 52V30a14 14 0 0 1 28 0v22' fill='none' stroke='%239E3F4E' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='14' r='3.2' fill='%23B98F57'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@400;500&family=Reem+Kufi:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&family=Reem+Kufi:wght@500&family=Tajawal:wght@400;500;700&display=swap">
 <style>
 :root{
   --cream:#FBF5F0;
@@ -52,6 +53,7 @@ img,svg{max-width:100%;height:auto;display:block}
 a{color:inherit}
 h1,h2,h3{font-family:var(--f-display);font-weight:500;line-height:1.35;margin:0;color:var(--ink)}
 html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{font-weight:400;line-height:1.15}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] .brand-name,html[lang="ar"] .hero-note strong{word-spacing:.18em}
 p{margin:0}
 button,input,textarea{font:inherit;color:inherit}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -77,7 +79,8 @@ html[dir="rtl"] .flip{transform:scaleX(-1)}
 
 /* header */
 .demo-bar{background:var(--cocoa);color:var(--on-dark);font-size:.88rem;line-height:1.5;text-align:center;padding:8px 16px}
-.masthead{position:sticky;top:0;z-index:40;background:rgba(251,245,240,.94);border-bottom:1px solid var(--line)}
+.demo-bar p{margin:0}
+.masthead{position:sticky;top:calc(-1 * var(--demo-h, 0px));z-index:40;background:rgba(251,245,240,.94);border-bottom:1px solid var(--line)}
 @supports (backdrop-filter:blur(8px)){.masthead{background:rgba(251,245,240,.82);backdrop-filter:blur(10px)}}
 .mh-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-height:44px}
@@ -85,7 +88,8 @@ html[dir="rtl"] .flip{transform:scaleX(-1)}
 .brand-text{display:flex;flex-direction:column;line-height:1.1}
 .brand-name{font-family:"Reem Kufi",sans-serif;font-size:1.5rem;font-weight:500}
 html[lang="en"] .brand-name{font-family:var(--f-latin);font-size:1.6rem}
-.brand-sub{font-family:var(--f-latin);font-size:.66rem;letter-spacing:.22em;color:var(--gold-ink);text-transform:uppercase}
+.brand-sub{font-family:var(--f-latin);font-size:.66rem;letter-spacing:.22em;color:var(--gold-ink);text-transform:uppercase;white-space:nowrap}
+@media (max-width:399.98px){.brand-sub{display:none}}
 .mh-nav{display:none}
 .mh-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
 .mh-nav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;text-decoration:none;color:var(--ink-2);border-radius:var(--radius);transition:color .15s,background-color .15s}
@@ -122,14 +126,14 @@ html[lang="en"] .hero h1{font-size:clamp(2.1rem,1.25rem + 3.3vw,3.6rem)}
 .hero-facts .icon{color:var(--gold-ink);margin-block-start:4px}
 .hero-art{margin:0;position:relative;justify-self:center;width:100%;max-width:440px}
 .hero-art img{width:100%;height:auto}
-.hero-art figcaption{position:absolute;inset-block-end:28px;inset-inline-start:-6px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;font-size:.9rem;line-height:1.5;box-shadow:0 12px 30px -18px rgba(59,42,36,.45);max-width:220px}
-.hero-art figcaption strong{display:block;font-family:var(--f-display);font-weight:500;font-size:1.02rem}
+.hero-art .hero-note{margin:0;position:absolute;inset-block-end:28px;inset-inline-start:-6px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;font-size:.9rem;line-height:1.5;box-shadow:0 12px 30px -18px rgba(59,42,36,.45);max-width:220px}
+.hero-art .hero-note strong{display:block;font-family:var(--f-display);font-weight:500;font-size:1.02rem}
 @media (min-width:600px){.hero-facts{flex-direction:row;flex-wrap:wrap;gap:12px 28px}}
 @media (min-width:960px){
   .hero-grid{grid-template-columns:1.12fr .88fr}
   .hero-art{max-width:460px;justify-self:end}
 }
-@media (max-width:420px){.hero-art figcaption{inset-inline-start:4px;inset-block-end:12px;max-width:190px;font-size:.85rem}}
+@media (max-width:420px){.hero-art .hero-note{inset-inline-start:4px;inset-block-end:12px;max-width:190px;font-size:.85rem}}
 
 /* entrance (hero only) */
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -152,26 +156,37 @@ html[lang="en"] .sec-head h2{font-size:clamp(2rem,1.4rem + 2.2vw,3rem)}
 .sec-head p{color:var(--ink-2);max-width:60ch}
 
 /* services index */
-.svc-grid{list-style:none;margin:0;padding:0;display:grid;gap:clamp(28px,3vw,40px) clamp(20px,3vw,36px)}
+.svc-grid{list-style:none;margin:0;padding:0;display:grid;gap:22px clamp(20px,3vw,36px)}
+@media (min-width:640px){.svc-grid{row-gap:clamp(28px,3vw,40px)}}
 @media (min-width:640px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1000px){.svc-grid{grid-template-columns:repeat(3,1fr)}}
-.svc-card{display:flex;flex-direction:column;gap:12px;height:100%}
+.svc-card{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:18px;row-gap:6px;align-items:start;padding-block-end:22px;border-bottom:1px solid var(--line)}
+.svc-card:last-child{border-bottom:0;padding-block-end:0}
+.svc-card .arch{grid-column:1;grid-row:1 / span 3}
+.svc-card .svc-top,.svc-card > p{grid-column:2}
+.svc-card .btn{grid-column:1 / -1;justify-self:start;margin-block-start:10px}
+@media (min-width:640px){
+  .svc-card{display:flex;flex-direction:column;gap:12px;height:100%;padding:0;border:0}
+}
 .arch{position:relative;aspect-ratio:1/1.08;background:var(--blush);border-radius:50% 50% 4px 4px/46.3% 46.3% 4px 4px;overflow:hidden;display:grid;place-items:center}
-.arch::after{content:"";position:absolute;inset:9px;border:1px solid var(--champ);border-radius:50% 50% 2px 2px/46.3% 46.3% 2px 2px;pointer-events:none}
+.arch::after{content:"";position:absolute;inset:clamp(5px,1.2vw,9px);border:1px solid var(--champ);border-radius:50% 50% 2px 2px/46.3% 46.3% 2px 2px;pointer-events:none}
 .arch img{width:78%;height:auto;margin-block-start:10%}
 .svc-card:nth-child(2) .arch{background:#F1D7CD}
 .svc-card:nth-child(3) .arch{background:#F4E0D8}
 .svc-card:nth-child(4) .arch{background:#F0D9CF}
 .svc-card:nth-child(5) .arch{background:#F3DED6}
 .svc-card:nth-child(6) .arch{background:#EFD6CB}
-.svc-top{display:flex;align-items:baseline;gap:12px;margin-block-start:6px}
+.svc-top{display:flex;align-items:baseline;gap:10px}
+@media (min-width:640px){.svc-top{gap:12px;margin-block-start:6px}}
 .svc-top .sec-no{font-size:1.05rem}
-.svc-card h3{font-size:1.4rem}
-html[lang="en"] .svc-card h3{font-size:1.6rem}
+.svc-card h3{font-size:1.2rem}
+html[lang="en"] .svc-card h3{font-size:1.4rem}
+.svc-card > p:not(.svc-from){font-size:.95rem;line-height:1.65}
+@media (min-width:640px){.svc-card h3{font-size:1.4rem}html[lang="en"] .svc-card h3{font-size:1.6rem}.svc-card > p:not(.svc-from){font-size:inherit;line-height:inherit}}
 .svc-card p{color:var(--ink-2)}
 .svc-from{font-size:.95rem;color:var(--ink)}
 .svc-from b{font-weight:700}
-.svc-card .btn{align-self:flex-start;margin-block-start:auto}
+@media (min-width:640px){.svc-card .btn{align-self:flex-start;margin-block-start:auto}}
 
 /* builder */
 .book{background:var(--blush-50);border-block:1px solid var(--line)}
@@ -181,7 +196,7 @@ html[lang="en"] .svc-card h3{font-size:1.6rem}
 .b-form{grid-area:form}
 @media (min-width:1024px){
   .builder{grid-template-columns:minmax(0,1fr) 370px;grid-template-areas:"steps summary" "form summary";column-gap:28px;align-items:start}
-  .b-summary{position:sticky;top:92px}
+  .b-summary{position:sticky;top:92px;max-height:calc(100vh - 110px);overflow:auto;overscroll-behavior:contain;border-radius:10px}
 }
 .step{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,3vw,28px)}
 .step-head{display:flex;align-items:flex-start;gap:14px;margin-block-end:18px}
@@ -194,7 +209,7 @@ html[lang="en"] .step-head h3{font-size:1.45rem}
 .tab{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line-strong);border-radius:var(--radius);background:transparent;cursor:pointer;font-size:.95rem;transition:background-color .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease)}
 .tab:hover{background:var(--blush-50)}
 .tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
-.tab .count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--rose);color:#fff;font-size:.78rem;line-height:1}
+.tab .count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:5px;background:var(--rose);color:#fff;font-size:.78rem;line-height:1}
 .tab .count[hidden]{display:none}
 .svc-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .opt{position:relative;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:border-color .15s var(--ease),background-color .15s var(--ease)}
@@ -212,6 +227,7 @@ html[lang="en"] .step-head h3{font-size:1.45rem}
 .opt-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.9rem;color:var(--ink-2);line-height:1.6}
 .opt-meta span{display:inline-flex;align-items:center;gap:6px}
 .opt-meta .icon{width:16px;height:16px}
+.opt-meta .tag{border:1px solid var(--line-strong);border-radius:4px;padding:0 6px;font-size:.8rem;line-height:1.6;color:var(--ink-2)}
 .opt.is-disabled{cursor:not-allowed;background:#F7F1EE;border-style:dashed}
 .opt.is-disabled .opt-title{color:var(--ink-2)}
 .opt.is-disabled .box{background:#EFE6E1}
@@ -222,14 +238,14 @@ html[lang="en"] .step-head h3{font-size:1.45rem}
 .days{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 @media (min-width:560px){.days{grid-template-columns:repeat(7,minmax(0,1fr))}}
 .day{width:100%;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:6px 2px;border:1px solid var(--line-strong);border-radius:8px;background:var(--paper);cursor:pointer;line-height:1.3;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease)}
-.day:hover:not(:disabled){background:var(--blush-50)}
+.day:hover:not([aria-disabled="true"]){background:var(--blush-50)}
 .day .d-wd{font-size:.8rem;color:var(--ink-2)}
 .day .d-num{font-family:var(--f-latin);font-size:1.35rem;line-height:1.2}
 .day .d-state{font-size:.72rem;color:var(--ink-2)}
 .day[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
 .day[aria-pressed="true"] .d-wd,.day[aria-pressed="true"] .d-state{color:var(--on-dark-2)}
-.day:disabled{cursor:not-allowed;background:repeating-linear-gradient(135deg,#F6EFEB 0 6px,#F1E7E2 6px 12px);border-color:var(--line)}
-.day:disabled .d-num{color:#8D776E}
+.day[aria-disabled="true"]{cursor:not-allowed;background:repeating-linear-gradient(135deg,#F6EFEB 0 6px,#F1E7E2 6px 12px);border-color:var(--line)}
+.day[aria-disabled="true"] .d-num{color:#776159}
 .month-line{font-size:.92rem;color:var(--ink-2);margin-block-end:10px}
 .slots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
 .slot{width:100%;min-height:46px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--paper);cursor:pointer;font-size:.98rem;transition:background-color .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease)}
@@ -261,6 +277,7 @@ html[lang="en"] .summary h3{font-size:1.5rem}
 .sum-total{margin-block-start:18px;padding-block-start:16px;border-top:1px solid rgba(201,165,116,.55);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .sum-total .t-label{color:var(--on-dark-2);font-size:.95rem}
 .sum-total .t-val{font-family:var(--f-latin);font-size:1.75rem;line-height:1.2;color:#fff;white-space:nowrap}
+.sum-total .t-val .cur{font-family:var(--f-text);font-size:.55em;color:var(--on-dark-2);margin-inline-start:6px}
 .sum-fine{margin-block-start:8px;font-size:.84rem;color:var(--on-dark-2);line-height:1.6}
 
 /* form */
@@ -281,6 +298,7 @@ html[dir="ltr"] .field input[type="tel"]{text-align:start}
 .consent input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--rose);cursor:pointer}
 .send-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .send-row .btn{flex:1 1 260px}
+.send-row .btn[aria-disabled="true"]{opacity:.7;cursor:wait}
 .form-status{margin-block-start:14px}
 .form-status:empty{display:none}
 .form-status .note{flex-wrap:wrap}
@@ -376,9 +394,8 @@ html[lang="en"] .info-card h3{font-size:1.4rem}
 
 <a class="skip" href="#main" data-i18n="skip">تخطي إلى المحتوى</a>
 
-<div class="demo-bar" role="note"><span data-i18n="demo">نموذج تجريبي: اسم الصالون والعنوان والأسعار والمواعيد للتوضيح فقط.</span></div>
-
-<header class="masthead">
+<header class="masthead" id="masthead">
+  <div class="demo-bar"><p data-i18n="demo">نموذج تجريبي: اسم الصالون والعنوان والأسعار والمواعيد للتوضيح فقط.</p></div>
   <div class="wrap mh-row">
     <a class="brand" href="#top" aria-label="صالون ندى، الصفحة الرئيسية" data-i18n-aria="brandAria">
       <svg class="brand-mark" viewBox="0 0 34 40" aria-hidden="true" focusable="false">
@@ -400,7 +417,7 @@ html[lang="en"] .info-card h3{font-size:1.4rem}
       </ul>
     </nav>
     <div class="mh-tools">
-      <button type="button" class="lang-btn" id="langBtn" aria-label="Switch to English"><span lang="en">English</span></button>
+      <button type="button" class="lang-btn" id="langBtn"><span lang="en">English</span></button>
       <a class="btn btn-primary btn-small mh-book" href="#book" data-i18n="ctaBookShort">احجزي موعدك</a>
       <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="القائمة" data-i18n-aria="menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
@@ -427,15 +444,15 @@ html[lang="en"] .info-card h3{font-size:1.4rem}
           <a class="btn btn-ghost js-wa" href="https://wa.me/96500000000" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="ctaWa">راسلينا على واتساب</span></a>
         </div>
         <ul class="hero-facts">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="fact1">يومياً من 10 صباحاً حتى 9 مساءً، والثلاثاء إجازة</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="fact1">من 10 صباحاً حتى 9 مساءً، كل الأيام عدا الثلاثاء</span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span data-i18n="fact2">الفريق كله من السيدات</span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="fact3">السالمية، قرب شارع سالم المبارك</span></li>
         </ul>
       </div>
-      <figure class="hero-art">
+      <div class="hero-art">
         <img src="img/hero.svg" width="520" height="660" alt="رسم خطي لامرأة بشعر طويل منسدل داخل إطار مقوس تحيط به أغصان وزهور وردية" data-i18n-alt="heroAlt">
-        <figcaption><strong data-i18n="capTitle">نعمل بالمواعيد</strong><span data-i18n="capText">حتى لا تنتظري، ونحجز لك الوقت الذي تحتاجه خدماتك فعلاً.</span></figcaption>
-      </figure>
+        <p class="hero-note"><strong data-i18n="capTitle">نعمل بالمواعيد</strong><span data-i18n="capText">حتى لا تنتظري، نحجز لك الوقت الذي تحتاجه خدماتك فعلاً.</span></p>
+      </div>
     </div>
   </section>
 
@@ -444,47 +461,47 @@ html[lang="en"] .info-card h3{font-size:1.4rem}
       <div class="sec-head">
         <p class="sec-kicker"><span class="sec-no" lang="en">01</span><span class="rule" aria-hidden="true"></span><span data-i18n="svcKicker">قائمة الخدمات</span></p>
         <h2 id="svcTitle" data-i18n="svcTitle">كل ما تحتاجينه في زيارة واحدة</h2>
-        <p data-i18n="svcLede">الأسعار أدناه هي بداية كل قسم. التفاصيل الكاملة لكل خدمة مع مدتها وسعرها تجدينها في أداة الحجز.</p>
+        <p data-i18n="svcLede">الأسعار أدناه هي أقل سعر في كل قسم، دون الإضافات. التفاصيل الكاملة لكل خدمة مع مدتها وسعرها تجدينها في أداة الحجز.</p>
       </div>
       <ul class="svc-grid">
         <li class="svc-card">
           <div class="arch"><img src="img/svc-cut.svg" width="240" height="240" alt="" loading="lazy"></div>
-          <div class="svc-top"><span class="sec-no" lang="en">i.</span><h3 data-i18n="c1t">القص</h3></div>
+          <div class="svc-top"><span class="sec-no" lang="en" data-i18n="n1">01</span><h3 data-i18n="c1t">القص</h3></div>
           <p data-i18n="c1d">ترتيب الأطراف، قص كامل مع تصفيف، قص طبقات أو غرة.</p>
           <p class="svc-from"><span data-i18n="from">يبدأ من</span> <b class="js-from" data-cat="cut">3.000 د.ك</b></p>
           <button type="button" class="btn btn-ghost btn-small js-pick" data-cat="cut"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="pickCut">اختاري من خدمات القص</span></button>
         </li>
         <li class="svc-card">
           <div class="arch"><img src="img/svc-dryer.svg" width="240" height="240" alt="" loading="lazy"></div>
-          <div class="svc-top"><span class="sec-no" lang="en">ii.</span><h3 data-i18n="c2t">السشوار والصبغة والعناية</h3></div>
+          <div class="svc-top"><span class="sec-no" lang="en" data-i18n="n2">02</span><h3 data-i18n="c2t">السشوار والصبغة والعناية</h3></div>
           <p data-i18n="c2d">سشوار وتسريحات مناسبات، صبغة جذور أو كاملة، بالياج، وعلاجات ترطيب وكيراتين.</p>
           <p class="svc-from"><span data-i18n="from">يبدأ من</span> <b class="js-from" data-cat="style">6.000 د.ك</b></p>
           <button type="button" class="btn btn-ghost btn-small js-pick" data-cat="style"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="pickStyle">اختاري من خدمات الشعر</span></button>
         </li>
         <li class="svc-card">
           <div class="arch"><img src="img/svc-nails.svg" width="240" height="240" alt="" loading="lazy"></div>
-          <div class="svc-top"><span class="sec-no" lang="en">iii.</span><h3 data-i18n="c3t">الأظافر</h3></div>
+          <div class="svc-top"><span class="sec-no" lang="en" data-i18n="n3">03</span><h3 data-i18n="c3t">الأظافر</h3></div>
           <p data-i18n="c3d">مانيكير وباديكير، طلاء جل وإزالته، وتركيب أظافر.</p>
-          <p class="svc-from"><span data-i18n="from">يبدأ من</span> <b class="js-from" data-cat="nails">2.500 د.ك</b></p>
+          <p class="svc-from"><span data-i18n="from">يبدأ من</span> <b class="js-from" data-cat="nails">5.000 د.ك</b></p>
           <button type="button" class="btn btn-ghost btn-small js-pick" data-cat="nails"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="pickNails">اختاري من خدمات الأظافر</span></button>
         </li>
         <li class="svc-card">
           <div class="arch"><img src="img/svc-lash.svg" width="240" height="240" alt="" loading="lazy"></div>
-          <div class="svc-top"><span class="sec-no" lang="en">iv.</span><h3 data-i18n="c4t">الحواجب والرموش</h3></div>
+          <div class="svc-top"><span class="sec-no" lang="en" data-i18n="n4">04</span><h3 data-i18n="c4t">الحواجب والرموش</h3></div>
           <p data-i18n="c4d">تنظيف بالخيط، صبغة ولاميناشن للحواجب، رفع الرموش وتركيبها.</p>
           <p class="svc-from"><span data-i18n="from">يبدأ من</span> <b class="js-from" data-cat="brows">3.000 د.ك</b></p>
           <button type="button" class="btn btn-ghost btn-small js-pick" data-cat="brows"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="pickBrows">اختاري من الحواجب والرموش</span></button>
         </li>
         <li class="svc-card">
           <div class="arch"><img src="img/svc-makeup.svg" width="240" height="240" alt="" loading="lazy"></div>
-          <div class="svc-top"><span class="sec-no" lang="en">v.</span><h3 data-i18n="c5t">المكياج</h3></div>
+          <div class="svc-top"><span class="sec-no" lang="en" data-i18n="n5">05</span><h3 data-i18n="c5t">المكياج</h3></div>
           <p data-i18n="c5d">مكياج ناعم للنهار، مكياج سهرة، وجلسة تجربة لمكياج العروس.</p>
-          <p class="svc-from"><span data-i18n="from">يبدأ من</span> <b class="js-from" data-cat="makeup">4.000 د.ك</b></p>
+          <p class="svc-from"><span data-i18n="from">يبدأ من</span> <b class="js-from" data-cat="makeup">20.000 د.ك</b></p>
           <button type="button" class="btn btn-ghost btn-small js-pick" data-cat="makeup"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="pickMakeup">اختاري من خدمات المكياج</span></button>
         </li>
         <li class="svc-card">
           <div class="arch"><img src="img/svc-bridal.svg" width="240" height="240" alt="" loading="lazy"></div>
-          <div class="svc-top"><span class="sec-no" lang="en">vi.</span><h3 data-i18n="c6t">تجهيز العروس</h3></div>
+          <div class="svc-top"><span class="sec-no" lang="en" data-i18n="n6">06</span><h3 data-i18n="c6t">تجهيز العروس</h3></div>
           <p data-i18n="c6d">ثلاث باقات واضحة المحتوى، من ليلة واحدة إلى الملكة والزفاف معاً.</p>
           <p class="svc-from"><span data-i18n="from">يبدأ من</span> <b>180.000 <span data-i18n="kwd">د.ك</span></b></p>
           <a class="btn btn-ghost btn-small" href="#bridal"><svg class="icon flip" aria-hidden="true"><use href="#i-arrow"/></svg><span data-i18n="seePkgs">قارني باقات العروس</span></a>
@@ -497,14 +514,14 @@ html[lang="en"] .info-card h3{font-size:1.4rem}
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-kicker"><span class="sec-no" lang="en">02</span><span class="rule" aria-hidden="true"></span><span data-i18n="bookKicker">جهزي موعدك</span></p>
-        <h2 id="bookTitle" data-i18n="bookTitle">رتّبي زيارتك قبل ما تراسلينا</h2>
+        <h2 id="bookTitle" data-i18n="bookTitle">رتّبي زيارتك قبل أن تراسلينا</h2>
         <p data-i18n="bookLede">اختاري الخدمات وستظهر لك المدة الكلية والسعر التقديري مباشرة. بعدها اختاري الأخصائية واليوم والوقت الذي يتسع لخدماتك، وأرسلي الطلب على واتساب. نرد عليك لتأكيد الموعد.</p>
       </div>
 
       <div class="builder">
         <div class="b-steps">
           <section class="step" aria-labelledby="s1t">
-            <div class="step-head"><span class="step-no" aria-hidden="true">1</span><div><h3 id="s1t" data-i18n="s1t">اختاري الخدمات</h3><p data-i18n="s1d">يمكنك الاختيار من أكثر من قسم. الأسعار المكتوب عليها "يبدأ من" تتحدد حسب طول الشعر.</p></div></div>
+            <div class="step-head"><span class="step-no" aria-hidden="true">1</span><div><h3 id="s1t" data-i18n="s1t">اختاري الخدمات</h3><p data-i18n="s1d">يمكنك الاختيار من أكثر من قسم. الأسعار المكتوب عليها «يبدأ من» تتحدد حسب طول الشعر وكثافته.</p></div></div>
             <div class="tabs" role="tablist" id="catTabs" aria-label="أقسام الخدمات" data-i18n-aria="tabsAria"></div>
             <div role="tabpanel" id="svcPanel" tabindex="0"><ul class="svc-list" id="svcList"></ul></div>
           </section>
@@ -515,7 +532,7 @@ html[lang="en"] .info-card h3{font-size:1.4rem}
           </section>
 
           <section class="step" aria-labelledby="s3t">
-            <div class="step-head"><span class="step-no" aria-hidden="true">3</span><div><h3 id="s3t" data-i18n="s3t">اليوم</h3><p data-i18n="s3d">الأيام الأربعة عشر القادمة. الصالون مغلق يوم الثلاثاء.</p></div></div>
+            <div class="step-head"><span class="step-no" aria-hidden="true">3</span><div><h3 id="s3t" data-i18n="s3t">التاريخ</h3><p data-i18n="s3d">الأيام الأربعة عشر القادمة. الصالون مغلق يوم الثلاثاء.</p></div></div>
             <p class="month-line" id="monthLine"></p>
             <ul class="days" id="dayList"></ul>
           </section>
@@ -534,29 +551,29 @@ html[lang="en"] .info-card h3{font-size:1.4rem}
             <dl class="sum-rows">
               <div class="sum-row"><dt data-i18n="sumDur">المدة الكلية</dt><dd id="sumDur">0</dd></div>
               <div class="sum-row"><dt data-i18n="sumStaff">الأخصائية</dt><dd id="sumStaff"></dd></div>
-              <div class="sum-row"><dt data-i18n="sumDate">اليوم</dt><dd id="sumDate"></dd></div>
+              <div class="sum-row"><dt data-i18n="sumDate">التاريخ</dt><dd id="sumDate"></dd></div>
               <div class="sum-row"><dt data-i18n="sumTime">الوقت</dt><dd id="sumTime"></dd></div>
             </dl>
-            <div class="sum-total"><span class="t-label" data-i18n="sumTotal">الإجمالي التقديري</span><span class="t-val" id="sumTotal">0.000</span></div>
+            <div class="sum-total"><span class="t-label" data-i18n="sumTotal">الإجمالي التقديري</span><span class="t-val" id="sumTotal">0.000<span class="cur">د.ك</span></span></div>
             <p class="sum-fine" id="sumFine"></p>
           </div>
         </aside>
 
         <section class="step b-form" aria-labelledby="s5t">
-          <div class="step-head"><span class="step-no" aria-hidden="true">5</span><div><h3 id="s5t" data-i18n="s5t">بياناتك وإرسال الطلب</h3><p data-i18n="s5d">نطلب الاسم ورقم الجوال فقط، لنتواصل معك على واتساب ونؤكد الموعد.</p></div></div>
+          <div class="step-head"><span class="step-no" aria-hidden="true">5</span><div><h3 id="s5t" data-i18n="s5t">بياناتك وإرسال الطلب</h3><p data-i18n="s5d">نطلب الاسم ورقم النقال فقط، لنتواصل معك على واتساب ونؤكد الموعد.</p></div></div>
           <form id="bookForm" novalidate>
             <div class="fields">
               <div class="two">
                 <div class="field">
                   <label for="fName" data-i18n="fName">الاسم</label>
                   <input type="text" id="fName" name="name" dir="auto" autocomplete="given-name" maxlength="40" aria-describedby="fNameErr">
-                  <span class="err" id="fNameErr" aria-live="polite"></span>
+                  <span class="err" id="fNameErr"></span>
                 </div>
                 <div class="field">
-                  <label for="fPhone" data-i18n="fPhone">رقم الجوال (واتساب)</label>
-                  <input type="tel" id="fPhone" name="phone" dir="ltr" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="5XXXXXXX" aria-describedby="fPhoneHint fPhoneErr">
-                  <span class="hint" id="fPhoneHint" data-i18n="fPhoneHint">رقم كويتي من 8 أرقام يبدأ بـ 5 أو 6 أو 9.</span>
-                  <span class="err" id="fPhoneErr" aria-live="polite"></span>
+                  <label for="fPhone" data-i18n="fPhone">رقم النقال (واتساب)</label>
+                  <input type="tel" id="fPhone" name="phone" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="22" placeholder="5XXXXXXX" aria-describedby="fPhoneHint fPhoneErr">
+                  <span class="hint" id="fPhoneHint" data-i18n="fPhoneHint">رقم كويتي من 8 أرقام، أو رقم دولي يبدأ بـ + أو 00.</span>
+                  <span class="err" id="fPhoneErr"></span>
                 </div>
               </div>
               <div class="field">
@@ -567,9 +584,9 @@ html[lang="en"] .info-card h3{font-size:1.4rem}
               <div>
                 <label class="consent" for="fConsent">
                   <input type="checkbox" id="fConsent" name="consent" aria-describedby="fConsentErr">
-                  <span data-i18n="consent">أوافق على إرسال اسمي ورقم جوالي وتفاصيل الموعد عبر واتساب إلى صالون ندى لترتيب الموعد فقط. هذه الصفحة لا تحفظ أي بيانات.</span>
+                  <span data-i18n="consent">أوافق على إرسال اسمي ورقم نقالي وتفاصيل الموعد عبر واتساب إلى صالون ندى لترتيب الموعد فقط. هذه الصفحة لا تحفظ أي بيانات.</span>
                 </label>
-                <span class="err" id="fConsentErr" aria-live="polite"></span>
+                <span class="err" id="fConsentErr"></span>
               </div>
               <div class="send-row">
                 <button type="submit" class="btn btn-primary" id="sendBtn"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="send">أرسلي طلب الموعد على واتساب</span></button>
@@ -588,10 +605,10 @@ html[lang="en"] .info-card h3{font-size:1.4rem}
       <div class="bridal-head">
         <div class="sec-head">
           <p class="sec-kicker"><span class="sec-no" lang="en">03</span><span class="rule" aria-hidden="true"></span><span data-i18n="brKicker">باقات العروس</span></p>
-          <h2 id="bridalTitle" data-i18n="brTitle">ثلاث باقات، وكل باقة تقول بوضوح ماذا تشمل</h2>
+          <h2 id="bridalTitle" data-i18n="brTitle">ثلاث باقات، ومحتوى كل باقة واضح</h2>
           <p data-i18n="brLede">التجهيز يوم المناسبة يستغرق حوالي ثلاث ساعات داخل الصالون. اختاري الباقة المناسبة واسألينا عن التاريخ المتاح قبل الحجز.</p>
         </div>
-        <div class="bridal-art"><img src="img/svc-bridal.svg" width="240" height="240" alt="رسم لتاج عروس مرصع باللؤلؤ فوق طرحة دانتيل" data-i18n-alt="bridalAlt" loading="lazy"></div>
+        <div class="bridal-art"><img src="img/bridal-bouquet.svg" width="240" height="240" alt="رسم لباقة ورد عروس بورود وردية وعاجية وشريطة ذهبية أمام طرحة دانتيل" data-i18n-alt="bridalAlt" loading="lazy"></div>
       </div>
       <ul class="pkgs" id="pkgList"></ul>
       <div class="bridal-fine">
@@ -638,7 +655,7 @@ html[lang="en"] .info-card h3{font-size:1.4rem}
       <div class="faq">
         <h3 data-i18n="faqT">أسئلة تصلنا كثيراً</h3>
         <details><summary><span data-i18n="q1">متى يصبح الموعد مؤكداً؟</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p data-i18n="a1">بعد وصول رسالتك نرد عليك على واتساب بتأكيد الموعد أو بأقرب وقت بديل. الموعد لا يعتبر مؤكداً قبل ردنا.</p></details>
-        <details><summary><span data-i18n="q2">هل الأسعار المعروضة نهائية؟</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p data-i18n="a2">معظمها ثابت. الخدمات المكتوب عليها "يبدأ من" تتحدد حسب طول الشعر وكثافته، وتخبرك الأخصائية بالسعر قبل البدء.</p></details>
+        <details><summary><span data-i18n="q2">هل الأسعار المعروضة نهائية؟</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p data-i18n="a2">معظمها ثابت. الخدمات المكتوب عليها «يبدأ من» تتحدد حسب طول الشعر وكثافته، وتخبرك الأخصائية بالسعر قبل البدء.</p></details>
         <details><summary><span data-i18n="q3">أرغب بالحجز لي ولصديقتي في نفس الوقت</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p data-i18n="a3">اكتبي ذلك في خانة الملاحظة، ونرتب لكما موعدين متجاورين إذا توفرت أخصائيتان في نفس الوقت.</p></details>
         <details><summary><span data-i18n="q4">هل تقدمون خدمة في المنزل؟</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p data-i18n="a4">كل الخدمات تقدم داخل الصالون. لتجهيز العروس خارج الصالون، اسألينا على واتساب عن الإمكانية والتكلفة.</p></details>
       </div>
@@ -657,7 +674,7 @@ html[lang="en"] .info-card h3{font-size:1.4rem}
       <div>
         <h2 data-i18n="footVisit">الزيارة</h2>
         <p data-i18n="footArea">السالمية، الكويت (عنوان توضيحي)</p>
-        <p data-i18n="footHours">10:00 ص حتى 9:00 م، والثلاثاء مغلق</p>
+        <p data-i18n="footHours">من 10 صباحاً حتى 9 مساءً، كل الأيام عدا الثلاثاء</p>
       </div>
       <div>
         <h2 data-i18n="footLinks">روابط</h2>
@@ -702,8 +719,8 @@ var SERVICES = [
   {id:"mani", cat:"nails", dur:30, price:5, ar:"مانيكير كلاسيك", en:"Classic manicure"},
   {id:"pedi", cat:"nails", dur:45, price:7, ar:"باديكير كلاسيك", en:"Classic pedicure"},
   {id:"gel", cat:"nails", dur:45, price:9, ar:"طلاء جل لليدين", en:"Gel polish, hands"},
-  {id:"gel-off", cat:"nails", dur:15, price:2.5, ar:"إزالة جل", en:"Gel removal"},
-  {id:"ext", cat:"nails", dur:90, price:18, from:true, ar:"تركيب أظافر", en:"Nail extensions"},
+  {id:"gel-off", cat:"nails", dur:15, price:2.5, addon:true, ar:"إزالة جل", en:"Gel removal"},
+  {id:"ext", cat:"nails", dur:90, price:18, ar:"تركيب أظافر", en:"Nail extensions"},
   {id:"thread", cat:"brows", dur:15, price:3, ar:"تنظيف الحواجب بالخيط", en:"Brow threading"},
   {id:"brow-tint", cat:"brows", dur:20, price:4, ar:"صبغة حواجب", en:"Brow tint"},
   {id:"brow-lam", cat:"brows", dur:45, price:14, ar:"لاميناشن حواجب", en:"Brow lamination"},
@@ -712,7 +729,7 @@ var SERVICES = [
   {id:"mk-day", cat:"makeup", dur:45, price:20, ar:"مكياج ناعم للنهار", en:"Soft day makeup"},
   {id:"mk-eve", cat:"makeup", dur:60, price:30, ar:"مكياج سهرة", en:"Evening makeup"},
   {id:"mk-trial", cat:"makeup", dur:90, price:40, ar:"تجربة مكياج العروس", en:"Bridal makeup trial"},
-  {id:"mk-strip", cat:"makeup", dur:10, price:4, ar:"رموش لاصقة مع التركيب", en:"Strip lashes, applied"}
+  {id:"mk-strip", cat:"makeup", dur:10, price:4, addon:true, ar:"رموش لاصقة مع التركيب", en:"Strip lashes, applied"}
 ];
 var STAFF = [
   {id:"any", cats:null, ar:"أي أخصائية متاحة", en:"Any available specialist", arD:"نختار لك من تتوفر في الوقت الذي تحددينه", enD:"We assign whoever is free at your chosen time"},
@@ -751,11 +768,11 @@ var EN = {
   h1a:"A ladies' salon in Salmiya", h1b:"for hair, nails, makeup and bridal styling",
   lede:"Cuts, colour and hair treatments, manicures and gel, brows and lashes, and makeup for occasions. Pick your services here, see the time and estimated price, check open slots, then send your booking request on WhatsApp.",
   ctaBook:"Plan your appointment", ctaWa:"Message us on WhatsApp",
-  fact1:"Daily 10 am to 9 pm, closed Tuesdays", fact2:"An all-female team", fact3:"Salmiya, near Salem Al Mubarak Street",
+  fact1:"10 am to 9 pm, every day except Tuesday", fact2:"An all-female team", fact3:"Salmiya, near Salem Al Mubarak Street",
   heroAlt:"Line drawing of a woman with long flowing hair inside an arched frame, surrounded by rose-pink sprigs and blossoms",
   capTitle:"By appointment", capText:"So you don't wait, we hold exactly the time your services need.",
   svcKicker:"Service menu", svcTitle:"Everything in one visit",
-  svcLede:"Prices below are where each section starts. Every service, with its duration and price, is listed in the booking tool.",
+  svcLede:"Prices below are the lowest in each section, before add-ons. Every service, with its duration and price, is listed in the booking tool.",
   c1t:"Haircuts", c1d:"Trims, a full cut and style, layers or a fringe.",
   c2t:"Blow-dry, colour & care", c2d:"Blow-dry and occasion updos, root or full colour, balayage, hydration and keratin treatments.",
   c3t:"Nails", c3d:"Manicure and pedicure, gel polish and removal, and nail extensions.",
@@ -765,19 +782,19 @@ var EN = {
   from:"From", kwd:"KWD", pickCut:"Choose a haircut", pickStyle:"Choose hair services", pickNails:"Choose nail services", pickBrows:"Choose brows and lashes", pickMakeup:"Choose makeup", seePkgs:"Compare bridal packages",
   bookKicker:"Plan your visit", bookTitle:"Plan your visit before you message us",
   bookLede:"Choose your services and the total time and estimated price appear right away. Then pick a specialist, a day and a start time that fits everything, and send the request on WhatsApp. We reply to confirm.",
-  s1t:"Choose services", s1d:"You can choose from more than one section. Prices marked \"from\" depend on hair length.", tabsAria:"Service sections",
+  s1t:"Choose services", s1d:"You can choose from more than one section. Prices marked \u201cfrom\u201d depend on hair length and thickness.", tabsAria:"Service sections",
   s2t:"Specialist", s2d:"Each specialist covers certain sections. If you pick a service she doesn't do, her option is disabled with the reason.",
-  s3t:"Day", s3d:"The next fourteen days. The salon is closed on Tuesdays.",
+  s3t:"Date", s3d:"The next fourteen days. The salon is closed on Tuesdays.",
   s4t:"Start time", s4d:"Only times that fit your full service time before we close at 9 pm are shown. Times are Kuwait time.",
-  sumTitle:"Your appointment", sumEmpty:"No services chosen yet.", sumDur:"Total time", sumStaff:"Specialist", sumDate:"Day", sumTime:"Time", sumTotal:"Estimated total",
+  sumTitle:"Your appointment", sumEmpty:"No services chosen yet.", sumDur:"Total time", sumStaff:"Specialist", sumDate:"Date", sumTime:"Time", sumTotal:"Estimated total",
   s5t:"Your details and request", s5d:"We only ask for your name and mobile number, to reach you on WhatsApp and confirm.",
-  fName:"Name", fPhone:"Mobile number (WhatsApp)", fPhoneHint:"A Kuwaiti number, 8 digits starting with 5, 6 or 9.",
+  fName:"Name", fPhone:"Mobile number (WhatsApp)", fPhoneHint:"An 8-digit Kuwaiti number, or an international number starting with + or 00.",
   fNote:"Note (optional)", fNoteHint:"For example: my hair is very long, or I'd like a slot next to my friend's. Up to 200 characters.",
   consent:"I agree to send my name, mobile number and appointment details via WhatsApp to Nada Beauty Lounge, only to arrange this appointment. This page does not store any data.",
   send:"Send the request on WhatsApp",
-  brKicker:"Bridal packages", brTitle:"Three packages, each one clear about what it includes",
+  brKicker:"Bridal packages", brTitle:"Three packages, with a clear list of what each includes",
   brLede:"Styling on the day takes about three hours in the salon. Choose a package and ask us which dates are open before you book.",
-  bridalAlt:"Drawing of a pearl tiara above a lace veil",
+  bridalAlt:"Drawing of a bridal bouquet of pink and ivory roses tied with a gold ribbon, in front of a lace veil",
   brFine1:"Add makeup and hair for the bride's mother or sisters: 30.000 KWD per person, in the salon on the same day.",
   brFine2:"Bookings start on WhatsApp and are confirmed once the date and details are agreed.",
   viKicker:"Visit", viTitle:"Address, hours and what helps before you come",
@@ -788,38 +805,40 @@ var EN = {
   pol3:"To change or cancel, message us on WhatsApp at least four hours before.", pol4:"The final price of some hair services depends on length and thickness; your specialist confirms it before starting.",
   ctaWaQ:"Ask us on WhatsApp", faqT:"Questions we hear often",
   q1:"When is my appointment confirmed?", a1:"Once your message arrives we reply on WhatsApp to confirm, or with the nearest alternative time. The appointment is not confirmed until we reply.",
-  q2:"Are the listed prices final?", a2:"Most are fixed. Services marked \"from\" depend on hair length and thickness, and your specialist tells you the price before starting.",
+  q2:"Are the listed prices final?", a2:"Most are fixed. Services marked \u201cfrom\u201d depend on hair length and thickness, and your specialist tells you the price before starting.",
   q3:"I'd like to book with a friend at the same time", a3:"Write it in the note and we'll arrange two neighbouring appointments if two specialists are free.",
   q4:"Do you offer home service?", a4:"All services are in the salon. For bridal styling outside the salon, ask us on WhatsApp about availability and cost.",
   footAbout:"A ladies' salon in Salmiya: hair, nails, brows and lashes, makeup and bridal styling.",
   footDemo:"Demo site: the salon name, address, prices and times are for illustration only.",
-  footVisit:"Visit", footArea:"Salmiya, Kuwait (illustrative address)", footHours:"10:00 am to 9:00 pm, closed Tuesdays", footLinks:"Links",
+  footVisit:"Visit", footArea:"Salmiya, Kuwait (illustrative address)", footHours:"10 am to 9 pm, every day except Tuesday", footLinks:"Links",
   privacy:"Privacy policy", terms:"Terms", more:"More work",
   footCopy:"Nada Beauty Lounge, a demo website for a ladies' salon.", footNoStore:"This page uses no cookies and stores no data."
 };
 var UI = {
   ar:{
-    title:"صالون ندى للسيدات في السالمية | شعر، أظافر، مكياج وتجهيز عرايس",
-    desc:"صالون نسائي في السالمية: قص وصبغة وعناية بالشعر، أظافر، حواجب ورموش، مكياج وباقات عرايس. جهزي موعدك واعرفي المدة والسعر التقديري ثم أرسلي الطلب على واتساب.",
-    langBtn:"English", langAria:"Switch to English", min:"د", from:"يبدأ من", selected:"مختارة",
+    title:"صالون ندى للسيدات في السالمية | شعر، أظافر، مكياج وتجهيز العرائس",
+    desc:"صالون نسائي في السالمية: قص وصبغة وعناية بالشعر، أظافر، حواجب ورموش، مكياج وباقات العروس. جهزي موعدك واعرفي المدة والسعر التقديري ثم أرسلي الطلب على واتساب.",
+    langBtn:"English", min:"د", from:"يبدأ من", selected:"خدمات مختارة: ", addon:"إضافة",
     remove:"إزالة", added:"أضيفت", removedMsg:"أزيلت", totalNow:"المدة الكلية", estimate:"الإجمالي التقديري",
-    none:"لم يحدد بعد", closed:"إجازة", full:"مكتمل", open:"متاح", today:"اليوم",
+    none:"لم يحدد بعد", closed:"إجازة", past:"انتهى", nofit:"لا يتسع", open:"متاح", today:"اليوم",
     staffOff:"لا تقدم: ", staffReset:"الأخصائية المختارة لا تقدم كل الخدمات، فرجعنا الاختيار إلى أي أخصائية متاحة.",
     pickFirst:"اختاري خدمة واحدة على الأقل لتظهر الأوقات المناسبة.",
-    pickDay:"اختاري اليوم أولاً.",
+    pickDay:"اختاري التاريخ أولاً.",
+    pastDay:"لم يعد هناك وقت متاح للحجز اليوم. اختاري تاريخاً آخر.",
+    dayCleared:"التاريخ الذي اخترتِه لم يعد متاحاً لخدماتك، فاختاري تاريخاً آخر.",
     tooLong:"مجموع مدة الخدمات أطول من ساعات العمل في يوم واحد. اختاري خدمات أقل أو قسميها على زيارتين.",
     noSlots:"لا يوجد وقت متاح في هذا اليوم يتسع لكل خدماتك. جربي يوماً آخر أو أخصائية أخرى.",
     closedDay:"الصالون مغلق في هذا اليوم.",
-    slotsCount:function(n){return n===1?"وقت واحد متاح":(n===2?"وقتان متاحان":n+" أوقات متاحة");},
+    slotsCount:function(n){return n===1?"وقت واحد متاح":(n===2?"وقتان متاحان":(n<=10? n+" أوقات متاحة" : n+" وقتاً متاحاً"));},
     slotLegend:"المواعيد المحجوزة مسبقاً لا تظهر في القائمة.",
     timeCleared:"الوقت الذي اخترتِه لم يعد يتسع للخدمات، فاختاري وقتاً آخر.",
-    fineFrom:"بعض الخدمات المختارة سعرها يبدأ من الرقم المذكور ويتحدد حسب طول الشعر.",
+    fineFrom:"بعض الخدمات المختارة سعرها حد أدنى، ويتحدد حسب طول الشعر وكثافته.",
     fineBase:"السعر النهائي يؤكده الصالون عند الرد على طلبك.",
     errName:"اكتبي اسمك (حرفان على الأقل).",
-    errPhone:"رقم الجوال يجب أن يكون 8 أرقام ويبدأ بـ 5 أو 6 أو 9.",
+    errPhone:"اكتبي رقم نقال كويتي من 8 أرقام يبدأ بـ 4 أو 5 أو 6 أو 9، أو رقماً دولياً يبدأ بـ + أو 00.",
     errConsent:"نحتاج موافقتك لإرسال البيانات عبر واتساب.",
     missing:"قبل الإرسال أكملي:",
-    mSvc:"اختيار خدمة واحدة على الأقل", mDay:"اختيار اليوم", mTime:"اختيار وقت البداية",
+    mSvc:"اختيار خدمة واحدة على الأقل", mDay:"اختيار التاريخ", mTime:"اختيار وقت البداية",
     sentTitle:"جهزنا رسالتك في واتساب.",
     sentText:"أرسليها من هناك، والموعد يتأكد بعد رد الصالون. إذا لم يفتح واتساب، ",
     sentLink:"اضغطي هنا لفتح الرسالة",
@@ -829,7 +848,7 @@ var UI = {
       if(!m) return "0 دقيقة";
       var h=Math.floor(m/60), r=m%60, parts=[];
       if(h===1) parts.push("ساعة"); else if(h===2) parts.push("ساعتان"); else if(h>=3&&h<=10) parts.push(h+" ساعات"); else if(h>10) parts.push(h+" ساعة");
-      if(r) parts.push(r+" دقيقة");
+      if(r) parts.push(r+(r>=3&&r<=10?" دقائق":" دقيقة"));
       return parts.join(" و");
     },
     time:function(t){var h=Math.floor(t/60), m=t%60, s=h>=12?"م":"ص", hh=h%12===0?12:h%12; return hh+":"+(m<10?"0":"")+m+" "+s;},
@@ -838,30 +857,32 @@ var UI = {
     month:function(a,b){return a.month===b.month? AR_MONTHS[a.month]+" "+a.year : (a.year===b.year? AR_MONTHS[a.month]+" و"+AR_MONTHS[b.month]+" "+b.year : AR_MONTHS[a.month]+" "+a.year+" و"+AR_MONTHS[b.month]+" "+b.year);},
     waGeneral:"مرحباً صالون ندى، عندي استفسار.",
     waPkg:function(p){return "مرحباً صالون ندى، أرغب بالاستفسار عن "+p.ar+" ("+fmt(p.price)+" د.ك) والتواريخ المتاحة.";},
-    waLines:{hello:"مرحباً صالون ندى، أرغب بحجز موعد:", svc:"الخدمات:", dur:"المدة التقديرية: ", total:"الإجمالي التقديري: ", fromNote:" (بعض الأسعار تبدأ من)", staff:"الأخصائية: ", day:"اليوم: ", time:"الوقت: ", to:" حتى ", name:"الاسم: ", phone:"الجوال: ", note:"ملاحظة: "}
+    waLines:{hello:"مرحباً صالون ندى، أرغب بحجز موعد:", svc:"الخدمات:", dur:"المدة التقديرية: ", total:"الإجمالي التقديري: ", fromNote:" (بعض الأسعار حد أدنى)", staff:"الأخصائية: ", day:"التاريخ: ", time:"الوقت: ", to:" حتى ", name:"الاسم: ", phone:"النقال: ", note:"ملاحظة: "}
   },
   en:{
     title:"Nada Beauty Lounge, ladies' salon in Salmiya | Hair, nails, makeup, bridal",
     desc:"A ladies' salon in Salmiya for cuts, colour and hair care, nails, brows and lashes, makeup and bridal packages. Plan your visit, see time and price, and send the request on WhatsApp.",
-    langBtn:"عربي", langAria:"التبديل إلى العربية", min:"min", from:"from", selected:"selected",
+    langBtn:"عربي", min:"min", from:"from", selected:"selected: ", addon:"Add-on",
     remove:"Remove", added:"Added", removedMsg:"Removed", totalNow:"Total time", estimate:"Estimated total",
-    none:"Not chosen yet", closed:"Closed", full:"Full", open:"Open", today:"Today",
+    none:"Not chosen yet", closed:"Closed", past:"Ended", nofit:"No fit", open:"Open", today:"Today",
     staffOff:"Doesn't do: ", staffReset:"Your chosen specialist doesn't cover every service, so we switched back to any available specialist.",
     pickFirst:"Choose at least one service to see the times that fit.",
-    pickDay:"Choose a day first.",
+    pickDay:"Choose a date first.",
+    pastDay:"There is no bookable time left today. Please choose another date.",
+    dayCleared:"Your chosen date no longer works for your services, please pick another.",
     tooLong:"Your services add up to more than one day's opening hours. Choose fewer services or split them over two visits.",
     noSlots:"No time on this day fits all your services. Try another day or another specialist.",
     closedDay:"The salon is closed on this day.",
     slotsCount:function(n){return n===1?"1 time available":n+" times available";},
     slotLegend:"Times already booked are not listed.",
     timeCleared:"Your chosen time no longer fits the services, please pick another.",
-    fineFrom:"Some chosen services are priced \"from\" and depend on hair length.",
+    fineFrom:"Some chosen services show a minimum price that depends on hair length and thickness.",
     fineBase:"The salon confirms the final price when replying to your request.",
     errName:"Please write your name (at least 2 letters).",
-    errPhone:"The mobile number must be 8 digits starting with 5, 6 or 9.",
+    errPhone:"Enter an 8-digit Kuwaiti mobile number starting with 4, 5, 6 or 9, or an international number starting with + or 00.",
     errConsent:"We need your consent to send the details via WhatsApp.",
     missing:"Before sending, please complete:",
-    mSvc:"choose at least one service", mDay:"choose a day", mTime:"choose a start time",
+    mSvc:"choose at least one service", mDay:"choose a date", mTime:"choose a start time",
     sentTitle:"Your message is ready in WhatsApp.",
     sentText:"Send it from there; the appointment is confirmed once the salon replies. If WhatsApp didn't open, ",
     sentLink:"tap here to open the message",
@@ -874,7 +895,7 @@ var UI = {
     month:function(a,b){return a.month===b.month? EN_MONTHS[a.month]+" "+a.year : (a.year===b.year? EN_MONTHS[a.month]+" and "+EN_MONTHS[b.month]+" "+b.year : EN_MONTHS[a.month]+" "+a.year+" and "+EN_MONTHS[b.month]+" "+b.year);},
     waGeneral:"Hello Nada Beauty Lounge, I have a question.",
     waPkg:function(p){return "Hello Nada Beauty Lounge, I'd like to ask about the "+p.en+" ("+fmt(p.price)+" KWD) and which dates are open.";},
-    waLines:{hello:"Hello Nada Beauty Lounge, I'd like to book an appointment:", svc:"Services:", dur:"Estimated time: ", total:"Estimated total: ", fromNote:" (some prices are \"from\")", staff:"Specialist: ", day:"Day: ", time:"Time: ", to:" to ", name:"Name: ", phone:"Mobile: ", note:"Note: "}
+    waLines:{hello:"Hello Nada Beauty Lounge, I'd like to book an appointment:", svc:"Services:", dur:"Estimated time: ", total:"Estimated total: ", fromNote:" (some prices are minimums)", staff:"Specialist: ", day:"Date: ", time:"Time: ", to:" to ", name:"Name: ", phone:"Mobile: ", note:"Note: "}
   }
 };
 
@@ -905,19 +926,35 @@ function catsOf(ids){ var c={}; ids.forEach(function(id){ var s=svcById(id); if(
 function staffCovers(st, cats){ if(!st.cats) return true; for(var i=0;i<cats.length;i++) if(st.cats.indexOf(cats[i])<0) return false; return true; }
 function missingCats(st, cats){ if(!st.cats) return []; return cats.filter(function(c){ return st.cats.indexOf(c)<0; }); }
 function totals(ids){ var d=0,p=0,from=false; ids.forEach(function(id){ var s=svcById(id); if(s){ d+=s.dur; p+=s.price; if(s.from) from=true; } }); return {dur:d, price:Math.round(p*1000)/1000, from:from}; }
-function windowFree(staffId, cats, key, s, e){
-  if(staffId !== "any") return isFree(staffId, key, s, e);
-  for(var i=0;i<cats.length;i++){
+/* the visit as consecutive blocks, one per section, in menu order */
+function blocksOf(ids){
+  var out=[];
+  CATS.forEach(function(c){
+    var d=0; ids.forEach(function(id){ var s=svcById(id); if(s && s.cat===c.id) d+=s.dur; });
+    if(d) out.push({cat:c.id, dur:d});
+  });
+  return out;
+}
+function windowFree(staffId, blocks, key, s){
+  var total=0; blocks.forEach(function(b){ total+=b.dur; });
+  if(staffId !== "any") return isFree(staffId, key, s, s+total);
+  var t=s;
+  for(var i=0;i<blocks.length;i++){
     var ok=false;
-    for(var j=1;j<STAFF.length;j++){ if(STAFF[j].cats.indexOf(cats[i])>=0 && isFree(STAFF[j].id, key, s, e)){ ok=true; break; } }
+    for(var j=1;j<STAFF.length;j++){ if(STAFF[j].cats.indexOf(blocks[i].cat)>=0 && isFree(STAFF[j].id, key, t, t+blocks[i].dur)){ ok=true; break; } }
     if(!ok) return false;
+    t+=blocks[i].dur;
   }
   return true;
 }
-function slotsFor(day, dur, staffId, cats, nowMin){
+/* one rule for "too late today": a booking needs at least an hour's notice */
+function earliestStart(day, nowMin){ return day.isToday ? Math.max(OPEN, Math.ceil((nowMin+60)/STEP)*STEP) : OPEN; }
+function isPastDay(day, nowMin){ return earliestStart(day, nowMin) + STEP > CLOSE; }
+function slotsFor(day, blocks, staffId, nowMin){
+  var dur=0; blocks.forEach(function(b){ dur+=b.dur; });
   if(!dur || day.wd===CLOSED_WEEKDAY || dur > CLOSE-OPEN) return [];
-  var out=[], earliest = day.isToday ? Math.ceil((nowMin+60)/STEP)*STEP : OPEN;
-  for(var s=Math.max(OPEN, earliest); s+dur<=CLOSE; s+=STEP){ if(windowFree(staffId, cats, day.key, s, s+dur)) out.push(s); }
+  var out=[];
+  for(var s=earliestStart(day, nowMin); s+dur<=CLOSE; s+=STEP){ if(windowFree(staffId, blocks, day.key, s)) out.push(s); }
   return out;
 }
 function kuwaitNow(){
@@ -939,15 +976,29 @@ function buildDays(now, count){
   return out;
 }
 function normalizePhone(raw){
-  var s = String(raw||"").replace(/[٠-٩]/g,function(c){return "٠١٢٣٤٥٦٧٨٩".indexOf(c);}).replace(/[۰-۹]/g,function(c){return "۰۱۲۳۴۵۶۷۸۹".indexOf(c);});
-  s = s.replace(/[\s\-().]/g,"");
-  if(s.indexOf("+965")===0) s=s.slice(4); else if(s.indexOf("00965")===0) s=s.slice(5); else if(s.indexOf("965")===0 && s.length===11) s=s.slice(3);
+  var s = String(raw||"").replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x0660);}).replace(/[\u06F0-\u06F9]/g,function(c){return String(c.charCodeAt(0)-0x06F0);});
+  s = s.replace(/[\s\-().\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g,"");
+  if(s.indexOf("00")===0) s="+"+s.slice(2);
+  if(s.indexOf("+965")===0 && s.length===12) s=s.slice(4);
+  else if(s.indexOf("965")===0 && s.length===11) s=s.slice(3);
   return s;
 }
-function validPhone(s){ return /^[569][0-9]{7}$/.test(s); }
+function validPhone(s){
+  if(/^[4569][0-9]{7}$/.test(s)) return true;
+  if(s.indexOf("+965")===0) return false; /* a Kuwaiti number with the wrong length */
+  return /^\+[1-9][0-9]{7,14}$/.test(s);
+}
+/* user text: drop control, zero-width and direction marks, collapse whitespace, cap by characters */
+var LETTER_RE = (function(){ try{ return new RegExp("\\p{L}","gu"); }catch(e){ return /[A-Za-z\u00C0-\u024F\u0600-\u06FF\u0750-\u077F]/g; } })();
+function cleanText(v, max){
+  var s = String(v||"").replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g," ").replace(/\s+/g," ").trim();
+  var chars = Array.from ? Array.from(s) : s.split("");
+  return chars.slice(0,max).join("").trim();
+}
+function letterCount(s){ var m=String(s).replace(/\u0640/g,"").match(LETTER_RE); return m? m.length : 0; }
 
 /* expose for tests in node */
-if(typeof window==="undefined" || !window.document){ if(typeof module!=="undefined") module.exports={SERVICES:SERVICES,STAFF:STAFF,PKGS:PKGS,PKG_ITEMS:PKG_ITEMS,CATS:CATS,EN:EN,UI:UI,fmt:fmt,busyFor:busyFor,isFree:isFree,slotsFor:slotsFor,buildDays:buildDays,totals:totals,catsOf:catsOf,staffCovers:staffCovers,missingCats:missingCats,normalizePhone:normalizePhone,validPhone:validPhone,windowFree:windowFree,kuwaitNow:kuwaitNow}; return; }
+if(typeof window==="undefined" || !window.document){ if(typeof module!=="undefined") module.exports={SERVICES:SERVICES,STAFF:STAFF,PKGS:PKGS,PKG_ITEMS:PKG_ITEMS,CATS:CATS,EN:EN,UI:UI,fmt:fmt,busyFor:busyFor,isFree:isFree,slotsFor:slotsFor,buildDays:buildDays,totals:totals,blocksOf:blocksOf,catsOf:catsOf,staffCovers:staffCovers,missingCats:missingCats,normalizePhone:normalizePhone,validPhone:validPhone,windowFree:windowFree,kuwaitNow:kuwaitNow,earliestStart:earliestStart,isPastDay:isPastDay,cleanText:cleanText,letterCount:letterCount}; return; }
 
 /* ---------- DOM ---------- */
 var doc = document;
@@ -972,17 +1023,18 @@ function checkMark(){
   p.setAttribute("d","M5 12.5l4.2 4.2L19 7"); s.appendChild(p); return s;
 }
 
-var state = { lang:"ar", tab:"cut", selected:[], staff:"any", day:null, time:null };
+var state = { lang:"ar", tab:"cut", selected:[], staff:"any", day:null, time:null, errs:{} };
 var NOW = kuwaitNow();
 var DAYS = buildDays(NOW, 14);
 var AR = {};
+var sending = false;
 function T(){ return UI[state.lang]; }
 function name(o){ return state.lang==="ar"? o.ar : o.en; }
 function sep(){ return state.lang==="ar"? "، " : ", "; }
 
 var liveTimer=null;
 function announce(msg){
-  var l=$("live"); if(!l) return;
+  var l=$("live"); if(!l || !msg) return;
   l.textContent=""; clearTimeout(liveTimer);
   liveTimer=setTimeout(function(){ l.textContent=msg; }, 60);
 }
@@ -993,6 +1045,11 @@ function collectAr(){
   doc.querySelectorAll("[data-i18n-alt]").forEach(function(n){ AR[n.getAttribute("data-i18n-alt")] = n.getAttribute("alt"); });
   doc.querySelectorAll("[data-i18n-aria]").forEach(function(n){ AR[n.getAttribute("data-i18n-aria")] = n.getAttribute("aria-label"); });
 }
+function fromPrice(cat){
+  var min=Infinity;
+  SERVICES.forEach(function(s){ if(s.cat===cat && !s.addon && s.price<min) min=s.price; });
+  return min;
+}
 function applyStatic(){
   var dict = state.lang==="ar"? AR : EN;
   doc.querySelectorAll("[data-i18n]").forEach(function(n){ var v=dict[n.getAttribute("data-i18n")]; if(typeof v==="string") n.textContent=v; });
@@ -1001,32 +1058,43 @@ function applyStatic(){
   var h=doc.documentElement; h.lang=state.lang; h.dir=state.lang==="ar"?"rtl":"ltr";
   doc.title=T().title;
   var md=doc.querySelector('meta[name="description"]'); if(md) md.setAttribute("content",T().desc);
-  var lb=$("langBtn"); lb.textContent=""; lb.appendChild(el("span",{lang:state.lang==="ar"?"en":"ar", text:T().langBtn})); lb.setAttribute("aria-label",T().langAria);
+  /* the button's name is its visible text, tagged with the language it is written in */
+  var lb=$("langBtn"); lb.textContent=""; lb.removeAttribute("aria-label"); lb.appendChild(el("span",{lang:state.lang==="ar"?"en":"ar", text:T().langBtn}));
   doc.querySelectorAll(".js-from").forEach(function(n){
-    var c=n.getAttribute("data-cat"), min=Infinity; SERVICES.forEach(function(s){ if(s.cat===c && s.price<min) min=s.price; });
+    var min=fromPrice(n.getAttribute("data-cat"));
     if(min<Infinity) n.textContent=T().kwd(min);
   });
   doc.querySelectorAll(".js-wa").forEach(function(a){ a.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(T().waGeneral); });
 }
 
-/* tabs */
-function renderTabs(){
+/* tabs: built once, then updated in place so focus is never lost */
+function buildTabs(){
   var wrap=$("catTabs"); wrap.textContent="";
   CATS.forEach(function(c){
+    wrap.appendChild(el("button",{type:"button", role:"tab", id:"tab-"+c.id, class:"tab", "aria-controls":"svcPanel", "data-cat":c.id},[
+      el("span",{class:"t-name"}),
+      el("span",{class:"count", "aria-hidden":"true"}),
+      el("span",{class:"sr-only t-sr"})
+    ]));
+  });
+}
+function renderTabs(){
+  if(!$("tab-"+CATS[0].id)) buildTabs();
+  CATS.forEach(function(c){
+    var b=$("tab-"+c.id); if(!b) return;
     var n = state.selected.filter(function(id){ var s=svcById(id); return s && s.cat===c.id; }).length;
     var sel = c.id===state.tab;
-    var b = el("button",{type:"button", role:"tab", id:"tab-"+c.id, class:"tab", "aria-selected":sel?"true":"false", "aria-controls":"svcPanel", tabindex:sel?"0":"-1", "data-cat":c.id},[
-      el("span",{text:name(c)}),
-      el("span",{class:"count", "aria-hidden":"true", hidden:n?null:true, text:String(n)}),
-      n? el("span",{class:"sr-only", text:sep()+n+" "+T().selected}) : null
-    ]);
-    wrap.appendChild(b);
+    b.setAttribute("aria-selected", sel?"true":"false");
+    b.setAttribute("tabindex", sel?"0":"-1");
+    b.querySelector(".t-name").textContent = name(c);
+    var cnt=b.querySelector(".count"); cnt.textContent=String(n); cnt.hidden = !n;
+    b.querySelector(".t-sr").textContent = n? sep()+T().selected+n : "";
   });
   $("svcPanel").setAttribute("aria-labelledby","tab-"+state.tab);
 }
 function selectTab(id, focus){
   state.tab=id; renderTabs(); renderServices();
-  if(focus){ var t=$("tab-"+id); if(t) t.focus(); }
+  if(focus){ var t=$("tab-"+id); if(t && doc.activeElement!==t) t.focus(); }
 }
 function renderServices(){
   var list=$("svcList"); list.textContent="";
@@ -1036,14 +1104,26 @@ function renderServices(){
     inp.checked = checked;
     inp.addEventListener("change", function(){ toggleService(s.id, inp.checked); });
     var price = (s.from? T().from+" ":"") + T().kwd(s.price);
+    var meta = [ el("span",null,[icon("i-clock"), doc.createTextNode(T().dur(s.dur))]), el("span",{text:price}) ];
+    if(s.addon) meta.push(el("span",{class:"tag", text:T().addon}));
     var lab = el("label",{class:"opt", for:"svc-"+s.id},[
       inp,
       el("span",{class:"box","aria-hidden":"true"},[checkMark()]),
       el("span",{class:"opt-title", text:name(s)}),
-      el("span",{class:"opt-meta"},[ el("span",null,[icon("i-clock"), doc.createTextNode(T().dur(s.dur))]), el("span",{text:price}) ])
+      el("span",{class:"opt-meta"},meta)
     ]);
     list.appendChild(el("li",null,[lab]));
   });
+}
+/* keep day and time valid after anything changes; returns messages to announce */
+function reconcile(){
+  var msgs=[];
+  if(state.day!==null){
+    var d=currentDay();
+    if(!d || dayStatus(d)!=="open"){ state.day=null; state.time=null; msgs.push(T().dayCleared); return msgs; }
+  }
+  if(state.time!==null && !timeStillValid()){ state.time=null; msgs.push(T().timeCleared); }
+  return msgs;
 }
 function toggleService(id, on){
   var i=state.selected.indexOf(id);
@@ -1053,13 +1133,19 @@ function toggleService(id, on){
   var msgs=[(on?T().added:T().removedMsg)+": "+name(s)+". "+T().totalNow+": "+T().dur(tt.dur)+". "+T().estimate+": "+T().kwd(tt.price)+"."];
   var st=staffById(state.staff);
   if(st && !staffCovers(st, catsOf(state.selected))){ state.staff="any"; msgs.push(T().staffReset); }
-  if(state.time!==null && !timeStillValid()){ state.time=null; msgs.push(T().timeCleared); }
+  msgs=msgs.concat(reconcile());
   renderTabs(); renderStaff(); renderDays(); renderSlots(); renderSummary();
   announce(msgs.join(" "));
 }
 function currentDay(){ for(var i=0;i<DAYS.length;i++) if(DAYS[i].key===state.day) return DAYS[i]; return null; }
-function currentSlots(day){ var tt=totals(state.selected); return slotsFor(day, tt.dur, state.staff, catsOf(state.selected), NOW.min); }
+function currentSlots(day){ return slotsFor(day, blocksOf(state.selected), state.staff, NOW.min); }
 function timeStillValid(){ var d=currentDay(); if(!d) return false; return currentSlots(d).indexOf(state.time)>=0; }
+/* the clock moves on while the page stays open: refresh "today" and drop what no longer fits */
+function refreshClock(){
+  NOW=kuwaitNow();
+  DAYS=buildDays(NOW, 14);
+  return reconcile();
+}
 
 /* staff */
 function renderStaff(){
@@ -1070,13 +1156,17 @@ function renderStaff(){
     var inp=el("input",{type:"radio", name:"staff", id:"st-"+st.id, value:st.id, disabled:disabled});
     inp.checked = state.staff===st.id;
     inp.addEventListener("change", function(){
-      if(inp.checked){ state.staff=st.id; var msg=name(st)+"."; if(state.time!==null && !timeStillValid()){ state.time=null; msg+=" "+T().timeCleared; } renderDays(); renderSlots(); renderSummary(); announce(msg); }
+      if(inp.checked){
+        state.staff=st.id;
+        var msgs=[name(st)+"."].concat(reconcile());
+        renderDays(); renderSlots(); renderSummary(); announce(msgs.join(" "));
+      }
     });
     var reasonId="st-r-"+st.id;
     var meta=[el("span",{text:state.lang==="ar"?st.arD:st.enD})];
     var kids=[inp, el("span",{class:"box","aria-hidden":"true"}), el("span",{class:"opt-title", text:name(st)}), el("span",{class:"opt-meta"},meta)];
     if(disabled){
-      var missNames=miss.map(function(c){ for(var i=0;i<CATS.length;i++) if(CATS[i].id===c) return name(CATS[i]); return c; }).join(state.lang==="ar"?"، ":", ");
+      var missNames=miss.map(function(c){ for(var i=0;i<CATS.length;i++) if(CATS[i].id===c) return name(CATS[i]); return c; }).join(sep());
       kids.push(el("span",{class:"reason", id:reasonId, text:T().staffOff+missNames}));
       inp.setAttribute("aria-describedby", reasonId);
     }
@@ -1088,33 +1178,39 @@ function renderStaff(){
 /* days */
 function dayStatus(d){
   if(d.wd===CLOSED_WEEKDAY) return "closed";
-  var tt=totals(state.selected);
-  if(!tt.dur) return (d.isToday && NOW.min+60 > CLOSE-STEP) ? "full" : "open";
-  return currentSlots(d).length? "open" : "full";
+  if(isPastDay(d, NOW.min)) return "past";
+  if(!totals(state.selected).dur) return "open";
+  return currentSlots(d).length? "open" : "nofit";
 }
+function statusText(st){ return st==="closed"? T().closed : (st==="past"? T().past : (st==="nofit"? T().nofit : "")); }
+function statusExplain(st){ return st==="closed"? T().closedDay : (st==="past"? T().pastDay : T().noSlots); }
 function renderDays(){
-  var list=$("dayList"); list.textContent="";
+  var list=$("dayList");
+  var focusedKey = (doc.activeElement && doc.activeElement.classList && doc.activeElement.classList.contains("day")) ? doc.activeElement.getAttribute("data-key") : null;
+  list.textContent="";
   $("monthLine").textContent = T().month(DAYS[0], DAYS[DAYS.length-1]);
   DAYS.forEach(function(d){
-    var st=dayStatus(d), pressed=state.day===d.key;
-    var stText = st==="closed"? T().closed : (st==="full"? T().full : (d.isToday? T().today : ""));
-    var b=el("button",{type:"button", class:"day", "aria-pressed":pressed?"true":"false", disabled:st!=="open", "aria-label":T().dateLong(d)+(st!=="open"?sep()+(st==="closed"?T().closed:T().full):"")+(d.isToday?sep()+T().today:"")},[
+    var st=dayStatus(d), pressed=state.day===d.key, off=st!=="open";
+    var stText = off? statusText(st) : (d.isToday? T().today : "");
+    var b=el("button",{type:"button", class:"day", "data-key":d.key, "aria-pressed":pressed?"true":"false", "aria-disabled":off?"true":null,
+      "aria-label":T().dateLong(d)+(off? sep()+statusText(st) : "")+(d.isToday? sep()+T().today : "")},[
       el("span",{class:"d-wd","aria-hidden":"true", text:T().wdShort(d)}),
       el("span",{class:"d-num","aria-hidden":"true", text:String(d.day)}),
       el("span",{class:"d-state","aria-hidden":"true", text:stText || "\u00a0"})
     ]);
     b.addEventListener("click", function(){
+      var now=dayStatus(d);
+      if(now!=="open"){ announce(T().dateLong(d)+". "+statusExplain(now)); return; }
       state.day=d.key;
       if(state.time!==null && !timeStillValid()) state.time=null;
       renderDays(); renderSlots(); renderSummary();
+      var again=$("dayList").querySelector('.day[data-key="'+d.key+'"]'); if(again && doc.activeElement!==again) again.focus();
       var n=currentSlots(d).length;
       announce(T().dateLong(d)+". "+(totals(state.selected).dur? T().slotsCount(n) : T().pickFirst));
-      var again=doc.querySelector('.day[aria-pressed="true"]'); if(again) again.focus();
     });
     list.appendChild(el("li",null,[b]));
   });
-  var cur=currentDay();
-  if(cur && dayStatus(cur)!=="open" && totals(state.selected).dur){ /* keep the day, slots area explains */ }
+  if(focusedKey){ var again=list.querySelector('.day[data-key="'+focusedKey+'"]'); if(again) again.focus(); }
 }
 
 /* slots */
@@ -1125,16 +1221,17 @@ function renderSlots(){
   if(!tt.dur){ note(T().pickFirst); return; }
   if(tt.dur > CLOSE-OPEN){ note(T().tooLong, true); return; }
   if(!d){ note(T().pickDay); return; }
-  if(d.wd===CLOSED_WEEKDAY){ note(T().closedDay, true); return; }
+  var ds=dayStatus(d);
+  if(ds!=="open"){ note(statusExplain(ds), true); return; }
   var slots=currentSlots(d);
   if(!slots.length){ note(T().noSlots, true); return; }
   var ul=el("ul",{class:"slots", role:"group", "aria-label":T().dateLong(d)});
   slots.forEach(function(s){
     var pressed=state.time===s;
-    var b=el("button",{type:"button", class:"slot", "aria-pressed":pressed?"true":"false", "aria-label":T().time(s)+" "+UI[state.lang].waLines.to.trim()+" "+T().time(s+tt.dur)},[el("span",{dir:"ltr", text:T().time(s)})]);
+    var b=el("button",{type:"button", class:"slot", "aria-pressed":pressed?"true":"false", "aria-label":T().time(s)+" "+T().waLines.to.trim()+" "+T().time(s+tt.dur)},[el("span",{dir:"ltr", text:T().time(s)})]);
     b.addEventListener("click", function(){
       state.time=s; renderSlots(); renderSummary();
-      announce(T().time(s)+UI[state.lang].waLines.to+T().time(s+tt.dur));
+      announce(T().time(s)+T().waLines.to+T().time(s+tt.dur));
       var again=doc.querySelector('.slot[aria-pressed="true"]'); if(again) again.focus();
     });
     ul.appendChild(el("li",null,[b]));
@@ -1165,8 +1262,10 @@ function renderSummary(){
   $("sumDur").textContent = T().dur(tt.dur);
   $("sumStaff").textContent = name(st);
   $("sumDate").textContent = d? T().dateLong(d) : T().none;
-  $("sumTime").textContent = state.time!==null? T().time(state.time)+UI[state.lang].waLines.to+T().time(state.time+tt.dur) : T().none;
-  $("sumTotal").textContent = T().kwd(tt.price);
+  $("sumTime").textContent = state.time!==null? T().time(state.time)+T().waLines.to+T().time(state.time+tt.dur) : T().none;
+  var tv=$("sumTotal"); tv.textContent="";
+  tv.appendChild(doc.createTextNode(fmt(tt.price)));
+  tv.appendChild(el("span",{class:"cur", text:state.lang==="ar"?"د.ك":"KWD"}));
   $("sumFine").textContent = (tt.from? T().fineFrom+" " : "") + T().fineBase;
 }
 
@@ -1190,10 +1289,14 @@ function renderPkgs(){
   });
 }
 
-/* form */
-function setErr(inputId, errId, msg){
-  var e=$(errId); e.textContent=msg||"";
-  var i=$(inputId); if(msg) i.setAttribute("aria-invalid","true"); else i.removeAttribute("aria-invalid");
+/* form: errors are stored as message keys so they follow the language */
+function setErr(inputId, errId, key){
+  if(key) state.errs[errId]={input:inputId, key:key}; else delete state.errs[errId];
+  var e=$(errId); e.textContent=key? T()[key] : "";
+  var i=$(inputId); if(key) i.setAttribute("aria-invalid","true"); else i.removeAttribute("aria-invalid");
+}
+function renderErrors(){
+  Object.keys(state.errs).forEach(function(errId){ var r=state.errs[errId]; var e=$(errId); if(e) e.textContent=T()[r.key]; });
 }
 function buildMessage(nameV, phoneV, noteV){
   var L=T().waLines, tt=totals(state.selected), d=currentDay(), st=staffById(state.staff), lines=[L.hello, "", L.svc];
@@ -1211,15 +1314,19 @@ function buildMessage(nameV, phoneV, noteV){
 }
 function onSubmit(ev){
   ev.preventDefault();
+  if(sending) return;
   var status=$("formStatus"); status.textContent="";
-  var nameV=$("fName").value.trim().replace(/\s+/g," ");
+  /* the page may have been open for a while: re-check today and the chosen time */
+  var clockMsgs=refreshClock();
+  if(clockMsgs.length){ renderDays(); renderSlots(); renderSummary(); }
+  var nameV=cleanText($("fName").value, 40);
   var phoneV=normalizePhone($("fPhone").value);
-  var noteV=$("fNote").value.trim().slice(0,200);
+  var noteV=cleanText($("fNote").value, 200);
   var consent=$("fConsent").checked;
   var firstBad=null;
-  if(nameV.length<2){ setErr("fName","fNameErr",T().errName); firstBad=firstBad||$("fName"); } else setErr("fName","fNameErr","");
-  if(!validPhone(phoneV)){ setErr("fPhone","fPhoneErr",T().errPhone); firstBad=firstBad||$("fPhone"); } else setErr("fPhone","fPhoneErr","");
-  if(!consent){ setErr("fConsent","fConsentErr",T().errConsent); firstBad=firstBad||$("fConsent"); } else setErr("fConsent","fConsentErr","");
+  if(letterCount(nameV)<2){ setErr("fName","fNameErr","errName"); firstBad=firstBad||$("fName"); } else setErr("fName","fNameErr","");
+  if(!validPhone(phoneV)){ setErr("fPhone","fPhoneErr","errPhone"); firstBad=firstBad||$("fPhone"); } else setErr("fPhone","fPhoneErr","");
+  if(!consent){ setErr("fConsent","fConsentErr","errConsent"); firstBad=firstBad||$("fConsent"); } else setErr("fConsent","fConsentErr","");
   var missing=[];
   if(!state.selected.length) missing.push([T().mSvc,"tab-"+state.tab]);
   if(!currentDay()) missing.push([T().mDay,"s3t"]);
@@ -1231,22 +1338,32 @@ function onSubmit(ev){
       a.addEventListener("click", function(e){ e.preventDefault(); var t=$(m[1]); if(t){ if(!t.hasAttribute("tabindex") && t.tagName!=="BUTTON") t.setAttribute("tabindex","-1"); t.scrollIntoView({block:"center"}); t.focus({preventScroll:true}); } });
       ul.appendChild(el("li",null,[a]));
     });
-    status.appendChild(el("div",{class:"note warn"},[icon("i-info"), el("div",null,[el("span",{text:T().missing}), ul])]));
+    var intro = clockMsgs.length? clockMsgs.join(" ")+" "+T().missing : T().missing;
+    status.appendChild(el("div",{class:"note warn"},[icon("i-info"), el("div",null,[el("span",{text:intro}), ul])]));
+    var f=status.querySelector("a"); if(f) f.focus();
+    return;
   }
-  if(missing.length){ var f=status.querySelector("a"); if(f) f.focus(); return; }
   if(firstBad){ firstBad.focus(); return; }
   var url="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(buildMessage(nameV, phoneV, noteV));
+  /* guard against a double click opening two WhatsApp tabs */
+  sending=true;
+  var btn=$("sendBtn"); btn.setAttribute("aria-disabled","true");
+  setTimeout(function(){ sending=false; btn.removeAttribute("aria-disabled"); }, 2000);
   window.open(url, "_blank", "noopener");
   var link=el("a",{href:url, target:"_blank", rel:"noopener", text:T().sentLink});
   status.appendChild(el("div",{class:"note"},[icon("i-check"), el("div",null,[el("strong",{text:T().sentTitle+" "}), doc.createTextNode(T().sentText), link, doc.createTextNode(".")])]));
 }
 
-function renderAll(){ applyStatic(); renderTabs(); renderServices(); renderStaff(); renderDays(); renderSlots(); renderSummary(); renderPkgs(); }
+function renderAll(){ applyStatic(); renderTabs(); renderServices(); renderStaff(); renderDays(); renderSlots(); renderSummary(); renderPkgs(); renderErrors(); }
 
 function init(){
   collectAr();
-  /* tabs keyboard */
-  $("catTabs").addEventListener("click", function(e){ var b=e.target.closest(".tab"); if(b) selectTab(b.getAttribute("data-cat"), false); });
+  buildTabs();
+  $("catTabs").addEventListener("click", function(e){
+    var b=e.target.closest(".tab"); if(!b) return;
+    selectTab(b.getAttribute("data-cat"), false);
+    if(doc.activeElement!==b) b.focus();
+  });
   $("catTabs").addEventListener("keydown", function(e){
     var ids=CATS.map(function(c){return c.id;}), i=ids.indexOf(state.tab), rtl=state.lang==="ar", n=null;
     if(e.key==="ArrowLeft") n = rtl? i+1 : i-1;
@@ -1270,8 +1387,21 @@ function init(){
   mb.addEventListener("click", function(){ var open=mb.getAttribute("aria-expanded")==="true"; mb.setAttribute("aria-expanded", open?"false":"true"); mn.hidden=open; });
   mn.addEventListener("click", function(e){ if(e.target.closest("a")){ mb.setAttribute("aria-expanded","false"); mn.hidden=true; } });
   doc.addEventListener("keydown", function(e){ if(e.key==="Escape" && !mn.hidden){ mn.hidden=true; mb.setAttribute("aria-expanded","false"); mb.focus(); } });
-  /* default day: first open day */
-  for(var i=0;i<DAYS.length;i++){ if(DAYS[i].wd!==CLOSED_WEEKDAY && !(DAYS[i].isToday && NOW.min+60>CLOSE-60)){ state.day=DAYS[i].key; break; } }
+  /* the demo note sits in the header but scrolls away; only the menu row stays pinned */
+  var demo=doc.querySelector(".demo-bar");
+  function syncDemo(){ if(demo) doc.documentElement.style.setProperty("--demo-h", demo.offsetHeight+"px"); }
+  syncDemo();
+  window.addEventListener("resize", syncDemo);
+  $("langBtn").addEventListener("click", syncDemo);
+  if(doc.fonts && doc.fonts.ready) doc.fonts.ready.then(syncDemo, function(){});
+  doc.addEventListener("visibilitychange", function(){
+    if(doc.visibilityState!=="visible") return;
+    var msgs=refreshClock();
+    renderDays(); renderSlots(); renderSummary();
+    if(msgs.length) announce(msgs.join(" "));
+  });
+  /* default date: the first day that is open and not already over */
+  for(var i=0;i<DAYS.length;i++){ if(DAYS[i].wd!==CLOSED_WEEKDAY && !isPastDay(DAYS[i], NOW.min)){ state.day=DAYS[i].key; break; } }
   renderAll();
 }
 init();

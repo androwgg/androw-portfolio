@@ -1,44 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 240 240" width="240" height="240">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6CEA4"/><stop offset="0.5" stop-color="#BE945C"/><stop offset="1" stop-color="#DDC193"/></linearGradient>
-    <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="1" stop-color="#FFF7F2" stop-opacity="0.55"/></linearGradient>
-    <g id="bl">
-      <g fill="#F4CFC3" stroke="#8E5546" stroke-width="0.9">
-        <ellipse cx="0" cy="-6" rx="4.2" ry="6"/><ellipse cx="0" cy="-6" rx="4.2" ry="6" transform="rotate(72)"/><ellipse cx="0" cy="-6" rx="4.2" ry="6" transform="rotate(144)"/><ellipse cx="0" cy="-6" rx="4.2" ry="6" transform="rotate(216)"/><ellipse cx="0" cy="-6" rx="4.2" ry="6" transform="rotate(288)"/>
-      </g>
-      <circle r="2.6" fill="#C99A5E"/>
-    </g>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EBD5AE"/><stop offset="0.5" stop-color="#BE945C"/><stop offset="1" stop-color="#DDC193"/></linearGradient>
+    <linearGradient id="hair" x1="0.2" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#5A3A30"/><stop offset="0.6" stop-color="#43291F"/><stop offset="1" stop-color="#2F1D17"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8E7DC"/><stop offset="1" stop-color="#EFD0C0"/></linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E2DA"/><stop offset="1" stop-color="#E4B9AA"/></linearGradient>
+    <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.62"/><stop offset="1" stop-color="#FFFDFB" stop-opacity="0.9"/></linearGradient>
   </defs>
-  <!-- veil -->
-  <path d="M68 84C52 120 40 168 30 222C70 214 100 222 120 228C140 222 170 214 210 222C200 168 188 120 172 84C150 96 90 96 68 84Z" fill="url(#veil)" stroke="#B48C7A" stroke-width="1.3" stroke-linejoin="round"/>
-  <g fill="none" stroke="#D9B7A8" stroke-width="1" stroke-linecap="round">
-    <path d="M90 96C84 136 76 180 70 218"/>
-    <path d="M120 98V226"/>
-    <path d="M150 96C156 136 164 180 170 218"/>
+  <!-- neck -->
+  <path d="M108 112V150H132V112Z" fill="url(#skin)"/>
+  <path d="M108 112C108 126 107 138 104 150M132 112C132 126 133 138 136 150" fill="none" stroke="#3B2A24" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- shoulders, cameo bust, high back neckline -->
+  <path d="M104 146C92 156 66 160 48 170C34 178 28 196 30 222C70 232 170 232 210 222C212 196 206 178 192 170C174 160 148 156 136 146C126 152 114 152 104 146Z" fill="url(#dress)" stroke="#3B2A24" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M104 146C114 152 126 152 136 146" fill="none" stroke="#C9A574" stroke-width="1.1"/>
+  <g fill="#C9A574"><circle cx="120" cy="160" r="1.4"/><circle cx="120" cy="170" r="1.4"/><circle cx="120" cy="180" r="1.4"/><circle cx="120" cy="190" r="1.4"/><circle cx="120" cy="200" r="1.4"/></g>
+  <!-- head from behind, hair swept into a low bun -->
+  <path d="M120 44C146 44 158 64 157 88C156 104 148 114 138 118H102C92 114 84 104 83 88C82 64 94 44 120 44Z" fill="url(#hair)" stroke="#2F1D17" stroke-width="1.2"/>
+  <g fill="none" stroke="#D9B98A" stroke-width="0.9" stroke-linecap="round" opacity="0.7">
+    <path d="M100 58C90 74 92 96 106 108"/>
+    <path d="M140 58C150 74 148 96 134 108"/>
+    <path d="M116 52C108 70 110 92 118 104"/>
   </g>
-  <!-- lace scallop edge -->
-  <path d="M30 222C36 230 44 230 48 222C54 230 62 230 66 220C72 228 82 228 86 220C92 228 104 230 108 224C114 232 126 232 132 224C138 230 148 228 154 220C158 228 168 228 174 220C178 230 186 230 192 222C196 230 204 230 210 222" fill="none" stroke="#B48C7A" stroke-width="1.2" stroke-linejoin="round"/>
-  <g fill="#C9A574"><circle cx="48" cy="216" r="1.4"/><circle cx="86" cy="214" r="1.4"/><circle cx="120" cy="220" r="1.4"/><circle cx="154" cy="214" r="1.4"/><circle cx="192" cy="216" r="1.4"/></g>
-  <!-- tiara -->
-  <g stroke="#3B2A24" stroke-width="1.4" stroke-linejoin="round">
-    <path d="M58 92C90 104 150 104 182 92L178 84C150 94 90 94 62 84Z" fill="url(#g)"/>
-    <path d="M62 84L70 68L80 82L92 56L104 80L120 36L136 80L148 56L160 82L170 68L178 84C150 94 90 94 62 84Z" fill="url(#g)"/>
+  <g fill="none" stroke="#7A5040" stroke-width="0.8" stroke-linecap="round" opacity="0.8">
+    <path d="M89 76C88 90 92 102 100 110M151 76C152 90 148 102 140 110"/>
   </g>
-  <g fill="none" stroke="#FFF4E4" stroke-width="1" stroke-linecap="round" opacity="0.9">
-    <path d="M108 74L120 46L132 74"/><path d="M84 78L92 64L98 78"/><path d="M142 78L148 64L156 78"/>
+  <ellipse cx="120" cy="114" rx="23" ry="14" fill="url(#hair)" stroke="#2F1D17" stroke-width="1.2"/>
+  <path d="M100 114C104 104 116 102 124 106C132 110 132 120 122 122C114 124 108 118 112 112M128 104C136 106 142 112 140 120" fill="none" stroke="#D9B98A" stroke-width="0.9" stroke-linecap="round"/>
+  <!-- veil, sheer, gathered under the bun -->
+  <path d="M106 120C94 142 66 168 50 196C44 208 38 218 34 226C64.0 240.0 104.0 220.0 128.0 230.0 C156.0 240.0 190.0 226.0 210.0 214.0C204 196 190 170 172 150C156 134 140 124 134 120C126 124 114 124 106 120Z" fill="url(#veil)" stroke="#A98276" stroke-width="1.2" stroke-linejoin="round"/>
+  <g fill="none" stroke="#E2C9BF" stroke-width="1" stroke-linecap="round">
+    <path d="M112 124C102 150 86 186 74 228"/>
+    <path d="M118 126C116 156 112 194 110 224"/>
+    <path d="M124 126C130 160 138 196 146 232"/>
+    <path d="M130 124C148 150 166 182 180 222"/>
   </g>
-  <g fill="#FFF9F3" stroke="#B48C5E" stroke-width="1">
-    <circle cx="120" cy="34" r="5"/><circle cx="92" cy="54" r="3.6"/><circle cx="148" cy="54" r="3.6"/><circle cx="70" cy="66" r="2.8"/><circle cx="170" cy="66" r="2.8"/>
-    <circle cx="120" cy="72" r="4.2"/>
+  <path d="M34.0 226.0 A3.63 3.63 0 0 0 40.8 228.6 M40.8 228.6 A3.63 3.63 0 0 0 47.8 230.2 M47.8 230.2 A3.63 3.63 0 0 0 55.1 231.0 M55.1 231.0 A3.63 3.63 0 0 0 62.3 231.2 M62.3 231.2 A3.63 3.63 0 0 0 69.6 230.9 M69.6 230.9 A3.63 3.63 0 0 0 76.8 230.2 M76.8 230.2 A3.63 3.63 0 0 0 84.0 229.4 M84.0 229.4 A3.63 3.63 0 0 0 91.2 228.5 M91.2 228.5 A3.63 3.63 0 0 0 98.4 227.7 M98.4 227.7 A3.63 3.63 0 0 0 105.6 227.2 M105.6 227.2 A3.63 3.63 0 0 0 112.9 227.1 M112.9 227.1 A3.63 3.63 0 0 0 120.1 227.8 M120.1 227.8 A3.63 3.63 0 0 0 127.1 229.7 M127.1 229.7 A3.63 3.63 0 0 0 134.1 231.8 M134.1 231.8 A3.63 3.63 0 0 0 141.2 233.0 M141.2 233.0 A3.63 3.63 0 0 0 148.4 233.4 M148.4 233.4 A3.63 3.63 0 0 0 155.7 233.1 M155.7 233.1 A3.63 3.63 0 0 0 162.9 232.2 M162.9 232.2 A3.63 3.63 0 0 0 170.0 230.7 M170.0 230.7 A3.63 3.63 0 0 0 177.0 228.8 M177.0 228.8 A3.63 3.63 0 0 0 183.9 226.5 M183.9 226.5 A3.63 3.63 0 0 0 190.6 223.9 M190.6 223.9 A3.63 3.63 0 0 0 197.2 220.9 M197.2 220.9 A3.63 3.63 0 0 0 203.7 217.6 M203.7 217.6 A3.63 3.63 0 0 0 210.0 214.0" fill="none" stroke="#A98276" stroke-width="1" stroke-linecap="round"/>
+  <g fill="#C9A574"><circle cx="39.6" cy="221.3" r="1.05"/><circle cx="52.1" cy="224.2" r="1.05"/><circle cx="65.7" cy="224.6" r="1.05"/><circle cx="79.7" cy="223.4" r="1.05"/><circle cx="94.1" cy="221.7" r="1.05"/><circle cx="109.2" cy="220.6" r="1.05"/><circle cx="125.3" cy="222.3" r="1.05"/><circle cx="138.7" cy="226.1" r="1.05"/><circle cx="151.8" cy="226.8" r="1.05"/><circle cx="165.1" cy="225.2" r="1.05"/><circle cx="178.4" cy="221.6" r="1.05"/><circle cx="191.3" cy="216.5" r="1.05"/><circle cx="203.7" cy="210.2" r="1.05"/></g>
+  <!-- pearl comb where the veil meets the bun -->
+  <g fill="#FFFBF5" stroke="#7D5C33" stroke-width="0.8"><circle cx="106" cy="122" r="2.2"/><circle cx="113" cy="124.5" r="2.2"/><circle cx="120" cy="125.4" r="2.2"/><circle cx="127" cy="124.5" r="2.2"/><circle cx="134" cy="122" r="2.2"/></g>
+  <!-- delicate pearl tiara on the crown -->
+  <g transform="translate(0 -11)">
+  <path d="M91 65C104 56 136 56 149 65" fill="none" stroke="#3B2A24" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M91 65C104 56 136 56 149 65" fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>
+  <g fill="none" stroke="#3B2A24" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M110 60C108 50 114 44 120 36C126 44 132 50 130 60"/>
+    <path d="M96 62C94 56 97 51 102 48C106 52 108 56 107 60.5"/>
+    <path d="M144 62C146 56 143 51 138 48C134 52 132 56 133 60.5"/>
   </g>
-  <path d="M117 62L120 56L123 62L120 68Z" fill="#E8A897" stroke="#8E5546" stroke-width="0.8"/>
-  <!-- pearls drop -->
-  <g fill="#FFF9F3" stroke="#B48C5E" stroke-width="0.8">
-    <circle cx="80" cy="96" r="2.2"/><circle cx="100" cy="99" r="2.2"/><circle cx="140" cy="99" r="2.2"/><circle cx="160" cy="96" r="2.2"/><circle cx="120" cy="100" r="2.4"/>
+  <g fill="none" stroke="url(#g)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M110 60C108 50 114 44 120 36C126 44 132 50 130 60"/>
+    <path d="M96 62C94 56 97 51 102 48C106 52 108 56 107 60.5"/>
+    <path d="M144 62C146 56 143 51 138 48C134 52 132 56 133 60.5"/>
   </g>
-  <!-- blossoms -->
-  <use xlink:href="#bl" transform="translate(56 100)"/>
-  <use xlink:href="#bl" transform="translate(186 100) scale(0.85)"/>
-  <use xlink:href="#bl" transform="translate(196 116) scale(0.6)"/>
-  <g fill="#C9A574"><path d="M34 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M206 30l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z"/></g>
+  <path d="M120 44C123 48 123.5 51 120 55C116.5 51 117 48 120 44Z" fill="#E3A595" stroke="#7A3F35" stroke-width="0.8"/>
+  <g fill="#FFFBF5" stroke="#3B2A24" stroke-width="0.95">
+    <circle cx="120" cy="31.5" r="3.4"/><circle cx="102" cy="44" r="2.5"/><circle cx="138" cy="44" r="2.5"/>
+    <circle cx="92" cy="59.5" r="2"/><circle cx="148" cy="59.5" r="2"/>
+    <circle cx="113" cy="60" r="1.5"/><circle cx="127" cy="60" r="1.5"/>
+  </g>
+  </g>
+  <g fill="#C9A574">
+    <path d="M46 46l2.2 6 6 2.2-6 2.2-2.2 6-2.2-6-6-2.2 6-2.2z"/>
+    <path d="M196 30l1.7 4.6 4.6 1.7-4.6 1.7-1.7 4.6-1.7-4.6-4.6-1.7 4.6-1.7z"/>
+  </g>
 </svg>

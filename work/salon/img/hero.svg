@@ -9,6 +9,11 @@
       <stop offset="0" stop-color="#FFF6EE" stop-opacity="0.95"/>
       <stop offset="1" stop-color="#FFF6EE" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="light" cx="0.5" cy="0.42" r="0.5">
+      <stop offset="0" stop-color="#FFF8F2" stop-opacity="0.9"/>
+      <stop offset="0.55" stop-color="#FCEDE4" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#FCEDE4" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#E2C79A"/>
       <stop offset="0.5" stop-color="#B98F57"/>
@@ -50,10 +55,14 @@
   <path d="M44 660V262A216 216 0 0 1 476 262V660Z" fill="url(#bg)"/>
   <g clip-path="url(#arch)">
     <rect x="0" y="0" width="520" height="660" fill="url(#glow)"/>
-    <!-- sun disc -->
-    <circle cx="322" cy="262" r="118" fill="#FBEDE4" opacity="0.75"/>
-    <circle cx="322" cy="262" r="118" fill="none" stroke="url(#gold)" stroke-width="1.2"/>
-    <circle cx="322" cy="262" r="131" fill="none" stroke="#C9A574" stroke-width="0.6" stroke-dasharray="1.5 5"/>
+    <!-- soft window light, no edge -->
+    <ellipse cx="372" cy="300" rx="190" ry="250" fill="url(#light)"/>
+    <!-- falling petals -->
+    <g fill="#F4CFC3" stroke="#8E5546" stroke-width="0.8" stroke-linejoin="round">
+      <path d="M402 168c6-5 14-4 17 1-5 5-12 5-17-1z"/>
+      <path d="M152 236c3-7 10-10 15-7-2 7-9 10-15 7z"/>
+      <path d="M418 404c7-2 13 2 14 8-6 3-12 0-14-8z"/>
+    </g>
 
     <!-- back hair mass (behind neck & shoulder) -->
     <path d="M318 214C324 196 316 170 292 160C262 148 220 160 202 192C188 218 190 250 192 280C194 330 180 370 170 414C160 460 152 508 166 550C178 584 204 602 232 612C218 580 212 548 218 516C226 480 248 456 256 424C262 394 258 364 266 338L282 252Z" fill="url(#hair)"/>
