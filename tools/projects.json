@@ -47,6 +47,105 @@
 ]
 },
 {
+"slug": "dental",
+"type": "site",
+"tag": [
+"عيادة أسنان",
+"Dental clinic"
+],
+"t": [
+"عيادة أسنان",
+"Dental clinic"
+],
+"d": [
+"رسمة سنان تفاعلية: تختار السنة والعلاج وتشوف التكلفة التقريبية وتحجز كشف",
+"An interactive teeth chart: pick a tooth and a treatment, see the rough cost and book a visit"
+],
+"bg": "#123a88",
+"glow": "#9cc0ff",
+"bar": "#f7f8f6",
+"light": 1
+},
+{
+"slug": "strength",
+"type": "site",
+"tag": [
+"جيم",
+"Gym"
+],
+"t": [
+"جيم تمارين قوة",
+"Strength training gym"
+],
+"d": [
+"حاسبة تحميل البار، اشتراك بتحسب سعره بنفسك، وجدول حصص، عربي وإنجليزي",
+"A barbell loading calculator, a membership you price yourself and a class schedule, in Arabic and English"
+],
+"bg": "#141517",
+"glow": "#ffc400",
+"bar": "#1a1b1e"
+},
+{
+"slug": "lawfirm",
+"type": "site",
+"tag": [
+"محاماة",
+"Law firm"
+],
+"t": [
+"مكتب محاماة وتجهيز ملفات",
+"Law firm with a file checklist"
+],
+"d": [
+"جهّز ملفك في 3 خطوات: قائمة الورق المطلوب حسب مسألتك، تتطبع، وطلب ميعاد استشارة",
+"Prepare your file in 3 steps: the papers your case needs, ready to print, and a consultation request"
+],
+"bg": "#1f4a3b",
+"glow": "#c9a35a",
+"bar": "#f3eee3",
+"light": 1
+},
+{
+"slug": "estates",
+"type": "site",
+"tag": [
+"عقارات",
+"Real estate"
+],
+"t": [
+"تسويق عقاري",
+"Real estate marketing"
+],
+"d": [
+"وحدات بمخططات مرسومة وفلاتر، وحاسبة مقدم وقسط بجدول سداد",
+"Units with drawn floor plans and filters, and a down payment and instalment calculator with a schedule"
+],
+"bg": "#26302a",
+"glow": "#c86a45",
+"bar": "#f2ede4",
+"light": 1
+},
+{
+"slug": "autocare",
+"type": "site",
+"tag": [
+"صيانة سيارات",
+"Car service"
+],
+"t": [
+"مركز صيانة سيارات",
+"Car service centre"
+],
+"d": [
+"حاسبة صيانة حسب العداد بلوحة عدادات، وحجز موعد على الرافعة، عربي وإنجليزي",
+"A service calculator by mileage on a dashboard and booking a lift slot, in Arabic and English"
+],
+"bg": "#0e4d64",
+"glow": "#f2a20c",
+"bar": "#f3f4f2",
+"light": 1
+},
+{
 "slug": "menu",
 "type": "site",
 "tag": [
