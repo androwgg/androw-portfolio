@@ -284,6 +284,75 @@
 ]
 },
 {
+"slug": "pharmacy-desk",
+"type": "system",
+"tag": [
+"صيدلية",
+"Pharmacy"
+],
+"t": [
+"نظام صيدلية: صلاحية ونواقص وكاشير",
+"Pharmacy system: expiry, shortages and till"
+],
+"d": [
+"تنبيه بالأدوية المنتهية واللي قربت تنتهي بقيمتها، بيع بالتشغيلة الأقدم صلاحية، نواقص وطلبيات مقترحة لكل مورد، وبدائل بنفس المادة الفعالة",
+"Alerts for expired and soon-to-expire medicines with their value, selling from the earliest-expiring batch, shortages with suggested orders per supplier, and substitutes with the same active ingredient"
+],
+"bg": "#101a14",
+"glow": "#43d17a",
+"bar": "#18241c",
+"s": [
+"الصيدلية",
+"Pharmacy"
+]
+},
+{
+"slug": "distribution-desk",
+"type": "system",
+"tag": [
+"مناديب وتحصيل",
+"Field sales"
+],
+"t": [
+"نظام توزيع: مناديب وخطوط سير وتحصيل",
+"Distribution system: reps, routes and collections"
+],
+"d": [
+"خط سير كل مندوب بمحطاته، مين استلم إيه بالتسليم الجزئي والمرتجع، ورقة تحميل العربية، مين لسه عليه فلوس بأعمار الديون والشيكات، وقفل كاش المندوب آخر اليوم",
+"Each rep's route stop by stop, who received what with partial deliveries and returns, the truck loading sheet, who still owes money with debt aging and cheques, and the rep's end-of-day cash close"
+],
+"bg": "#1d1612",
+"glow": "#ff8c42",
+"bar": "#2a1f18",
+"s": [
+"المناديب",
+"Field sales"
+]
+},
+{
+"slug": "dental-desk",
+"type": "system",
+"tag": [
+"عيادة أسنان",
+"Dental clinic"
+],
+"t": [
+"نظام عيادة أسنان: رسم الأسنان وخطة العلاج",
+"Dental clinic system: tooth chart and treatment plans"
+],
+"d": [
+"رسم أسنان تفاعلي لكل مريض، خطة علاج على كذا جلسة بحساب المستحق، حجز بالكرسي والدكتور من غير تعارض، وتنبيهات طبية زي السكر وحساسية البنسلين",
+"An interactive tooth chart per patient, treatment plans across several sessions with what is due, bookings by chair and dentist without clashes, and medical alerts such as diabetes and penicillin allergy"
+],
+"bg": "#0f1a1d",
+"glow": "#5ad1e6",
+"bar": "#16252a",
+"s": [
+"الأسنان",
+"Dental"
+]
+},
+{
 "slug": "bakery",
 "type": "site",
 "tag": [
