@@ -2,8 +2,8 @@ import {
   $, h, mount, svg, icon, num, money, fmtDate, fmtTime, toDate, iso, addDays, today, daysBetween,
   latinDigits, normPhone, fmtPhone, matches, uid, sum, initials, rng, dayName, plural, createStore, createRouter, toast, openDialog,
   confirmBox, field, setError, badge, empty, seg, demoBanner, debounce, cleanText,
-} from './core.js?v=20261220g';
-import { I, MARK, STACK } from './art.js?v=20261220g';
+} from './core.js?v=20261220h';
+import { I, MARK, STACK } from './art.js?v=20261220h';
 
 // ------------------------------------------------------------------ reference data
 // Every name, phone number, address and record here is invented for the demo.
@@ -1447,7 +1447,7 @@ function viewPrivacy() {
 // ------------------------------------------------------------------ boot
 const router = createRouter({
   today: viewToday, orders: viewOrders, book: viewBook, customers: viewCustomers, team: viewTeam, time: viewTime, money: viewMoney, client: viewClient, privacy: viewPrivacy,
-}, 'today');
+}, 'today', STORE_KEY);
 // Redraw the open screen when data changes, unless the visitor is typing in a dialog or on the booking page.
 // Repaint the screen and put focus back on the same control (matched by data-fk, or radio name and value).
 function refreshKeepFocus() {

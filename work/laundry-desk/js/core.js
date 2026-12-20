@@ -242,7 +242,8 @@ export function createStore(key, version, seed, validate = (d) => d && typeof d 
 }
 
 // ---------- router ----------
-export function createRouter(routes, fallback) {
+// storeKey: the crash screen's reset removes only this app's own saved data (other demos on the same site stay).
+export function createRouter(routes, fallback, storeKey) {
   const has = (n) => Object.prototype.hasOwnProperty.call(routes, n) && typeof routes[n] === 'function';
   let current = null;
   function parse() {
@@ -264,7 +265,7 @@ export function createRouter(routes, fallback) {
         app.appendChild(h('div', { class: 'card card-pad', style: { margin: '24px auto', maxWidth: '520px' } },
           h('h1', { style: { fontSize: '20px' } }, 'الشاشة دي مش راضية تفتح'),
           h('p', { class: 'muted', style: { margin: '8px 0 14px' } }, 'البيانات المحفوظة في المتصفح ده فيها حاجة غلط. تقدر ترجّع البيانات التجريبية الأصلية.'),
-          h('button', { type: 'button', class: 'btn btn-primary', onclick: () => { try { Object.keys(localStorage).forEach((k) => { if (k.endsWith('-demo')) localStorage.removeItem(k); }); } catch (er) { /* ignore */ } location.hash = '#/'; location.reload(); } }, 'رجّع البيانات الأصلية')));
+          h('button', { type: 'button', class: 'btn btn-primary', onclick: () => { try { if (storeKey) localStorage.removeItem(storeKey); } catch (er) { /* ignore */ } location.hash = '#/'; location.reload(); } }, 'رجّع البيانات الأصلية')));
       }
     }
   }

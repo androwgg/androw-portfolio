@@ -1,9 +1,9 @@
 import {
   $, h, mount, svg, icon, num, money, fmtDate, toDate, latinDigits, fmtPhone, matches, uid, sum, initials, rng, dayName,
   plural, createStore, createRouter, toast, openDialog, confirmBox, field, setError, badge, empty, seg, demoBanner, debounce, cleanText, hasLetters,
-} from './core.js?v=20261220b';
-import { I, MARK, CHAIR } from './art.js?v=20261220b';
-import * as R from './rules.js?v=20261220b';
+} from './core.js?v=20261220c';
+import { I, MARK, CHAIR } from './art.js?v=20261220c';
+import * as R from './rules.js?v=20261220c';
 
 // ------------------------------------------------------------------ reference data
 // Every name, phone number and record here is invented for the demo.
@@ -653,7 +653,7 @@ function shell(route) {
   const navLinks = (list, tab) => list.map(([k, l, s, ic]) => {
     const n = tab ? 0 : navCount(k);
     return h('a', { href: `#/${k}`, 'aria-current': k === route || (route === 'checkout' && k === 'pos') ? 'page' : null }, icon(ic), tab ? s : l,
-      n ? h('span', { class: 'nav-n', 'aria-label': `${num(n)} مستني` }, num(n)) : null);
+      n ? h('span', { class: 'nav-n', 'aria-label': n === 1 ? 'واحد مستني' : n === 2 ? 'اتنين مستنيين' : `${num(n)} مستنيين` }, num(n)) : null);
   });
   const brand = () => h('a', { class: 'brand', href: '#/today' }, h('span', { class: 'brand-mark' }, svg(MARK)), h('span', { class: 'brand-name' }, BIZ, h('span', { class: 'brand-sub' }, BIZ_SUB)));
   main = h('main', { id: 'main', class: 'content', tabindex: '-1' });

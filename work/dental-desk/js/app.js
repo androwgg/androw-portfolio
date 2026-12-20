@@ -867,7 +867,7 @@ function setActive(key, title) {
   document.title = cleanText(`${title} | ${db().clinic.name} (نسخة تجريبية)`);
   const waiting = db().appts.filter((a) => a.date === today() && a.status === 'arrived').length;
   waitBadge.hidden = !waiting;
-  mount(waitBadge, h('span', { 'aria-hidden': 'true' }, num(waiting)), h('span', { class: 'sr' }, ` ${num(waiting)} مستنيين`));
+  mount(waitBadge, h('span', { 'aria-hidden': 'true' }, num(waiting)), h('span', { class: 'sr' }, ` ${waiting === 1 ? 'مريض واحد مستني' : `${nPat(waiting)} مستنيين`}`));
 }
 
 // ---- keeping keyboard focus across re-renders (same approach as the other demo systems)
@@ -1117,7 +1117,7 @@ function viewToday() {
         s.tooth ? toothChip(s.tooth, p.id) : h('span', { class: 'tooth-chip is-jaw' }, icon(I.tooth, 'ic-xs'), 'الفك كله'),
         h('div', { class: 'grow' }, h('a', { class: 'row-link', href: `#/patient/${p.id}/plan` }, p.name),
           h('div', { class: 'sub' }, `الجاي: ${proc(s.proc).name}، `, nw(sessOf(s, nextSessNo(s)))),
-          h('span', { class: 'prog', role: 'img', 'aria-label': `خلص ${num(doneSteps)} من ${nStep(t0.steps.length)} في الخطة` }, t0.steps.map((x) => h('i', { class: x.done ? 'on' : x.log.length ? 'half' : '' })))),
+          h('span', { class: 'prog', role: 'img', 'aria-label': `الخطة: ${stepsDoneText(t0.steps.length, doneSteps)}` }, t0.steps.map((x) => h('i', { class: x.done ? 'on' : x.log.length ? 'half' : '' })))),
         h('button', { class: 'btn btn-sm', type: 'button', 'data-k': `needs|${p.id}|book`, 'aria-label': `احجز لـ ${p.name}`, onclick: () => bookDialog({ pid: p.id, planId: t0.id, stepId: s.id }) }, 'احجز'));
     }) : h('p', { class: 'q-empty' }, 'مفيش خطط مستنية حجز.'),
     needs.length > 6 ? h('p', { class: 'more-note' }, h('a', { href: '#/patients', class: 'row-link', onclick: () => { pFilter = 'book'; } }, `وكمان ${nPat(needs.length - 6)}، شوفهم في المرضى`)) : null);
@@ -1931,9 +1931,9 @@ function planTab(p) {
 // "خطوتين، خلص منها واحدة" without "خلص منها 0".
 function stepsDoneText(n, done) {
   if (!n) return 'لسه مفيهاش خطوات';
-  if (done === 0) return `${nStep(n)}، ولسه ماخلصش منها حاجة`;
+  if (done === 0) return n === 1 ? 'خطوة واحدة ولسه ماخلصتش' : `${nStep(n)}، ولسه ماخلصش منها حاجة`;
   if (done === n) return n === 1 ? 'خطوة واحدة وخلصت' : `${nStep(n)} وخلصوا كلهم`;
-  return `${nStep(n)}، خلص منها ${num(done)}`;
+  return `${nStep(n)}، خلص منها ${done === 1 ? 'واحدة' : num(done)}`;
 }
 function planCard(t) {
   const p = pat(t.pid);
