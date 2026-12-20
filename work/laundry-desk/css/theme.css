@@ -226,3 +226,6 @@ select option{background:#23282d;color:var(--ink)}
 /* numbers with Arabic units (ج.م) keep the page direction; phone numbers stay left to right */
 .num{direction:inherit;unicode-bidi:isolate}
 .num.ltr,.ltr{direction:ltr;unicode-bidi:isolate}
+html.shot .tabbar,html.shot .toasts{display:none!important}
+html.shot .topbar,html.shot .side{position:static!important;height:auto!important}
+html.shot .content{padding-bottom:40px}

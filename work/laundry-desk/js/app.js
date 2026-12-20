@@ -2,8 +2,8 @@ import {
   $, h, mount, svg, icon, num, money, fmtDate, fmtTime, toDate, iso, addDays, today, daysBetween,
   latinDigits, normPhone, fmtPhone, matches, uid, sum, initials, rng, dayName, plural, createStore, createRouter, toast, openDialog,
   confirmBox, field, setError, badge, empty, seg, demoBanner, debounce, cleanText,
-} from './core.js?v=20261220e';
-import { I, MARK, STACK } from './art.js?v=20261220e';
+} from './core.js?v=20261220f';
+import { I, MARK, STACK } from './art.js?v=20261220f';
 
 // ------------------------------------------------------------------ reference data
 // Every name, phone number, address and record here is invented for the demo.
@@ -1474,3 +1474,9 @@ document.addEventListener('close', (e) => {
 }, true);
 router.start();
 if (!store.persistent) toast('المتصفح مش سامح بالحفظ، التعديلات هتفضل لحد ما تقفل الصفحة بس.', 'warn');
+// Screenshot mode for the portfolio preview images (?shot=1&y=N): no fixed bars, page scrolled to y.
+if (/[?&]shot=1\b/.test(location.search)) {
+  document.documentElement.classList.add('shot');
+  const y = Number((/[?&]y=(\d{1,5})\b/.exec(location.search) || [])[1] || 0);
+  setTimeout(() => { window.scrollTo(0, y); document.title = `H=${document.documentElement.scrollHeight} Y=${Math.round(window.scrollY)}`; }, 600);
+}
