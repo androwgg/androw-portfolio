@@ -2,8 +2,8 @@ import {
   $, h, mount, svg, icon, num, money, fmtDate, fmtTime, toDate, iso, addDays, today, daysBetween,
   latinDigits, normPhone, fmtPhone, matches, uid, sum, initials, rng, dayName, plural, createStore, createRouter, toast, openDialog,
   confirmBox, field, setError, badge, empty, seg, demoBanner, debounce, cleanText,
-} from './core.js?v=20261220b';
-import { I, MARK, STACK } from './art.js?v=20261220b';
+} from './core.js?v=20261220c';
+import { I, MARK, STACK } from './art.js?v=20261220c';
 
 // ------------------------------------------------------------------ reference data
 // Every name, phone number, address and record here is invented for the demo.
@@ -513,7 +513,7 @@ function page(route, title, kicker, actions, ...body) {
 // ------------------------------------------------------------------ shared pieces
 const stageBadge = (k) => h('span', { class: 'badge b-neutral' }, h('span', { class: 'dot', style: { color: `var(--st-${k})` } }), STAGE[k].l);
 const kindTag = (k) => h('span', { class: `k k-${k}` }, KIND_S[k]);
-function custLine(c) { return h('span', null, h('b', null, c.name), c.phone ? h('span', { class: 'num muted' }, '  ', fmtPhone(c.phone)) : null); }
+function custLine(c) { return h('span', null, h('b', null, c.name), c.phone ? h('span', { class: 'num ltr muted' }, '  ', fmtPhone(c.phone)) : null); }
 const stepper = (o) => h('div', { class: 'steps' }, h('span', { class: 'sr' }, `مرحلة الطلب دلوقتي: ${STAGE[o.stage].l}`), STAGES.map((s, i) => h('span', { class: i < SIDX[o.stage] ? 'done' : i === SIDX[o.stage] ? 'now' : '', 'aria-hidden': 'true' }, s.l)));
 
 // ------------------------------------------------------------------ screen: today
@@ -756,7 +756,7 @@ function printReceipt(o) {
   const c = cust(o.cust);
   const r = h('div', { class: 'receipt' },
     h('h2', null, BIZ), h('p', { style: { textAlign: 'center' } }, `${orderNo(o)}، ${fmtDate(new Date(o.created), { year: true })}`),
-    h('p', null, `العميل: ${c.name}  ${fmtPhone(c.phone)}`),
+    h("p", null, `العميل: ${c.name}، `, h("span", { class: "ltr" }, c.phone)),
     h('table', null, h('tbody', null, o.items.map((x) => h('tr', null, h('td', null, `${has(ITEM, x.k) ? ITEM[x.k].l : ''} (${has(SVCS, x.s) ? SVCS[x.s] : ''}) × ${num(x.q)}`), h('td', { style: { textAlign: 'left' } }, money(priceOf(x.k, x.s) * int(x.q, 0, 999))))))),
     h('p', null, `الإجمالي: ${money(totalOf(o))}، اتدفع: ${money(paidOf(o))}، الباقي: ${money(dueOf(o))}`),
     h('p', null, `ميعاد التسليم: ${relWhen(o.due)}`),
@@ -774,7 +774,7 @@ function newOrderDialog(pre = {}) {
   const lines = [];
   const itemsBox = h('div', { class: 'items' });
   const totals = h('div');
-  const custSel = field({ label: 'العميل', name: 'cust', type: 'select', required: true, value: pre.cust || '', options: [['', 'اختار عميل'], ['__new', 'عميل جديد'], ...D().customers.slice().sort((a, b) => a.name.localeCompare(b.name, 'ar')).map((c) => [c.id, `${c.name} (${fmtPhone(c.phone)})`])] });
+  const custSel = field({ label: 'العميل', name: 'cust', type: 'select', required: true, value: pre.cust || '', options: [['', 'اختار عميل'], ['__new', 'عميل جديد'], ...D().customers.slice().sort((a, b) => a.name.localeCompare(b.name, 'ar')).map((c) => [c.id, `${c.name}، ${c.phone}`])] });
   const nName = field({ label: 'اسم العميل الجديد', name: 'nname', attrs: { maxlength: '60', autocomplete: 'off' } });
   const nPhone = field({ label: 'موبايله', name: 'nphone', type: 'tel', attrs: { maxlength: '16', inputmode: 'tel', autocomplete: 'off' }, hint: 'رقم مصري يبدأ بـ 01' });
   const nArea = field({ label: 'المنطقة', name: 'narea', type: 'select', options: AREAS });
@@ -934,7 +934,7 @@ function viewBook(arg) {
 function bookingDialog(b, pre = {}) {
   if (b) return bookingView(b);
   const kindF = field({ label: 'نوع الميعاد', name: 'kind', type: 'select', options: Object.entries(KINDS), value: pre.kind || 'pickup' });
-  const custF = field({ label: 'العميل', name: 'cust', type: 'select', required: true, value: pre.cust || '', options: [['', 'اختار عميل'], ...D().customers.slice().sort((a, c) => a.name.localeCompare(c.name, 'ar')).map((c) => [c.id, `${c.name} (${fmtPhone(c.phone)})`])] });
+  const custF = field({ label: 'العميل', name: 'cust', type: 'select', required: true, value: pre.cust || '', options: [['', 'اختار عميل'], ...D().customers.slice().sort((a, c) => a.name.localeCompare(c.name, 'ar')).map((c) => [c.id, `${c.name}، ${c.phone}`])] });
   const dateOpts = [];
   for (let i = 0; i < 14; i++) { const d = iso(addDays(new Date(), i)); if (hoursOn(d)) dateOpts.push([d, `${i === 0 ? 'النهارده' : i === 1 ? 'بكرة' : dayName(d)} ${fmtDate(d)}`]); }
   const dateF = field({ label: 'اليوم', name: 'date', type: 'select', options: dateOpts, value: pre.date && hoursOn(pre.date) ? pre.date : (dateOpts[0] || [''])[0] });
@@ -1035,7 +1035,7 @@ function viewCustomers() {
       h('thead', null, h('tr', null, ['العميل', 'الموبايل', 'المنطقة', 'الطلبات', 'آخر طلب', 'عليه'].map((x) => h('th', { scope: 'col' }, x)))),
       h('tbody', null, list.length ? list.map(({ c, s }) => h('tr', null,
         h('td', { class: 't-main', 'data-l': 'العميل' }, h('button', { type: 'button', class: 'linkish', 'data-fk': `c-${c.id}`, onclick: () => customerDialog(c.id) }, c.name)),
-        h('td', { 'data-l': 'الموبايل', class: 'num' }, fmtPhone(c.phone)),
+        h('td', { 'data-l': 'الموبايل', class: 'num ltr' }, fmtPhone(c.phone)),
         h('td', { 'data-l': 'المنطقة' }, c.area),
         h('td', { 'data-l': 'الطلبات', class: 'num' }, num(s.n)),
         h('td', { 'data-l': 'آخر طلب' }, s.last ? fmtDate(new Date(s.last)) : 'لسه'),
@@ -1050,7 +1050,7 @@ function customerDialog(id) {
   if (!c) return;
   const os = D().orders.filter((o) => o.cust === id).sort((a, b) => b.created - a.created);
   openDialog({ title: c.name, size: 'lg', body: [
-    h('p', { class: 'muted' }, h('span', { class: 'num' }, fmtPhone(c.phone)), `، ${c.area}${c.addr ? `، ${c.addr}` : ''}`),
+    h('p', { class: 'muted' }, h('span', { class: 'num ltr' }, fmtPhone(c.phone)), `، ${c.area}${c.addr ? `، ${c.addr}` : ''}`),
     h('div', { class: 'stats', style: { marginTop: '12px' } },
       stat(I.orders, 'عدد الطلبات', num(os.length)), stat(I.money, 'دفع لحد دلوقتي', money(sum(os, paidOf))), stat(I.wallet, 'عليه', money(sum(os, dueOf))), stat(I.cal, 'عميل من', fmtDate(c.since || today(), { year: true }))),
     os.length ? h('ul', { class: 'list' }, os.slice(0, 12).map((o) => h('li', null, h('div', { class: 'grow' }, h('div', null, orderNo(o)), h('div', { class: 'sub' }, `${fmtDate(new Date(o.created))}، ${pl(pieces(o), ['قطعة', 'قطعتين', 'قطع'])}`)), stageBadge(o.stage), h('span', { class: 'num' }, money(totalOf(o))), h('button', { type: 'button', class: 'btn btn-sm', onclick: () => { setTimeout(() => orderDialog(o.id), 0); } }, 'افتح')))) : empty(null, 'لسه معملش طلبات', null),
