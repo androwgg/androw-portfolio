@@ -164,8 +164,9 @@ select option{background:#23282d;color:var(--ink)}
 .sh.full{background:rgba(74,222,128,.14);border-color:rgba(74,222,128,.32);color:#c9f7d9}
 .sh.off-day{opacity:.4;cursor:not-allowed}
 .hours{display:grid;gap:8px}
-.hours-row{display:grid;grid-template-columns:90px auto 1fr 1fr;gap:10px;align-items:center}
-@media (max-width:560px){.hours-row{grid-template-columns:80px auto 1fr 1fr;gap:6px}}
+.hours-row{display:grid;grid-template-columns:90px auto minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center}
+.hours-row input{min-width:0;width:100%}
+@media (max-width:560px){.hours-row{grid-template-columns:62px auto minmax(0,1fr) minmax(0,1fr);gap:6px}.hours-row input{padding-inline:6px;font-size:14px}}
 
 /* money */
 .ledger-split{display:grid;gap:10px;padding:16px 18px}

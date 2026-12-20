@@ -2,8 +2,8 @@ import {
   $, h, mount, svg, icon, num, money, fmtDate, fmtTime, toDate, iso, addDays, today, daysBetween,
   latinDigits, normPhone, fmtPhone, matches, uid, sum, initials, rng, dayName, plural, createStore, createRouter, toast, openDialog,
   confirmBox, field, setError, badge, empty, seg, demoBanner, debounce, cleanText,
-} from './core.js?v=20261220f';
-import { I, MARK, STACK } from './art.js?v=20261220f';
+} from './core.js?v=20261220g';
+import { I, MARK, STACK } from './art.js?v=20261220g';
 
 // ------------------------------------------------------------------ reference data
 // Every name, phone number, address and record here is invented for the demo.
@@ -1177,7 +1177,7 @@ function viewTime() {
   const tplErr = h('p', { class: 'err neg', 'aria-live': 'polite' });
   const tplCard = h('section', { class: 'card card-pad', 'aria-labelledby': 'tp-h' },
     h('h2', { id: 'tp-h', style: { fontSize: '17px', marginBottom: '12px' } }, 'مواعيد الشيفتات'),
-    h('div', { class: 'hours' }, tplRows.map((r) => h('div', { class: 'hours-row', style: { gridTemplateColumns: '90px 1fr 1fr' } }, h('span', null, TPL_L[r.k]), r.a, r.b))), tplErr,
+    h('div', { class: 'hours' }, tplRows.map((r) => h('div', { class: 'hours-row', style: { gridTemplateColumns: '90px minmax(0,1fr) minmax(0,1fr)' } }, h('span', null, TPL_L[r.k]), r.a, r.b))), tplErr,
     h('button', { type: 'button', class: 'btn btn-primary', style: { marginTop: '12px' }, onclick: () => {
       for (const r of tplRows) if (!isTime(r.a.value) || !isTime(r.b.value) || toMin(r.a.value) >= toMin(r.b.value)) { tplErr.textContent = `${TPL_L[r.k]}: البداية لازم تبقى قبل النهاية.`; r.a.focus(); return; }
       tplErr.textContent = '';

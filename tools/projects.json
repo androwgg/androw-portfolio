@@ -150,6 +150,25 @@
 ]
 },
 {
+"slug": "laundry-desk",
+"type": "system",
+"tag": [
+"مغسلة ملابس",
+"Laundry"
+],
+"t": [
+"نظام مغسلة ملابس: طلبات ومواعيد وحسابات",
+"Laundry system: orders, bookings and accounts"
+],
+"d": [
+"لوحة طلبات من الاستلام للتسليم بميعاد جاهزية محسوب، حجز استلام وتوصيل من غير تضارب، شيفتات وحضور للموظفين، وحسابات يومية بقفل الدرج",
+"An order board from drop-off to hand-over with a worked-out ready time, pickup and delivery booking without clashes, staff shifts and attendance, and daily accounts with a cash drawer close"
+],
+"bg": "#10171d",
+"glow": "#63c5ff",
+"bar": "#17212a"
+},
+{
 "slug": "bakery",
 "type": "site",
 "tag": [
