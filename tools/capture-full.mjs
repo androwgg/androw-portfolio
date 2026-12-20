@@ -6,7 +6,7 @@ const base=process.env.BASE||'http://127.0.0.1:8080/work/';
 const out=process.env.OUT||'/home/claude/androw-portfolio/assets/full'; fs.mkdirSync(out,{recursive:true});
 const b=await chromium.launch({executablePath:'/tmp/chromium',args:sc.args});
 for(const s of process.argv.slice(2)){
- for(const [w,h,dpr,tag,ow,capCss] of [[1440,900,1,'d',1200,30000],[390,844,2,'m',520,30000]]){
+ for(const [w,h,dpr,tag,ow,capCss] of [[1440,900,1.25,'d',1800,30000],[390,844,2,'m',520,30000]]){
   const ctx=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:dpr,reducedMotion:'reduce',isMobile:tag==='m',hasTouch:tag==='m'});
   const p=await ctx.newPage();
   try{await p.goto(base+s+'/',{waitUntil:'networkidle',timeout:30000});}catch(e){console.log('nav',s,e.message.slice(0,80))}

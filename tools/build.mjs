@@ -33,9 +33,12 @@ const SIZES={
 // full-length captures for the full-page viewer: assets/full/<slug>-d.webp, -d-2.webp ... and -m.webp, -m-2.webp ...
 // missing captures are fine: the viewer then shows the card's own preview images
 const FULLDIR=path.join(root,'assets/full');
-async function full(slug){const o={};for(const t of['d','m']){const re=new RegExp('^'+slug+'-'+t+'(?:-(\\d+))?\\.webp$');
-  const fs_=fs.existsSync(FULLDIR)?fs.readdirSync(FULLDIR).map(f=>[f,f.match(re)]).filter(x=>x[1]).sort((a,b)=>(+(a[1][1]||1))-(+(b[1][1]||1))):[];
-  if(fs_.length){o[t]=[];for(const [f] of fs_){const rel='assets/full/'+f;const [w,h]=await size(rel);o[t].push([rel,w,h])}}}
+async function full(slug){const o={};const all=fs.existsSync(FULLDIR)?fs.readdirSync(FULLDIR):[];
+  for(const t of['d','m']){const re=new RegExp('^'+slug+'-'+t+'(?:-([2-9]|[1-9]\\d+))?\\.webp$');
+    const tiles=all.map(f=>[f,f.match(re)]).filter(x=>x[1]).map(([f,m])=>[f,m[1]?+m[1]:1]).sort((a,b)=>a[1]-b[1]);
+    if(!tiles.length)continue;
+    tiles.forEach(([f,n],i)=>{if(n!==i+1)throw new Error(`full captures for ${slug}-${t} must be tiles 1..n with no gaps (found ${f})`)});
+    o[t]=[];for(const [f] of tiles){const rel='assets/full/'+f;const [w,h]=await size(rel);o[t].push([rel,w,h])}}
   return o.d&&o.m?o:null}
 async function stage(p,{hero=false}={}){
   const [dw,dh]=await size(shot(p.slug,'d',800)),[mw,mh]=await size(shot(p.slug,'m',300));

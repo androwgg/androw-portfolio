@@ -124,14 +124,14 @@ header::before{content:"";position:absolute;inset:0;background:rgba(15,15,14,.6)
 
 /* full-page viewer */
 .vw-lock,.vw-lock body{overflow:hidden}
-.viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#121211;color:var(--ink);overflow:hidden}
+.viewer{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#121211;color:var(--ink);overflow:hidden}
 .viewer[open]{display:flex;flex-direction:column}
 .viewer::backdrop{background:rgba(8,8,8,.75)}
 .vw-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:10px clamp(12px,2vw,24px);background:rgba(24,24,23,.96);border-bottom:1px solid var(--bd)}
 .vw-title{flex:1 1 200px;min-width:0;font:500 16px/1.4 var(--fh);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vw-ctl{display:flex;align-items:center;gap:8px}
-.vw-seg{display:flex;gap:2px;padding:4px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--bd)}
-.vw-seg button{min-height:38px;padding:0 14px;border-radius:9px;border:0;background:transparent;color:var(--muted);font:500 14px/1 var(--fb);cursor:pointer;transition:background-color .18s,color .18s}
+.vw-seg{display:flex;gap:2px;padding:2px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--bd)}
+.vw-seg button{min-height:44px;padding:0 14px;border-radius:9px;border:0;background:transparent;color:var(--muted);font:500 14px/1 var(--fb);cursor:pointer;transition:background-color .18s,color .18s}
 .vw-seg button:hover{color:var(--ink)}
 .vw-seg button[aria-pressed="true"]{background:rgba(255,255,255,.12);color:var(--ink)}
 .vw-ic{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;border:1px solid var(--bd2);background:rgba(255,255,255,.06);color:var(--ink);cursor:pointer;transition:background-color .18s}
@@ -139,7 +139,8 @@ header::before{content:"";position:absolute;inset:0;background:rgba(15,15,14,.6)
 .vw-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .vw-ic .fill{fill:currentColor;stroke:none}
 #vw-pp .i-play{display:none}#vw-pp[aria-pressed="false"] .i-play{display:block}#vw-pp[aria-pressed="false"] .i-pause{display:none}
-.vw-open{min-height:44px;padding:0 16px;font-size:14px}
+.vw-open{min-height:44px;padding:0 16px;font-size:14px;white-space:nowrap}
+#vw-body:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .vw-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:clamp(14px,2.5vw,32px) 12px 28px;background:radial-gradient(60% 40% at 50% 0%,color-mix(in srgb,var(--vglow,#f0b35e) 16%,transparent),transparent 70%)}
 .vw-frame{margin-inline:auto;overflow:hidden;background:var(--vbar,#222);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 70px -30px rgba(0,0,0,.8)}
 .vw-frame.d{width:min(1200px,100%);border-radius:12px}
@@ -343,7 +344,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <h2 class="vh" id="show-h" data-en="Featured samples">نماذج مختارة</h2>
       {{HERO_STAGE}}
       <div class="picks" role="group" aria-label="اختار نموذج" data-en-label="Pick a sample">{{HERO_PICKS}}</div>
-      <div class="show-foot"><span class="hint-f" data-en="Point at the screen and the page scrolls">حط الماوس على الشاشة والصفحة هتتحرك</span><span class="hint-t" data-en="Press play to see the whole page">دوس تشغيل وشوف الصفحة كاملة</span><a id="show-open" href="{{HERO_HREF}}" target="_blank" rel="noopener"><span data-en="Open sample:">افتح نموذج</span> <span id="show-name" data-en="{{HERO_NAME_EN}}">{{HERO_NAME_AR}}</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></div>
+      <div class="show-foot"><span class="hint-f" data-en="Point at the screen to scroll it, or press play to see the whole page">حط الماوس على الشاشة والصفحة هتتحرك، أو دوس تشغيل وشوفها كاملة</span><span class="hint-t" data-en="Press play to see the whole page">دوس تشغيل وشوف الصفحة كاملة</span><a id="show-open" href="{{HERO_HREF}}" target="_blank" rel="noopener"><span data-en="Open sample:">افتح نموذج</span> <span id="show-name" data-en="{{HERO_NAME_EN}}">{{HERO_NAME_AR}}</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></div>
     </section>
   </div>
 
@@ -441,12 +442,12 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
     <b class="vw-title" id="vw-title"></b>
     <div class="vw-ctl">
       <div class="vw-seg" role="group" aria-label="طريقة العرض" data-en-label="View as"><button type="button" data-v="d" aria-pressed="true" data-en="Desktop">كمبيوتر</button><button type="button" data-v="m" aria-pressed="false" data-en="Phone">موبايل</button></div>
-      <button class="vw-ic" id="vw-pp" type="button" aria-pressed="true" aria-label="الحركة التلقائية" data-en-label="Auto scroll"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5v14l11-7z"/></svg></button>
+      <button class="vw-ic" id="vw-pp" type="button" aria-pressed="true" aria-label="الحركة التلقائية" data-en-label="Auto-scroll"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5v14l11-7z"/></svg></button>
       <a class="btn b1 vw-open" id="vw-open" href="./" target="_blank" rel="noopener"><span data-en="Open sample">افتح النموذج</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a>
     </div>
-    <button class="vw-ic vw-x" id="vw-x" type="button" aria-label="قفل العرض" data-en-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="vw-ic vw-x" id="vw-x" type="button" aria-label="إغلاق العرض" data-en-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <div class="vw-body" id="vw-body" tabindex="0" aria-label="الصفحة كاملة" data-en-label="Full page">
+  <div class="vw-body" id="vw-body" role="region" tabindex="0" aria-label="الصفحة كاملة" data-en-label="Full page">
     <div class="vw-frame d" id="vw-frame"></div>
     <div class="vw-end"><span data-en="This is a picture of the page. Open it to try it yourself.">دي صورة من الصفحة. افتحها وجربها بنفسك.</span><a class="btn b2 vw-open" id="vw-open2" href="./" target="_blank" rel="noopener"><span data-en="Open sample">افتح النموذج</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></div>
   </div>
@@ -536,7 +537,7 @@ var HERO={{HERO_DATA}};
   /* full-page viewer: every play button opens the whole page without leaving the portfolio */
   var vw=document.getElementById('viewer'),vb=document.getElementById('vw-body'),vf=document.getElementById('vw-frame'),vt=document.getElementById('vw-title'),
       vpp=document.getElementById('vw-pp'),vo=[document.getElementById('vw-open'),document.getElementById('vw-open2')],vseg=[].slice.call(vw.querySelectorAll('.vw-seg button'));
-  var V={src:null,mode:'d',auto:false,raf:0,last:0,pos:0,wait:0,from:null};
+  var V={src:null,fb:null,mode:'d',auto:false,raf:0,last:0,pos:0,wait:0,from:null,gen:0,name:''};
   function vwStop(){V.auto=false;cancelAnimationFrame(V.raf);clearTimeout(V.wait);vpp.setAttribute('aria-pressed','false')}
   function vwTick(t){
     if(!V.auto)return;
@@ -553,37 +554,43 @@ var HERO={{HERO_DATA}};
     V.pos=vb.scrollTop;V.last=0;V.auto=true;vpp.setAttribute('aria-pressed','true');cancelAnimationFrame(V.raf);V.raf=requestAnimationFrame(vwTick);
   }
   function vwMode(m){
-    vwStop();V.mode=m;
+    vwStop();V.mode=m;var gen=++V.gen;
     vseg.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===m?'true':'false')});
     vf.className='vw-frame '+m;vf.textContent='';vb.scrollTop=0;
     var list=V.src[m],left=list.length;
-    list.forEach(function(it){
-      var im=document.createElement('img');im.alt='';im.decoding='async';im.width=it.w;im.height=it.h;
+    list.forEach(function(it,ix){
+      var im=document.createElement('img');im.alt=ix?'':V.name;im.decoding='async';im.width=it.w;im.height=it.h;
       if(it.srcset){im.srcset=it.srcset;im.sizes=m==='d'?'(max-width:1224px) calc(100vw - 24px), 1200px':'(max-width:414px) calc(100vw - 40px), 374px'}
       im.src=it.src;
-      function ok(){im.classList.add('ok');if(--left===0&&vw.open&&V.mode===m){clearTimeout(V.wait);V.wait=setTimeout(vwPlay,700)}}
-      if(im.complete&&im.naturalWidth)ok();else{im.addEventListener('load',ok,{once:true});im.addEventListener('error',ok,{once:true})}
+      function ok(){if(gen!==V.gen)return;im.classList.add('ok');if(--left===0&&vw.open){clearTimeout(V.wait);V.wait=setTimeout(function(){if(gen===V.gen)vwPlay()},700)}}
+      function bad(){if(gen!==V.gen)return;if(V.src[m]!==V.fb[m]){V.src[m]=V.fb[m];vwMode(m)}else ok()}
+      if(im.complete&&im.naturalWidth)ok();else{im.addEventListener('load',ok,{once:true});im.addEventListener('error',bad,{once:true})}
       vf.appendChild(im);
     });
   }
   function vwOpen(btn,name,href){
-    var st=btn.closest('.stage'),src={d:[],m:[]},full=null;
+    if(vw.hasAttribute('open'))return;
+    var st=btn.closest('.stage'),src={d:[],m:[]},fb={},full=null;
     try{full=JSON.parse(btn.getAttribute('data-full')||'null')}catch(e){}
     ['d','m'].forEach(function(t){
-      if(full&&full[t])src[t]=full[t].map(function(x){return {src:x[0],w:x[1],h:x[2]}});
-      else{var im=st.querySelector(t==='d'?'.lap img':'.ph img');src[t]=[{src:im.getAttribute('src'),srcset:im.getAttribute('srcset'),w:im.getAttribute('width'),h:im.getAttribute('height')}]}
+      var im=st.querySelector(t==='d'?'.lap img':'.ph img');fb[t]=[{src:im.getAttribute('src'),srcset:im.getAttribute('srcset'),w:im.getAttribute('width'),h:im.getAttribute('height')}];
+      src[t]=full&&full[t]?full[t].map(function(x){return {src:x[0],w:x[1],h:x[2]}}):fb[t];
     });
-    V.src=src;V.from=btn;
+    V.src=src;V.fb=fb;V.from=btn;V.name=(document.documentElement.lang==='en'?'Full page: ':'الصفحة كاملة: ')+name;
     var cs=getComputedStyle(st);vw.style.setProperty('--vbar',cs.getPropertyValue('--bar'));vw.style.setProperty('--vglow',cs.getPropertyValue('--glow'));
     vt.textContent=name;vo.forEach(function(a){a.href=href});
+    try{if(vw.showModal)vw.showModal();else vw.setAttribute('open','')}catch(e){return}
     document.documentElement.classList.add('vw-lock');
-    if(vw.showModal)vw.showModal();else vw.setAttribute('open','');
+    try{history.pushState({vw:1},'')}catch(e){}
     vwMode(matchMedia('(max-width:700px)').matches?'m':'d');
     vb.focus({preventScroll:true});
   }
   function vwClose(){if(vw.close&&vw.open)vw.close();else vwClosed()}
-  function vwClosed(){vwStop();vw.removeAttribute('open');vf.textContent='';document.documentElement.classList.remove('vw-lock');if(V.from)V.from.focus({preventScroll:true})}
+  function vwClosed(){vwStop();V.gen++;vw.removeAttribute('open');vf.textContent='';document.documentElement.classList.remove('vw-lock');
+    if(history.state&&history.state.vw){V.back=true;try{history.back()}catch(e){V.back=false}}
+    if(V.from)V.from.focus({preventScroll:true})}
   vw.addEventListener('close',vwClosed);
+  addEventListener('popstate',function(){if(V.back){V.back=false;return}if(vw.hasAttribute('open'))vwClose()});
   document.getElementById('vw-x').addEventListener('click',vwClose);
   vseg.forEach(function(b){b.addEventListener('click',function(){if(b.getAttribute('aria-pressed')!=='true')vwMode(b.dataset.v)})});
   vpp.addEventListener('click',function(){V.auto?vwStop():vwPlay()});
@@ -595,7 +602,7 @@ var HERO={{HERO_DATA}};
     e.preventDefault();e.stopPropagation();
     var card=b.closest('.card'),name,href;
     if(card){var l=card.querySelector('.lnk');name=l.firstElementChild.textContent;href=l.getAttribute('href')}
-    else{name=document.getElementById('show-name').textContent;href=document.getElementById('show-open').getAttribute('href')}
+    else{var hp=HERO[heroIx];name=hp.t[document.documentElement.lang==='en'?1:0];href=hp.href}
     vwOpen(b,name,href);
   });
   [].forEach.call(document.querySelectorAll('.stage'),function(st){
@@ -608,17 +615,18 @@ var HERO={{HERO_DATA}};
 
   /* hero picks */
   var hs=document.getElementById('hero-stage'),open=document.getElementById('show-open'),sname=document.getElementById('show-name'),hopen=hs.querySelector('.open');
-  var picks=[].slice.call(document.querySelectorAll('.picks button'));
+  var picks=[].slice.call(document.querySelectorAll('.picks button')),heroIx=0;
   picks.forEach(function(b,ix){b.addEventListener('click',function(){
     if(b.getAttribute('aria-pressed')==='true')return;
     picks.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-    var p=HERO[ix];hs._pv.stop();
+    var p=HERO[ix];hs._pv.stop();heroIx=ix;
+    var hp=hs.querySelector('.play');if(p.full)hp.setAttribute('data-full',JSON.stringify(p.full));else hp.removeAttribute('data-full');
+    hp._arl='اعرض الصفحة كاملة: '+p.t[0];hp.setAttribute('data-en-label','View the full page: '+p.t[1]);hp.setAttribute('aria-label',document.documentElement.lang==='en'?'View the full page: '+p.t[1]:hp._arl);
+    open.href=p.href;hopen.href=p.href;
     var imgs=hs.querySelectorAll('.scr img');
     function swap(){
       hs.style.setProperty('--bg',p.bg);hs.style.setProperty('--glow',p.glow);hs.style.setProperty('--bar',p.bar);
-      imgs[0].srcset=p.d;imgs[1].srcset=p.m;imgs[0].src=p.d0;imgs[1].src=p.m0;open.href=p.href;hopen.href=p.href;
-      var hp=hs.querySelector('.play');if(p.full)hp.setAttribute('data-full',JSON.stringify(p.full));else hp.removeAttribute('data-full');
-      hp._arl='اعرض الصفحة كاملة: '+p.t[0];hp.setAttribute('data-en-label','View the full page: '+p.t[1]);hp.setAttribute('aria-label',document.documentElement.lang==='en'?'View the full page: '+p.t[1]:hp._arl);
+      imgs[0].srcset=p.d;imgs[1].srcset=p.m;imgs[0].src=p.d0;imgs[1].src=p.m0;
       sname._ar=p.ar;sname.setAttribute('data-en',p.en);sname.textContent=document.documentElement.lang==='en'?p.en:p.ar;
       var left=2;[].forEach.call(imgs,function(i){function done(){if(--left===0)[].forEach.call(imgs,function(j){j.style.opacity=''})}if(i.complete)done();else{i.addEventListener('load',done,{once:true});i.addEventListener('error',done,{once:true})}});
     }
