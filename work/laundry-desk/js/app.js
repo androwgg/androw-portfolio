@@ -2,8 +2,8 @@ import {
   $, h, mount, svg, icon, num, money, fmtDate, fmtTime, toDate, iso, addDays, today, daysBetween,
   latinDigits, normPhone, fmtPhone, matches, uid, sum, initials, rng, dayName, plural, createStore, createRouter, toast, openDialog,
   confirmBox, field, setError, badge, empty, seg, demoBanner, debounce, cleanText,
-} from './core.js?v=20261220d';
-import { I, MARK, STACK } from './art.js?v=20261220d';
+} from './core.js?v=20261220e';
+import { I, MARK, STACK } from './art.js?v=20261220e';
 
 // ------------------------------------------------------------------ reference data
 // Every name, phone number, address and record here is invented for the demo.

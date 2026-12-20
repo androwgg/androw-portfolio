@@ -23,7 +23,8 @@
 }
 html{background:#1c1f23 linear-gradient(160deg,#20262c,#1b1b1c 46%,#241b16)}
 body{background:transparent;font-weight:400}
-.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;
+body{position:relative}
+.bgfx{position:absolute;inset:0;min-height:100vh;z-index:-1;pointer-events:none;
   background:
     radial-gradient(60% 50% at 100% 0%,rgba(59,71,86,.9),transparent 70%),
     radial-gradient(55% 50% at 0% 100%,rgba(91,59,39,.75),transparent 70%),
