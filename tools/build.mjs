@@ -21,7 +21,7 @@ const WA='https://wa.me/201119619365?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A
 const WAQ='https://wa.me/201119619365?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D9%86%D8%AF%D8%B1%D9%88%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D9%86%D8%B4%D8%A7%D8%B7%D9%8A';
 const WAICON='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.3z"/></svg>';
 const CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg>';
-const PLAY='<svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
 const ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
 const DW=[480,800,1200], MW=[300,520];
 const shot=(s,t,w)=>`assets/shots/${s}-${t}${w}.webp`;
@@ -30,6 +30,13 @@ const SIZES={
   hero:['(max-width:1100px) 74vw, 34vw','(max-width:1100px) 20vw, 9vw'],
   system:['(max-width:700px) 72vw, (max-width:1100px) 36vw, 33vw','(max-width:700px) 19vw, (max-width:1100px) 10vw, 9vw'],
   site:['(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw','(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw']};
+// full-length captures for the full-page viewer: assets/full/<slug>-d.webp, -d-2.webp ... and -m.webp, -m-2.webp ...
+// missing captures are fine: the viewer then shows the card's own preview images
+const FULLDIR=path.join(root,'assets/full');
+async function full(slug){const o={};for(const t of['d','m']){const re=new RegExp('^'+slug+'-'+t+'(?:-(\\d+))?\\.webp$');
+  const fs_=fs.existsSync(FULLDIR)?fs.readdirSync(FULLDIR).map(f=>[f,f.match(re)]).filter(x=>x[1]).sort((a,b)=>(+(a[1][1]||1))-(+(b[1][1]||1))):[];
+  if(fs_.length){o[t]=[];for(const [f] of fs_){const rel='assets/full/'+f;const [w,h]=await size(rel);o[t].push([rel,w,h])}}}
+  return o.d&&o.m?o:null}
 async function stage(p,{hero=false}={}){
   const [dw,dh]=await size(shot(p.slug,'d',800)),[mw,mh]=await size(shot(p.slug,'m',300));
   for(const w of DW)await size(shot(p.slug,'d',w)); for(const w of MW)await size(shot(p.slug,'m',w));
@@ -37,7 +44,7 @@ async function stage(p,{hero=false}={}){
   return `<div class="stage"${hero?` id="hero-stage" style="--bg:${p.bg};--glow:${p.glow};--bar:${p.bar}"`:''}>
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="${shot(p.slug,'d',800)}" srcset="${srcset(p.slug,'d',DW)}" sizes="${sz[0]}" width="${dw}" height="${dh}" alt="" loading="${ld}" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="${shot(p.slug,'m',300)}" srcset="${srcset(p.slug,'m',MW)}" sizes="${sz[1]}" width="${mw}" height="${mh}" alt="" loading="${ld}" decoding="async"></div></div>
-        ${hero?`<a class="open" href="${p.href}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>`:''}<button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: ${esc(p.t[0])}" data-en-label="Play page preview: ${esc(p.t[1])}">${PLAY}</button>
+        ${hero?`<a class="open" href="${p.href}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>`:''}<button class="play" type="button" aria-haspopup="dialog"${(f=>f?` data-full="${esc(JSON.stringify(f))}"`:'')(await full(p.slug))} aria-label="اعرض الصفحة كاملة: ${esc(p.t[0])}" data-en-label="View the full page: ${esc(p.t[1])}">${PLAY}</button>
       </div>`;
 }
 const order=[...P.filter(p=>p.type==='system'),...P.filter(p=>p.type==='site')];
@@ -52,7 +59,8 @@ const heroSlugs=JSON.parse(fs.readFileSync(path.join(here,'hero.json'),'utf8'));
 const hero=heroSlugs.map(s=>{const p=P.find(x=>x.slug===s);if(!p)throw new Error('hero slug not in projects: '+s);return p});
 const short=p=>p.s||p.t;
 const picks=hero.map((p,i)=>`<button type="button" aria-pressed="${i?'false':'true'}"><i style="background:${p.bg}" aria-hidden="true"></i><span data-en="${esc(short(p)[1])}">${esc(short(p)[0])}</span></button>`).join('');
-const heroData=JSON.stringify(hero.map(p=>({bg:p.bg,glow:p.glow,bar:p.bar,d:srcset(p.slug,'d',DW),m:srcset(p.slug,'m',MW),d0:shot(p.slug,'d',800),m0:shot(p.slug,'m',300),href:p.href,ar:short(p)[0],en:short(p)[1]}))).replace(/</g,'\\u003c');
+const heroFull=[];for(const p of hero)heroFull.push(await full(p.slug));
+const heroData=JSON.stringify(hero.map((p,i)=>({full:heroFull[i],bg:p.bg,glow:p.glow,bar:p.bar,d:srcset(p.slug,'d',DW),m:srcset(p.slug,'m',MW),d0:shot(p.slug,'d',800),m0:shot(p.slug,'m',300),href:p.href,ar:short(p)[0],en:short(p)[1],t:p.t}))).replace(/</g,'\\u003c');
 const n={all:P.length,sys:P.filter(p=>p.type==='system').length,site:P.filter(p=>p.type==='site').length};
 const fill={WAICON,WA_QUOTE:WAQ,WA,CHK,N_ALL:n.all,N_SYS:n.sys,N_SITE:n.site,CARDS:cards.join('\n'),HERO_STAGE:await stage(hero[0],{hero:true}),HERO_PICKS:picks,HERO_DATA:heroData,
   HERO_HREF:hero[0].href,HERO_NAME_AR:esc(short(hero[0])[0]),HERO_NAME_EN:esc(short(hero[0])[1])};

@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XSoorZQOVOcnJHs9/yaetI/6EHr2cFXBsrUFWLIxUzM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fxheIVA9Vpyzoiou/09nt1h78VcEloA7L62Ktu1LVZk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أندرو قاعود | مواقع وأنظمة ويب للمحلات والعيادات والشركات</title>
@@ -115,12 +115,44 @@ header::before{content:"";position:absolute;inset:0;background:rgba(15,15,14,.6)
 .stage.run .scr img{transition-timing-function:cubic-bezier(.45,.05,.35,1)}
 .stage.wide{aspect-ratio:2/1;--lw:60;--ll:13.5;--lt:5;--bh:2.4;--pw:16;--pr:13.5;--pt:11}
 .play{position:absolute;left:1.6cqw;bottom:1.6cqw;z-index:3;width:44px;height:44px;border-radius:11px;display:grid;place-items:center;cursor:pointer;
-  background:rgba(14,14,13,.62);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;opacity:0;transform:translateY(4px);transition:opacity .2s var(--ease),transform .2s var(--ease),background-color .2s}
-.play:hover{background:rgba(14,14,13,.8)}
-.play svg{width:16px;height:16px;fill:currentColor}
-.play .p2{display:none}.play[aria-pressed="true"] .p1{display:none}.play[aria-pressed="true"] .p2{display:block}
-.play:focus-visible{opacity:1;transform:none}
-@media (hover:none),(pointer:coarse){.play{opacity:1;transform:none}}
+  background:rgba(14,14,13,.62);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;transition:background-color .2s,border-color .2s,color .2s,transform .2s var(--ease)}
+.play:hover{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.play:active{transform:scale(.94)}
+.play svg{width:16px;height:16px;fill:currentColor;margin-inline-start:2px}
+[dir="rtl"] .play svg{margin-inline-start:0;margin-inline-end:2px}
+.play:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* full-page viewer */
+.vw-lock,.vw-lock body{overflow:hidden}
+.viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#121211;color:var(--ink);overflow:hidden}
+.viewer[open]{display:flex;flex-direction:column}
+.viewer::backdrop{background:rgba(8,8,8,.75)}
+.vw-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:10px clamp(12px,2vw,24px);background:rgba(24,24,23,.96);border-bottom:1px solid var(--bd)}
+.vw-title{flex:1 1 200px;min-width:0;font:500 16px/1.4 var(--fh);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vw-ctl{display:flex;align-items:center;gap:8px}
+.vw-seg{display:flex;gap:2px;padding:4px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--bd)}
+.vw-seg button{min-height:38px;padding:0 14px;border-radius:9px;border:0;background:transparent;color:var(--muted);font:500 14px/1 var(--fb);cursor:pointer;transition:background-color .18s,color .18s}
+.vw-seg button:hover{color:var(--ink)}
+.vw-seg button[aria-pressed="true"]{background:rgba(255,255,255,.12);color:var(--ink)}
+.vw-ic{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;border:1px solid var(--bd2);background:rgba(255,255,255,.06);color:var(--ink);cursor:pointer;transition:background-color .18s}
+.vw-ic:hover{background:rgba(255,255,255,.12)}
+.vw-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.vw-ic .fill{fill:currentColor;stroke:none}
+#vw-pp .i-play{display:none}#vw-pp[aria-pressed="false"] .i-play{display:block}#vw-pp[aria-pressed="false"] .i-pause{display:none}
+.vw-open{min-height:44px;padding:0 16px;font-size:14px}
+.vw-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:clamp(14px,2.5vw,32px) 12px 28px;background:radial-gradient(60% 40% at 50% 0%,color-mix(in srgb,var(--vglow,#f0b35e) 16%,transparent),transparent 70%)}
+.vw-frame{margin-inline:auto;overflow:hidden;background:var(--vbar,#222);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 70px -30px rgba(0,0,0,.8)}
+.vw-frame.d{width:min(1200px,100%);border-radius:12px}
+.vw-frame.m{width:min(390px,100%);border-radius:30px;border:8px solid #0b0b0c}
+.vw-frame img{display:block;width:100%;height:auto;opacity:0;transition:opacity .35s var(--ease)}
+.vw-frame img.ok{opacity:1}
+.vw-end{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px;margin-top:20px;font-size:14px;color:var(--faint)}
+@media (max-width:700px){
+  .vw-title{flex-basis:calc(100% - 56px)}
+  .vw-x{order:2}
+  .vw-ctl{order:3;flex:1 1 100%}
+  .vw-seg{flex:1}.vw-seg button{flex:1}
+}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(20px,3vw,44px);align-items:center;min-height:calc(100svh - 70px);padding-block:clamp(24px,4vh,48px)}
@@ -187,7 +219,7 @@ h2{font-size:clamp(28px,3.2vw,46px);line-height:1.3;margin-top:12px;text-wrap:ba
 .meta h3{font-size:18px;line-height:1.45}
 .lnk{text-decoration:none}
 .lnk::after{content:"";position:absolute;inset:0;z-index:2;border-radius:20px}
-.card .play{z-index:4}
+.card .stage{z-index:3;pointer-events:none}.card .stage .play{pointer-events:auto}
 .lnk:focus-visible{outline:0}
 .lnk:focus-visible::after{outline:2px solid var(--acc);outline-offset:2px}
 .meta p{grid-column:1;font-size:14px;color:var(--muted);line-height:1.65}
@@ -260,7 +292,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
   .glass{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
   .top .b1 span{display:none}.top .b1{padding-inline:13px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.play{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}#vw-pp{display:none}}
 </style>
 </head>
 <body>
@@ -312,16 +344,16 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage" id="hero-stage" style="--bg:#151a21;--glow:#d4b26a;--bar:#232a33">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/registry-d800.webp" srcset="assets/shots/registry-d480.webp 480w, assets/shots/registry-d800.webp 800w, assets/shots/registry-d1200.webp 1200w" sizes="(max-width:1100px) 74vw, 34vw" width="800" height="895" alt="" loading="eager" fetchpriority="high" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/registry-m300.webp" srcset="assets/shots/registry-m300.webp 300w, assets/shots/registry-m520.webp 520w" sizes="(max-width:1100px) 20vw, 9vw" width="300" height="2322" alt="" loading="eager" fetchpriority="high" decoding="async"></div></div>
-        <a class="open" href="work/registry/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a><button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: نظام شهادات وتحقق بالـ QR" data-en-label="Play page preview: Certificates with QR verification"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <a class="open" href="work/registry/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a><button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/registry-d.webp&quot;,1200,1343]],&quot;m&quot;:[[&quot;assets/full/registry-m.webp&quot;,520,4024]]}" aria-label="اعرض الصفحة كاملة: نظام شهادات وتحقق بالـ QR" data-en-label="View the full page: Certificates with QR verification"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="picks" role="group" aria-label="اختار نموذج" data-en-label="Pick a sample"><button type="button" aria-pressed="true"><i style="background:#151a21" aria-hidden="true"></i><span data-en="Certificates">الشهادات</span></button><button type="button" aria-pressed="false"><i style="background:#1d7a40" aria-hidden="true"></i><span data-en="Market till">كاشير الماركت</span></button><button type="button" aria-pressed="false"><i style="background:#0e3b43" aria-hidden="true"></i><span data-en="Travel agency">مكتب السياحة</span></button><button type="button" aria-pressed="false"><i style="background:#123a88" aria-hidden="true"></i><span data-en="Dental clinic">عيادة الأسنان</span></button></div>
-      <div class="show-foot"><span class="hint-f" data-en="Point at the screen and the page scrolls">حط الماوس على الشاشة والصفحة هتتحرك</span><span class="hint-t" data-en="Press play and the page scrolls">دوس تشغيل والصفحة هتتحرك</span><a id="show-open" href="work/registry/" target="_blank" rel="noopener"><span data-en="Open sample:">افتح نموذج</span> <span id="show-name" data-en="Certificates">الشهادات</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></div>
+      <div class="show-foot"><span class="hint-f" data-en="Point at the screen and the page scrolls">حط الماوس على الشاشة والصفحة هتتحرك</span><span class="hint-t" data-en="Press play to see the whole page">دوس تشغيل وشوف الصفحة كاملة</span><a id="show-open" href="work/registry/" target="_blank" rel="noopener"><span data-en="Open sample:">افتح نموذج</span> <span id="show-name" data-en="Certificates">الشهادات</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></div>
     </section>
   </div>
 
   <section class="sec" id="work" aria-labelledby="h-work">
     <div class="hd">
-      <div><span class="kick" data-en="Work">الأعمال</span><h2 id="h-work" data-en="Samples for real types of businesses">نماذج لأنواع أنشطة حقيقية</h2><p class="sub" data-en="Each one is a working page or system. Hover a card, or press play on your phone, to watch the page scroll, then open it and try it.">كل واحد صفحة أو نظام شغال. حط الماوس على الكارت، أو دوس تشغيل من الموبايل، وهتشوف الصفحة بتتحرك، وبعدها افتحه وجربه.</p></div>
+      <div><span class="kick" data-en="Work">الأعمال</span><h2 id="h-work" data-en="Samples for real types of businesses">نماذج لأنواع أنشطة حقيقية</h2><p class="sub" data-en="Each one is a working page or system. Press play on any card to see the whole page without leaving, or open it and try it yourself.">كل واحد صفحة أو نظام شغال. دوس زرار التشغيل على أي كارت وتشوف الصفحة كاملة من غير ما تخرج، أو افتحه وجربه بنفسك.</p></div>
       <div class="filters glass" role="group" aria-label="تصفية الأعمال" data-en-label="Filter the work">
         <button type="button" data-f="all" aria-pressed="true"><span data-en="All">الكل</span><small><span class="vh">(</span><span data-count="all">32</span><span class="vh">)</span></small></button>
         <button type="button" data-f="system" aria-pressed="false"><span data-en="Systems">أنظمة</span><small><span class="vh">(</span><span data-count="system">7</span><span class="vh">)</span></small></button>
@@ -333,7 +365,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/registry-d800.webp" srcset="assets/shots/registry-d480.webp 480w, assets/shots/registry-d800.webp 800w, assets/shots/registry-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 33vw" width="800" height="895" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/registry-m300.webp" srcset="assets/shots/registry-m300.webp 300w, assets/shots/registry-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 9vw" width="300" height="2322" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: نظام شهادات وتحقق بالـ QR" data-en-label="Play page preview: Certificates with QR verification"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/registry-d.webp&quot;,1200,1343]],&quot;m&quot;:[[&quot;assets/full/registry-m.webp&quot;,520,4024]]}" aria-label="اعرض الصفحة كاملة: نظام شهادات وتحقق بالـ QR" data-en-label="View the full page: Certificates with QR verification"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="System">نظام</b><span data-en="Consulting registry">سجل استشارات</span></span><h3><a class="lnk" href="work/registry/" target="_blank" rel="noopener"><span data-en="Certificates with QR verification">نظام شهادات وتحقق بالـ QR</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="PDF certificates with unique codes, a verify page, an admin panel and Excel import">شهادات PDF بكود فريد، صفحة تحقق، لوحة تحكم واستيراد Excel</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -341,7 +373,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/clinic-desk-d800.webp" srcset="assets/shots/clinic-desk-d480.webp 480w, assets/shots/clinic-desk-d800.webp 800w, assets/shots/clinic-desk-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 33vw" width="800" height="921" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/clinic-desk-m300.webp" srcset="assets/shots/clinic-desk-m300.webp 300w, assets/shots/clinic-desk-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 9vw" width="300" height="2693" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: نظام عيادة: حجز ومتابعة مرضى" data-en-label="Play page preview: Clinic system: bookings and patient files"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/clinic-desk-d.webp&quot;,1200,1821]],&quot;m&quot;:[[&quot;assets/full/clinic-desk-m.webp&quot;,520,6156]]}" aria-label="اعرض الصفحة كاملة: نظام عيادة: حجز ومتابعة مرضى" data-en-label="View the full page: Clinic system: bookings and patient files"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="System">نظام</b><span data-en="Clinics">عيادات</span></span><h3><a class="lnk" href="work/clinic-desk/" target="_blank" rel="noopener"><span data-en="Clinic system: bookings and patient files">نظام عيادة: حجز ومتابعة مرضى</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="Today's queue per doctor, clash-free bookings, a file per patient with visits and printed prescriptions, and billing">طابور النهارده لكل دكتور، حجز مواعيد من غير تعارض، ملف لكل مريض بالزيارات والروشتة المطبوعة، والحسابات</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -349,7 +381,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/school-desk-d800.webp" srcset="assets/shots/school-desk-d480.webp 480w, assets/shots/school-desk-d800.webp 800w, assets/shots/school-desk-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 33vw" width="800" height="1064" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/school-desk-m300.webp" srcset="assets/shots/school-desk-m300.webp 300w, assets/shots/school-desk-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 9vw" width="300" height="2851" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: نظام مدرسة: حضور ودرجات" data-en-label="Play page preview: School system: attendance and grades"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/school-desk-d.webp&quot;,1200,1339]],&quot;m&quot;:[[&quot;assets/full/school-desk-m.webp&quot;,520,4371]]}" aria-label="اعرض الصفحة كاملة: نظام مدرسة: حضور ودرجات" data-en-label="View the full page: School system: attendance and grades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="System">نظام</b><span data-en="School">مدرسة</span></span><h3><a class="lnk" href="work/school-desk/" target="_blank" rel="noopener"><span data-en="School system: attendance and grades">نظام مدرسة: حضور ودرجات</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="Attendance on a drawing of the classroom, a grade sheet with grade bands, a file per student and a monthly report to print">غياب الفصل على رسمة الفصل نفسه، كشف درجات بالتقديرات، ملف لكل طالب، وشهادة شهرية للطباعة</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -357,7 +389,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/gym-desk-d800.webp" srcset="assets/shots/gym-desk-d480.webp 480w, assets/shots/gym-desk-d800.webp 800w, assets/shots/gym-desk-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 33vw" width="800" height="552" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/gym-desk-m300.webp" srcset="assets/shots/gym-desk-m300.webp 300w, assets/shots/gym-desk-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 9vw" width="300" height="1506" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: نظام جيم: اشتراكات ودخول" data-en-label="Play page preview: Gym system: memberships and check-in"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/gym-desk-d.webp&quot;,1200,828]],&quot;m&quot;:[[&quot;assets/full/gym-desk-m.webp&quot;,520,2611]]}" aria-label="اعرض الصفحة كاملة: نظام جيم: اشتراكات ودخول" data-en-label="View the full page: Gym system: memberships and check-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="System">نظام</b><span data-en="Gym">جيم</span></span><h3><a class="lnk" href="work/gym-desk/" target="_blank" rel="noopener"><span data-en="Gym system: memberships and check-in">نظام جيم: اشتراكات ودخول</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="Check-in by member card, memberships with renewals, freezes and unpaid balances, a class schedule with open spots, and revenue and crowd reports">استقبال بمسح كارت العضو، اشتراكات وتجديد وتجميد وفلوس باقية على العضو، جدول حصص بالأماكن الفاضية، وتقارير الإيراد والزحمة</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -365,7 +397,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/orders-d800.webp" srcset="assets/shots/orders-d480.webp 480w, assets/shots/orders-d800.webp 800w, assets/shots/orders-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 33vw" width="800" height="1299" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/orders-m300.webp" srcset="assets/shots/orders-m300.webp 300w, assets/shots/orders-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 9vw" width="300" height="2285" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: لوحة طلبات محل تورت" data-en-label="Play page preview: Cake shop orders board"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/orders-d.webp&quot;,1200,1949]],&quot;m&quot;:[[&quot;assets/full/orders-m.webp&quot;,520,3960]]}" aria-label="اعرض الصفحة كاملة: لوحة طلبات محل تورت" data-en-label="View the full page: Cake shop orders board"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="System">نظام</b><span data-en="Cake shop">محل حلويات</span></span><h3><a class="lnk" href="work/orders/" target="_blank" rel="noopener"><span data-en="Cake shop orders board">لوحة طلبات محل تورت</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="Orders by status, amounts to collect, print today's orders">الطلبات بالحالة، الباقي للتحصيل، وطباعة طلبات اليوم</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -373,7 +405,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/garage-desk-d800.webp" srcset="assets/shots/garage-desk-d480.webp 480w, assets/shots/garage-desk-d800.webp 800w, assets/shots/garage-desk-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 33vw" width="800" height="831" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/garage-desk-m300.webp" srcset="assets/shots/garage-desk-m300.webp 300w, assets/shots/garage-desk-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 9vw" width="300" height="1256" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: نظام مركز صيانة سيارات" data-en-label="Play page preview: Car service centre system"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/garage-desk-d.webp&quot;,1200,1263]],&quot;m&quot;:[[&quot;assets/full/garage-desk-m.webp&quot;,520,2177]]}" aria-label="اعرض الصفحة كاملة: نظام مركز صيانة سيارات" data-en-label="View the full page: Car service centre system"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="System">نظام</b><span data-en="Car service">صيانة سيارات</span></span><h3><a class="lnk" href="work/garage-desk/" target="_blank" rel="noopener"><span data-en="Car service centre system">نظام مركز صيانة سيارات</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="A job board for each car from drop-off to pick-up, a car drawing to log scratches, a quote with tax and customer approval, and a printed invoice">لوحة شغل لكل عربية من الاستلام للتسليم، رسمة العربية لتسجيل الخدوش، تقدير بالضريبة وموافقة العميل، وفاتورة مطبوعة</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -381,7 +413,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/market-pos-d800.webp" srcset="assets/shots/market-pos-d480.webp 480w, assets/shots/market-pos-d800.webp 800w, assets/shots/market-pos-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 33vw" width="800" height="2100" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/market-pos-m300.webp" srcset="assets/shots/market-pos-m300.webp 300w, assets/shots/market-pos-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 9vw" width="300" height="2922" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: نظام كاشير ومخزن لماركت" data-en-label="Play page preview: Supermarket till and stock system"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/market-pos-d.webp&quot;,1200,4460]],&quot;m&quot;:[[&quot;assets/full/market-pos-m.webp&quot;,520,12983]]}" aria-label="اعرض الصفحة كاملة: نظام كاشير ومخزن لماركت" data-en-label="View the full page: Supermarket till and stock system"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="System">نظام</b><span data-en="Supermarket">سوبر ماركت</span></span><h3><a class="lnk" href="work/market-pos/" target="_blank" rel="noopener"><span data-en="Supermarket till and stock system">نظام كاشير ومخزن لماركت</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="Barcode sales with a printed receipt, stock with low-item alerts and supplier orders, returns and daily profit reports">بيع بالباركود وفاتورة مطبوعة، مخزن بتنبيه النواقص وطلب توريد، مرتجعات، وتقارير ربح يومية</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -389,7 +421,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/bakery-d800.webp" srcset="assets/shots/bakery-d480.webp 480w, assets/shots/bakery-d800.webp 800w, assets/shots/bakery-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="2100" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/bakery-m300.webp" srcset="assets/shots/bakery-m300.webp 300w, assets/shots/bakery-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2922" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: مخبز وكافيه" data-en-label="Play page preview: Bakery and café"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/bakery-d.webp&quot;,1200,6387]],&quot;m&quot;:[[&quot;assets/full/bakery-m.webp&quot;,520,15000],[&quot;assets/full/bakery-m-2.webp&quot;,520,1176]]}" aria-label="اعرض الصفحة كاملة: مخبز وكافيه" data-en-label="View the full page: Bakery and café"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Bakery">مخبز</span></span><h3><a class="lnk" href="work/bakery/" target="_blank" rel="noopener"><span data-en="Bakery and café">مخبز وكافيه</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="A live oven schedule for each batch, an illustrated menu, and a breakfast box you build with a pickup time">جدول الفرن بمواعيد كل دفعة، منيو بالرسومات، وبوكس فطار تجهزه وتحدد ميعاد استلامه</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -397,7 +429,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/tutoring-d800.webp" srcset="assets/shots/tutoring-d480.webp 480w, assets/shots/tutoring-d800.webp 800w, assets/shots/tutoring-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="2100" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/tutoring-m300.webp" srcset="assets/shots/tutoring-m300.webp 300w, assets/shots/tutoring-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2922" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: سنتر دروس تقوية" data-en-label="Play page preview: Tutoring centre"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/tutoring-d.webp&quot;,1200,6238]],&quot;m&quot;:[[&quot;assets/full/tutoring-m.webp&quot;,520,15000],[&quot;assets/full/tutoring-m-2.webp&quot;,520,332]]}" aria-label="اعرض الصفحة كاملة: سنتر دروس تقوية" data-en-label="View the full page: Tutoring centre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Tutoring centre">سنتر دروس</span></span><h3><a class="lnk" href="work/tutoring/" target="_blank" rel="noopener"><span data-en="Tutoring centre">سنتر دروس تقوية</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="Find your group by grade, subject and time, and see open places and the weekly schedule">تلاقي مجموعتك حسب الصف والمادة والميعاد، وتشوف الأماكن الفاضية وجدول الأسبوع</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -405,7 +437,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/salon-d800.webp" srcset="assets/shots/salon-d480.webp 480w, assets/shots/salon-d800.webp 800w, assets/shots/salon-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="2100" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/salon-m300.webp" srcset="assets/shots/salon-m300.webp 300w, assets/shots/salon-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2922" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: صالون تجميل للسيدات" data-en-label="Play page preview: Women's beauty salon"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/salon-d.webp&quot;,1200,6658]],&quot;m&quot;:[[&quot;assets/full/salon-m.webp&quot;,520,15000],[&quot;assets/full/salon-m-2.webp&quot;,520,364]]}" aria-label="اعرض الصفحة كاملة: صالون تجميل للسيدات" data-en-label="View the full page: Women's beauty salon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Salon">صالون</span></span><h3><a class="lnk" href="work/salon/" target="_blank" rel="noopener"><span data-en="Women's beauty salon">صالون تجميل للسيدات</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="Pick your services and see the time, price and free slots, plus bridal packages, in Arabic and English">تختاري خدماتك وتعرفي المدة والسعر والأوقات المتاحة، وباقات العروس، عربي وإنجليزي</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -413,7 +445,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/travel-d800.webp" srcset="assets/shots/travel-d480.webp 480w, assets/shots/travel-d800.webp 800w, assets/shots/travel-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="2100" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/travel-m300.webp" srcset="assets/shots/travel-m300.webp 300w, assets/shots/travel-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2922" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: مكتب سياحة" data-en-label="Play page preview: Travel agency"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/travel-d.webp&quot;,1200,7476]],&quot;m&quot;:[[&quot;assets/full/travel-m.webp&quot;,520,15000],[&quot;assets/full/travel-m-2.webp&quot;,520,4384]]}" aria-label="اعرض الصفحة كاملة: مكتب سياحة" data-en-label="View the full page: Travel agency"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Travel">سياحة</span></span><h3><a class="lnk" href="work/travel/" target="_blank" rel="noopener"><span data-en="Travel agency">مكتب سياحة</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="A trip cost calculator with a day-by-day programme and group trips on fixed dates, in Arabic and English">حاسبة تكلفة الرحلة بالبرنامج يوم بيوم، ورحلات جماعية بمواعيد ثابتة، عربي وإنجليزي</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -421,7 +453,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/studio-d800.webp" srcset="assets/shots/studio-d480.webp 480w, assets/shots/studio-d800.webp 800w, assets/shots/studio-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="2100" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/studio-m300.webp" srcset="assets/shots/studio-m300.webp 300w, assets/shots/studio-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2922" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: استوديو تصوير" data-en-label="Play page preview: Photo studio"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/studio-d.webp&quot;,1200,7522]],&quot;m&quot;:[[&quot;assets/full/studio-m.webp&quot;,520,15000],[&quot;assets/full/studio-m-2.webp&quot;,520,4959]]}" aria-label="اعرض الصفحة كاملة: استوديو تصوير" data-en-label="View the full page: Photo studio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Photography">تصوير</span></span><h3><a class="lnk" href="work/studio/" target="_blank" rel="noopener"><span data-en="Photo studio">استوديو تصوير</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="A session price calculator and booking calendar, sample shots and a raw versus final comparison, in Arabic and English">حاسبة سعر الجلسة وتقويم مواعيد، ونماذج لقطات ومقارنة الخام بالنهائي، عربي وإنجليزي</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -429,7 +461,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/dental-d800.webp" srcset="assets/shots/dental-d480.webp 480w, assets/shots/dental-d800.webp 800w, assets/shots/dental-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="2100" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/dental-m300.webp" srcset="assets/shots/dental-m300.webp 300w, assets/shots/dental-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2922" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: عيادة أسنان" data-en-label="Play page preview: Dental clinic"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/dental-d.webp&quot;,1200,5864]],&quot;m&quot;:[[&quot;assets/full/dental-m.webp&quot;,520,14331]]}" aria-label="اعرض الصفحة كاملة: عيادة أسنان" data-en-label="View the full page: Dental clinic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Dental clinic">عيادة أسنان</span></span><h3><a class="lnk" href="work/dental/" target="_blank" rel="noopener"><span data-en="Dental clinic">عيادة أسنان</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="An interactive teeth chart: pick a tooth and a treatment, see the rough cost and book a visit">رسمة سنان تفاعلية: تختار السن والعلاج وتشوف التكلفة التقريبية وتحجز كشف</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -437,7 +469,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/strength-d800.webp" srcset="assets/shots/strength-d480.webp 480w, assets/shots/strength-d800.webp 800w, assets/shots/strength-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="2100" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/strength-m300.webp" srcset="assets/shots/strength-m300.webp 300w, assets/shots/strength-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2922" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: جيم تمارين قوة" data-en-label="Play page preview: Strength training gym"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/strength-d.webp&quot;,1200,7624]],&quot;m&quot;:[[&quot;assets/full/strength-m.webp&quot;,520,15000],[&quot;assets/full/strength-m-2.webp&quot;,520,3100]]}" aria-label="اعرض الصفحة كاملة: جيم تمارين قوة" data-en-label="View the full page: Strength training gym"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Gym">جيم</span></span><h3><a class="lnk" href="work/strength/" target="_blank" rel="noopener"><span data-en="Strength training gym">جيم تمارين قوة</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="A barbell loading calculator, a membership you price yourself and a class schedule, in Arabic and English">حاسبة تحميل البار، اشتراك بتحسب سعره بنفسك، وجدول حصص، عربي وإنجليزي</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -445,7 +477,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/lawfirm-d800.webp" srcset="assets/shots/lawfirm-d480.webp 480w, assets/shots/lawfirm-d800.webp 800w, assets/shots/lawfirm-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="2100" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/lawfirm-m300.webp" srcset="assets/shots/lawfirm-m300.webp 300w, assets/shots/lawfirm-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2922" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: مكتب محاماة وقائمة ورق القضية" data-en-label="Play page preview: Law firm with a case papers list"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/lawfirm-d.webp&quot;,1200,5433]],&quot;m&quot;:[[&quot;assets/full/lawfirm-m.webp&quot;,520,11831]]}" aria-label="اعرض الصفحة كاملة: مكتب محاماة وقائمة ورق القضية" data-en-label="View the full page: Law firm with a case papers list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Law firm">محاماة</span></span><h3><a class="lnk" href="work/lawfirm/" target="_blank" rel="noopener"><span data-en="Law firm with a case papers list">مكتب محاماة وقائمة ورق القضية</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="Prepare your file in 3 steps, get a printable list of the papers your case needs, then request a consultation">جهّز ملفك في 3 خطوات وتطلع لك قائمة الورق المطلوب لمسألتك تطبعها، وبعدها تطلب ميعاد استشارة</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -453,7 +485,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/estates-d800.webp" srcset="assets/shots/estates-d480.webp 480w, assets/shots/estates-d800.webp 800w, assets/shots/estates-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="2100" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/estates-m300.webp" srcset="assets/shots/estates-m300.webp 300w, assets/shots/estates-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2922" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: تسويق عقاري" data-en-label="Play page preview: Real estate marketing"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/estates-d.webp&quot;,1200,6405]],&quot;m&quot;:[[&quot;assets/full/estates-m.webp&quot;,520,15000],[&quot;assets/full/estates-m-2.webp&quot;,520,7183]]}" aria-label="اعرض الصفحة كاملة: تسويق عقاري" data-en-label="View the full page: Real estate marketing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Real estate">عقارات</span></span><h3><a class="lnk" href="work/estates/" target="_blank" rel="noopener"><span data-en="Real estate marketing">تسويق عقاري</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="Units with drawn floor plans and filters, and a down payment and instalment calculator with a schedule">وحدات بمخططات مرسومة وفلاتر، وحاسبة مقدم وقسط بجدول سداد</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -461,7 +493,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/autocare-d800.webp" srcset="assets/shots/autocare-d480.webp 480w, assets/shots/autocare-d800.webp 800w, assets/shots/autocare-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="2100" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/autocare-m300.webp" srcset="assets/shots/autocare-m300.webp 300w, assets/shots/autocare-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2922" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: مركز صيانة سيارات" data-en-label="Play page preview: Car service centre"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/autocare-d.webp&quot;,1200,7243]],&quot;m&quot;:[[&quot;assets/full/autocare-m.webp&quot;,520,15000],[&quot;assets/full/autocare-m-2.webp&quot;,520,4017]]}" aria-label="اعرض الصفحة كاملة: مركز صيانة سيارات" data-en-label="View the full page: Car service centre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Car service">صيانة سيارات</span></span><h3><a class="lnk" href="work/autocare/" target="_blank" rel="noopener"><span data-en="Car service centre">مركز صيانة سيارات</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="A mileage-based service calculator with a gauge and booking a lift slot, in Arabic and English">حاسبة صيانة حسب قراءة العداد، وحجز موعد على الرافعة، عربي وإنجليزي</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -469,7 +501,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/menu-d800.webp" srcset="assets/shots/menu-d480.webp 480w, assets/shots/menu-d800.webp 800w, assets/shots/menu-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="2100" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/menu-m300.webp" srcset="assets/shots/menu-m300.webp 300w, assets/shots/menu-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2922" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: منيو مطعم مشويات" data-en-label="Play page preview: Grill restaurant menu"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/menu-d.webp&quot;,1200,4008]],&quot;m&quot;:[[&quot;assets/full/menu-m.webp&quot;,520,7204]]}" aria-label="اعرض الصفحة كاملة: منيو مطعم مشويات" data-en-label="View the full page: Grill restaurant menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Restaurant">مطعم</span></span><h3><a class="lnk" href="work/menu/" target="_blank" rel="noopener"><span data-en="Grill restaurant menu">منيو مطعم مشويات</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="A priced menu; the order builds itself and goes to WhatsApp">منيو بالأسعار، والطلب بيتجمع ويتبعت جاهز على واتساب</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -477,7 +509,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/venue-d800.webp" srcset="assets/shots/venue-d480.webp 480w, assets/shots/venue-d800.webp 800w, assets/shots/venue-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="2100" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/venue-m300.webp" srcset="assets/shots/venue-m300.webp 300w, assets/shots/venue-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2922" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: قاعة أفراح ومناسبات" data-en-label="Play page preview: Wedding and events hall"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/venue-d.webp&quot;,1200,3581]],&quot;m&quot;:[[&quot;assets/full/venue-m.webp&quot;,520,9819]]}" aria-label="اعرض الصفحة كاملة: قاعة أفراح ومناسبات" data-en-label="View the full page: Wedding and events hall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Events hall">قاعة مناسبات</span></span><h3><a class="lnk" href="work/venue/" target="_blank" rel="noopener"><span data-en="Wedding and events hall">قاعة أفراح ومناسبات</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="Available days, a price and deposit estimate, a booking request">تقويم الأيام المتاحة، تقدير السعر والعربون، وطلب حجز</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -485,7 +517,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/kitchen-d800.webp" srcset="assets/shots/kitchen-d480.webp 480w, assets/shots/kitchen-d800.webp 800w, assets/shots/kitchen-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="2100" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/kitchen-m300.webp" srcset="assets/shots/kitchen-m300.webp 300w, assets/shots/kitchen-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2922" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: حاسبة سعر لورشة مطابخ" data-en-label="Play page preview: Kitchen workshop price calculator"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/kitchen-d.webp&quot;,1200,3169]],&quot;m&quot;:[[&quot;assets/full/kitchen-m.webp&quot;,520,9883]]}" aria-label="اعرض الصفحة كاملة: حاسبة سعر لورشة مطابخ" data-en-label="View the full page: Kitchen workshop price calculator"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Kitchen workshop">ورشة مطابخ</span></span><h3><a class="lnk" href="work/kitchen/" target="_blank" rel="noopener"><span data-en="Kitchen workshop price calculator">حاسبة سعر لورشة مطابخ</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="An estimate from your measurements with a live kitchen plan">سعر تقريبي من المقاسات مع رسمة للمطبخ بتتغير وانت بتكتب</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -493,7 +525,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/rentals-d800.webp" srcset="assets/shots/rentals-d480.webp 480w, assets/shots/rentals-d800.webp 800w, assets/shots/rentals-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="2100" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/rentals-m300.webp" srcset="assets/shots/rentals-m300.webp 300w, assets/shots/rentals-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2922" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: شقق مفروشة للإيجار" data-en-label="Play page preview: Furnished apartments for rent"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/rentals-d.webp&quot;,1200,3458]],&quot;m&quot;:[[&quot;assets/full/rentals-m.webp&quot;,520,13064]]}" aria-label="اعرض الصفحة كاملة: شقق مفروشة للإيجار" data-en-label="View the full page: Furnished apartments for rent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Furnished flats">شقق مفروشة</span></span><h3><a class="lnk" href="work/rentals/" target="_blank" rel="noopener"><span data-en="Furnished apartments for rent">شقق مفروشة للإيجار</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="Filter flats, compare three, request a viewing">فلترة الشقق، مقارنة 3 شقق، وطلب معاينة</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -501,7 +533,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/clinic-d800.webp" srcset="assets/shots/clinic-d480.webp 480w, assets/shots/clinic-d800.webp 800w, assets/shots/clinic-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="1331" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/clinic-m300.webp" srcset="assets/shots/clinic-m300.webp 300w, assets/shots/clinic-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2922" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: عيادة جلدية وتجميل" data-en-label="Play page preview: Dermatology clinic"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/clinic-d.webp&quot;,1200,1997]],&quot;m&quot;:[[&quot;assets/full/clinic-m.webp&quot;,520,5437]]}" aria-label="اعرض الصفحة كاملة: عيادة جلدية وتجميل" data-en-label="View the full page: Dermatology clinic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Clinic">عيادة</span></span><h3><a class="lnk" href="work/clinic/" target="_blank" rel="noopener"><span data-en="Dermatology clinic">عيادة جلدية وتجميل</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="Services, hours and booking a visit">الخدمات والمواعيد وحجز كشف</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -509,7 +541,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/gym-d800.webp" srcset="assets/shots/gym-d480.webp 480w, assets/shots/gym-d800.webp 800w, assets/shots/gym-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="2100" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/gym-m300.webp" srcset="assets/shots/gym-m300.webp 300w, assets/shots/gym-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2922" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: جيم وحمام سباحة" data-en-label="Play page preview: Gym and pool"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/gym-d.webp&quot;,1200,3573]],&quot;m&quot;:[[&quot;assets/full/gym-m.webp&quot;,520,6856]]}" aria-label="اعرض الصفحة كاملة: جيم وحمام سباحة" data-en-label="View the full page: Gym and pool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Gym">جيم</span></span><h3><a class="lnk" href="work/gym/" target="_blank" rel="noopener"><span data-en="Gym and pool">جيم وحمام سباحة</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="Memberships, gym and pool tabs, a photo gallery">الاشتراكات، تابات للجيم والبيسين، ومعرض صور</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -517,7 +549,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/flowers-d800.webp" srcset="assets/shots/flowers-d480.webp 480w, assets/shots/flowers-d800.webp 800w, assets/shots/flowers-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="2100" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/flowers-m300.webp" srcset="assets/shots/flowers-m300.webp 300w, assets/shots/flowers-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2922" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: محل ورد وهدايا" data-en-label="Play page preview: Flower and gift shop"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/flowers-d.webp&quot;,1200,3769]],&quot;m&quot;:[[&quot;assets/full/flowers-m.webp&quot;,520,7039]]}" aria-label="اعرض الصفحة كاملة: محل ورد وهدايا" data-en-label="View the full page: Flower and gift shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Florist">ورد وهدايا</span></span><h3><a class="lnk" href="work/flowers/" target="_blank" rel="noopener"><span data-en="Flower and gift shop">محل ورد وهدايا</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="Seasonal bouquets and a photo catalogue">بوكيهات حسب الموسم وكتالوج بالصور</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -525,7 +557,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/law-d800.webp" srcset="assets/shots/law-d480.webp 480w, assets/shots/law-d800.webp 800w, assets/shots/law-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="1373" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/law-m300.webp" srcset="assets/shots/law-m300.webp 300w, assets/shots/law-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2213" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: مكتب محاماة" data-en-label="Play page preview: Law office"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/law-d.webp&quot;,1200,2059]],&quot;m&quot;:[[&quot;assets/full/law-m.webp&quot;,520,3836]]}" aria-label="اعرض الصفحة كاملة: مكتب محاماة" data-en-label="View the full page: Law office"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Law office">محاماة</span></span><h3><a class="lnk" href="work/law/" target="_blank" rel="noopener"><span data-en="Law office">مكتب محاماة</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="Practice areas and a consultation request form">مجالات العمل ونموذج طلب استشارة</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -533,7 +565,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/gift-d800.webp" srcset="assets/shots/gift-d480.webp 480w, assets/shots/gift-d800.webp 800w, assets/shots/gift-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="2100" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/gift-m300.webp" srcset="assets/shots/gift-m300.webp 300w, assets/shots/gift-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2922" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: هدايا وتغليف" data-en-label="Play page preview: Gift wrapping shop"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/gift-d.webp&quot;,1200,3606]],&quot;m&quot;:[[&quot;assets/full/gift-m.webp&quot;,520,7503]]}" aria-label="اعرض الصفحة كاملة: هدايا وتغليف" data-en-label="View the full page: Gift wrapping shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Gift shop">هدايا</span></span><h3><a class="lnk" href="work/gift/" target="_blank" rel="noopener"><span data-en="Gift wrapping shop">هدايا وتغليف</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="Wrapping styles and a gift builder with a ready WhatsApp message">أنواع التغليف ومنشئ هدية برسالة جاهزة على واتساب</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -541,7 +573,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/carwash-d800.webp" srcset="assets/shots/carwash-d480.webp 480w, assets/shots/carwash-d800.webp 800w, assets/shots/carwash-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="2100" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/carwash-m300.webp" srcset="assets/shots/carwash-m300.webp 300w, assets/shots/carwash-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2922" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: مغسلة سيارات" data-en-label="Play page preview: Car wash"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/carwash-d.webp&quot;,1200,3333]],&quot;m&quot;:[[&quot;assets/full/carwash-m.webp&quot;,520,6409]]}" aria-label="اعرض الصفحة كاملة: مغسلة سيارات" data-en-label="View the full page: Car wash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Car wash">مغسلة سيارات</span></span><h3><a class="lnk" href="work/carwash/" target="_blank" rel="noopener"><span data-en="Car wash">مغسلة سيارات</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="Pick a size and package, book a slot on WhatsApp">اختيار الحجم والباقة وحجز ميعاد على واتساب</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -549,7 +581,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/barber-d800.webp" srcset="assets/shots/barber-d480.webp 480w, assets/shots/barber-d800.webp 800w, assets/shots/barber-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="1948" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/barber-m300.webp" srcset="assets/shots/barber-m300.webp 300w, assets/shots/barber-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2590" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: صالون حلاقة رجالي" data-en-label="Play page preview: Barber shop"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/barber-d.webp&quot;,1200,2922]],&quot;m&quot;:[[&quot;assets/full/barber-m.webp&quot;,520,4489]]}" aria-label="اعرض الصفحة كاملة: صالون حلاقة رجالي" data-en-label="View the full page: Barber shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Barber">حلاقة</span></span><h3><a class="lnk" href="work/barber/" target="_blank" rel="noopener"><span data-en="Barber shop">صالون حلاقة رجالي</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="Prices, location and WhatsApp booking">الأسعار والمكان وحجز على واتساب</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -557,7 +589,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/autobody-d800.webp" srcset="assets/shots/autobody-d480.webp 480w, assets/shots/autobody-d800.webp 800w, assets/shots/autobody-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="1716" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/autobody-m300.webp" srcset="assets/shots/autobody-m300.webp 300w, assets/shots/autobody-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2922" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: ورشة سمكرة ودهان" data-en-label="Play page preview: Auto body and paint shop"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/autobody-d.webp&quot;,1200,2573]],&quot;m&quot;:[[&quot;assets/full/autobody-m.webp&quot;,520,7467]]}" aria-label="اعرض الصفحة كاملة: ورشة سمكرة ودهان" data-en-label="View the full page: Auto body and paint shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Auto body">ورشة سيارات</span></span><h3><a class="lnk" href="work/autobody/" target="_blank" rel="noopener"><span data-en="Auto body and paint shop">ورشة سمكرة ودهان</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="Pick a service and send the request on WhatsApp">اختيار الخدمة وإرسال الطلب على واتساب</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -565,7 +597,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/spa-d800.webp" srcset="assets/shots/spa-d480.webp 480w, assets/shots/spa-d800.webp 800w, assets/shots/spa-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="1806" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/spa-m300.webp" srcset="assets/shots/spa-m300.webp 300w, assets/shots/spa-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2545" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: سبا للسيدات" data-en-label="Play page preview: Women's spa"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/spa-d.webp&quot;,1200,2708]],&quot;m&quot;:[[&quot;assets/full/spa-m.webp&quot;,520,4411]]}" aria-label="اعرض الصفحة كاملة: سبا للسيدات" data-en-label="View the full page: Women's spa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Spa">سبا</span></span><h3><a class="lnk" href="work/spa/" target="_blank" rel="noopener"><span data-en="Women's spa">سبا للسيدات</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="Services, a private setting and WhatsApp booking">الخدمات والخصوصية وحجز على واتساب</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -573,7 +605,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/laundry-d800.webp" srcset="assets/shots/laundry-d480.webp 480w, assets/shots/laundry-d800.webp 800w, assets/shots/laundry-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="1603" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/laundry-m300.webp" srcset="assets/shots/laundry-m300.webp 300w, assets/shots/laundry-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2922" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: مغسلة ملابس" data-en-label="Play page preview: Laundry"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/laundry-d.webp&quot;,1200,2404]],&quot;m&quot;:[[&quot;assets/full/laundry-m.webp&quot;,520,5385]]}" aria-label="اعرض الصفحة كاملة: مغسلة ملابس" data-en-label="View the full page: Laundry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Laundry">مغسلة ملابس</span></span><h3><a class="lnk" href="work/laundry/" target="_blank" rel="noopener"><span data-en="Laundry">مغسلة ملابس</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="Choose items and send the order on WhatsApp">تحديد القطع وإرسال الطلب على واتساب</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -581,7 +613,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
       <div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/shots/language-d800.webp" srcset="assets/shots/language-d480.webp 480w, assets/shots/language-d800.webp 800w, assets/shots/language-d1200.webp 1200w" sizes="(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw" width="800" height="2100" alt="" loading="lazy" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="assets/shots/language-m300.webp" srcset="assets/shots/language-m300.webp 300w, assets/shots/language-m520.webp 520w" sizes="(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw" width="300" height="2922" alt="" loading="lazy" decoding="async"></div></div>
-        <button class="play" type="button" aria-pressed="false" aria-label="تشغيل معاينة الصفحة: مركز لغات" data-en-label="Play page preview: Language centre"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button class="play" type="button" aria-haspopup="dialog" data-full="{&quot;d&quot;:[[&quot;assets/full/language-d.webp&quot;,1200,3702]],&quot;m&quot;:[[&quot;assets/full/language-m.webp&quot;,520,10308]]}" aria-label="اعرض الصفحة كاملة: مركز لغات" data-en-label="View the full page: Language centre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
       <div class="meta"><span class="tag"><b data-en="Website">موقع</b><span data-en="Language centre">مركز لغات</span></span><h3><a class="lnk" href="work/language/" target="_blank" rel="noopener"><span data-en="Language centre">مركز لغات</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="Courses and levels, booking a placement test">الكورسات والمستويات وحجز اختبار مستوى</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></div>
       </article>
@@ -663,6 +695,21 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
     </dl>
   </section>
 </main>
+<dialog class="viewer" id="viewer" aria-labelledby="vw-title">
+  <div class="vw-top">
+    <b class="vw-title" id="vw-title"></b>
+    <div class="vw-ctl">
+      <div class="vw-seg" role="group" aria-label="طريقة العرض" data-en-label="View as"><button type="button" data-v="d" aria-pressed="true" data-en="Desktop">كمبيوتر</button><button type="button" data-v="m" aria-pressed="false" data-en="Phone">موبايل</button></div>
+      <button class="vw-ic" id="vw-pp" type="button" aria-pressed="true" aria-label="الحركة التلقائية" data-en-label="Auto scroll"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5v14l11-7z"/></svg></button>
+      <a class="btn b1 vw-open" id="vw-open" href="./" target="_blank" rel="noopener"><span data-en="Open sample">افتح النموذج</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a>
+    </div>
+    <button class="vw-ic vw-x" id="vw-x" type="button" aria-label="قفل العرض" data-en-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="vw-body" id="vw-body" tabindex="0" aria-label="الصفحة كاملة" data-en-label="Full page">
+    <div class="vw-frame d" id="vw-frame"></div>
+    <div class="vw-end"><span data-en="This is a picture of the page. Open it to try it yourself.">دي صورة من الصفحة. افتحها وجربها بنفسك.</span><a class="btn b2 vw-open" id="vw-open2" href="./" target="_blank" rel="noopener"><span data-en="Open sample">افتح النموذج</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></div>
+  </div>
+</dialog>
 
 <footer>
   <div class="wrap">
@@ -672,7 +719,7 @@ footer a{color:var(--muted);display:inline-block;padding:11px 6px}
 </footer>
 
 <script>
-var HERO=[{"bg":"#151a21","glow":"#d4b26a","bar":"#232a33","d":"assets/shots/registry-d480.webp 480w, assets/shots/registry-d800.webp 800w, assets/shots/registry-d1200.webp 1200w","m":"assets/shots/registry-m300.webp 300w, assets/shots/registry-m520.webp 520w","d0":"assets/shots/registry-d800.webp","m0":"assets/shots/registry-m300.webp","href":"work/registry/","ar":"الشهادات","en":"Certificates"},{"bg":"#1d7a40","glow":"#f2d36b","bar":"#f6f4ee","d":"assets/shots/market-pos-d480.webp 480w, assets/shots/market-pos-d800.webp 800w, assets/shots/market-pos-d1200.webp 1200w","m":"assets/shots/market-pos-m300.webp 300w, assets/shots/market-pos-m520.webp 520w","d0":"assets/shots/market-pos-d800.webp","m0":"assets/shots/market-pos-m300.webp","href":"work/market-pos/","ar":"كاشير الماركت","en":"Market till"},{"bg":"#0e3b43","glow":"#e4572e","bar":"#f6eedf","d":"assets/shots/travel-d480.webp 480w, assets/shots/travel-d800.webp 800w, assets/shots/travel-d1200.webp 1200w","m":"assets/shots/travel-m300.webp 300w, assets/shots/travel-m520.webp 520w","d0":"assets/shots/travel-d800.webp","m0":"assets/shots/travel-m300.webp","href":"work/travel/","ar":"مكتب السياحة","en":"Travel agency"},{"bg":"#123a88","glow":"#9cc0ff","bar":"#f7f8f6","d":"assets/shots/dental-d480.webp 480w, assets/shots/dental-d800.webp 800w, assets/shots/dental-d1200.webp 1200w","m":"assets/shots/dental-m300.webp 300w, assets/shots/dental-m520.webp 520w","d0":"assets/shots/dental-d800.webp","m0":"assets/shots/dental-m300.webp","href":"work/dental/","ar":"عيادة الأسنان","en":"Dental clinic"}];
+var HERO=[{"full":{"d":[["assets/full/registry-d.webp",1200,1343]],"m":[["assets/full/registry-m.webp",520,4024]]},"bg":"#151a21","glow":"#d4b26a","bar":"#232a33","d":"assets/shots/registry-d480.webp 480w, assets/shots/registry-d800.webp 800w, assets/shots/registry-d1200.webp 1200w","m":"assets/shots/registry-m300.webp 300w, assets/shots/registry-m520.webp 520w","d0":"assets/shots/registry-d800.webp","m0":"assets/shots/registry-m300.webp","href":"work/registry/","ar":"الشهادات","en":"Certificates","t":["نظام شهادات وتحقق بالـ QR","Certificates with QR verification"]},{"full":{"d":[["assets/full/market-pos-d.webp",1200,4460]],"m":[["assets/full/market-pos-m.webp",520,12983]]},"bg":"#1d7a40","glow":"#f2d36b","bar":"#f6f4ee","d":"assets/shots/market-pos-d480.webp 480w, assets/shots/market-pos-d800.webp 800w, assets/shots/market-pos-d1200.webp 1200w","m":"assets/shots/market-pos-m300.webp 300w, assets/shots/market-pos-m520.webp 520w","d0":"assets/shots/market-pos-d800.webp","m0":"assets/shots/market-pos-m300.webp","href":"work/market-pos/","ar":"كاشير الماركت","en":"Market till","t":["نظام كاشير ومخزن لماركت","Supermarket till and stock system"]},{"full":{"d":[["assets/full/travel-d.webp",1200,7476]],"m":[["assets/full/travel-m.webp",520,15000],["assets/full/travel-m-2.webp",520,4384]]},"bg":"#0e3b43","glow":"#e4572e","bar":"#f6eedf","d":"assets/shots/travel-d480.webp 480w, assets/shots/travel-d800.webp 800w, assets/shots/travel-d1200.webp 1200w","m":"assets/shots/travel-m300.webp 300w, assets/shots/travel-m520.webp 520w","d0":"assets/shots/travel-d800.webp","m0":"assets/shots/travel-m300.webp","href":"work/travel/","ar":"مكتب السياحة","en":"Travel agency","t":["مكتب سياحة","Travel agency"]},{"full":{"d":[["assets/full/dental-d.webp",1200,5864]],"m":[["assets/full/dental-m.webp",520,14331]]},"bg":"#123a88","glow":"#9cc0ff","bar":"#f7f8f6","d":"assets/shots/dental-d480.webp 480w, assets/shots/dental-d800.webp 800w, assets/shots/dental-d1200.webp 1200w","m":"assets/shots/dental-m300.webp 300w, assets/shots/dental-m520.webp 520w","d0":"assets/shots/dental-d800.webp","m0":"assets/shots/dental-m300.webp","href":"work/dental/","ar":"عيادة الأسنان","en":"Dental clinic","t":["عيادة أسنان","Dental clinic"]}];
 (function(){
   if(top!==self){try{top.location=location.href}catch(e){}}
   document.documentElement.classList.add('js');
@@ -729,26 +776,87 @@ var HERO=[{"bg":"#151a21","glow":"#d4b26a","bar":"#232a33","d":"assets/shots/reg
 
   /* page preview: the screenshot scrolls inside its frame */
   function Preview(stage){
-    var imgs=[].slice.call(stage.querySelectorAll('.scr img')),btn=stage.querySelector('.play'),on=false,back=null,self=this;
+    var imgs=[].slice.call(stage.querySelectorAll('.scr img')),on=false,self=this;
     function dist(img){var s=img.parentNode;return Math.max(0,img.offsetHeight-s.clientHeight)}
     this.start=function(){
-      if(reduce)return;clearTimeout(back);on=true;stage.classList.add('run');
+      if(reduce)return;on=true;stage.classList.add('run');
       var d=Math.max.apply(null,imgs.map(function(i){return dist(i)/i.parentNode.clientWidth}));
       var ms=Math.min(9000,Math.max(2600,d*2600));
       imgs.forEach(function(i){i.style.transitionDuration=ms+'ms';i.style.transform='translate3d(0,'+(-dist(i))+'px,0)'});
-      if(btn)btn.setAttribute('aria-pressed','true');
       return ms;
     };
     this.stop=function(){
-      clearTimeout(back);on=false;stage.classList.remove('run');
+      on=false;stage.classList.remove('run');
       imgs.forEach(function(i){i.style.transitionDuration='';i.style.transform=''});
-      if(btn)btn.setAttribute('aria-pressed','false');
     };
-    this.once=function(){var ms=self.start();if(ms)back=setTimeout(self.stop,ms+1400)};
     this.on=function(){return on};
-    if(btn&&finePointer)btn.setAttribute('tabindex','-1');
-    if(btn)btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();on?self.stop():self.once()});
   }
+
+  /* full-page viewer: every play button opens the whole page without leaving the portfolio */
+  var vw=document.getElementById('viewer'),vb=document.getElementById('vw-body'),vf=document.getElementById('vw-frame'),vt=document.getElementById('vw-title'),
+      vpp=document.getElementById('vw-pp'),vo=[document.getElementById('vw-open'),document.getElementById('vw-open2')],vseg=[].slice.call(vw.querySelectorAll('.vw-seg button'));
+  var V={src:null,mode:'d',auto:false,raf:0,last:0,pos:0,wait:0,from:null};
+  function vwStop(){V.auto=false;cancelAnimationFrame(V.raf);clearTimeout(V.wait);vpp.setAttribute('aria-pressed','false')}
+  function vwTick(t){
+    if(!V.auto)return;
+    var dt=V.last?Math.min(64,t-V.last):16;V.last=t;
+    var max=vb.scrollHeight-vb.clientHeight,speed=Math.max(70,vb.clientHeight*.2);
+    V.pos=Math.min(max,V.pos+speed*dt/1000);vb.scrollTop=V.pos;
+    if(V.pos>=max-1){vwStop();return}
+    V.raf=requestAnimationFrame(vwTick);
+  }
+  function vwPlay(){
+    if(reduce)return;
+    var max=vb.scrollHeight-vb.clientHeight;if(max<4)return;
+    if(vb.scrollTop>=max-2)vb.scrollTop=0;
+    V.pos=vb.scrollTop;V.last=0;V.auto=true;vpp.setAttribute('aria-pressed','true');cancelAnimationFrame(V.raf);V.raf=requestAnimationFrame(vwTick);
+  }
+  function vwMode(m){
+    vwStop();V.mode=m;
+    vseg.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===m?'true':'false')});
+    vf.className='vw-frame '+m;vf.textContent='';vb.scrollTop=0;
+    var list=V.src[m],left=list.length;
+    list.forEach(function(it){
+      var im=document.createElement('img');im.alt='';im.decoding='async';im.width=it.w;im.height=it.h;
+      if(it.srcset){im.srcset=it.srcset;im.sizes=m==='d'?'(max-width:1224px) calc(100vw - 24px), 1200px':'(max-width:414px) calc(100vw - 40px), 374px'}
+      im.src=it.src;
+      function ok(){im.classList.add('ok');if(--left===0&&vw.open&&V.mode===m){clearTimeout(V.wait);V.wait=setTimeout(vwPlay,700)}}
+      if(im.complete&&im.naturalWidth)ok();else{im.addEventListener('load',ok,{once:true});im.addEventListener('error',ok,{once:true})}
+      vf.appendChild(im);
+    });
+  }
+  function vwOpen(btn,name,href){
+    var st=btn.closest('.stage'),src={d:[],m:[]},full=null;
+    try{full=JSON.parse(btn.getAttribute('data-full')||'null')}catch(e){}
+    ['d','m'].forEach(function(t){
+      if(full&&full[t])src[t]=full[t].map(function(x){return {src:x[0],w:x[1],h:x[2]}});
+      else{var im=st.querySelector(t==='d'?'.lap img':'.ph img');src[t]=[{src:im.getAttribute('src'),srcset:im.getAttribute('srcset'),w:im.getAttribute('width'),h:im.getAttribute('height')}]}
+    });
+    V.src=src;V.from=btn;
+    var cs=getComputedStyle(st);vw.style.setProperty('--vbar',cs.getPropertyValue('--bar'));vw.style.setProperty('--vglow',cs.getPropertyValue('--glow'));
+    vt.textContent=name;vo.forEach(function(a){a.href=href});
+    document.documentElement.classList.add('vw-lock');
+    if(vw.showModal)vw.showModal();else vw.setAttribute('open','');
+    vwMode(matchMedia('(max-width:700px)').matches?'m':'d');
+    vb.focus({preventScroll:true});
+  }
+  function vwClose(){if(vw.close&&vw.open)vw.close();else vwClosed()}
+  function vwClosed(){vwStop();vw.removeAttribute('open');vf.textContent='';document.documentElement.classList.remove('vw-lock');if(V.from)V.from.focus({preventScroll:true})}
+  vw.addEventListener('close',vwClosed);
+  document.getElementById('vw-x').addEventListener('click',vwClose);
+  vseg.forEach(function(b){b.addEventListener('click',function(){if(b.getAttribute('aria-pressed')!=='true')vwMode(b.dataset.v)})});
+  vpp.addEventListener('click',function(){V.auto?vwStop():vwPlay()});
+  ['wheel','touchstart','pointerdown'].forEach(function(ev){vb.addEventListener(ev,function(){if(V.auto)vwStop()},{passive:true})});
+  vb.addEventListener('keydown',function(e){if(V.auto&&/^(Arrow|Page|Home|End| )/.test(e.key))vwStop()});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&vw.hasAttribute('open')&&!vw.close)vwClose()});
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.play');if(!b)return;
+    e.preventDefault();e.stopPropagation();
+    var card=b.closest('.card'),name,href;
+    if(card){var l=card.querySelector('.lnk');name=l.firstElementChild.textContent;href=l.getAttribute('href')}
+    else{name=document.getElementById('show-name').textContent;href=document.getElementById('show-open').getAttribute('href')}
+    vwOpen(b,name,href);
+  });
   [].forEach.call(document.querySelectorAll('.stage'),function(st){
     var pv=new Preview(st);st._pv=pv;
     var host=st.closest('.card')||st;
@@ -768,6 +876,8 @@ var HERO=[{"bg":"#151a21","glow":"#d4b26a","bar":"#232a33","d":"assets/shots/reg
     function swap(){
       hs.style.setProperty('--bg',p.bg);hs.style.setProperty('--glow',p.glow);hs.style.setProperty('--bar',p.bar);
       imgs[0].srcset=p.d;imgs[1].srcset=p.m;imgs[0].src=p.d0;imgs[1].src=p.m0;open.href=p.href;hopen.href=p.href;
+      var hp=hs.querySelector('.play');if(p.full)hp.setAttribute('data-full',JSON.stringify(p.full));else hp.removeAttribute('data-full');
+      hp._arl='اعرض الصفحة كاملة: '+p.t[0];hp.setAttribute('data-en-label','View the full page: '+p.t[1]);hp.setAttribute('aria-label',document.documentElement.lang==='en'?'View the full page: '+p.t[1]:hp._arl);
       sname._ar=p.ar;sname.setAttribute('data-en',p.en);sname.textContent=document.documentElement.lang==='en'?p.en:p.ar;
       var left=2;[].forEach.call(imgs,function(i){function done(){if(--left===0)[].forEach.call(imgs,function(j){j.style.opacity=''})}if(i.complete)done();else{i.addEventListener('load',done,{once:true});i.addEventListener('error',done,{once:true})}});
     }
