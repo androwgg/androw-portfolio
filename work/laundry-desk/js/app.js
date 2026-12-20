@@ -561,7 +561,7 @@ function viewToday() {
     bks.length ? h('ul', { class: 'list' }, bks.map((b) => {
       const c = cust(b.cust);
       const past = at(b.date, b.time) + HOUR < now && b.status !== 'done';
-      return h('li', null, h('span', { class: 'num nowrap' }, fmtTime(b.time)), kindTag(b.kind),
+      return h('li', null, h('span', { class: 'nowrap' }, fmtTime(b.time)), kindTag(b.kind),
         h('div', { class: 'grow' }, h('div', { class: 'ellip' }, c.name), h('div', { class: 'sub ellip' }, b.kind === 'dropoff' ? 'هيعدي على المحل' : b.area || '')),
         b.status === 'done' ? badge('خلص', 'ok') : b.status === 'new' ? badge('مستني تأكيد', 'warn') : past ? badge('فات ميعاده', 'bad') : null,
         h('button', { type: 'button', class: 'btn btn-sm', 'data-fk': `b-${b.id}`, onclick: () => bookingDialog(b) }, 'افتح'));
@@ -907,7 +907,7 @@ function viewBook(arg) {
       const dr = capInfo('dropoff', d, t);
       const past = at(d, t) + stepMin() * MIN <= now;
       return h('div', { class: ['slot', past && 'past'] },
-        h('div', { class: 'slot-t num' }, fmtTime(t)),
+        h('div', { class: 'slot-t nowrap' }, fmtTime(t)),
         h('div', { class: 'slot-b' },
           list.map((b) => h('button', { type: 'button', class: ['bk', b.status === 'new' && 'new'], 'data-fk': `b-${b.id}`, onclick: () => bookingDialog(b) }, kindTag(b.kind), h('span', { class: 'ellip' }, cust(b.cust).name), b.status === 'done' ? icon(I.check, 'ic-sm') : null)),
           !past ? h('button', { type: 'button', class: 'add-slot', 'data-fk': `as-${d}-${t}`, 'aria-label': `حجز جديد الساعة ${fmtTime(t)}`, onclick: () => bookingDialog(null, { date: d, time: t }) }, '+ حجز') : null,

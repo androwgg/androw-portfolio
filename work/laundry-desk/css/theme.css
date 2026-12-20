@@ -129,7 +129,7 @@ select option{background:#23282d;color:var(--ink)}
 .slot-b{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
 .bk{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--g2);cursor:pointer;color:inherit;font-size:13.5px;max-width:100%}
 .bk:hover{border-color:var(--line-hover)}
-.bk .k{font-size:12px;padding:1px 6px;border-radius:6px}
+.k{font-size:12px;padding:1px 6px;border-radius:6px;white-space:nowrap;flex:none}
 .k-pickup{background:var(--info-bg);color:var(--info-ink)}
 .k-delivery{background:var(--ok-bg);color:var(--ok-ink)}
 .k-dropoff{background:var(--warn-bg);color:var(--warn-ink)}
