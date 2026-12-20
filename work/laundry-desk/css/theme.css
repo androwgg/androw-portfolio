@@ -76,7 +76,7 @@ select option{background:#23282d;color:var(--ink)}
 .kick{font-size:13px;color:var(--faint);display:block;margin-bottom:2px}
 .hero-day{display:grid;gap:16px;grid-template-columns:1fr;margin-bottom:18px}
 @media (min-width:1100px){.hero-day{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
-.eta{padding:20px;display:grid;gap:12px}
+.eta{padding:20px;display:grid;gap:12px;align-content:start}
 .eta-big{font-size:clamp(26px,3vw,36px);font-weight:500;line-height:1.2}
 .eta-big .acc{color:var(--acc-text)}
 .eta-meta{display:flex;flex-wrap:wrap;gap:8px}
@@ -99,7 +99,7 @@ select option{background:#23282d;color:var(--ink)}
 .ocard .top{display:flex;align-items:center;gap:8px}
 .ocard .no{font-size:12.5px;color:var(--faint)}
 .ocard .nm{font-weight:500}
-.ocard .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;color:var(--muted)}
+.ocard .meta{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12.5px;color:var(--muted)}
 .ocard.late{border-color:rgba(248,113,113,.5)}
 .col-empty{font-size:13px;color:var(--faint);padding:10px 4px;text-align:center}
 

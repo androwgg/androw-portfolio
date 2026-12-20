@@ -9,7 +9,7 @@ import { I, MARK, STACK } from './art.js';
 // Every name, phone number, address and record here is invented for the demo.
 // Lookup tables have no prototype, so a key read from storage such as "__proto__" finds nothing.
 const STORE_KEY = 'raghwa-laundry-demo';
-const VERSION = 1;
+const VERSION = 2; // 2: seed times on quarter hours inside opening hours
 const BIZ = 'مغسلة رغوة';
 const BIZ_SUB = 'غسيل وكي ودراي كلين';
 const MIN = 60000;
@@ -116,6 +116,18 @@ function seed() {
 
   const hoursOf = (ms) => { const d = new Date(ms); const hr = settings.hours[d.getDay()]; return hr; };
   const randIn = (dateObj) => { const hr = settings.hours[dateObj.getDay()]; const a = toMin(hr[0]) + 20; const b = toMin(hr[1]) - 60; const m = a + Math.floor(r() * (b - a)); return at(iso(dateObj), fromMin(m - (m % 5))); };
+  // Seed times land on quarter hours inside opening hours, like real shop times.
+  const snap = (ms) => {
+    const q = 15 * MIN;
+    let t = Math.round(ms / q) * q;
+    const d = new Date(t);
+    const hr = settings.hours[d.getDay()];
+    if (!hr) return t;
+    const m = d.getHours() * 60 + d.getMinutes();
+    if (m < toMin(hr[0]) + 30) t = at(iso(d), fromMin(toMin(hr[0]) + 60));
+    else if (m > toMin(hr[1]) - 30) t = at(iso(d), fromMin(toMin(hr[1]) - 60));
+    return t;
+  };
   const makeItems = () => {
     const n = 1 + Math.floor(r() * 3);
     const out = [];
@@ -143,7 +155,7 @@ function seed() {
       const created = randIn(day);
       const urgent = r() < 0.12;
       const o = { id: uid('o'), no: no++, cust: c.id, items: makeItems(), created, urgent, delivery: r() < 0.35, disc: r() < 0.1 ? 10 : 0, note: '', stage: 'out', pays: [], log: [] };
-      o.due = created + (urgent ? 4 : 24 + Math.floor(r() * 24)) * HOUR;
+      o.due = snap(created + (urgent ? 4 : 24 + Math.floor(r() * 24)) * HOUR);
       const outAt = o.due + Math.floor(r() * 6) * HOUR;
       const t = total(o);
       const method = r() < 0.62 ? 'كاش' : r() < 0.6 ? 'فودافون كاش' : 'إنستاباي';
@@ -156,12 +168,12 @@ function seed() {
   const live = [['recv', 0.5], ['recv', 1], ['wash', 3], ['wash', 5], ['wash', 20], ['iron', 6], ['iron', 22], ['iron', 26], ['ready', 24], ['ready', 28], ['ready', 50], ['recv', 2]];
   live.forEach(([st, ago], i) => {
     const c = customers[(i * 5 + 3) % customers.length];
-    const created = now - ago * HOUR;
+    const created = Math.min(now - 10 * MIN, Math.round((now - ago * HOUR) / (15 * MIN)) * 15 * MIN);
     const urgent = i === 2 || i === 11;
     const o = { id: uid('o'), no: no++, cust: c.id, items: makeItems(), created, urgent, delivery: i % 3 === 0, disc: 0, note: i === 4 ? 'بقعة زيت على كم القميص الأبيض' : '', stage: st, pays: [], log: [] };
-    o.due = created + (urgent ? 4 : 28) * HOUR;
-    if (i === 10) o.due = now - 3 * HOUR; // waiting for pickup since yesterday
-    if (i === 7) o.due = now + 1.5 * HOUR; // close to due
+    o.due = snap(created + (urgent ? 4 : 28) * HOUR);
+    if (i === 10) o.due = snap(now - 26 * HOUR); // ready since yesterday, customer hasn't come
+    if (i === 7) o.due = Math.ceil((now + 1.5 * HOUR) / (15 * MIN)) * 15 * MIN; // close to due
     const t = total(o);
     if (i % 2 === 0) o.pays.push({ a: Math.min(t, 50), m: 'كاش', at: created });
     if (st === 'ready' && i === 9) o.pays = [{ a: t, m: 'فودافون كاش', at: created }];
@@ -608,7 +620,7 @@ function viewOrders() {
             return h('button', { type: 'button', class: ['ocard', isLate(o) && 'late'], 'data-fk': `o-${o.id}`, onclick: () => orderDialog(o.id) },
               h('span', { class: 'top' }, h('span', { class: 'no num' }, String(int(o.no, 0, 1e9))), o.urgent ? badge('مستعجل', 'warn') : null, o.delivery ? badge('توصيل', 'info') : null),
               h('span', { class: 'nm' }, c.name),
-              h('span', { class: 'meta' }, h('span', null, plural(pieces(o), ['قطعة', 'قطعتين', 'قطع'])), h('span', null, '·'), h('span', null, s.k === 'out' ? 'اتسلم' : `ميعاده ${relWhen(o.due)}`)),
+              h('span', { class: 'meta' }, h('span', null, plural(pieces(o), ['قطعة', 'قطعتين', 'قطع'])), s.k === 'out' ? null : h('span', null, `ميعاده ${relWhen(o.due)}`)),
               dueOf(o) > 0 ? h('span', { class: 'meta' }, badge(`باقي ${money(dueOf(o))}`, isLate(o) ? 'bad' : 'neutral')) : h('span', { class: 'meta' }, badge('مدفوع', 'ok')));
           }) : h('p', { class: 'col-empty' }, 'مفيش طلبات هنا')));
       });
