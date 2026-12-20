@@ -300,6 +300,9 @@ const dueOf = (o) => Math.max(0, totalOf(o) - paidOf(o));
 const pieces = (o) => sum(o.items, (x) => int(x.q, 0, 999));
 const active = () => D().orders.filter((o) => o.stage !== 'out');
 const isLate = (o) => o.stage !== 'out' && o.stage !== 'ready' && o.due < Date.now();
+// Arabic counts where the bare singular would read as just a noun: 1 -> 'قطعة واحدة'.
+const ONE = table({ 'قطعة': 'قطعة واحدة', 'طلب': 'طلب واحد', 'بند': 'بند واحد', 'ميعاد': 'ميعاد واحد', 'دقيقة': 'دقيقة واحدة' });
+const pl = (n, forms, zero) => (Math.round(Number(n) || 0) === 1 && has(ONE, forms[0]) ? ONE[forms[0]] : plural(n, forms, zero));
 const orderNo = (o) => `طلب ${int(o.no, 0, 1e9)}`;
 
 function nextStage(o) {
@@ -551,7 +554,7 @@ function viewToday() {
     })) : h('p', { class: 'card-pad muted' }, st.open ? 'مفيش حد في الشيفت دلوقتي حسب الجدول.' : 'المحل مقفول، ومفيش شيفت شغال دلوقتي.'));
 
   const stats = h('div', { class: 'stats' },
-    stat(I.orders, 'طلبات في المحل', num(act.length), `${plural(sum(act, pieces), ['قطعة', 'قطعتين', 'قطع'], 'مفيش قطع')} لسه مااتسلمتش`),
+    stat(I.orders, 'طلبات في المحل', num(act.length), `${pl(sum(act, pieces), ['قطعة', 'قطعتين', 'قطع'], 'مفيش قطع')} لسه مااتسلمتش`),
     stat(I.bag, 'جاهزة ومستنية العميل', num(ready.length), ready.length ? `عليها ${money(sum(ready, dueOf))} لسه ماتدفعتش` : 'مفيش حاجة مستنية'),
     stat(I.cal, 'مواعيد النهارده', num(bks.length), `${num(bks.filter((b) => b.kind === 'pickup').length)} استلام، ${num(bks.filter((b) => b.kind === 'delivery').length)} توصيل، ${num(bks.filter((b) => b.kind === 'dropoff').length)} في المحل`),
     stat(I.money, 'اتحصّل النهارده', money(income), 'كاش وفودافون كاش وإنستاباي'));
@@ -585,7 +588,7 @@ function viewToday() {
   page('today', 'لوحة النهارده', `${dayName(new Date())} ${fmtDate(new Date(), { year: true })}`,
     [h('button', { type: 'button', class: 'btn', onclick: () => bookingDialog(null, { date: d }) }, icon(I.cal), 'حجز جديد'),
       h('button', { type: 'button', class: 'btn btn-primary', onclick: () => newOrderDialog() }, icon(I.plus), 'طلب جديد')],
-    pending.length ? h('p', { class: 'notice warn', style: { marginBottom: '16px' } }, `${plural(pending.length, ['حجز جديد', 'حجزين جداد', 'حجوزات جديدة'])} من صفحة الحجز ${pending.length === 1 ? 'مستني' : 'مستنيين'} تأكيد. `, h('a', { href: '#/book/pending' }, 'شوفهم')) : null,
+    pending.length ? h('p', { class: 'notice warn', style: { marginBottom: '16px' } }, `${plural(pending.length, ['حجز جديد', 'حجزين جداد', 'حجوزات جديدة'])} من صفحة الحجز ${pending.length === 1 ? 'مستني' : 'مستنيين'} تأكيد. `, h('a', { href: '#/book/pending' }, pending.length === 1 ? 'شوفه' : 'شوفهم')) : null,
     h('div', { class: 'hero-day' }, etaCard, crew), stats,
     h('div', { class: 'grid g2', style: { marginBottom: '16px' } }, bkCard, lateCard), lanes);
 }
@@ -620,7 +623,7 @@ function viewOrders() {
             return h('button', { type: 'button', class: ['ocard', isLate(o) && 'late'], 'data-fk': `o-${o.id}`, onclick: () => orderDialog(o.id) },
               h('span', { class: 'top' }, h('span', { class: 'no num' }, String(int(o.no, 0, 1e9))), o.urgent ? badge('مستعجل', 'warn') : null, o.delivery ? badge('توصيل', 'info') : null),
               h('span', { class: 'nm' }, c.name),
-              h('span', { class: 'meta' }, h('span', null, plural(pieces(o), ['قطعة', 'قطعتين', 'قطع'])), s.k === 'out' ? null : h('span', null, `ميعاده ${relWhen(o.due)}`)),
+              h('span', { class: 'meta' }, h('span', null, pl(pieces(o), ['قطعة', 'قطعتين', 'قطع'])), s.k === 'out' ? null : h('span', null, `ميعاده ${relWhen(o.due)}`)),
               dueOf(o) > 0 ? h('span', { class: 'meta' }, badge(`باقي ${money(dueOf(o))}`, isLate(o) ? 'bad' : 'neutral')) : h('span', { class: 'meta' }, badge('مدفوع', 'ok')));
           }) : h('p', { class: 'col-empty' }, 'مفيش طلبات هنا')));
       });
@@ -881,7 +884,7 @@ function viewBook(arg) {
       const open = !!hoursOn(d);
       const n = liveBookings(d).length;
       return h('button', { type: 'button', class: open ? '' : 'off', 'data-fk': `d-${d}`, 'aria-pressed': String(d === ui.bookDay), onclick: () => { ui.bookDay = d; paintDays(); paint(); } },
-        h('span', null, d === today() ? 'النهارده' : dayName(d)), h('b', { class: 'num' }, toDate(d).getDate()), h('span', null, open ? (n ? plural(n, ['ميعاد', 'ميعادين', 'مواعيد']) : 'فاضي') : 'إجازة'));
+        h('span', null, d === today() ? 'النهارده' : dayName(d)), h('b', { class: 'num' }, toDate(d).getDate()), h('span', null, open ? (n ? pl(n, ['ميعاد', 'ميعادين', 'مواعيد']) : 'فاضي') : 'إجازة'));
     }));
   }
   function paint() {
@@ -896,7 +899,7 @@ function viewBook(arg) {
     const hr = hoursOn(d);
     if (!hr) {
       const left = liveBookings(d);
-      mount(holder, pendCard, h('div', { class: 'card' }, empty(STACK, `${dayName(d)} إجازة`, left.length ? `المحل مقفول اليوم ده، بس فيه ${plural(left.length, ['ميعاد', 'ميعادين', 'مواعيد'])} اتحجزت قبل ما تتغير ساعات العمل. افتحها وغيّر ميعادها أو الغيها.` : 'المحل مقفول اليوم ده حسب ساعات العمل. تقدر تغيّرها من صفحة ساعات العمل.', h('a', { class: 'btn', href: '#/time' }, 'ساعات العمل')),
+      mount(holder, pendCard, h('div', { class: 'card' }, empty(STACK, `${dayName(d)} إجازة`, left.length ? `المحل مقفول اليوم ده، بس فيه ${pl(left.length, ['ميعاد', 'ميعادين', 'مواعيد'])} اتحجزت قبل ما تتغير ساعات العمل. افتحها وغيّر ميعادها أو الغيها.` : 'المحل مقفول اليوم ده حسب ساعات العمل. تقدر تغيّرها من صفحة ساعات العمل.', h('a', { class: 'btn', href: '#/time' }, 'ساعات العمل')),
         left.length ? h('div', { class: 'card-pad slot-b' }, left.map((b) => h('button', { type: 'button', class: 'bk', 'data-fk': `b-${b.id}`, onclick: () => bookingDialog(b) }, kindTag(b.kind), h('span', null, `${fmtTime(b.time)}، ${cust(b.cust).name}`)))) : null));
       return;
     }
@@ -1050,7 +1053,7 @@ function customerDialog(id) {
     h('p', { class: 'muted' }, h('span', { class: 'num' }, fmtPhone(c.phone)), `، ${c.area}${c.addr ? `، ${c.addr}` : ''}`),
     h('div', { class: 'stats', style: { marginTop: '12px' } },
       stat(I.orders, 'عدد الطلبات', num(os.length)), stat(I.money, 'دفع لحد دلوقتي', money(sum(os, paidOf))), stat(I.wallet, 'عليه', money(sum(os, dueOf))), stat(I.cal, 'عميل من', fmtDate(c.since || today(), { year: true }))),
-    os.length ? h('ul', { class: 'list' }, os.slice(0, 12).map((o) => h('li', null, h('div', { class: 'grow' }, h('div', null, orderNo(o)), h('div', { class: 'sub' }, `${fmtDate(new Date(o.created))}، ${plural(pieces(o), ['قطعة', 'قطعتين', 'قطع'])}`)), stageBadge(o.stage), h('span', { class: 'num' }, money(totalOf(o))), h('button', { type: 'button', class: 'btn btn-sm', onclick: () => { setTimeout(() => orderDialog(o.id), 0); } }, 'افتح')))) : empty(null, 'لسه معملش طلبات', null),
+    os.length ? h('ul', { class: 'list' }, os.slice(0, 12).map((o) => h('li', null, h('div', { class: 'grow' }, h('div', null, orderNo(o)), h('div', { class: 'sub' }, `${fmtDate(new Date(o.created))}، ${pl(pieces(o), ['قطعة', 'قطعتين', 'قطع'])}`)), stageBadge(o.stage), h('span', { class: 'num' }, money(totalOf(o))), h('button', { type: 'button', class: 'btn btn-sm', onclick: () => { setTimeout(() => orderDialog(o.id), 0); } }, 'افتح')))) : empty(null, 'لسه معملش طلبات', null),
   ], actions: [{ label: 'عدّل البيانات', onClick: () => { setTimeout(() => customerEdit(c), 0); } }, { label: 'طلب جديد للعميل', kind: 'primary', onClick: () => { setTimeout(() => newOrderDialog({ cust: c.id }), 0); } }] });
 }
 function customerEdit(c) {
@@ -1083,7 +1086,7 @@ function viewTeam() {
     let status;
     if (!k) status = badge('إجازة النهارده', 'neutral');
     else if (a && a.out) status = badge(`مشي ${fmtTime(hhmm(a.out))}`, 'neutral');
-    else if (a) status = badge(lateBy(a) > 15 ? `حاضر، اتأخر ${plural(lateBy(a), ['دقيقة', 'دقيقتين', 'دقايق'])}` : `حاضر من ${fmtTime(hhmm(a.in))}`, lateBy(a) > 15 ? 'warn' : 'ok');
+    else if (a) status = badge(lateBy(a) > 15 ? `حاضر، اتأخر ${pl(lateBy(a), ['دقيقة', 'دقيقتين', 'دقايق'])}` : `حاضر من ${fmtTime(hhmm(a.in))}`, lateBy(a) > 15 ? 'warn' : 'ok');
     else if (on) status = badge('لسه ماسجلش حضور', 'bad');
     else status = badge(at(d, tplTimes(k)[0]) > now ? `شيفته ${fmtTime(tplTimes(k)[0])}` : 'الشيفت خلص', 'neutral');
     const btn = !k ? null : !a ? h('button', { type: 'button', class: 'btn btn-sm', 'data-fk': `att-${s.id}`, disabled: at(d, tplTimes(k)[0]) - 2 * HOUR > now, onclick: () => { D().attendance.push({ id: uid('a'), staff: s.id, date: d, in: Date.now(), out: null, wage: int(s.wage, 0, 1e5) }); store.save(); toast(`اتسجل حضور ${s.name}`); } }, icon(I.login, 'ic-sm'), 'سجّل حضور')
@@ -1312,8 +1315,8 @@ function viewMoney() {
   page('money', 'الحسابات', per === 'day' ? 'النهارده' : per === 'week' ? 'آخر 7 أيام' : 'من أول الشهر',
     [seg('mp', [['day', 'النهارده'], ['week', 'آخر 7 أيام'], ['month', 'الشهر ده']], per, (v) => { ui.money = v; refreshKeepFocus(); }, 'الفترة')],
     h('div', { class: 'stats' },
-      stat(I.money, 'اتحصّل', money(income), `${plural(new Set(pays.map((p) => p.o.id)).size, ['طلب', 'طلبين', 'طلبات'], 'مفيش طلبات')}`),
-      stat(I.wallet, 'مصروفات', money(expTotal), `${plural(exps.length, ['بند', 'بندين', 'بنود'], 'مفيش')}`),
+      stat(I.money, 'اتحصّل', money(income), `${pl(new Set(pays.map((p) => p.o.id)).size, ['طلب', 'طلبين', 'طلبات'], 'مفيش طلبات')}`),
+      stat(I.wallet, 'مصروفات', money(expTotal), `${pl(exps.length, ['بند', 'بندين', 'بنود'], 'مفيش')}`),
       stat(I.staff, 'يوميات الموظفين', money(wages), 'محسوبة من الحضور'),
       stat(I.check, 'الصافي', h('span', { class: net >= 0 ? 'pos' : 'neg' }, money(net)), 'اللي اتحصّل ناقص المصروفات واليوميات')),
     h('p', { class: 'notice', style: { marginBottom: '16px' } }, `فلوس لسه ماتحصّلتش من العملاء (طلبات في المحل أو اتسلمت آجل): ${money(owed)}`),
