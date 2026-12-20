@@ -21,6 +21,7 @@
   --backdrop:rgba(8,10,12,.62);--toast-bg:#2a3138;--chart:#63c5ff;
   --st-recv:#9aa7b4;--st-wash:#63c5ff;--st-iron:#f0b35a;--st-ready:#4ade80;--st-out:#7c8691;
 }
+html{background:#1c1f23 linear-gradient(160deg,#20262c,#1b1b1c 46%,#241b16)}
 body{background:transparent;font-weight:400}
 .bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
