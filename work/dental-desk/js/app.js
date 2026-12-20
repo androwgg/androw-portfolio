@@ -41,10 +41,10 @@ const nSess = counted('جلسة واحدة', 'جلستين', 'جلسات', 'جل
 const nStep = counted('خطوة واحدة', 'خطوتين', 'خطوات', 'خطوة', 'مفيش خطوات');
 const nPay = counted('دفعة واحدة', 'دفعتين', 'دفعات', 'دفعة', 'مفيش دفعات');
 // "سنة" is kept for years of age only. A tooth is always "سن" or "ضرس" (see toothWord), never "سنة".
-const nYear = counted('سنة واحدة', 'سنتين', 'سنين', 'سنة');
+const nYear = counted('سنة واحدة', 'سنتين', 'سنين', 'سنة', 'أقل من سنة');
 const nPlan = counted('خطة واحدة', 'خطتين', 'خطط', 'خطة', 'مفيش خطط');
 const nXray = counted('أشعة واحدة', 'أشعتين', 'أشعات', 'أشعة', 'مفيش أشعة');
-const nChair = counted('كرسي واحد', 'كرسيين', 'كراسي', 'كرسي');
+const nChair = counted('كرسي واحد', 'كرسيين', 'كراسي', 'كرسي', 'مفيش كراسي');
 // Gender of the patient for verbs and pronouns: g(p, 'وصل', 'وصلت')
 const g = (p, m, f) => (p && p.gender === 'أنثى' ? f : m);
 // Numbers typed with Arabic-Indic digits (٥٠٠) or thousands separators count too.

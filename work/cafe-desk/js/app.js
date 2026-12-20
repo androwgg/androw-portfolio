@@ -2,12 +2,12 @@ import {
   $, $$, h, mount, svg, icon, num, money, fmtDate, fmtTime, toDate, iso, addDays, dayName,
   latinDigits, normPhone, fmtPhone, matches, uid, sum, rng, plural, createStore, createRouter, toast, openDialog,
   confirmBox, field, setError, badge, empty, seg, demoBanner, debounce, cleanText, barChart as coreBar,
-} from './core.js?v=20261220b';
-import { I, MARK, CUP, PASS } from './art.js?v=20261220b';
+} from './core.js?v=20261220z';
+import { I, MARK, CUP, PASS } from './art.js?v=20261220z';
 import {
   OPT_GROUPS, GROUP_KEYS, normalizeOpts, unitPrice, optsText, billCalc, discNeedsMgr, splitEqual, splitByWeights, itemWeights,
   unassigned, bizDay, resTs, bizHour, toMin, resConflicts, kdsState, lineState, voidRule, payState, cashClose, lineTotal,
-} from './rules.js?v=20261220b';
+} from './rules.js?v=20261220z';
 
 // ------------------------------------------------------------------ reference data
 // Every name, phone number and record here is invented for the demo.
@@ -486,6 +486,7 @@ const S = () => D().settings;
 // ------------------------------------------------------------------ domain helpers
 const ONE = table({ 'دقيقة': 'دقيقة واحدة', 'صنف': 'صنف واحد', 'طلب': 'طلب واحد', 'حساب': 'حساب واحد', 'تذكرة': 'تذكرة واحدة', 'حجز': 'حجز واحد', 'فرد': 'فرد واحد', 'ترابيزة': 'ترابيزة واحدة' });
 const pl = (n, forms, zero) => (Math.round(Number(n) || 0) === 1 && has(ONE, forms[0]) ? ONE[forms[0]] : plural(n, forms, zero));
+const cnt = (n, one, two, many, single, zero) => { const k = Math.abs(Math.round(Number(n) || 0)); return k === 0 && zero ? zero : k === 1 ? one : k === 2 ? two : k <= 10 ? `${num(k)} ${many}` : `${num(k)} ${single}`; };
 const MINS = ['دقيقة', 'دقيقتين', 'دقايق'];
 // "تذكرة" after a written number: 3 to 10 take the plural, everything else the singular.
 const tkWord = (n) => (n >= 3 && n <= 10 ? 'تذاكر' : 'تذكرة');
@@ -768,7 +769,7 @@ function sv(tag, attrs, ...kids) {
 }
 const tSize = (t) => (t.round ? { r: t.seats === 2 ? 44 : 50 } : t.seats === 2 ? { w: 104, h: 84 } : t.seats === 4 ? { w: 124, h: 96 } : { w: 184, h: 92 });
 function tableInfo(t, st, now) {
-  const seatsTxt = `${num(t.seats)} كراسي`;
+  const seatsTxt = `${cnt(t.seats, 'كرسي واحد', 'كرسيين', 'كراسي', 'كرسي')}`;
   if (st.kind === 'busy' || st.kind === 'bill') {
     const o = st.o;
     const b = billOf(o);
@@ -883,14 +884,14 @@ function newOrder(o) {
 }
 function openTableDialog(t, st, preRes) {
   const nr = preRes ? { x: preRes, ts: resTs(preRes.date, preRes.time) } : st.nr;
-  const guests = field({ label: 'عدد الأفراد', name: 'g', type: 'number', required: true, value: nr ? nr.x.guests : Math.min(t.seats, 2), attrs: { min: '1', max: '20', step: '1', inputmode: 'numeric' }, hint: `الترابيزة ${num(t.seats)} كراسي` });
+  const guests = field({ label: 'عدد الأفراد', name: 'g', type: 'number', required: true, value: nr ? nr.x.guests : Math.min(t.seats, 2), attrs: { min: '1', max: '20', step: '1', inputmode: 'numeric' }, hint: `الترابيزة ${cnt(t.seats, 'كرسي واحد', 'كرسيين', 'كراسي', 'كرسي')}` });
   const waiter = field({ label: 'الويتر', name: 'w', type: 'select', options: servers('dine').map((s) => [s.id, s.name]) });
   const minsTo = nr ? Math.round((nr.ts - Date.now()) / MIN) : null;
   const note = nr ? h('p', { class: 'notice info' }, h('b', null, `محجوزة ${fmtTime(nr.x.time)}: `), `${nr.x.name}، ${pl(nr.x.guests, ['فرد', 'فردين', 'أفراد'])}`, nr.x.note ? `، ${nr.x.note}` : '', minsTo > 0 ? `. فاضل ${minsTxt(minsTo)} على الحجز.` : '.') : null;
   const go = (arrive) => {
     const g = wholeField(guests, 1, 20);
     if (g === null) { guests.input.focus(); return false; }
-    if (g > t.seats + 2) { setError(guests, `الترابيزة دي ${num(t.seats)} كراسي، افتحها واعمل دمج مع ترابيزة جنبها`); guests.input.focus(); return false; }
+    if (g > t.seats + 2) { setError(guests, `الترابيزة دي ${cnt(t.seats, 'كرسي واحد', 'كرسيين', 'كراسي', 'كرسي')}، افتحها واعمل دمج مع ترابيزة جنبها`); guests.input.focus(); return false; }
     if (orderAt(t.id)) { toast('الترابيزة دي اتفتحت من شوية من جهاز تاني', 'warn'); return true; }
     if (arrive && nr && nr.x.table !== t.id && resConflicts(D().reservations, { ...nr.x, table: t.id }).length) { toast(`ترابيزة ${t.no} عليها حجز تاني في خلال ساعتين، اختار ترابيزة تانية`, 'warn'); return true; }
     const o = newOrder({ type: 'dine', tables: [t.id], guests: g, waiter: pickWaiter(waiter.input.value, 'dine') });
@@ -917,7 +918,7 @@ function newOrderDialog(pre = {}) {
     const free = TABLES.filter((t) => !orderAt(t.id));
     fields = {};
     if (type === 'dine') {
-      fields.table = field({ label: 'الترابيزة', name: 't', type: 'select', required: true, options: free.length ? free.map((t) => { const nr = nextRes(t.id); return [t.id, `ترابيزة ${t.no}، ${num(t.seats)} كراسي، ${ZONES[t.zone]}${nr ? `، محجوزة ${fmtTime(nr.x.time)}` : ''}`]; }) : [['', 'مفيش ترابيزة فاضية']] });
+      fields.table = field({ label: 'الترابيزة', name: 't', type: 'select', required: true, options: free.length ? free.map((t) => { const nr = nextRes(t.id); return [t.id, `ترابيزة ${t.no}، ${cnt(t.seats, 'كرسي واحد', 'كرسيين', 'كراسي', 'كرسي')}، ${ZONES[t.zone]}${nr ? `، محجوزة ${fmtTime(nr.x.time)}` : ''}`]; }) : [['', 'مفيش ترابيزة فاضية']] });
       fields.g = field({ label: 'عدد الأفراد', name: 'g', type: 'number', required: true, value: 2, attrs: { min: '1', max: '20', step: '1', inputmode: 'numeric' } });
     } else {
       fields.name = field({ label: type === 'deliv' ? 'اسم العميل' : 'اسم العميل (للنداء)', name: 'n', required: type === 'deliv', attrs: { maxlength: '50', autocomplete: 'off' } });
@@ -944,7 +945,7 @@ function newOrderDialog(pre = {}) {
       const t = has(TABLE, fields.table.input.value) ? TABLE[fields.table.input.value] : null;
       const g = wholeField(fields.g, 1, 20);
       setError(fields.table, t ? '' : 'مفيش ترابيزة فاضية دلوقتي');
-      if (g !== null && t && g > t.seats + 2) setError(fields.g, `الترابيزة دي ${num(t.seats)} كراسي بس`);
+      if (g !== null && t && g > t.seats + 2) setError(fields.g, `الترابيزة دي ${cnt(t.seats, 'كرسي واحد', 'كرسيين', 'كراسي', 'كرسي')} بس`);
       if (!t || g === null || g > t.seats + 2) return;
       if (orderAt(t.id)) { setError(fields.table, 'الترابيزة دي اتفتحت من شوية من جهاز تاني'); return; }
       const o = newOrder({ type: 'dine', tables: [t.id], guests: g, waiter: w });
@@ -1201,7 +1202,7 @@ function moveDialog(o) {
     body: opts.length ? h('div', null,
       h('p', { class: 'muted mb-s' }, merged ? `الـ ${pl(o.guests, ['فرد', 'فردين', 'أفراد'])} هيتنقلوا على ترابيزة واحدة، وترابيزات ${tableNos(o).join(' و ')} هيفضوا. الطلب والتذاكر هيتنقلوا معاهم.` : `اختار الترابيزة الجديدة لـ ${pl(o.guests, ['فرد', 'فردين', 'أفراد'])}. الطلب والتذاكر هيتنقلوا معاها.`),
       h('div', { class: 'pickgrid' }, opts.map(({ t, small, nr }) => h('button', { type: 'button', class: 'pick', disabled: small, 'data-fk': `mv-${t.id}`, onclick: () => moveTo(o, t, dlg) },
-        h('b', null, `ترابيزة ${t.no}`), h('span', { class: 'sub' }, `${num(t.seats)} كراسي، ${ZONES[t.zone]}`),
+        h('b', null, `ترابيزة ${t.no}`), h('span', { class: 'sub' }, `${cnt(t.seats, 'كرسي واحد', 'كرسيين', 'كراسي', 'كرسي')}، ${ZONES[t.zone]}`),
         small ? h('span', { class: 'sub warn-txt' }, 'صغيرة عليهم') : nr ? h('span', { class: 'sub warn-txt' }, `محجوزة ${fmtTime(nr.x.time)}`) : null))))
       : h('p', { class: 'muted' }, 'مفيش ترابيزة فاضية دلوقتي.'),
     actions: [{ label: 'رجوع', kind: 'ghost' }],
@@ -1210,7 +1211,7 @@ function moveDialog(o) {
 async function moveTo(o, t, dlg) {
   if (locked(o) || !isLive(o)) { dlg.close('x'); return; }
   if (orderAt(t.id)) { toast('الترابيزة دي اتفتحت دلوقتي', 'warn'); return; }
-  if (t.seats + 2 < o.guests) { toast(`ترابيزة ${t.no} ${num(t.seats)} كراسي بس، ومعاك ${pl(o.guests, ['فرد', 'فردين', 'أفراد'])}`, 'warn'); return; }
+  if (t.seats + 2 < o.guests) { toast(`ترابيزة ${t.no} ${cnt(t.seats, 'كرسي واحد', 'كرسيين', 'كراسي', 'كرسي')} بس، ومعاك ${pl(o.guests, ['فرد', 'فردين', 'أفراد'])}`, 'warn'); return; }
   const nr = nextRes(t.id);
   if (nr) {
     dlg.close('x');
@@ -1694,7 +1695,7 @@ function resDialog(x, pre = {}) {
     });
     if (!opts.some((y) => y.t.id === chosen && y.ok)) { const best = opts.filter((y) => y.ok).sort((a, b) => a.t.seats - b.t.seats || a.t.no - b.t.no).find((y) => y.t.seats >= g) || opts.find((y) => y.ok); chosen = best ? best.t.id : ''; }
     mount(tbl.input, h('option', { value: '' }, 'اختار ترابيزة'), opts.map(({ t, c, small }) => h('option', { value: t.id, disabled: !!c.length || small, selected: t.id === chosen },
-      `ترابيزة ${t.no}، ${num(t.seats)} كراسي، ${ZONES[t.zone]}${c.length ? `، محجوزة ${fmtTime(c[0].time)}` : small ? '، صغيرة' : ''}`)));
+      `ترابيزة ${t.no}، ${cnt(t.seats, 'كرسي واحد', 'كرسيين', 'كراسي', 'كرسي')}، ${ZONES[t.zone]}${c.length ? `، محجوزة ${fmtTime(c[0].time)}` : small ? '، صغيرة' : ''}`)));
   }
   [guests.input, date.input, time.input].forEach((el) => el.addEventListener('change', paintTables));
   guests.input.addEventListener('input', paintTables);
@@ -1721,7 +1722,7 @@ function resDialog(x, pre = {}) {
     let tErr = '';
     if (!t) tErr = 'اختار ترابيزة';
     else if (gErr) tErr = '';
-    else if (t.seats + 2 < g) tErr = `الترابيزة دي ${num(t.seats)} كراسي بس`;
+    else if (t.seats + 2 < g) tErr = `الترابيزة دي ${cnt(t.seats, 'كرسي واحد', 'كرسيين', 'كراسي', 'كرسي')} بس`;
     else { const c = resConflicts(D().reservations, { id: x ? x.id : null, table: t.id, date: dv, time: tv }); if (c.length) tErr = `فيه حجز تاني على نفس الترابيزة الساعة ${fmtTime(c[0].time)} (${c[0].name})، لازم ساعتين بين الحجزين`; }
     err(tbl, tErr);
     if (isNew) { consentErr.textContent = consent.checked ? '' : 'لازم العميل يوافق الأول'; if (!consent.checked) bad = bad || consent; }
@@ -1753,7 +1754,7 @@ function arriveRes(x) {
         if (c.length) return;
         dlg.close('x');
         setTimeout(() => openTableDialog(y, tableState(y), x), 0);
-      } }, h('b', null, `ترابيزة ${y.no}`), h('span', { class: 'sub' }, `${num(y.seats)} كراسي، ${ZONES[y.zone]}`), c.length ? h('span', { class: 'sub warn-txt' }, `محجوزة ${fmtTime(c[0].time)}`) : null))))
+      } }, h('b', null, `ترابيزة ${y.no}`), h('span', { class: 'sub' }, `${cnt(y.seats, 'كرسي واحد', 'كرسيين', 'كراسي', 'كرسي')}، ${ZONES[y.zone]}`), c.length ? h('span', { class: 'sub warn-txt' }, `محجوزة ${fmtTime(c[0].time)}`) : null))))
       : h('p', { class: 'muted' }, 'مفيش ترابيزة فاضية تكفيهم دلوقتي.'),
     actions: [{ label: 'رجوع', kind: 'ghost' }],
   });

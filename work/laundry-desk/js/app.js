@@ -2,8 +2,8 @@ import {
   $, h, mount, svg, icon, num, money, fmtDate, fmtTime, toDate, iso, addDays, today, daysBetween,
   latinDigits, normPhone, fmtPhone, matches, uid, sum, initials, rng, dayName, plural, createStore, createRouter, toast, openDialog,
   confirmBox, field, setError, badge, empty, seg, demoBanner, debounce, cleanText,
-} from './core.js?v=20261220h';
-import { I, MARK, STACK } from './art.js?v=20261220h';
+} from './core.js?v=20261220z';
+import { I, MARK, STACK } from './art.js?v=20261220z';
 
 // ------------------------------------------------------------------ reference data
 // Every name, phone number, address and record here is invented for the demo.
@@ -303,6 +303,7 @@ const isLate = (o) => o.stage !== 'out' && o.stage !== 'ready' && o.due < Date.n
 // Arabic counts where the bare singular would read as just a noun: 1 -> 'قطعة واحدة'.
 const ONE = table({ 'قطعة': 'قطعة واحدة', 'طلب': 'طلب واحد', 'بند': 'بند واحد', 'ميعاد': 'ميعاد واحد', 'دقيقة': 'دقيقة واحدة' });
 const pl = (n, forms, zero) => (Math.round(Number(n) || 0) === 1 && has(ONE, forms[0]) ? ONE[forms[0]] : plural(n, forms, zero));
+const cnt = (n, one, two, many, single, zero) => { const k = Math.abs(Math.round(Number(n) || 0)); return k === 0 && zero ? zero : k === 1 ? one : k === 2 ? two : k <= 10 ? `${num(k)} ${many}` : `${num(k)} ${single}`; };
 const orderNo = (o) => `طلب ${int(o.no, 0, 1e9)}`;
 
 function nextStage(o) {
@@ -628,7 +629,7 @@ function viewOrders() {
           }) : h('p', { class: 'col-empty' }, 'مفيش طلبات هنا')));
       });
       mount(holder, h('div', { class: 'board' }, cols));
-      counts.textContent = `${num(active().filter(filt).length)} طلب في المحل`;
+      counts.textContent = `${cnt(active().filter(filt).length, 'طلب واحد', 'طلبين', 'طلبات', 'طلب', 'مفيش طلبات')} في المحل`;
     } else {
       const list = D().orders.filter(filt).sort((a, b) => b.created - a.created);
       const per = 30;
@@ -1041,7 +1042,7 @@ function viewCustomers() {
         h('td', { 'data-l': 'آخر طلب' }, s.last ? fmtDate(new Date(s.last)) : 'لسه'),
         h('td', { 'data-l': 'عليه', class: 'num' }, s.due ? badge(money(s.due), 'warn') : money(0)))) : h('tr', null, h('td', { colspan: '6' }, empty(STACK, 'مفيش عميل بالاسم ده', null))))))));
   }
-  page('customers', 'العملاء', `${num(D().customers.length)} عميل`, [h('button', { type: 'button', class: 'btn btn-primary', onclick: () => newOrderDialog() }, icon(I.plus), 'طلب جديد')],
+  page('customers', 'العملاء', `${cnt(D().customers.length, 'عميل واحد', 'عميلين', 'عملاء', 'عميل', 'مفيش عملاء')}`, [h('button', { type: 'button', class: 'btn btn-primary', onclick: () => newOrderDialog() }, icon(I.plus), 'طلب جديد')],
     h('div', { class: 'toolbar' }, h('div', { class: 'search' }, icon(I.search), h('input', { type: 'search', placeholder: 'دوّر بالاسم أو الموبايل أو المنطقة', 'aria-label': 'بحث في العملاء', value: q, 'data-fk': 'cust-q', oninput: debounce((e) => { q = e.target.value; ui.custQ = q; paint(); }) }))), holder);
   paint();
 }

@@ -2,14 +2,14 @@ import {
   $, h, mount, svg, icon, num, money, fmtDate, fmtTime, toDate, iso, today, latinDigits, normPhone, fmtPhone, matches, uid, sum,
   initials, rng, dayName, plural, createStore, createRouter, toast, openDialog, confirmBox, field, setError, badge, empty, seg,
   demoBanner, debounce, cleanText, monthName, visibleLen,
-} from './core.js?v=20261220b';
-import { I, MARK, DOOR, floorPlan } from './art.js?v=20261220b';
+} from './core.js?v=20261220z';
+import { I, MARK, DOOR, floorPlan } from './art.js?v=20261220z';
 import {
   toMin, fromMin, isIso, isTime, addDaysIso, diffDays, weekStart, addMonthsIso, monthKey, monthShift, daysInMonth,
   buildSchedule, scheduleTotal, itemState, daysLate, FREQ, commission, findClash, inHours, nextFree, matchUnits,
   rentFor, rentDue, rentMonths, rentArrears, STAGES, stageIndex, moveError, avgDays,
   nearestFree, viewingPhase, canRecordResult, todaySlots, endContractDate, planIsLive,
-} from './rules.js?v=20261220b';
+} from './rules.js?v=20261220z';
 
 // ------------------------------------------------------------------ reference data
 // Every name, phone number, place and record here is invented for the demo.
@@ -437,9 +437,10 @@ function shortM(n) { // 2450000 -> '2.45 مليون'
   if (n >= 1e3) return `${num(Math.round(n / 1e3))} ألف`;
   return num(n);
 }
-const wantText = (l) => `${l.types.length ? l.types.join(' أو ') : 'أي نوع'} ${l.want === 'rent' ? 'للإيجار' : 'للبيع'}${l.minRooms && (!l.types.length || l.types.some((t) => ROOMY.includes(t))) ? `، ${num(l.minRooms)} أوض على الأقل` : ''}`;
+const wantText = (l) => `${l.types.length ? l.types.join(' أو ') : 'أي نوع'} ${l.want === 'rent' ? 'للإيجار' : 'للبيع'}${l.minRooms && (!l.types.length || l.types.some((t) => ROOMY.includes(t))) ? `، ${cnt(l.minRooms, 'أوضة واحدة', 'أوضتين', 'أوض', 'أوضة')} على الأقل` : ''}`;
 const ONE = table({ 'معاينة': 'معاينة واحدة', 'عميل': 'عميل واحد', 'صفقة': 'صفقة واحدة', 'قسط': 'قسط واحد', 'وحدة': 'وحدة واحدة', 'يوم': 'يوم واحد', 'شهر': 'شهر واحد', 'ساعة': 'ساعة واحدة', 'دقيقة': 'دقيقة واحدة', 'عقد': 'عقد واحد' });
 const pl = (n, forms, zero) => (Math.round(Number(n) || 0) === 1 && has(ONE, forms[0]) ? ONE[forms[0]] : plural(n, forms, zero));
+const cnt = (n, one, two, many, single, zero) => { const k = Math.abs(Math.round(Number(n) || 0)); return k === 0 && zero ? zero : k === 1 ? one : k === 2 ? two : k <= 10 ? `${num(k)} ${many}` : `${num(k)} ${single}`; };
 const DAYS_F = ['يوم', 'يومين', 'أيام'];
 function waited(ms) {
   const m = Math.max(0, Math.round(ms / MIN));
@@ -561,7 +562,7 @@ function page(route, title, kicker, actions, ...body) {
     const b = a.querySelector('.nav-n');
     b.textContent = n ? num(n) : '';
     b.hidden = !n;
-    if (n) b.setAttribute('aria-label', a.dataset.nav === 'leads' ? `${num(n)} عملاء جداد` : `${num(n)} أقساط متأخرة`); else b.removeAttribute('aria-label');
+    if (n) b.setAttribute('aria-label', a.dataset.nav === 'leads' ? cnt(n, 'عميل جديد واحد', 'عميلين جداد', 'عملاء جداد', 'عميل جديد') : cnt(n, 'قسط متأخر واحد', 'قسطين متأخرين', 'أقساط متأخرة', 'قسط متأخر')); else b.removeAttribute('aria-label');
   }
   mount(main, h('div', { class: 'phead' }, h('div', null, kicker ? h('span', { class: 'kicker' }, kicker) : null, h('h1', null, title)), actions ? h('div', { class: 'actions' }, actions) : null), ...body);
 }

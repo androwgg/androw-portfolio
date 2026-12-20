@@ -22,6 +22,7 @@ const counted = (one, two, many, single, zero) => (n) => {
 };
 const nStop = counted('محطة واحدة', 'محطتين', 'محطات', 'محطة', 'مفيش محطات');
 const nOrder = counted('طلب واحد', 'طلبين', 'طلبات', 'طلب', 'مفيش طلبات');
+const cnt = (n, one, two, many, single, zero) => { const k = Math.abs(Math.round(Number(n) || 0)); return k === 0 && zero ? zero : k === 1 ? one : k === 2 ? two : k <= 10 ? `${num(k)} ${many}` : `${num(k)} ${single}`; };
 const nItem = counted('صنف واحد', 'صنفين', 'أصناف', 'صنف', 'مفيش أصناف');
 const nShop = counted('محل واحد', 'محلين', 'محلات', 'محل', 'مفيش محلات');
 const nDay = counted('يوم واحد', 'يومين', 'أيام', 'يوم', 'النهارده');
@@ -1243,7 +1244,7 @@ function viewShop(id) {
         h('a', { class: 'row-link grow', href: orderHref(o) }, `طلب ${o.no} · ${fmtDate(o.date, { day: true })}`),
         h('b', { class: 'tnum nw' }, money(orderGross(o))))))) : null,
     h('section', { class: 'card tbl-wrap top-gap', 'aria-labelledby': 'lg-h' },
-      sectionHead('lg-h', 'حركة الحساب', h('span', { class: 'sub' }, rows.length > shownRows.length ? `آخر ${num(shownRows.length)} حركة من ${num(rows.length)}` : `${num(rows.length)} حركة`)),
+      sectionHead('lg-h', 'حركة الحساب', h('span', { class: 'sub' }, rows.length > shownRows.length ? `آخر ${cnt(shownRows.length, 'حركة واحدة', 'حركتين', 'حركات', 'حركة')} من ${num(rows.length)}` : cnt(rows.length, 'حركة واحدة', 'حركتين', 'حركات', 'حركة'))),
       rows.length ? ledgerTable(shownRows) : empty(null, 'مفيش حركة', 'لسه مفيش فواتير أو دفعات على المحل ده.'),
       rows.length > 25 ? h('div', { class: 'card-foot' }, h('button', { class: 'btn btn-sm btn-ghost', type: 'button', 'data-k': 'sh|all', onclick: () => { ledgerAll = !ledgerAll; viewShop(id); } }, ledgerAll ? 'اعرض آخر 25 بس' : 'اعرض كل الحركة')) : null));
 }

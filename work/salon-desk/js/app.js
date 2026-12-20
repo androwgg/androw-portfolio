@@ -1,9 +1,9 @@
 import {
   $, h, mount, svg, icon, num, money, fmtDate, toDate, latinDigits, fmtPhone, matches, uid, sum, initials, rng, dayName,
   plural, createStore, createRouter, toast, openDialog, confirmBox, field, setError, badge, empty, seg, demoBanner, debounce, cleanText, hasLetters,
-} from './core.js?v=20261220c';
-import { I, MARK, CHAIR } from './art.js?v=20261220c';
-import * as R from './rules.js?v=20261220c';
+} from './core.js?v=20261220z';
+import { I, MARK, CHAIR } from './art.js?v=20261220z';
+import * as R from './rules.js?v=20261220z';
 
 // ------------------------------------------------------------------ reference data
 // Every name, phone number and record here is invented for the demo.
@@ -512,6 +512,7 @@ const cutPrice = () => (svcOf('cut') || { price: 0 }).price;
 const money2 = (p) => `${R.pts(p)} ج.م`;
 const ONE = table({ 'دقيقة': 'دقيقة واحدة', 'ميعاد': 'ميعاد واحد', 'زبون': 'زبون واحد', 'خدمة': 'خدمة واحدة', 'حلاقة': 'حلاقة واحدة', 'زيارة': 'زيارة واحدة', 'منتج': 'منتج واحد', 'بند': 'بند واحد' });
 const pl = (n, forms, zero) => (Math.round(Number(n) || 0) === 1 && has(ONE, forms[0]) ? ONE[forms[0]] : plural(n, forms, zero));
+const cnt = (n, one, two, many, single, zero) => { const k = Math.abs(Math.round(Number(n) || 0)); return k === 0 && zero ? zero : k === 1 ? one : k === 2 ? two : k <= 10 ? `${num(k)} ${many}` : `${num(k)} ${single}`; };
 const MINS = ['دقيقة', 'دقيقتين', 'دقايق'];
 function durText(m) {
   m = Math.max(0, Math.round(m));
@@ -1522,7 +1523,7 @@ function viewCustomers() {
         h('td', { 'data-l': 'الولاء' }, h('span', { class: 'row-actions' }, dots(l.count, l.need), l.eligible ? badge('الجاية بنص التمن', 'acc') : null)),
         c.note ? h('td', { 'data-l': 'ملاحظة', class: 'sub' }, c.note) : h('td', { class: 'sub hide-stack' }))) : h('tr', null, h('td', { colspan: '7' }, empty(CHAIR, 'مفيش عميل بالبحث ده', 'جرّب اسم تاني أو رقم الموبايل.'))))))));
   }
-  page('customers', 'العملاء', `${num(D().customers.length)} عميل متسجل`,
+  page('customers', 'العملاء', `${cnt(D().customers.length, 'عميل واحد', 'عميلين', 'عملاء', 'عميل', 'مفيش عملاء')} متسجل`,
     [h('button', { type: 'button', class: 'btn btn-primary', 'data-fk': 'act-newcust', onclick: () => customerEdit(null) }, icon(I.userPlus), 'عميل جديد')],
     h('p', { class: 'notice mb' }, h('b', null, 'نظام الولاء: '), `كل حلاقة رقم ${num(D().settings.loyaltyEvery)} بنص تمن قص الشعر (${money(Math.round(cutPrice() * int(D().settings.loyaltyPct, 0, 100) / 100))} خصم دلوقتي). الحلاقات بتتعد لوحدها من الحسابات، والخصم بيتحط أوتوماتيك في الكاشير ويتشال لو حبيت.`),
     h('div', { class: 'toolbar' }, h('div', { class: 'search' }, icon(I.search), h('input', { type: 'search', placeholder: 'دوّر بالاسم أو الموبايل أو الملاحظة', 'aria-label': 'بحث في العملاء', value: ui.custQ, maxlength: '40', 'data-fk': 'cust-q', oninput: debounce((e) => { ui.custQ = e.target.value; paint(); }) }))), holder);

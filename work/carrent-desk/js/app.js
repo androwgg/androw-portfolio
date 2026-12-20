@@ -2,11 +2,11 @@ import {
   $, h, mount, svg, icon, num, money, fmtDate, fmtTime, toDate, iso, addDays, today, dayName,
   latinDigits, normPhone, fmtPhone, matches, uid, sum, rng, plural, createStore, createRouter, toast, openDialog,
   confirmBox, field, setError, badge, empty, seg, demoBanner, cleanText, visibleText,
-} from './core.js?v=20261220b';
-import { I, MARK, CARTOP, PARKED } from './art.js?v=20261220b';
+} from './core.js?v=20261220z';
+import { I, MARK, CARTOP, PARKED } from './art.js?v=20261220z';
 import {
   MIN, HOUR, DAY, rentalDays, quote, findConflict, nextFreeStart, lateHoursFrom, hourlyLate, settle, busyMs, oilDue, dateDue, dayDiff, wallMs,
-} from './rules.js?v=20261220b';
+} from './rules.js?v=20261220z';
 
 // ------------------------------------------------------------------ reference data
 // Every name, phone number, plate and record here is invented for the demo.
@@ -443,6 +443,7 @@ const revenueOf = (x) => (x.status === 'active' || x.status === 'closed' ? x.q.t
 const isLate = (x, now = Date.now()) => x.status === 'active' && x.ret < now;
 const ONE = table({ 'ساعة': 'ساعة واحدة', 'يوم': 'يوم واحد', 'عربية': 'عربية واحدة', 'عقد': 'عقد واحد', 'حجز': 'حجز واحد', 'مرة': 'مرة واحدة', 'خدش': 'خدش واحد' });
 const pl = (n, forms, zero) => (Math.round(Number(n) || 0) === 1 && has(ONE, forms[0]) ? ONE[forms[0]] : plural(n, forms, zero));
+const cnt = (n, one, two, many, single, zero) => { const k = Math.abs(Math.round(Number(n) || 0)); return k === 0 && zero ? zero : k === 1 ? one : k === 2 ? two : k <= 10 ? `${num(k)} ${many}` : `${num(k)} ${single}`; };
 const hrsT = (n) => pl(n, ['ساعة', 'ساعتين', 'ساعات']);
 const daysT = (n) => pl(n, ['يوم', 'يومين', 'أيام']);
 const carsT = (n, zero) => pl(n, ['عربية', 'عربيتين', 'عربيات'], zero);
@@ -1702,7 +1703,7 @@ function viewCustomers() {
   };
   const q = h('input', { type: 'search', value: ui.custQ, placeholder: 'الاسم أو الموبايل أو المنطقة', 'aria-label': 'دوّر على عميل', maxlength: '40', oninput: (e) => { ui.custQ = cleanText(e.target.value).slice(0, 40); fill(); } });
   const nb = D().customers.filter((c) => c.blocked).length;
-  page('customers', 'customers', 'العملاء', `${num(D().customers.length)} عميل، ${num(nb)} عليهم علامة مايتأجرلوش`,
+  page('customers', 'customers', 'العملاء', `${cnt(D().customers.length, 'عميل واحد', 'عميلين', 'عملاء', 'عميل', 'مفيش عملاء')}${nb ? `، ${nb === 1 ? 'واحد' : nb === 2 ? 'اتنين' : num(nb)} عليهم علامة مايتأجرلوش` : ''}`,
     [h('button', { type: 'button', class: 'btn btn-primary', onclick: () => custEdit(null) }, icon(I.plus), 'عميل جديد')],
     h('div', { class: 'toolbar' }, h('div', { class: 'search' }, icon(I.search), q), seg('cuf', [['all', 'الكل'], ['blocked', 'مايتأجرلوش'], ['debt', 'عليهم فلوس']], ui.custF, (v) => { ui.custF = v; fill(); }, 'فلتر العملاء')),
     h('section', { class: 'card' }, h('div', { class: 'tbl-wrap' }, h('table', { class: 'tbl tbl-stack' },
