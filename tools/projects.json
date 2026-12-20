@@ -192,6 +192,98 @@
 "bar": "#17212a"
 },
 {
+"slug": "cafe-desk",
+"type": "system",
+"tag": [
+"مطعم وكافيه",
+"Restaurant and cafe"
+],
+"t": [
+"نظام مطعم وكافيه: الصالة والمطبخ والحساب",
+"Restaurant and cafe system: floor, kitchen and bills"
+],
+"d": [
+"خريطة للترابيزات بحالة كل واحدة، طلبات بتروح لشاشة المطبخ والبار، حساب بالخدمة والضريبة وتقسيمه على الأفراد، حجوزات من غير تضارب، وتقفيل اليوم",
+"A table map with each table's status, orders sent to the kitchen and bar screens, bills with service and VAT split between guests, reservations without clashes, and an end of day close"
+],
+"bg": "#1d1512",
+"glow": "#ff8466",
+"bar": "#2a1d18",
+"s": [
+"المطعم",
+"Restaurant"
+]
+},
+{
+"slug": "carrent-desk",
+"type": "system",
+"tag": [
+"تأجير عربيات",
+"Car rental"
+],
+"t": [
+"نظام تأجير عربيات: الأسطول والعقود والتسليم",
+"Car rental system: fleet, contracts and returns"
+],
+"d": [
+"تقويم لكل عربية بيمنع الحجز المزدوج، عقد بيحسب الأيام والكيلومترات والإضافات والتأمين، تسليم بالبنزين والخدوش على رسمة العربية، ومواعيد الصيانة",
+"A per-car calendar that blocks double bookings, a contract that works out days, mileage, extras and the deposit, returns with fuel and damage marked on a car drawing, and maintenance due dates"
+],
+"bg": "#121722",
+"glow": "#7fa8ff",
+"bar": "#1b2230",
+"s": [
+"تأجير العربيات",
+"Car rental"
+]
+},
+{
+"slug": "realty-desk",
+"type": "system",
+"tag": [
+"مكتب عقارات",
+"Real estate office"
+],
+"t": [
+"نظام مكتب عقارات: وحدات ومعاينات وأقساط",
+"Real estate office system: units, viewings and installments"
+],
+"d": [
+"وحدات بيع وإيجار بفلاتر، عملاء بتتطابق طلباتهم مع الوحدات، جدول معاينات من غير تضارب، صفقات بالعمولة، وأقساط بمواعيدها والمتأخر منها",
+"Sale and rent units with filters, clients matched to units, a viewing schedule without clashes, deals with commission, and installment plans with due and late payments"
+],
+"bg": "#0f1c18",
+"glow": "#3cc59a",
+"bar": "#172822",
+"s": [
+"العقارات",
+"Real estate"
+]
+},
+{
+"slug": "salon-desk",
+"type": "system",
+"tag": [
+"صالون حلاقة",
+"Barbershop"
+],
+"t": [
+"نظام صالون حلاقة: مواعيد وطابور وعمولات",
+"Barbershop system: bookings, queue and commissions"
+],
+"d": [
+"مواعيد لكل حلاق من غير تضارب، طابور اللي جايين من غير ميعاد بوقت انتظار محسوب، كاشير بالمنتجات والبقشيش، عمولة كل حلاق، وصفحة حجز للزباين",
+"Bookings per barber without clashes, a walk-in queue with a worked-out wait, a till with products and tips, each barber's commission, and a booking page for customers"
+],
+"bg": "#1c1213",
+"glow": "#e8545e",
+"bar": "#2a1a1c",
+"s": [
+"الحلاقة",
+"Barbershop"
+]
+},
+{
 "slug": "bakery",
 "type": "site",
 "tag": [
