@@ -65,6 +65,7 @@ button{font:inherit;color:inherit}
 .glass{background:var(--g1);border:1px solid var(--bd);border-radius:var(--r);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);box-shadow:inset 0 1px 0 var(--hl),0 30px 70px -40px rgba(0,0,0,.7)}
 .glass2{background:var(--g2);border:1px solid var(--bd);border-radius:var(--r2);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(30,30,29,.94)}}
+@media (hover:none),(pointer:coarse){.glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 
 /* header */
 header{position:sticky;top:0;z-index:50;padding-block:12px}
@@ -110,12 +111,14 @@ header::before{content:"";position:absolute;inset:0;background:rgba(15,15,14,.6)
   box-shadow:0 0 0 1px rgba(255,255,255,.16),0 5cqw 9cqw -2.5cqw rgba(0,0,0,.65),0 1.2cqw 3cqw -1cqw rgba(0,0,0,.4);transition:transform .45s var(--ease)}
 .ph .scr{position:relative;height:100%;overflow:hidden;border-radius:calc(var(--pw)*.13cqw);background:var(--bar)}
 .scr::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(127,127,127,.10),rgba(127,127,127,.03) 40%,rgba(127,127,127,.08))}
-.scr img{position:relative;width:100%;height:auto;transform:translate3d(0,0,0);will-change:transform;transition:transform .7s var(--ease),opacity .4s var(--ease)}
+.scr img{position:relative;width:100%;height:auto;transition:transform .7s var(--ease),opacity .4s var(--ease)}
+.stage.run .scr img{will-change:transform}
 .js .scr img:not(.ok){opacity:0}
 .stage.run .scr img{transition-timing-function:cubic-bezier(.45,.05,.35,1)}
+.card .stage{content-visibility:auto}
 .stage.wide{aspect-ratio:2/1;--lw:60;--ll:13.5;--lt:5;--bh:2.4;--pw:16;--pr:13.5;--pt:11}
 .play{position:absolute;left:1.6cqw;bottom:1.6cqw;z-index:3;width:44px;height:44px;border-radius:11px;display:grid;place-items:center;cursor:pointer;
-  background:rgba(14,14,13,.62);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;transition:background-color .2s,border-color .2s,color .2s,transform .2s var(--ease)}
+  background:rgba(14,14,13,.8);border:1px solid rgba(255,255,255,.2);color:#fff;transition:background-color .2s,border-color .2s,color .2s,transform .2s var(--ease)}
 .play:hover{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 .play:active{transform:scale(.94)}
 .play svg{width:16px;height:16px;fill:currentColor;margin-inline-start:2px}
