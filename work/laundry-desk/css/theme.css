@@ -219,3 +219,5 @@ select option{background:#23282d;color:var(--ink)}
 .bar-col span{font-size:12px;color:var(--muted)}
 #done-h:focus{outline:none}
 .sh:disabled{cursor:not-allowed}
+.form>*,.client-in>*,.grid>*{min-width:0}
+.client{overflow-x:clip}
