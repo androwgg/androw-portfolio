@@ -6,6 +6,8 @@ Static bilingual (Arabic/English) portfolio. Sample pages use made-up names and 
 
 - `work/registry/`: certificate system demo for a consulting registry. Arabic site, English PDF certificates with a unique code and QR, a verify page and an admin panel (trainers, courses, single or Excel/CSV import, edit and revoke). Runs fully in the browser for the demo; data stays in the visitor's localStorage. Third-party libraries and their MIT licenses are listed in `work/registry/js/vendor/LICENSES.txt`.
 
+- `work/dist-desk/`: internal system demo for a food distribution company (Arabic). Two warehouses tracked by batch and expiry with oldest-expiry-first picking, shop orders from new to delivered with a printable invoice and loading sheet, customer accounts with aging and credit limits, rep cash hand-over and reports. Runs fully in the browser; data stays in the visitor's localStorage.
+
 ## Portfolio page
 
 `index.html` is generated. Edit `tools/page.tpl` (page), `tools/projects.json` (one entry per card: slug, type `system` or `site`, Arabic/English tag, title, description, optional short name `s`, and card colours `bg`, `glow`, `bar`) and `tools/hero.json` (samples in the hero switcher), then run `node tools/build.mjs`. It needs `sharp` to read image sizes (otherwise it uses `tools/sizes.json`), checks every field, and writes the CSP hash of the inline script.

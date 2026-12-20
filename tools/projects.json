@@ -150,6 +150,29 @@
 ]
 },
 {
+"slug": "dist-desk",
+"type": "system",
+"tag": [
+"شركة توزيع",
+"Distribution"
+],
+"t": [
+"نظام شركة توزيع: مخازن وحسابات",
+"Distribution system: stock and accounts"
+],
+"d": [
+"مخزنين بالتشغيلة والصلاحية والصرف بالأقدم، طلبيات المحلات لحد التسليم، حساب كل عميل بحد ائتمان، وتحصيل المناديب",
+"Two warehouses tracked by batch and expiry with oldest-expiry-first picking, shop orders through delivery, customer accounts with credit limits, and rep collections"
+],
+"bg": "#1e2226",
+"glow": "#f2a541",
+"bar": "#2a2e33",
+"s": [
+"التوزيع",
+"Distribution"
+]
+},
+{
 "slug": "laundry-desk",
 "type": "system",
 "tag": [
