@@ -1,0 +1,13 @@
+export const MIN = 3000;
+const X = (id, name, cat, pack, unit, retail, tiers, stock, tint) => ({ id, name, cat, pack, unit, retail, tiers, stock, tint });
+/** tiers: [from this many cartons, price per carton] */
+export const ITEMS = [X('101', 'أرز أبيض 1 كجم', 'بقالة', 10, 'كيس', 36, [[1, 310], [5, 298], [20, 285]], 140, '#e9e2cf'), X('102', 'سكر 1 كجم', 'بقالة', 10, 'كيس', 38, [[1, 335], [10, 322]], 90, '#dfe6ea'), X('103', 'مكرونة 400 جم', 'بقالة', 20, 'كيس', 15, [[1, 235], [5, 224], [15, 212]], 200, '#f0cf7a'), X('104', 'زيت خليط 800 مل', 'بقالة', 12, 'زجاجة', 68, [[1, 720], [5, 696], [20, 672]], 60, '#efc04b'), X('105', 'شاي ناعم 250 جم', 'مشروبات', 24, 'علبة', 62, [[1, 1290], [4, 1245], [12, 1200]], 45, '#c5532f'), X('106', 'مياه معدنية 1.5 لتر', 'مشروبات', 12, 'زجاجة', 12, [[1, 108], [10, 99], [40, 92]], 400, '#a9d3e6'), X('107', 'عصير 235 مل', 'مشروبات', 27, 'علبة', 10, [[1, 216], [10, 205]], 120, '#f29a4a'), X('108', 'مسحوق غسيل 2.5 كجم', 'منظفات', 6, 'كيس', 165, [[1, 860], [5, 828], [15, 795]], 38, '#6fa8dc'), X('109', 'سائل أطباق 675 مل', 'منظفات', 12, 'زجاجة', 42, [[1, 432], [5, 414]], 72, '#a9cf5f'), X('110', 'مناديل 550 منديل', 'منظفات', 10, 'باكت', 48, [[1, 405], [10, 388], [30, 370]], 160, '#e7b7c4')];
+export const get = (id) => ITEMS.find((x) => x.id === id);
+export const price = (it, q) => it.tiers.reduce((a, [n, p]) => (q >= n ? p : a), it.tiers[0][1]);
+/** the next cheaper step and whether buying up to it costs less in total than staying put */
+export function nextTier(it, q) { const t = it.tiers.find(([n]) => n > q); return t && q > 0 ? { need: t[0] - q, price: t[1], cheaper: t[0] * t[1] <= q * price(it, q) } : null; }
+export const profit = (it, q) => q * (it.pack * it.retail - price(it, q));
+export function total(cart) { const l = Object.entries(cart).filter(([, q]) => q > 0).map(([id, q]) => ({ it: get(id), q, p: price(get(id), q) })); const sum = l.reduce((a, x) => a + x.q * x.p, 0); return { l, sum, base: l.reduce((a, x) => a + x.q * x.it.tiers[0][1], 0), profit: l.reduce((a, x) => a + profit(x.it, x.q), 0), boxes: l.reduce((a, x) => a + x.q, 0), short: Math.max(0, MIN - sum) }; }
+/** "101 5" on each line, as traders dictate it */
+export function quick(text) { const ok = {}, bad = []; for (const line of text.split('\n').map((x) => x.trim()).filter(Boolean)) { const m = line.match(/^(\d{3})\D+(\d{1,3})$/), it = m && get(m[1]); if (!it || +m[2] < 1) bad.push(line); else ok[it.id] = Math.min(it.stock, (ok[it.id] || 0) + +m[2]); } return { ok, bad }; }
+export const seed = () => ({ v: 1, no: 730, cart: { 101: 5, 104: 3, 106: 10 }, last: { 101: 10, 103: 5, 106: 20, 109: 5 } });

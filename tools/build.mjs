@@ -8,10 +8,18 @@ const sizesFile=path.join(here,'sizes.json');const sizes=fs.existsSync(sizesFile
 async function size(rel){if(sharp&&fs.existsSync(path.join(root,rel))){const m=await sharp(path.join(root,rel)).metadata();sizes[rel]=[m.width,m.height]}if(!sizes[rel])throw new Error('missing image '+rel);return sizes[rel]}
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 // validation: everything that lands in attributes, URLs or the inline script must be plain
-const COLOR=/^#[0-9a-f]{3,8}$/i, SLUG=/^[a-z0-9-]+$/, TYPES={system:['نظام','System'],site:['موقع','Website']};
+const COLOR=/^#[0-9a-f]{3,8}$/i, SLUG=/^[a-z0-9-]+$/, 
+  TYPES={ // the branches, in page order: name, plural line, icon
+  auto:['أتمتة','Automation',['شغل بيتكرر كل يوم، بيخلص لوحده.','Daily repeated work that finishes by itself.'],'<path d="M13 3 5 13h6l-1 8 8-10h-6z"/>'],
+  app:['تطبيقات ومنصات','Apps and platforms',['شاشة لكل واحد في الحكاية، وكلهم على نفس البيانات.','A screen for each person involved, all on the same data.'],'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>'],
+  store:['متاجر','Shops',['الزبون يختار صح من أول مرة، فالمرتجع يقل.','Customers choose right the first time, so fewer returns.'],'<path d="M4 9h16l-1.5 11h-13zM8 9a4 4 0 0 1 8 0"/>'],
+  system:['سيستمات','Systems',['لوحة واحدة للشغل اليومي: مواعيد ومخزن وحسابات.','One desk for the daily work: bookings, stock and accounts.'],'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/>'],
+  site:['مواقع','Websites',['صفحة تعرّف بنشاطك وتوصّل الزبون ليك بضغطة.','A page that explains your business and brings the customer to you in one tap.'],'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>']},
+  CATS={health:['صحة وعيادات','Health'],food:['مطاعم وأكل','Food'],trade:['تجارة وتوزيع','Trade'],edu:['تعليم','Education'],cars:['عربيات','Cars'],beauty:['جمال ورياضة','Beauty and sport'],build:['عقارات ومقاولات','Property and building'],office:['خدمات وشركات','Services']};
 for(const p of P){
   if(!SLUG.test(p.slug))throw new Error('bad slug '+p.slug);
   if(!TYPES[p.type])throw new Error('bad type for '+p.slug+': '+p.type);
+  if(!CATS[p.cat])throw new Error('bad cat for '+p.slug+': '+p.cat);
   for(const k of['bg','glow','bar'])if(!COLOR.test(p[k]||''))throw new Error(`bad colour ${k} for ${p.slug}`);
   for(const k of['tag','t','d'])if(!Array.isArray(p[k])||p[k].length!==2)throw new Error(`${k} must be [ar,en] for ${p.slug}`);
   p.href=`work/${p.slug}/`;
@@ -23,13 +31,18 @@ const WAICON='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><p
 const CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg>';
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
 const ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+const SVC={auto:['بوت واتساب، تذكير بالمواعيد، تأكيد أوردرات، وربط الشيتات ببعضها.','WhatsApp bots, reminders, order confirmation and sheets that talk to each other.'],
+  app:['تطبيق يفتح من الموبايل من غير تحميل، بشاشة للزبون وشاشة ليك.','An app that opens on the phone with no download, with a screen for the customer and one for you.'],
+  store:['متجر بمخزون وأسعار حقيقية، ومقاسات وتوافق يقللوا المرتجع.','A shop with real stock and prices, and size or fit help that cuts returns.'],
+  system:['لوحة تحكم للمواعيد والمخزن والحسابات، تستخدمها انت وفريقك كل يوم.','A dashboard for bookings, stock and accounts that you and your team use every day.'],
+  site:['خدماتك وأسعارك وصورك وعنوانك، بالعربي والإنجليزي، وزرار واتساب.','Your services, prices, photos and address in Arabic and English, with a WhatsApp button.']};
 const DW=[480,800,1200], MW=[300,520];
 const shot=(s,t,w)=>`assets/shots/${s}-${t}${w}.webp`;
 const srcset=(s,t,ws)=>ws.map(w=>`${shot(s,t,w)} ${w}w`).join(', ');
 const SIZES={
-  hero:['(max-width:1100px) 74vw, 34vw','(max-width:1100px) 20vw, 9vw'],
-  system:['(max-width:700px) 72vw, (max-width:1100px) 36vw, 33vw','(max-width:700px) 19vw, (max-width:1100px) 10vw, 9vw'],
-  site:['(max-width:700px) 72vw, (max-width:1100px) 36vw, 21vw','(max-width:700px) 19vw, (max-width:1100px) 10vw, 6vw']};
+  hero:['(max-width:1100px) 74vw, 43vw','(max-width:1100px) 20vw, 11vw'],
+  big:['(max-width:1100px) 74vw, 42vw','(max-width:1100px) 20vw, 11vw'],
+  card:['(max-width:700px) 72vw, (max-width:1100px) 36vw, 24vw','(max-width:700px) 19vw, (max-width:1100px) 10vw, 7vw']};
 // full-length captures for the full-page viewer: assets/full/<slug>-d.webp, -d-2.webp ... and -m.webp, -m-2.webp ...
 // missing captures are fine: the viewer then shows the card's own preview images
 const FULLDIR=path.join(root,'assets/full');
@@ -40,33 +53,46 @@ async function full(slug){const o={};const all=fs.existsSync(FULLDIR)?fs.readdir
     tiles.forEach(([f,n],i)=>{if(n!==i+1)throw new Error(`full captures for ${slug}-${t} must be tiles 1..n with no gaps (found ${f})`)});
     o[t]=[];for(const [f] of tiles){const rel='assets/full/'+f;const [w,h]=await size(rel);o[t].push([rel,w,h])}}
   return o.d&&o.m?o:null}
-async function stage(p,{hero=false}={}){
+async function stage(p,{hero=false,big=false}={}){
   const [dw,dh]=await size(shot(p.slug,'d',800)),[mw,mh]=await size(shot(p.slug,'m',300));
   for(const w of DW)await size(shot(p.slug,'d',w)); for(const w of MW)await size(shot(p.slug,'m',w));
-  const ld=hero?'eager" fetchpriority="high':'lazy', sz=SIZES[hero?'hero':p.type];
+  const ld=hero?'eager" fetchpriority="high':'lazy', sz=SIZES[hero?'hero':big?'big':'card'];
   return `<div class="stage"${hero?` id="hero-stage" style="--bg:${p.bg};--glow:${p.glow};--bar:${p.bar}"`:''}>
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="${shot(p.slug,'d',800)}" srcset="${srcset(p.slug,'d',DW)}" sizes="${sz[0]}" width="${dw}" height="${dh}" alt="" loading="${ld}" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="${shot(p.slug,'m',300)}" srcset="${srcset(p.slug,'m',MW)}" sizes="${sz[1]}" width="${mw}" height="${mh}" alt="" loading="${ld}" decoding="async"></div></div>
         ${hero?`<a class="open" href="${p.href}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>`:''}<button class="play" type="button" aria-haspopup="dialog"${(f=>f?` data-full="${esc(JSON.stringify(f))}"`:'')(await full(p.slug))} aria-label="اعرض الصفحة كاملة: ${esc(p.t[0])}" data-en-label="View the full page: ${esc(p.t[1])}">${PLAY}</button>
       </div>`;
 }
-const order=[...P.filter(p=>p.type==='system'),...P.filter(p=>p.type==='site')];
-const cards=[];
-for(const p of order){
-  cards.push(`      <article class="card" data-c="${p.type}" style="--bg:${p.bg};--glow:${p.glow};--bar:${p.bar}">
+const F=JSON.parse(fs.readFileSync(path.join(here,'hero.json'),'utf8')), get=s=>{const p=P.find(x=>x.slug===s);if(!p)throw new Error('not in projects.json: '+s);return p};
+const tx=(tag,[ar,en],cls='')=>`<${tag}${cls?` class="${cls}"`:''} data-en="${esc(en)}">${esc(ar)}</${tag}>`;
+const NEWTAB='<span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span>', vars=p=>`style="--bg:${p.bg};--glow:${p.glow};--bar:${p.bar}"`, ico=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const FIRST=6, byType=t=>P.filter(p=>p.type===t), arN=(n)=>n>2&&n<11?`${n} نماذج`:`${n} نموذج`;
+async function card(p,i){return `<article class="card" data-c="${p.type}" data-f="${p.cat}" data-q="${esc([...p.t,...p.tag,...p.d,...CATS[p.cat],...TYPES[p.type].slice(0,2),p.slug].join(' '))}"${i>=FIRST?' data-more':''} ${vars(p)}>
       ${await stage(p)}
-      <div class="meta"><span class="tag"><b data-en="${TYPES[p.type][1]}">${TYPES[p.type][0]}</b><span data-en="${esc(p.tag[1])}">${esc(p.tag[0])}</span></span><h3><a class="lnk" href="${p.href}" target="_blank" rel="noopener"><span data-en="${esc(p.t[1])}">${esc(p.t[0])}</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></h3><p data-en="${esc(p.d[1])}">${esc(p.d[0])}</p><span class="go" aria-hidden="true">${ARROW}</span></div>
-      </article>`);
-}
-const heroSlugs=JSON.parse(fs.readFileSync(path.join(here,'hero.json'),'utf8'));
-const hero=heroSlugs.map(s=>{const p=P.find(x=>x.slug===s);if(!p)throw new Error('hero slug not in projects: '+s);return p});
-const short=p=>p.s||p.t;
-const picks=hero.map((p,i)=>`<button type="button" aria-pressed="${i?'false':'true'}"><i style="background:${p.bg}" aria-hidden="true"></i><span data-en="${esc(short(p)[1])}">${esc(short(p)[0])}</span></button>`).join('');
-const heroFull=[];for(const p of hero)heroFull.push(await full(p.slug));
-const heroData=JSON.stringify(hero.map((p,i)=>({full:heroFull[i],bg:p.bg,glow:p.glow,bar:p.bar,d:srcset(p.slug,'d',DW),m:srcset(p.slug,'m',MW),d0:shot(p.slug,'d',800),m0:shot(p.slug,'m',300),href:p.href,ar:short(p)[0],en:short(p)[1],t:p.t}))).replace(/</g,'\\u003c');
-const n={all:P.length,sys:P.filter(p=>p.type==='system').length,site:P.filter(p=>p.type==='site').length};
-const fill={WAICON,WA_QUOTE:WAQ,WA,CHK,N_ALL:n.all,N_SYS:n.sys,N_SITE:n.site,CARDS:cards.join('\n'),HERO_STAGE:await stage(hero[0],{hero:true}),HERO_PICKS:picks,HERO_DATA:heroData,
-  HERO_HREF:hero[0].href,HERO_NAME_AR:esc(short(hero[0])[0]),HERO_NAME_EN:esc(short(hero[0])[1])};
+      <div class="meta"><h4><a class="lnk" href="${p.href}" target="_blank" rel="noopener">${tx('span',p.t)}${NEWTAB}</a></h4><p data-en="${esc(p.d[1])}">${esc(p.d[0])}</p>${tx('span',p.tag,'tag')}</div>
+      </article>`}
+const groups=[];
+for(const t of Object.keys(TYPES)){const l=byType(t),T=TYPES[t];if(!l.length)continue;
+  groups.push(`    <section class="grp" data-g="${t}" aria-labelledby="g-${t}">
+    <div class="gh">${ico(T[3])}<h3 id="g-${t}">${tx('span',[T[0],T[1]])} <small>${l.length}</small></h3>${tx('p',T[2])}</div>
+    <div class="grid">
+      ${(await Promise.all(l.map(card))).join('\n      ')}
+    </div>${l.length>FIRST?`
+    <button class="btn b2 more" type="button" data-en="Show all ${l.length} ${esc(T[1].toLowerCase())}">اعرض الـ${l.length} كلهم</button>`:''}
+    </section>`)}
+const tabs=[`<button type="button" data-t="all" aria-pressed="true">${tx('span',['الكل','All'])}<small>${P.length}</small></button>`,...Object.keys(TYPES).filter(t=>byType(t).length).map(t=>`<button type="button" data-t="${t}" aria-pressed="false">${tx('span',TYPES[t])}<small>${byType(t).length}</small></button>`)].join('');
+const chips=[`<option value="all" data-en="All fields">كل المجالات</option>`,...Object.entries(CATS).map(([k,v])=>`<option value="${k}" data-en="${esc(v[1])} (${P.filter(p=>p.cat===k).length})">${esc(v[0])} (${P.filter(p=>p.cat===k).length})</option>`)].join('');
+const pr=F.problems.map(x=>({...x,p:get(x.slug)}));
+const probs=pr.map((x,i)=>`<li><button type="button" aria-pressed="${i?'false':'true'}">${tx('b',[x.ar,x.en])}<span class="fx"><span data-en="${esc(x.fix[1])}">${esc(x.fix[0])}</span></span></button></li>`).join('\n        ');
+const heroData=JSON.stringify(await Promise.all(pr.map(async({p})=>({full:await full(p.slug),bg:p.bg,glow:p.glow,bar:p.bar,d:srcset(p.slug,'d',DW),m:srcset(p.slug,'m',MW),d0:shot(p.slug,'d',800),m0:shot(p.slug,'m',300),href:p.href,t:p.t})))).replace(/</g,'\\u003c');
+const big=(await Promise.all(F.big.map(async x=>{const p=get(x.slug);return `<article class="big card" ${vars(p)}>
+      ${await stage(p,{big:true})}
+      <div class="bt">${tx('span',p.tag,'tag')}<h3><a class="lnk" href="${p.href}" target="_blank" rel="noopener">${tx('span',p.t)}${NEWTAB}</a></h3>${tx('p',x.d)}<ul>${x.pts.map(y=>`<li>${CHK}${tx('span',y)}</li>`).join('')}</ul><span class="go" aria-hidden="true">${tx('span',['جرّبه','Try it'])}${ARROW}</span></div>
+    </article>`}))).join('\n    ');
+const gaps=F.gaps.map(x=>{const p=get(x.slug);return `<li><a href="${p.href}" target="_blank" rel="noopener">${tx('b',[x.ar,x.en])}<span class="sol"><span data-en="${esc(x.fix[1])}">${esc(x.fix[0])}</span></span><span class="nm">${tx('span',[p.t[0].split(':')[0],p.t[1].split(':')[0]])}${ARROW}</span>${NEWTAB}</a></li>`}).join('\n      ');
+const svc=Object.keys(TYPES).map(t=>`<li>${ico(TYPES[t][3])}${tx('h3',TYPES[t])}${tx('p',SVC[t])}</li>`).join('\n      ');
+const h0=pr[0].p, n={all:P.length,types:Object.fromEntries(Object.keys(TYPES).map(t=>[t,byType(t).length]))};
+const fill={WAICON,WA_QUOTE:WAQ,WA,CHK,N_ALL:n.all,TABS:tabs,FIELDS:chips,GROUPS:groups.join('\n'),BIG:big,GAPS:gaps,SVC:svc,HERO_STAGE:await stage(h0,{hero:true}),PROBS:probs,HERO_DATA:heroData,HERO_HREF:h0.href,HERO_NAME_AR:esc(h0.t[0]),HERO_NAME_EN:esc(h0.t[1])};
 let html=fs.readFileSync(path.join(here,'page.tpl'),'utf8').replace(/\{\{([A-Z_]+)\}\}/g,(m,k)=>k==='SCRIPT_HASH'?m:(k in fill?String(fill[k]):m));
 if(/\{\{(?!SCRIPT_HASH)[A-Z_]+\}\}/.test(html))throw new Error('unfilled '+html.match(/\{\{[A-Z_]+\}\}/)[0]);
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
@@ -75,4 +101,4 @@ const hash='sha256-'+crypto.createHash('sha256').update(scripts[0][1],'utf8').di
 html=html.replace('{{SCRIPT_HASH}}',()=>hash);
 fs.writeFileSync(path.join(root,'index.html'),html);
 fs.writeFileSync(sizesFile,JSON.stringify(sizes));
-console.log('built',n,hash);
+console.log('built',JSON.stringify(n),hash);

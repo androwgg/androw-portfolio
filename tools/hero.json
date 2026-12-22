@@ -1,1 +1,209 @@
-["registry", "market-pos", "travel", "dental"]
+{
+ "problems": [
+  {
+   "slug": "wa-bot",
+   "ar": "الزباين بتبعت بالليل ومحدش بيرد",
+   "en": "Customers message at night and nobody replies",
+   "fix": [
+    "بوت بيرد بالعامية ويحجز الميعاد من غير تضارب",
+    "A bot that answers in plain Arabic and books without clashes"
+   ]
+  },
+  {
+   "slug": "cod-confirm",
+   "ar": "أوردرات بترجع وبدفع شحنها مرتين",
+   "en": "Orders come back and I pay shipping twice",
+   "fix": [
+    "كل أوردر بياخد درجة خطورة قبل ما يتشحن",
+    "Every order gets a risk score before it ships"
+   ]
+  },
+  {
+   "slug": "contractor-erp",
+   "ar": "مش عارف المشروع كسبان ولا خسران",
+   "en": "I can’t tell if a project makes or loses money",
+   "fix": [
+    "تكلفة كل بند قدام المنفذ منه، أول بأول",
+    "The cost of each item against the work done, day by day"
+   ]
+  },
+  {
+   "slug": "delivery-platform",
+   "ar": "عايز منصة طلبات باسمي أنا",
+   "en": "I want an ordering platform under my own name",
+   "fix": [
+    "زبون ومطعم ومندوب وإدارة، وحساب كل واحد لوحده",
+    "Customer, restaurant, driver and admin, each with their own accounts"
+   ]
+  },
+  {
+   "slug": "remind",
+   "ar": "ناس بتحجز ومبتجيش والكرسي بيفضى",
+   "en": "People book, don’t show up, and the chair stays empty",
+   "fix": [
+    "تذكير قبل الميعاد، والمكان الفاضي بيروح للي مستني",
+    "A reminder first, then the empty slot goes to the waiting list"
+   ]
+  },
+  {
+   "slug": "course-platform",
+   "ar": "طلبتي كتير ومش عارف مين فهم",
+   "en": "I have many students and can’t tell who understood",
+   "fix": [
+    "امتحان بيتصحح لوحده ويقولك أنهي سؤال وقّعهم",
+    "A quiz that marks itself and shows which question tripped them"
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "collect",
+   "ar": "البيع بالقسط متسجل في كشكول، والمتأخر بيتنسي",
+   "en": "Instalment sales live in a notebook and late payers are forgotten",
+   "fix": [
+    "قايمة يومية بمين تكلمه وتقوله إيه",
+    "A daily list of who to call and what to say"
+   ]
+  },
+  {
+   "slug": "compound-app",
+   "ar": "اتحاد الملاك فلوسه محدش عارف راحت فين",
+   "en": "Nobody knows where the residents’ union money went",
+   "fix": [
+    "كل مصروف بإيصاله قدام السكان",
+    "Every expense and its receipt in front of the residents"
+   ]
+  },
+  {
+   "slug": "data-clean",
+   "ar": "شيت العملاء مليان أرقام مكررة وناقصة",
+   "en": "The customer sheet is full of duplicate and missing numbers",
+   "fix": [
+    "ملف نضيف في ثواني، من غير ما يخرج من جهازك",
+    "A clean file in seconds that never leaves your device"
+   ]
+  },
+  {
+   "slug": "parts-store",
+   "ar": "الزبون بيشتري قطعة وتطلع مش بتاعة عربيته",
+   "en": "The customer buys a part that doesn’t fit the car",
+   "fix": [
+    "المتجر يوريه اللي بيركب على موديله بس",
+    "The shop shows only what fits the model"
+   ]
+  },
+  {
+   "slug": "payroll-desk",
+   "ar": "آخر الشهر بيضيع في حساب التأخير والسلف",
+   "en": "Month end is lost working out lateness and loans",
+   "fix": [
+    "مرتب كل موظف محسوب، ومفرداته جاهزة للطباعة",
+    "Each salary worked out, with the payslip ready to print"
+   ]
+  },
+  {
+   "slug": "wholesale-store",
+   "ar": "تاجر الجملة لسه بياخد الطلبيات على ورق ومكالمات",
+   "en": "Wholesalers still take orders on paper and phone calls",
+   "fix": [
+    "التاجر يطلب بالكود، والسعر ينزل مع الكمية",
+    "Traders order by code and the price drops with quantity"
+   ]
+  },
+  {
+   "slug": "driver-app",
+   "ar": "عهدة المندوب بتقفل بالتقريب",
+   "en": "The driver’s cash is settled by guesswork",
+   "fix": [
+    "العهدة بتتطابق بالجنيه، والفرق بيبان بسببه",
+    "Cash is matched to the pound and any gap is explained"
+   ]
+  },
+  {
+   "slug": "solar",
+   "ar": "العميل عايز رقم مبدئي قبل ما يكلمك",
+   "en": "Buyers want a rough number before they call",
+   "fix": [
+    "حاسبة في الموقع، وافتراضاتها مكتوبة",
+    "A calculator on the site with its assumptions written down"
+   ]
+  }
+ ],
+ "big": [
+  {
+   "slug": "delivery-platform",
+   "d": [
+    "الطلب بيتولد في موبايل الزبون، يعدي على المطعم والمندوب، ويخلص رقم في حساب الإدارة.",
+    "An order starts on the customer’s phone, passes the restaurant and the driver, and ends as a figure in the admin’s books."
+   ],
+   "pts": [
+    [
+     "تطبيق الزبون",
+     "Customer app"
+    ],
+    [
+     "شاشة المطعم",
+     "Restaurant screen"
+    ],
+    [
+     "تطبيق المندوب والعهدة",
+     "Driver app and cash"
+    ],
+    [
+     "عمولات وتسويات",
+     "Commissions and payouts"
+    ]
+   ]
+  },
+  {
+   "slug": "contractor-erp",
+   "d": [
+    "سبع شاشات بتمسك المشروع من المقايسة لحد الخزنة.",
+    "Seven screens that follow a project from the bill of quantities to the safe."
+   ],
+   "pts": [
+    [
+     "مقايسة وجدول زمني",
+     "Quantities and schedule"
+    ],
+    [
+     "مستخلصات بالضمان والمقدم",
+     "Claims with retention"
+    ],
+    [
+     "مقاولين باطن",
+     "Subcontractors"
+    ],
+    [
+     "مخزن وخزنة ويومية",
+     "Stock, cash and site diary"
+    ]
+   ]
+  },
+  {
+   "slug": "course-platform",
+   "d": [
+    "بوابة للطالب ولوحة للمدرس، والدرس مبيتفتحش غير بكوده وترتيبه.",
+    "A student portal and a teacher’s desk. A lesson opens only by code and in order."
+   ],
+   "pts": [
+    [
+     "دروس بأكواد شحن",
+     "Lessons opened by code"
+    ],
+    [
+     "امتحان بوقت وتصحيح",
+     "Timed, self-marking quiz"
+    ],
+    [
+     "تحليل الأسئلة",
+     "Question analysis"
+    ],
+    [
+     "متابعة أولياء الأمور",
+     "Parent follow-up"
+    ]
+   ]
+  }
+ ]
+}

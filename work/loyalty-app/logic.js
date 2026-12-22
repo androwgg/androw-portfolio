@@ -1,0 +1,9 @@
+import { iso, day } from '../_kit/kit.js';
+export const NEED = 8;
+export const find = (d, q) => d.people.find((p) => p.code === q || p.phone === q);
+/** one stamp per drink; a full card turns into a free drink and the rest start a new card */
+export function stamp(d, code, n, today) { const p = find(d, code); if (!p || !(n > 0) || n > 6) return null; const last = p.hist[0]; if (last && last.d === today && p.hist.filter((x) => x.d === today && x.n > 0).reduce((a, x) => a + x.n, 0) + n > 10) return null; p.s += n; let won = 0; while (p.s >= NEED) { p.s -= NEED; p.free++; won++; } p.hist.unshift({ d: today, n, t: n === 1 ? 'مشروب' : 'مشروبات' }); return { p, won }; }
+export function redeem(d, code, today) { const p = find(d, code); if (!p || !p.free) return false; p.free--; p.hist.unshift({ d: today, n: 0, t: 'مشروب مجاني' }); return true; }
+export const days = (p, today) => p.hist.length ? Math.round((Date.parse(today) - Date.parse(p.hist[0].d)) / 864e5) : 999;
+export const away = (d, today, n = 21) => d.people.filter((p) => days(p, today) >= n).sort((a, b) => days(a, today) - days(b, today));
+export const seed = () => { const D = (o) => iso(day(o)), P = (code, name, phone, s, free, h) => ({ code, name, phone, s, free, back: false, hist: h.map(([o, n]) => ({ d: D(o), n, t: n === 0 ? 'مشروب مجاني' : n === 1 ? 'مشروب' : 'مشروبات' })) }); return { v: 1, me: '4821', cur: '4821', tab: 'card', people: [P('4821', 'نادين', '01000000061', 6, 0, [[-2, 1], [-5, 2], [-9, 1], [-12, 2]]), P('3307', 'بيتر', '01000000062', 3, 1, [[-1, 1], [-4, 1]]), P('9154', 'سلمى', '01000000063', 5, 0, [[-26, 1], [-33, 2]]), P('6072', 'حازم', '01000000064', 2, 0, [[-41, 1], [-44, 1]]), P('2718', 'ياسمين', '01000000065', 7, 0, [[-3, 2], [-6, 1]]), P('8460', 'مينا', '01000000066', 1, 2, [[0, 1], [-7, 1]])] }; };

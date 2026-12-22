@@ -668,7 +668,7 @@ function shell(route) {
       h('aside', { class: 'side', 'aria-label': 'القايمة' },
         brand(),
         h('nav', { class: 'nav', 'aria-label': 'أقسام النظام' }, navLinks(NAV)),
-        h('a', { class: 'btn btn-sm', href: '#/client' }, icon(I.ext, 'ic-sm'), 'صفحة الحجز اللي العميل بيشوفها'),
+        h('a', { class: 'btn btn-sm', href: '#/client' }, icon(I.ext, 'ic-sm'), 'صفحة حجز العميل'),
         h('div', { class: 'side-foot' }, h('span', null, 'نسخة تجريبية للعرض'), h('span', null, 'البيانات محفوظة في المتصفح ده بس'))),
       h('div', { class: 'main' },
         h('header', { class: 'topbar' }, brand(), topTitle,
@@ -702,7 +702,7 @@ function paintClock() {
     clockPill.title = simLine();
   } else {
     mount(clockPill, h('span', { class: ['dot', b.open ? 'is-open' : 'is-closed'] }), h('span', null, b.open ? 'مفتوح' : 'مقفول'),
-      h('span', { class: 't muted' }, b.open && hr ? `لحد ${R.fmtMin(hr[1])}` : t));
+      h('span', { class: 't muted' }, b.open && hr ? `لحد ${hr[1] % 1440 === 0 ? 'نص الليل' : R.fmtMin(hr[1])}` : t));
     clockPill.title = '';
   }
 }

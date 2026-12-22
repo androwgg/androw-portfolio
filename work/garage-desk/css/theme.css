@@ -45,7 +45,7 @@ body{font-weight:400}
 .role{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
 .role select{width:auto;min-height:44px;padding:6px 10px;font-size:13.5px;background:var(--surface);color:var(--ink)}
 @media (max-width:1023px){.top-tools .btn-primary{display:none}}
-@media (max-width:600px){.role-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.role select{max-width:min(230px,58vw);font-size:13px;padding-inline:8px}}
+@media (max-width:600px){.role-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.role select{max-width:min(230px,52vw);font-size:13px;padding-inline:8px}}
 .tabbar a[aria-current=page]{color:var(--ink)}
 .tabbar a[aria-current=page] .ic{color:var(--acc-line)}
 .tabbar a{position:relative}

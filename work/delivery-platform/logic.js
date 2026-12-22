@@ -1,0 +1,18 @@
+export const FLOW = { new: 'مستني المطعم', cook: 'بيتحضر', ready: 'جاهز للاستلام', road: 'في الطريق', done: 'وصل', no: 'اترفض' };
+export const COM = 15, FEE = 25, DRV = 20; // platform %, delivery fee, driver's share of the fee
+export const SHOPS = [
+  { id: 'k', n: 'مشويات البلد', cat: 'مشويات', time: '35-45', col: '#c4452c', menu: [['k1', 'نص كيلو كفتة', 260, 'بالعيش والسلطة والطحينة'], ['k2', 'فرخة شواية كاملة', 290, 'رز وسلطة'], ['k3', 'حواوشي بلدي', 65, 'رغيف واحد'], ['k4', 'سلطة طحينة', 25, '']] },
+  { id: 'p', n: 'فطير السلطان', cat: 'فطير', time: '30-40', col: '#d08a1d', menu: [['p1', 'فطيرة مشكل جبن', 145, 'وسط'], ['p2', 'فطيرة سجق', 160, 'وسط'], ['p3', 'مشلتت سادة', 110, 'بالسمنة'], ['p4', 'عسل وطحينة', 30, '']] },
+  { id: 'f', n: 'فول وطعمية الصباح', cat: 'فطار', time: '15-25', col: '#5b7f2a', menu: [['f1', 'ساندوتش فول', 12, ''], ['f2', 'ساندوتش طعمية', 12, ''], ['f3', 'طبق فول بالزيت الحار', 35, ''], ['f4', 'بطاطس صوابع', 30, '']] }];
+export const shop = (id) => SHOPS.find((s) => s.id === id), dish = (id) => shop(id[0]).menu.find((m) => m[0] === id);
+export const sub = (cart) => Object.entries(cart).reduce((a, [id, q]) => a + dish(id)[2] * q, 0);
+export function add(d, id, n) { const cur = Object.keys(d.cart)[0]; if (cur && cur[0] !== id[0]) return 'السلة فيها أكل من مطعم تاني، فضّيها الأول'; const q = (d.cart[id] || 0) + n; if (q > 0) d.cart[id] = Math.min(q, 20); else delete d.cart[id]; return null; }
+export function place(d, at) { const ids = Object.keys(d.cart); if (!ids.length) return null; const o = { no: ++d.no, shop: ids[0][0], items: { ...d.cart }, sub: sub(d.cart), st: 'new', at, who: 'لمياء رشدي', addr: '7 شارع المثال، الدور 2', me: true, drv: null }; d.orders.unshift(o); d.cart = {}; d.track = o.no; return o; }
+const NEXT = { new: ['cook', 'no'], cook: ['ready'], ready: ['road'], road: ['done'] };
+/** only the allowed next steps; one order on the road per driver */
+export function step(d, no, to, drv) { const o = d.orders.find((x) => x.no === no); if (!o || !NEXT[o.st]?.includes(to)) return false; if (to === 'road') { if (d.orders.some((x) => x.st === 'road' && x.drv === drv)) return false; o.drv = drv; } o.st = to; return true; }
+/** money split for delivered orders: shop gets food minus commission; the driver holds the cash */
+export const split = (o) => { const com = Math.round(o.sub * COM / 100); return { total: o.sub + FEE, com, shop: o.sub - com, drv: DRV, plat: com + FEE - DRV }; };
+export function books(d) { const done = d.orders.filter((o) => o.st === 'done'); const by = Object.fromEntries(SHOPS.map((s) => [s.id, { n: 0, sales: 0, due: -(d.paid[s.id] || 0) }])); let plat = 0, sales = 0, drv = 0; for (const o of done) { const x = split(o); by[o.shop].n++; by[o.shop].sales += o.sub; by[o.shop].due += x.shop; plat += x.plat; sales += o.sub; drv += x.total - x.drv; } return { by, plat, sales, n: done.length, hold: drv - d.handed }; }
+const O = (no, shop, items, st, at, who, addr, drv = null) => ({ no, shop, items, sub: sub(items), st, at, who, addr, drv, me: false });
+export const seed = () => ({ v: 1, no: 318, cart: {}, track: null, shop: 'k', open: null, paid: {}, handed: 0, orders: [O(318, 'k', { k1: 1, k4: 2 }, 'new', '7:42 م', 'هاني وليم', '18 شارع المثال'), O(317, 'p', { p1: 1, p4: 1 }, 'cook', '7:35 م', 'رنا فؤاد', '3 شارع المثال'), O(316, 'k', { k2: 1, k3: 3 }, 'ready', '7:21 م', 'أيمن صلاح', '40 شارع المثال، الدور 5'), O(315, 'f', { f1: 4, f2: 4, f4: 1 }, 'done', '6:58 م', 'سوزان ميلاد', '9 شارع المثال', 'd1'), O(314, 'k', { k1: 2 }, 'done', '6:40 م', 'باسم رفعت', '22 شارع المثال', 'd1'), O(313, 'p', { p2: 2 }, 'done', '6:22 م', 'إنجي حسني', '5 شارع المثال', 'd1')] });
