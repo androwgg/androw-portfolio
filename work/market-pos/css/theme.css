@@ -555,3 +555,8 @@ kbd{display:inline-block;font-family:var(--mono);font-size:11.5px;line-height:1.
   table.stock-tbl .meter-cell{gap:6px}
   table.stock-tbl .pic-sm{width:40px;height:40px}
 }
+/* Safari paints its own white select, which hides light text */
+select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%)!important;background-size:5px 5px!important;background-repeat:no-repeat!important;background-position:left 13px center,left 18px center!important;padding-inline-end:30px!important}
+[dir="ltr"] select:not([multiple]){background-position:right 18px center,right 13px center!important}
+/* iOS zooms the page when a field under 16px gets focus */
+@media (hover:none) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}}

@@ -6,15 +6,15 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أندرو قاعود | أتمتة وتطبيقات ومتاجر وسيستمات ومواقع</title>
-<meta name="description" content="أندرو قاعود، مطوّر ويب من المنيا. اختار مشكلة شغلك وجرّب حلها: أتمتة واتساب، تطبيقات، متاجر، سيستمات ومواقع، و{{N_ALL}} نموذج شغال تفتحه من موبايلك.">
+<meta name="description" content="أندرو قاعود، مطوّر ويب من المنيا. مواقع وتطبيقات وسيستمات على مقاس شغلك: أتمتة واتساب، تطبيقات، متاجر، سيستمات ومواقع، و{{N_ALL}} نموذج شغال تفتحه من موبايلك.">
 <meta name="theme-color" content="#161c23">
-<meta property="og:title" content="أندرو قاعود | اختار مشكلة شغلك وجرّب حلها">
+<meta property="og:title" content="أندرو قاعود | مواقع وتطبيقات وسيستمات على مقاس شغلك">
 <meta property="og:description" content="{{N_ALL}} نموذج شغال: أتمتة وتطبيقات ومتاجر وسيستمات ومواقع، تجربهم من موبايلك.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="أندرو قاعود">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:image:alt" content="نماذج من شغل أندرو قاعود على شاشات كمبيوتر وموبايل">
-<meta name="twitter:title" content="أندرو قاعود | اختار مشكلة شغلك وجرّب حلها">
+<meta name="twitter:title" content="أندرو قاعود | مواقع وتطبيقات وسيستمات على مقاس شغلك">
 <meta property="og:url" content="https://androwgg.github.io/androw-portfolio/">
 <meta property="og:image" content="https://androwgg.github.io/androw-portfolio/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -165,28 +165,18 @@ h1 em,h2 em{font-style:normal;color:var(--acc)}
 h1{font-size:clamp(35px,5vw,72px);line-height:1.24;text-wrap:balance}
 .lead{font-size:clamp(16.5px,1.25vw,18px);color:var(--muted);max-width:34em}
 .row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-.find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(14px,1.8vw,28px);margin-top:clamp(26px,3.4vh,44px);padding:clamp(12px,1.3vw,20px);border-radius:28px}
-.ask{display:flex;flex-direction:column;min-width:0}
-.ask h2{font-size:18px;margin:0;padding:8px 14px 10px;color:var(--muted)}
-.probs{list-style:none;display:flex;flex-direction:column;flex:1}
-.probs li{flex:1 0 auto;display:grid;border-top:1px solid var(--bd)}.probs li:first-child{border-top:0}
-.probs button{width:100%;text-align:start;background:transparent;border:0;cursor:pointer;border-radius:14px;padding:10px 14px;margin-block:4px;min-height:48px;display:flex;flex-direction:column;justify-content:center;color:var(--muted);transition:background-color .2s,color .2s;line-height:1.6}
-.probs b{display:block;font-weight:500;font-size:16.5px}
-.probs button:hover{color:var(--ink);background:rgba(255,255,255,.045)}
-.probs button[aria-pressed="true"]{background:rgba(255,255,255,.09);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
-.fx{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .32s var(--ease)}
-.fx>span{overflow:hidden;min-height:0;color:var(--acc);font-size:15px}
-[aria-pressed="true"]>.fx{grid-template-rows:1fr;visibility:visible}
-.show{min-width:0;display:flex;flex-direction:column}
-.show .stage{border-radius:18px}
-.show-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;padding:10px 6px 0;font-size:14px;color:var(--faint)}
-.hint-t{display:none}@media (hover:none),(pointer:coarse){.hint-f{display:none}.hint-t{display:inline}}
-.stage .open{position:absolute;inset:0;z-index:2}
-.show-foot a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;display:inline-flex;align-items:center;gap:7px;min-height:44px}
-.show-foot a:hover{color:var(--acc)}
-.show-foot svg,.go svg,.nm svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:transform .25s var(--ease)}
-[dir="ltr"] .show-foot svg,[dir="ltr"] .go svg,[dir="ltr"] .nm svg{transform:scaleX(-1)}
-@media (prefers-reduced-motion:no-preference){.intro{animation:slide .6s var(--ease) backwards}.find{animation:rise2 .8s .08s var(--ease) backwards}}
+.tiles{display:grid;grid-template-columns:minmax(0,2.31fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:clamp(28px,4vh,48px)}
+.tile{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:20px;overflow:hidden;text-decoration:none;background:rgba(255,255,255,.055);box-shadow:0 0 0 1px var(--bd);transition:box-shadow .3s var(--ease),background-color .3s}
+.tile:first-child{grid-row:span 2}
+.tile .stage{flex:1 0 auto;border-radius:0}
+.tl{display:flex;align-items:center;gap:9px;min-height:46px;padding:4px 16px;color:var(--ink)}
+.tl b{font:500 16.5px/1.5 var(--fh)}.tl small{font-size:14px;color:var(--muted)}.tl svg{margin-inline-start:auto;color:var(--acc)}
+.tile:first-child .tl{min-height:56px;padding-inline:20px}.tile:first-child .tl b{font-size:21px}
+.tile:hover{background:rgba(255,255,255,.1);box-shadow:0 0 0 1px rgba(255,255,255,.28),0 30px 54px -32px color-mix(in srgb,var(--glow) 45%,#000)}
+.tile:hover .lap{transform:translateY(-.6cqw)}.tile:hover .ph{transform:translateY(-1.2cqw)}.tile:hover .tl svg{transform:translateX(-4px)}[dir="ltr"] .tile:hover .tl svg{transform:scaleX(-1) translateX(-4px)}
+.tl svg,.go svg,.nm svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:transform .25s var(--ease)}
+[dir="ltr"] .tl svg,[dir="ltr"] .go svg,[dir="ltr"] .nm svg{transform:scaleX(-1)}
+@media (prefers-reduced-motion:no-preference){.intro{animation:slide .6s var(--ease) backwards}.tiles{animation:rise2 .8s .08s var(--ease) backwards}}
 @keyframes slide{from{transform:translateY(14px)}}
 @keyframes rise2{from{opacity:0;transform:translateY(20px)}}
 
@@ -292,7 +282,7 @@ footer nav{display:flex;gap:10px}footer a{color:var(--muted);display:inline-bloc
 @media (max-width:1240px){.bar-f{flex-wrap:wrap}.tabs{flex:1 1 100%}.bar-f select,.bar-f input{flex:1;width:auto;min-width:0}}
 @media (max-width:1100px){
   .seg{display:none}.mbtn{display:grid}
-  .intro,.find,.about,.contact,.price,.big,.big:nth-child(even){grid-template-columns:minmax(0,1fr)}.big:nth-child(even) .stage{order:0}
+  .intro,.about,.contact,.price,.big,.big:nth-child(even){grid-template-columns:minmax(0,1fr)}.big:nth-child(even) .stage{order:0}
   .grid,.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .card,.grid .w3,.svc li{grid-column:auto}
   .steps{grid-template-columns:1fr 1fr;row-gap:34px}
   .gaps a{grid-template-columns:minmax(0,1fr) auto}.gaps .sol{grid-column:1}.gaps .nm{grid-row:1/3;grid-column:2}
@@ -303,7 +293,7 @@ footer nav{display:flex;gap:10px}footer a{color:var(--muted);display:inline-bloc
   .steps{row-gap:0}.steps li{border-top:0;border-inline-start:1px solid var(--bd3);padding:0 24px 26px 0}[dir="ltr"] .steps li{padding:0 0 26px 24px}.steps li::before{top:9px;inset-inline-start:-6px}
   .row .btn{flex:1 1 100%}
   .svc li{display:grid;grid-template-columns:24px 1fr;gap:0 14px}.svc .i{margin-top:3px}.svc h3{margin-top:0}.svc p{grid-column:2}
-  .find{border-radius:22px}.probs button{padding:9px 12px}
+  .tiles{grid-template-columns:1fr 1fr;gap:10px}.tile:first-child{grid-column:1/-1;grid-row:auto}.tl{padding-inline:12px;min-height:44px}.tl b{font-size:15.5px}
   .bar-f{position:static}.gh{grid-template-columns:auto 1fr}.gh p{grid-column:1/-1;text-align:start}
   .more{width:100%}.bt ul{grid-template-columns:1fr}
   .prc div{grid-template-columns:1fr}.gaps a{padding-inline:2px}.gaps .nm span{display:none}
@@ -311,6 +301,11 @@ footer nav{display:flex;gap:10px}footer a{color:var(--muted);display:inline-bloc
   .top .b1 span{display:none}.top .b1{padding-inline:13px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}#vw-pp{display:none}}
+/* Safari paints its own white select, which hides light text */
+select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%)!important;background-size:5px 5px!important;background-repeat:no-repeat!important;background-position:left 13px center,left 18px center!important;padding-inline-end:30px!important}
+[dir="ltr"] select:not([multiple]){background-position:right 18px center,right 13px center!important}
+/* iOS zooms the page when a field under 16px gets focus */
+@media (hover:none) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>
@@ -327,7 +322,7 @@ footer nav{display:flex;gap:10px}footer a{color:var(--muted);display:inline-bloc
       <a href="#work" data-en="All work">كل الأعمال</a>
       <a href="#gaps" data-en="Problems solved">مشاكل محلولة</a>
       <a href="#pricing" data-en="Pricing">التسعير</a>
-      <a href="#about" data-en="About">عنّي</a>
+      <a href="#about" data-en="About">عني</a>
       <a href="#contact" data-en="Contact">تواصل</a>
     </nav>
     <div class="tools">
@@ -337,35 +332,25 @@ footer nav{display:flex;gap:10px}footer a{color:var(--muted);display:inline-bloc
     </div>
   </div>
   <nav class="mnav wrap" id="mnav" aria-label="التنقل" data-en-label="Navigation" hidden>
-    <div class="glass"><a href="#big" data-en="Big projects">مشاريع كبيرة</a><a href="#work" data-en="All work">كل الأعمال</a><a href="#gaps" data-en="Problems solved">مشاكل محلولة</a><a href="#pricing" data-en="Pricing">التسعير</a><a href="#about" data-en="About">عنّي</a><a href="#contact" data-en="Contact">تواصل</a></div>
+    <div class="glass"><a href="#big" data-en="Big projects">مشاريع كبيرة</a><a href="#work" data-en="All work">كل الأعمال</a><a href="#gaps" data-en="Problems solved">مشاكل محلولة</a><a href="#pricing" data-en="Pricing">التسعير</a><a href="#about" data-en="About">عني</a><a href="#contact" data-en="Contact">تواصل</a></div>
   </nav>
 </header>
 
 <main id="main" class="wrap">
   <div class="hero" id="home">
     <div class="intro">
-      <h1 data-en-html="Pick your business problem and <em>try the fix now</em>">اختار مشكلة شغلك، <em>وجرّب حلها دلوقتي</em></h1>
+      <h1 data-en-html="Websites, apps and systems <em>built around your business</em>">مواقع وتطبيقات وسيستمات <em>على&nbsp;مقاس&nbsp;شغلك</em></h1>
       <div>
-        <p class="lead" data-en="I'm Androw, a developer from Minya, Egypt. I build WhatsApp automation, apps, online shops, systems and websites for shops, clinics and companies, and you try a working sample before you decide.">أنا أندرو، مطوّر من المنيا. ببني أتمتة واتساب وتطبيقات ومتاجر وسيستمات ومواقع للمحلات والعيادات والشركات، وبتجرب نموذج شغال قبل ما تقرر.</p>
+        <p class="lead" data-en="I'm Androw, a developer from Minya, Egypt. I work with shops, clinics and companies, from a simple site to a full platform with WhatsApp automation, and you try a working sample before you decide.">أنا أندرو، مطوّر من المنيا. بشتغل مع المحلات والعيادات والشركات، من موقع بسيط لحد منصة كاملة وأتمتة واتساب، وبتجرب نموذج شغال قبل ما تقرر.</p>
         <div class="row">
           <a class="btn b1" href="{{WA}}" rel="noopener">{{WAICON}}<span data-en="Message me on WhatsApp">كلمني على واتساب</span></a>
           <a class="btn b2" href="#work" data-en="See all {{N_ALL}} samples">شوف الـ{{N_ALL}} نموذج</a>
         </div>
       </div>
     </div>
-    <div class="find glass">
-      <section class="ask" aria-labelledby="ask-h">
-        <h2 id="ask-h" data-en="Which one happens to you?">إيه اللي بيحصل عندك؟</h2>
-        <ul class="probs">
-        {{PROBS}}
-        </ul>
-      </section>
-      <section class="show" aria-labelledby="show-h">
-        <h2 class="vh" id="show-h" data-en="The matching sample">النموذج المناسب</h2>
-        {{HERO_STAGE}}
-        <div class="show-foot"><a id="show-open" href="{{HERO_HREF}}" target="_blank" rel="noopener"><span id="show-name" data-en="{{HERO_NAME_EN}}">{{HERO_NAME_AR}}</span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a><span class="hint-f" data-en="Hover to scroll the page, or open it and use it yourself">حط الماوس والصفحة تتحرك، أو افتحها واستخدمها بنفسك</span><span class="hint-t" data-en="Tap the screen to open it">دوس على الشاشة وافتحه</span></div>
-      </section>
-    </div>
+    <nav class="tiles" aria-label="أنواع الشغل" data-en-label="Types of work">
+      {{TILES}}
+    </nav>
   </div>
 
   <section class="sec" id="big" aria-labelledby="h-big">
@@ -492,7 +477,6 @@ footer nav{display:flex;gap:10px}footer a{color:var(--muted);display:inline-bloc
 </footer>
 
 <script>
-var HERO={{HERO_DATA}};
 (function(){
   if(top!==self){try{top.location=location.href}catch(e){}}
   document.documentElement.classList.add('js');
@@ -632,40 +616,16 @@ var HERO={{HERO_DATA}};
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('.play');if(!b)return;
     e.preventDefault();e.stopPropagation();
-    var card=b.closest('.card'),name,href;
-    if(card){var l=card.querySelector('.lnk');name=l.firstElementChild.textContent;href=l.getAttribute('href')}
-    else{var hp=HERO[heroIx];name=hp.t[document.documentElement.lang==='en'?1:0];href=hp.href}
+    var l=b.closest('.card').querySelector('.lnk'),name=l.firstElementChild.textContent,href=l.getAttribute('href');
     vwOpen(b,name,href);
   });
   [].forEach.call(document.querySelectorAll('.stage'),function(st){
     var pv=new Preview(st);st._pv=pv;
-    var host=st.closest('.card')||st;
+    var host=st.closest('.card');if(!host)return;
     if(finePointer){host.addEventListener('mouseenter',function(){pv.start()});host.addEventListener('mouseleave',function(){pv.stop()})}
     var lnk=host.querySelector('.lnk');
     if(lnk){lnk.addEventListener('focus',function(){if(lnk.matches(':focus-visible'))pv.start()});lnk.addEventListener('blur',function(){pv.stop()})}
   });
-
-  /* hero picks */
-  var hs=document.getElementById('hero-stage'),open=document.getElementById('show-open'),sname=document.getElementById('show-name'),hopen=hs.querySelector('.open');
-  var picks=[].slice.call(document.querySelectorAll('.probs button')),heroIx=0;
-  picks.forEach(function(b,ix){b.addEventListener('click',function(){
-    if(b.getAttribute('aria-pressed')==='true')return;
-    picks.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-    var p=HERO[ix];hs._pv.stop();heroIx=ix;
-    var hp=hs.querySelector('.play');if(p.full)hp.setAttribute('data-full',JSON.stringify(p.full));else hp.removeAttribute('data-full');
-    hp._arl='اعرض الصفحة كاملة: '+p.t[0];hp.setAttribute('data-en-label','View the full page: '+p.t[1]);hp.setAttribute('aria-label',document.documentElement.lang==='en'?'View the full page: '+p.t[1]:hp._arl);
-    open.href=p.href;hopen.href=p.href;
-    if(matchMedia('(max-width:1100px)').matches)hs.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
-    var imgs=hs.querySelectorAll('.scr img');
-    function swap(){
-      hs.style.setProperty('--bg',p.bg);hs.style.setProperty('--glow',p.glow);hs.style.setProperty('--bar',p.bar);
-      imgs[0].srcset=p.d;imgs[1].srcset=p.m;imgs[0].src=p.d0;imgs[1].src=p.m0;
-      sname._ar=p.t[0];sname.setAttribute('data-en',p.t[1]);sname.textContent=p.t[document.documentElement.lang==='en'?1:0];
-      var left=2;[].forEach.call(imgs,function(i){function done(){if(--left===0)[].forEach.call(imgs,function(j){j.style.opacity=''})}if(i.complete)done();else{i.addEventListener('load',done,{once:true});i.addEventListener('error',done,{once:true})}});
-    }
-    if(reduce){swap();return}
-    [].forEach.call(imgs,function(i){i.style.opacity='0'});setTimeout(swap,220);
-  })});
 
   /* type tabs, field and search */
   var box_=document.getElementById('groups'),grps=[].slice.call(box_.querySelectorAll('.grp')),tabs=[].slice.call(document.querySelectorAll('.tabs button')),
@@ -690,6 +650,8 @@ var HERO={{HERO_DATA}};
   function soon(){if(reduce){apply();return}box_.classList.add('out');setTimeout(function(){apply();box_.classList.remove('out')},150)}
   function setType(t){type=t;tabs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.t===t?'true':'false')})}
   tabs.forEach(function(b){b.addEventListener('click',function(){if(b.dataset.t===type)return;setType(b.dataset.t);soon();b.scrollIntoView({block:'nearest',inline:'center',behavior:reduce?'auto':'smooth'})})});
+  /* hero tiles open their branch */
+  [].forEach.call(document.querySelectorAll('.tile'),function(a){a.addEventListener('click',function(e){e.preventDefault();setType(a.dataset.go);fld.value='all';q.value='';apply();document.getElementById('work').scrollIntoView({behavior:reduce?'auto':'smooth'});tabs.filter(function(t){return t.dataset.t===type})[0].focus({preventScroll:true})})});
   fld.addEventListener('change',soon);var qt=0;q.addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(apply,140)});
   grps.forEach(function(g){var m=g.querySelector('.more');if(m)m.addEventListener('click',function(){g._open=true;apply();var c=g._c.filter(function(x){return x.hasAttribute('data-more')})[0];if(c)c.querySelector('.lnk').focus({preventScroll:true})})});
   document.getElementById('reset').addEventListener('click',function(){setType('all');fld.value='all';q.value='';apply();tabs[0].focus()});

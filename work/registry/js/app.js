@@ -159,7 +159,7 @@
     var hero = h("div", { class: "hero" },
       h("section", { class: "glass panel", "aria-labelledby": "hh" },
         h("span", { class: "kick", text: "سجل استشارات ودراسات متخصصة" }),
-        h("h1", { id: "hh", tabindex: "-1", html: "شهادات تدريب موثّقة<br><em>تتحقق منها في ثوانٍ</em>" }),
+        h("h1", { id: "hh", tabindex: "-1", html: "شهادات تدريب موثقة<br><em>تتحقق منها في ثواني</em>" }),
         h("p", { class: "lead", text: "كل شهادة يصدرها السجل تحمل كودًا فريدًا ورمز QR. أي جهة عمل تستطيع التأكد من أنها سارية بإدخال الكود هنا أو بمسح الرمز بكاميرا الهاتف." }),
         h("div", { class: "row" }, h("a", { class: "btn b1", href: "#/verify" }, icon("shield"), "تحقق من شهادة"), h("a", { class: "btn b2", href: "#/about", text: "تعرّف على السجل" })),
         h("ul", { class: "facts" },

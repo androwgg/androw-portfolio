@@ -1,59 +1,10 @@
 {
- "problems": [
-  {
-   "slug": "wa-bot",
-   "ar": "الزباين بتبعت بالليل ومحدش بيرد",
-   "en": "Customers message at night and nobody replies",
-   "fix": [
-    "بوت بيرد بالعامية ويحجز الميعاد من غير تضارب",
-    "A bot that answers in plain Arabic and books without clashes"
-   ]
-  },
-  {
-   "slug": "cod-confirm",
-   "ar": "أوردرات بترجع وبدفع شحنها مرتين",
-   "en": "Orders come back and I pay shipping twice",
-   "fix": [
-    "كل أوردر بياخد درجة خطورة قبل ما يتشحن",
-    "Every order gets a risk score before it ships"
-   ]
-  },
-  {
-   "slug": "contractor-erp",
-   "ar": "مش عارف المشروع كسبان ولا خسران",
-   "en": "I can’t tell if a project makes or loses money",
-   "fix": [
-    "تكلفة كل بند قدام المنفذ منه، أول بأول",
-    "The cost of each item against the work done, day by day"
-   ]
-  },
-  {
-   "slug": "delivery-platform",
-   "ar": "عايز منصة طلبات باسمي أنا",
-   "en": "I want an ordering platform under my own name",
-   "fix": [
-    "زبون ومطعم ومندوب وإدارة، وحساب كل واحد لوحده",
-    "Customer, restaurant, driver and admin, each with their own accounts"
-   ]
-  },
-  {
-   "slug": "remind",
-   "ar": "ناس بتحجز ومبتجيش والكرسي بيفضى",
-   "en": "People book, don’t show up, and the chair stays empty",
-   "fix": [
-    "تذكير قبل الميعاد، والمكان الفاضي بيروح للي مستني",
-    "A reminder first, then the empty slot goes to the waiting list"
-   ]
-  },
-  {
-   "slug": "course-platform",
-   "ar": "طلبتي كتير ومش عارف مين فهم",
-   "en": "I have many students and can’t tell who understood",
-   "fix": [
-    "امتحان بيتصحح لوحده ويقولك أنهي سؤال وقّعهم",
-    "A quiz that marks itself and shows which question tripped them"
-   ]
-  }
+ "hero": [
+  "compound-app",
+  "cod-confirm",
+  "fashion-store",
+  "payroll-desk",
+  "solar"
  ],
  "gaps": [
   {

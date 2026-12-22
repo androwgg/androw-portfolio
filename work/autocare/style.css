@@ -589,3 +589,5 @@ details p{padding:0 0 20px;color:#2f383e;font-size:16px;max-width:64ch}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+/* iOS zooms the page when a field under 16px gets focus */
+@media (hover:none) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}}

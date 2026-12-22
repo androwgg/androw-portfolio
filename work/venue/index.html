@@ -241,6 +241,11 @@ footer nav a:hover{color:var(--gold)}
 }
 .nojs{background:var(--s2);border:1px solid var(--gl);border-radius:var(--r);padding:14px 16px;margin-bottom:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}html{scroll-behavior:auto}}
+/* Safari paints its own white select, which hides light text */
+select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%)!important;background-size:5px 5px!important;background-repeat:no-repeat!important;background-position:left 13px center,left 18px center!important;padding-inline-end:30px!important}
+[dir="ltr"] select:not([multiple]){background-position:right 18px center,right 13px center!important}
+/* iOS zooms the page when a field under 16px gets focus */
+@media (hover:none) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>

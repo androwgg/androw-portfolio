@@ -17,7 +17,7 @@ cat > "$d/index.html" <<X
 <meta name="description" content="$3 نسخة تجريبية ببيانات وهمية.">
 <meta name="theme-color" content="$4">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../_kit/kit.css?v=1">
+<link rel="stylesheet" href="../_kit/kit.css?v=3">
 <link rel="stylesheet" href="style.css?v=1">
 <script type="module" src="app.js?v=1"></script>
 </head>

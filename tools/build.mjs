@@ -40,7 +40,8 @@ const DW=[480,800,1200], MW=[300,520];
 const shot=(s,t,w)=>`assets/shots/${s}-${t}${w}.webp`;
 const srcset=(s,t,ws)=>ws.map(w=>`${shot(s,t,w)} ${w}w`).join(', ');
 const SIZES={
-  hero:['(max-width:1100px) 74vw, 43vw','(max-width:1100px) 20vw, 11vw'],
+  hero:['(max-width:700px) 72vw, 37vw','(max-width:700px) 19vw, 10vw'],
+  mini:['(max-width:700px) 36vw, 18vw','(max-width:700px) 10vw, 5vw'],
   big:['(max-width:1100px) 74vw, 42vw','(max-width:1100px) 20vw, 11vw'],
   card:['(max-width:700px) 72vw, (max-width:1100px) 36vw, 24vw','(max-width:700px) 19vw, (max-width:1100px) 10vw, 7vw']};
 // full-length captures for the full-page viewer: assets/full/<slug>-d.webp, -d-2.webp ... and -m.webp, -m-2.webp ...
@@ -53,14 +54,14 @@ async function full(slug){const o={};const all=fs.existsSync(FULLDIR)?fs.readdir
     tiles.forEach(([f,n],i)=>{if(n!==i+1)throw new Error(`full captures for ${slug}-${t} must be tiles 1..n with no gaps (found ${f})`)});
     o[t]=[];for(const [f] of tiles){const rel='assets/full/'+f;const [w,h]=await size(rel);o[t].push([rel,w,h])}}
   return o.d&&o.m?o:null}
-async function stage(p,{hero=false,big=false}={}){
+async function stage(p,{hero=false,mini=false,big=false}={}){
   const [dw,dh]=await size(shot(p.slug,'d',800)),[mw,mh]=await size(shot(p.slug,'m',300));
   for(const w of DW)await size(shot(p.slug,'d',w)); for(const w of MW)await size(shot(p.slug,'m',w));
-  const ld=hero?'eager" fetchpriority="high':'lazy', sz=SIZES[hero?'hero':big?'big':'card'];
-  return `<div class="stage"${hero?` id="hero-stage" style="--bg:${p.bg};--glow:${p.glow};--bar:${p.bar}"`:''}>
+  const ld=hero||mini?'eager" fetchpriority="high':'lazy', sz=SIZES[hero?'hero':mini?'mini':big?'big':'card'];
+  return `<div class="stage">
         <div class="lap" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="${shot(p.slug,'d',800)}" srcset="${srcset(p.slug,'d',DW)}" sizes="${sz[0]}" width="${dw}" height="${dh}" alt="" loading="${ld}" decoding="async"></div></div>
         <div class="ph" aria-hidden="true"><div class="scr"><img src="${shot(p.slug,'m',300)}" srcset="${srcset(p.slug,'m',MW)}" sizes="${sz[1]}" width="${mw}" height="${mh}" alt="" loading="${ld}" decoding="async"></div></div>
-        ${hero?`<a class="open" href="${p.href}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>`:''}<button class="play" type="button" aria-haspopup="dialog"${(f=>f?` data-full="${esc(JSON.stringify(f))}"`:'')(await full(p.slug))} aria-label="اعرض الصفحة كاملة: ${esc(p.t[0])}" data-en-label="View the full page: ${esc(p.t[1])}">${PLAY}</button>
+        ${hero||mini?'':`<button class="play" type="button" aria-haspopup="dialog"${(f=>f?` data-full="${esc(JSON.stringify(f))}"`:'')(await full(p.slug))} aria-label="اعرض الصفحة كاملة: ${esc(p.t[0])}" data-en-label="View the full page: ${esc(p.t[1])}">${PLAY}</button>`}
       </div>`;
 }
 const F=JSON.parse(fs.readFileSync(path.join(here,'hero.json'),'utf8')), get=s=>{const p=P.find(x=>x.slug===s);if(!p)throw new Error('not in projects.json: '+s);return p};
@@ -82,17 +83,17 @@ for(const t of Object.keys(TYPES)){const l=byType(t),T=TYPES[t];if(!l.length)con
     </section>`)}
 const tabs=[`<button type="button" data-t="all" aria-pressed="true">${tx('span',['الكل','All'])}<small>${P.length}</small></button>`,...Object.keys(TYPES).filter(t=>byType(t).length).map(t=>`<button type="button" data-t="${t}" aria-pressed="false">${tx('span',TYPES[t])}<small>${byType(t).length}</small></button>`)].join('');
 const chips=[`<option value="all" data-en="All fields">كل المجالات</option>`,...Object.entries(CATS).map(([k,v])=>`<option value="${k}" data-en="${esc(v[1])} (${P.filter(p=>p.cat===k).length})">${esc(v[0])} (${P.filter(p=>p.cat===k).length})</option>`)].join('');
-const pr=F.problems.map(x=>({...x,p:get(x.slug)}));
-const probs=pr.map((x,i)=>`<li><button type="button" aria-pressed="${i?'false':'true'}">${tx('b',[x.ar,x.en])}<span class="fx"><span data-en="${esc(x.fix[1])}">${esc(x.fix[0])}</span></span></button></li>`).join('\n        ');
-const heroData=JSON.stringify(await Promise.all(pr.map(async({p})=>({full:await full(p.slug),bg:p.bg,glow:p.glow,bar:p.bar,d:srcset(p.slug,'d',DW),m:srcset(p.slug,'m',MW),d0:shot(p.slug,'d',800),m0:shot(p.slug,'m',300),href:p.href,t:p.t})))).replace(/</g,'\\u003c');
+// hero: one tile per branch; a click opens that branch in the work section
+const tiles=(await Promise.all(F.hero.map(async(slug,i)=>{const p=get(slug),T=TYPES[p.type];return `<a class="tile" href="#g-${p.type}" data-go="${p.type}" ${vars(p)}>${await stage(p,i?{mini:true}:{hero:true})}<span class="tl">${tx('b',T)}<small>${byType(p.type).length}</small>${ARROW}</span></a>`}))).join('\n      ');
+if(new Set(F.hero.map(x=>get(x).type)).size!==F.hero.length)throw new Error('hero needs one sample per branch');
 const big=(await Promise.all(F.big.map(async x=>{const p=get(x.slug);return `<article class="big card" ${vars(p)}>
       ${await stage(p,{big:true})}
       <div class="bt">${tx('span',p.tag,'tag')}<h3><a class="lnk" href="${p.href}" target="_blank" rel="noopener">${tx('span',p.t)}${NEWTAB}</a></h3>${tx('p',x.d)}<ul>${x.pts.map(y=>`<li>${CHK}${tx('span',y)}</li>`).join('')}</ul><span class="go" aria-hidden="true">${tx('span',['جرّبه','Try it'])}${ARROW}</span></div>
     </article>`}))).join('\n    ');
 const gaps=F.gaps.map(x=>{const p=get(x.slug);return `<li><a href="${p.href}" target="_blank" rel="noopener">${tx('b',[x.ar,x.en])}<span class="sol"><span data-en="${esc(x.fix[1])}">${esc(x.fix[0])}</span></span><span class="nm">${tx('span',[p.t[0].split(':')[0],p.t[1].split(':')[0]])}${ARROW}</span>${NEWTAB}</a></li>`}).join('\n      ');
 const svc=Object.keys(TYPES).map(t=>`<li>${ico(TYPES[t][3])}${tx('h3',TYPES[t])}${tx('p',SVC[t])}</li>`).join('\n      ');
-const h0=pr[0].p, n={all:P.length,types:Object.fromEntries(Object.keys(TYPES).map(t=>[t,byType(t).length]))};
-const fill={WAICON,WA_QUOTE:WAQ,WA,CHK,N_ALL:n.all,TABS:tabs,FIELDS:chips,GROUPS:groups.join('\n'),BIG:big,GAPS:gaps,SVC:svc,HERO_STAGE:await stage(h0,{hero:true}),PROBS:probs,HERO_DATA:heroData,HERO_HREF:h0.href,HERO_NAME_AR:esc(h0.t[0]),HERO_NAME_EN:esc(h0.t[1])};
+const n={all:P.length,types:Object.fromEntries(Object.keys(TYPES).map(t=>[t,byType(t).length]))};
+const fill={WAICON,WA_QUOTE:WAQ,WA,CHK,N_ALL:n.all,TABS:tabs,FIELDS:chips,GROUPS:groups.join('\n'),BIG:big,GAPS:gaps,SVC:svc,TILES:tiles};
 let html=fs.readFileSync(path.join(here,'page.tpl'),'utf8').replace(/\{\{([A-Z_]+)\}\}/g,(m,k)=>k==='SCRIPT_HASH'?m:(k in fill?String(fill[k]):m));
 if(/\{\{(?!SCRIPT_HASH)[A-Z_]+\}\}/.test(html))throw new Error('unfilled '+html.match(/\{\{[A-Z_]+\}\}/)[0]);
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];

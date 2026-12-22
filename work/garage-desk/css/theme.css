@@ -630,3 +630,8 @@ legend{padding:0;font-size:14px;font-weight:500;margin-bottom:6px}
 .a-seam{fill:none;stroke:#3a4149;stroke-width:2}
 .zn.z-scratch{background:#f5b301;color:#1c1600}.zn.z-dent{background:#c2410c;color:#fff}.zn.z-crack{background:#b91c1c;color:#fff}
 @media print{.zn,.tchip,.stb,.sheet-tot .grand{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* Safari paints its own white select, which hides light text */
+select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%)!important;background-size:5px 5px!important;background-repeat:no-repeat!important;background-position:left 13px center,left 18px center!important;padding-inline-end:30px!important}
+[dir="ltr"] select:not([multiple]){background-position:right 18px center,right 13px center!important}
+/* iOS zooms the page when a field under 16px gets focus */
+@media (hover:none) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}}
