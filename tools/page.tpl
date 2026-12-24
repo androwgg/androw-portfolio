@@ -298,7 +298,10 @@ h1 u{text-decoration:none;background:url("data:image/svg+xml,%3Csvg xmlns='http:
 /* about, contact */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,96px);align-items:start}
 .about p{color:var(--muted);font-size:17px;margin-top:16px;max-width:36em}
-.stack{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;direction:ltr;justify-content:flex-end;color:var(--faint);font-size:15px}[dir="ltr"] .stack{justify-content:flex-start}
+.stack{grid-column:1/-1}.stack h3{font:500 21px/1.5 var(--fh);margin-bottom:8px}
+.stack dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(28px,4vw,56px)}.stack dl>div{padding:20px 0 22px;border-top:1px solid var(--bd)}
+.stack dt{font:500 17px/1.6 var(--fh);color:var(--acc)}.stack dd{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;color:var(--ink);font-size:16px;line-height:1.7}[dir="rtl"] .stack dd{justify-content:flex-end}
+@media (max-width:1000px){.stack dl{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:620px){.stack dl{grid-template-columns:minmax(0,1fr)}}
 .contact{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(22px,4vw,64px);align-items:end;padding:clamp(26px,4.6vw,68px);border-radius:30px;background:var(--acc);color:var(--on-acc)}
 .contact .sub{color:#463110;margin-top:18px}.contact .btn{background:var(--on-acc);color:#fff}.contact .btn:hover{background:#33240d}
 .contact :focus-visible{outline-color:var(--on-acc)}
@@ -484,7 +487,6 @@ select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:
         <p data-en="I'm one person, not a company. Whoever answers you on WhatsApp is the one who does the work and hands it over, so nothing gets lost in between.">أنا شخص واحد، مش شركة. اللي بيرد عليك على واتساب هو نفسه اللي بيعمل الشغل ويسلّمه، فمفيش كلام بيضيع في النص.</p>
         <p data-en="And don't take my word for it. Open any sample here, use it, and judge for yourself.">ومتاخدش بكلامي. افتح أي نموذج هنا، استخدمه، واحكم بنفسك.</p>
         <span class="sign" aria-hidden="true" data-en="Androw">أندرو</span>
-        <ul class="stack" aria-label="اللغات والأدوات" data-en-label="Languages and tools"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Next.js</li><li>Node.js</li><li>Python</li><li>Java</li><li>C++</li><li>C#</li></ul>
       </div>
       <div class="wont">
         <h3 data-en="Three things I won't do">3 حاجات مش هعملها</h3>
@@ -493,6 +495,17 @@ select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:
           <li>{{NO}}<div><b data-en="Start before you know the price">أبدأ وانت مش عارف السعر</b><span data-en="You get the number first, and any addition is agreed before I make it.">الرقم بيتقال الأول، وأي إضافة بنتفق عليها قبل ما تتعمل.</span></div></li>
           <li>{{NO}}<div><b data-en="Collect your visitors' data for nothing">أجمع بيانات زوارك من غير لازمة</b><span data-en="If the site doesn't need it, the site won't ask for it. The privacy page is ready before launch.">اللي الموقع مش محتاجه مش هيطلبه، وصفحة الخصوصية بتتعمل قبل الإطلاق.</span></div></li>
         </ul>
+      </div>
+      <div class="stack">
+        <h3 data-en="What I work with">بشتغل بإيه</h3>
+        <dl>
+          <div><dt data-en="Languages">اللغات</dt><dd lang="en" dir="ltr"><span>JavaScript</span><span>TypeScript</span><span>Python</span><span>Java</span><span>C++</span><span>C#</span><span>SQL</span><span>HTML</span><span>CSS</span><span>PowerShell</span></dd></div>
+          <div><dt data-en="Interfaces">الواجهات</dt><dd lang="en" dir="ltr"><span>React</span><span>Next.js</span><span>Tailwind CSS</span><span>Vite</span><span>React Router</span><span>Recharts</span><span>Motion</span><span>SVG</span><span>Tauri</span></dd></div>
+          <div><dt data-en="Server and data">السيرفر والبيانات</dt><dd lang="en" dir="ltr"><span>Node.js</span><span>FastAPI</span><span>REST APIs</span><span>WebSocket</span><span>PostgreSQL</span><span>MySQL</span><span>SQLite</span><span>Supabase</span><span>Prisma</span></dd></div>
+          <div><dt data-en="Automation and AI">الأتمتة والذكاء الاصطناعي</dt><dd lang="en" dir="ltr"><span>WhatsApp API</span><span>Telegram Bots</span><span>OpenAI API</span><span>Claude API</span><span>Ollama</span><span>Whisper</span></dd></div>
+          <div><dt data-en="Shipping">النشر والتشغيل</dt><dd lang="en" dir="ltr"><span>Git</span><span>GitHub</span><span>GitHub Actions</span><span>GitHub Pages</span><span>Netlify</span><span>Vercel</span><span>Docker</span></dd></div>
+          <div><dt data-en="Testing and quality">الاختبار والجودة</dt><dd lang="en" dir="ltr"><span>Playwright</span><span>Vitest</span><span>pytest</span><span>Node Test Runner</span><span>Safari testing</span><span>WCAG AA</span><span>Technical SEO</span></dd></div>
+        </dl>
       </div>
     </div>
   </section>
