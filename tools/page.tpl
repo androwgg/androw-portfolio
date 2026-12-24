@@ -35,6 +35,8 @@
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/ibm-plex-sans-arabic-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/ibm-plex-sans-arabic-600-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/ibm-plex-sans-arabic-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Aref Ruqaa';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/aref-ruqaa-400-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/caveat-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @property --bg{syntax:"<color>";inherits:true;initial-value:#151a21}
 @property --glow{syntax:"<color>";inherits:true;initial-value:#d4b26a}
 @property --bar{syntax:"<color>";inherits:true;initial-value:#232a33}
@@ -43,7 +45,8 @@
   --acc:#f0b35e;--acc-h:#f6c47e;--on-acc:#1c1306;--acc-soft:rgba(240,179,94,.13);
   --g1:rgba(255,255,255,.045);--g2:rgba(255,255,255,.065);--bd:rgba(255,255,255,.10);--bd2:rgba(255,255,255,.18);--hl:rgba(255,255,255,.13);
   --r:22px;--r2:14px;--r3:11px;--ease:cubic-bezier(.22,1,.36,1);
-  --fh:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;--fb:"IBM Plex Sans Arabic",system-ui,sans-serif
+  --fh:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;--fb:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --hand:"Caveat","Aref Ruqaa",cursive;--red:#c8321f;--paper:#f4ecdb;--pen:#1d3a6e
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:92px;background:#12171d}
@@ -162,7 +165,7 @@ h1,h2,h3,h4{font-family:var(--fh);font-weight:500;letter-spacing:-.005em}
 h1 em,h2 em{font-style:normal;color:var(--acc)}
 .hero{padding-block:clamp(22px,3.4vh,56px) 0}
 .intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:20px clamp(28px,5vw,84px);align-items:end}
-h1{font-size:clamp(35px,5vw,72px);line-height:1.24;text-wrap:balance}
+h1{font-size:clamp(35px,4.7vw,72px);line-height:1.24;text-wrap:balance}
 .lead{font-size:clamp(16.5px,1.25vw,18px);color:var(--muted);max-width:34em}
 .row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
 .tiles{display:grid;grid-template-columns:minmax(0,2.31fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:clamp(28px,4vh,48px)}
@@ -209,6 +212,38 @@ h2{font-size:clamp(29px,3.6vw,52px);line-height:1.3;text-wrap:balance}
 .bt li svg{width:19px;height:19px;flex:none;margin-top:3px;stroke:var(--acc);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .go{display:inline-flex;align-items:center;gap:8px;margin-top:24px;font-weight:600;color:var(--acc);border-bottom:1px solid currentColor;padding-bottom:3px}
 .card:hover .go svg{transform:translateX(-4px)}[dir="ltr"] .card:hover .go svg{transform:scaleX(-1) translateX(-4px)}
+
+/* the maker's hand: pen notes, underline, signature */
+h1 u{text-decoration:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 10C46 3 120 2 197 6M26 14c40-5 92-6 140-4' fill='none' stroke='%23f0b35e' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 50% 100%/100% .2em;padding-bottom:.12em}
+.hey{display:flex;align-items:flex-end;gap:10px;width:fit-content;margin:clamp(6px,1vh,14px) 0 0;padding-inline-start:26px;font:400 25px/1.5 var(--hand);color:var(--acc)}
+.arr{width:38px;height:32px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hey .arr{transform:scaleY(-1);margin-bottom:-12px}[dir="ltr"] .hey .arr{transform:scale(1,-1)}
+.hey+.tiles{margin-top:10px}
+.paper{position:relative;margin-top:clamp(28px,3.4vw,48px);background:var(--paper) repeating-linear-gradient(transparent 0 35px,rgba(29,58,110,.13) 35px 36px);color:var(--pen);border-radius:6px;padding:clamp(30px,4.6vw,68px) clamp(18px,4.6vw,72px);padding-inline-start:clamp(38px,8vw,122px);box-shadow:0 40px 80px -46px #000}
+.paper::before{content:"";position:absolute;inset-block:0;inset-inline-start:clamp(22px,5vw,78px);width:2px;background:rgba(200,50,31,.42)}
+.nts{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(28px,4.4vw,68px);align-items:start}
+.shot{position:relative;direction:ltr;transform:rotate(-.9deg);box-shadow:0 0 0 7px #fff,0 18px 30px -16px rgba(40,30,10,.6)}
+.nt:nth-child(even) .shot{transform:rotate(.8deg)}.shot img{width:100%;height:auto}
+.ring{position:absolute}.pen{position:absolute;inset:-6%;width:112%;height:112%;overflow:visible}
+.pen path{fill:none;stroke:#e8402a;stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.say{display:flex;gap:12px;align-items:flex-start;margin-top:22px;color:var(--pen)}.say .arr{color:var(--red);margin-top:2px}
+.say p{font:400 27px/1.65 var(--hand);max-width:19em}[dir="ltr"] .say p{font-size:28px;line-height:1.3}
+.nt a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-inline-start:50px;font-weight:600;font-size:15.5px;color:var(--pen);text-underline-offset:5px;text-decoration-color:rgba(29,58,110,.4)}
+.nt a:hover{text-decoration-color:currentColor}.nt a:focus-visible{outline-color:var(--pen)}
+.nt a svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}[dir="ltr"] .nt a svg{transform:scaleX(-1)}
+.sign{display:inline-block;margin-top:18px;font:400 58px/1.25 var(--hand);color:var(--acc);transform:rotate(-4deg)}
+.wont h3{font:500 21px/1.5 var(--fh);margin-bottom:8px}.wont ul{list-style:none}
+.wont li{display:grid;grid-template-columns:26px 1fr;gap:14px;padding:17px 0;border-bottom:1px solid var(--bd)}.wont li:last-child{border:0}
+.no{width:24px;height:24px;margin-top:3px;fill:none;stroke:#ff7a63;stroke-width:2.4;stroke-linecap:round}
+.wont b{display:block;font:500 18px/1.6 var(--fh)}.wont span{display:block;color:var(--muted);font-size:16px;margin-top:3px}
+
+/* own: Jarvis and Ultron, a partial look */
+.own{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:center;margin-top:clamp(28px,3.4vw,48px)}
+.duo{display:grid;grid-template-columns:1fr 1fr;background:#0b0f14;border:1px solid var(--bd);border-radius:var(--r);padding:clamp(20px,3vw,40px) 12px;list-style:none;text-align:center}
+.duo img{width:min(100%,176px);height:auto;margin-inline:auto}.duo b{display:block;font:500 22px/1.5 var(--fh);margin-top:10px}.duo span{display:block;color:var(--muted);font-size:15.5px}
+.did{list-style:none}.did li{padding:16px 0;border-bottom:1px solid var(--bd)}.did li:first-child{padding-top:0}.did li:last-child{border:0}
+.did b{display:block;font:500 19px/1.6 var(--fh)}.did span{display:block;color:var(--muted);font-size:16.5px;margin-top:3px;max-width:38em}
+.src{color:var(--faint);font-size:15px;margin-top:22px}.src a{color:var(--muted);text-underline-offset:4px;display:inline-block;padding-block:9px}
 
 /* work */
 .bar-f{position:sticky;top:76px;z-index:20;display:flex;gap:8px;align-items:center;margin-top:28px;padding:7px;border-radius:18px;background:rgba(27,34,42,.93)}
@@ -264,11 +299,6 @@ h2{font-size:clamp(29px,3.6vw,52px);line-height:1.3;text-wrap:balance}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,96px);align-items:start}
 .about p{color:var(--muted);font-size:17px;margin-top:16px;max-width:36em}
 .stack{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;direction:ltr;justify-content:flex-end;color:var(--faint);font-size:15px}[dir="ltr"] .stack{justify-content:flex-start}
-.checks ul{list-style:none}
-.checks li{display:grid;grid-template-columns:24px 1fr;gap:14px;padding:15px 0;border-bottom:1px solid var(--bd)}
-.checks li:first-child{padding-top:0}
-.checks li svg{width:21px;height:21px;margin-top:3px;stroke:var(--acc);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.checks b{display:block;font:500 17px/1.6 var(--fh)}.checks span{display:block;color:var(--muted);font-size:15.5px}
 .contact{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(22px,4vw,64px);align-items:end;padding:clamp(26px,4.6vw,68px);border-radius:30px;background:var(--acc);color:var(--on-acc)}
 .contact .sub{color:#463110;margin-top:18px}.contact .btn{background:var(--on-acc);color:#fff}.contact .btn:hover{background:#33240d}
 .contact :focus-visible{outline-color:var(--on-acc)}
@@ -301,6 +331,7 @@ footer nav{display:flex;gap:10px}footer a{color:var(--muted);display:inline-bloc
   .top .b1 span{display:none}.top .b1{padding-inline:13px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}#vw-pp{display:none}}
+@media (max-width:760px){.nts,.own{grid-template-columns:minmax(0,1fr)}.hey{font-size:22px;padding-inline-start:10px}.say p{font-size:25px}.nt a{margin-inline-start:0}}
 /* Safari paints its own white select, which hides light text */
 select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%)!important;background-size:5px 5px!important;background-repeat:no-repeat!important;background-position:left 13px center,left 18px center!important;padding-inline-end:30px!important}
 [dir="ltr"] select:not([multiple]){background-position:right 18px center,right 13px center!important}
@@ -339,7 +370,7 @@ select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:
 <main id="main" class="wrap">
   <div class="hero" id="home">
     <div class="intro">
-      <h1 data-en-html="Websites, apps and systems <em>built around your business</em>">مواقع وتطبيقات وسيستمات <em>على&nbsp;مقاس&nbsp;شغلك</em></h1>
+      <h1 data-en-html="Websites, apps and systems <em>built around your <u>business</u></em>">مواقع وتطبيقات وسيستمات <em>على&nbsp;مقاس&nbsp;<u>شغلك</u></em></h1>
       <div>
         <p class="lead" data-en="I'm Androw, a developer from Minya, Egypt. I work with shops, clinics and companies, from a simple site to a full platform with WhatsApp automation, and you try a working sample before you decide.">أنا أندرو، مطوّر من المنيا. بشتغل مع المحلات والعيادات والشركات، من موقع بسيط لحد منصة كاملة وأتمتة واتساب، وبتجرب نموذج شغال قبل ما تقرر.</p>
         <div class="row">
@@ -348,6 +379,7 @@ select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:
         </div>
       </div>
     </div>
+    <p class="hey"><span data-en="Everything here works. Go in and try it.">كل اللي هنا شغال، ادخل وجرّبه بنفسك</span>{{ARR}}</p>
     <nav class="tiles" aria-label="أنواع الشغل" data-en-label="Types of work">
       {{TILES}}
     </nav>
@@ -359,6 +391,14 @@ select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:
     <div class="bigs">
     {{BIG}}
     </div>
+  </section>
+
+  <section class="sec" id="notes" aria-labelledby="h-notes">
+    <h2 id="h-notes" data-en="Small decisions that make the difference">تفاصيل صغيرة بتفرق</h2>
+    <p class="sub" data-en="Four details from inside the samples, and why I made each one that way.">أربع حاجات من جوه النماذج، وليه عملت كل واحدة كده.</p>
+    <div class="paper"><ul class="nts">
+      {{NOTES}}
+    </ul></div>
   </section>
 
   <section class="sec" id="work" aria-labelledby="h-work">
@@ -419,22 +459,39 @@ select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:
     </dl>
   </section>
 
+  <section class="sec" id="own" aria-labelledby="h-own">
+    <h2 id="h-own" data-en="Jarvis and Ultron, my own assistants">جارفيس وألترون، مساعديني أنا</h2>
+    <p class="sub" data-en="Two voice assistants on my own computer. I took an open source project, changed it, and fixed what broke with me.">مساعدين بالصوت على جهازي. أخدت مشروع مفتوح المصدر، غيّرت فيه، وصلّحت اللي وقف معايا.</p>
+    <div class="own">
+      <ul class="duo">
+        <li><img src="assets/own/jarvis.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><b data-en="Jarvis">جارفيس</b><span data-en="My version: its own name and look">نسختي، باسم وشكل جديد</span></li>
+        <li><img src="assets/own/ultron.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><b data-en="Ultron">ألترون</b><span data-en="The original, with my fixes">الأصل، بتصليحاتي</span></li>
+      </ul>
+      <ul class="did">
+        <li><b data-en="It hears its name in an Arabic accent">بيسمع اسمه باللكنة العربية</b><span data-en="The English model kept writing the name as other words. Now, when it misses, it listens to the same clip again in Arabic.">النموذج الإنجليزي كان بيكتب اسمه كلام تاني. دلوقتي لو فاته، بيسمع نفس المقطع مرة تانية بالعربي.</span></li>
+        <li><b data-en="The second command no longer crashes it">تاني أمر مبقاش يوقّعه</b><span data-en="Each command read the screen from a new thread, and Windows shut the server down. One thread now does all of it.">كل أمر كان بيقرا الشاشة من thread جديد، فويندوز كان بيقفل السيرفر. دلوقتي thread واحد ماسك الشغل كله.</span></li>
+        <li><b data-en="If the server stops, it starts again by itself">لو السيرفر وقف، بيقوم لوحده</b><span data-en="And if it keeps stopping, it gives up and tells me instead of trying forever.">ولو فضل يقع، بيبطّل يحاول ويقولي بدل ما يلف في مكانه.</span></li>
+      </ul>
+    </div>
+    <p class="src"><span data-en="Built on">الأساس:</span> <a class="ltr" href="https://github.com/codeWithNitish01/OpenUltron" rel="noopener" target="_blank">OpenUltron<span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a> <span data-en="(Apache 2.0). This is only part of it, and my copy is private.">(رخصة Apache 2.0). ده جزء بس من الشغل، ونسختي خاصة.</span></p>
+  </section>
+
   <section class="sec" id="about" aria-labelledby="h-about">
     <div class="about">
       <div>
         <h2 id="h-about" data-en-html="I'm Androw, a web developer <em>from Minya</em>">أنا أندرو، مطوّر&nbsp;ويب <em>من المنيا</em></h2>
-        <p data-en="I study computer science at the Faculty of Computers and Information, and I work as a freelance developer.">بدرس في كلية الحاسبات والمعلومات، وبشتغل فريلانسر في تطوير المواقع والأنظمة.</p>
-        <p data-en="I care that the work serves the business: the customer reaches you quickly, and you follow everything without hassle. Every sample here runs in the browser, so you can judge it yourself.">اللي يهمني إن الشغل يخدم النشاط فعلاً: العميل يوصلك بسرعة، وانت تتابع شغلك من غير تعقيد. وكل نموذج هنا شغال على المتصفح، عشان تحكم عليه بنفسك.</p>
+        <p data-en="I study at the Faculty of Computers and Information, and I freelance alongside it.">بدرس في كلية الحاسبات والمعلومات، وبشتغل فريلانسر جنب الدراسة.</p>
+        <p data-en="I'm one person, not a company. Whoever answers you on WhatsApp is the one who does the work and hands it over, so nothing gets lost in between.">أنا شخص واحد، مش شركة. اللي بيرد عليك على واتساب هو نفسه اللي بيعمل الشغل ويسلّمه، فمفيش كلام بيضيع في النص.</p>
+        <p data-en="And don't take my word for it. Open any sample here, use it, and judge for yourself.">ومتاخدش بكلامي. افتح أي نموذج هنا، استخدمه، واحكم بنفسك.</p>
+        <span class="sign" aria-hidden="true" data-en="Androw">أندرو</span>
         <ul class="stack" aria-label="اللغات والأدوات" data-en-label="Languages and tools"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Next.js</li><li>Node.js</li><li>Python</li><li>Java</li><li>C++</li><li>C#</li></ul>
       </div>
-      <div class="checks">
-        <h3 class="vh" data-en="In every project">في كل مشروع</h3>
+      <div class="wont">
+        <h3 data-en="Three things I won't do">3 حاجات مش هعملها</h3>
         <ul>
-          <li>{{CHK}}<div><b data-en="Phone first">الموبايل الأول</b><span data-en="Designed for the phone, then checked on tablet and desktop.">بيتصمم للموبايل، وبعدها بيتراجع على التابلت والكمبيوتر.</span></div></li>
-          <li>{{CHK}}<div><b data-en="Proper Arabic">عربي مظبوط</b><span data-en="Right-to-left layout with an English version when you need one.">اتجاه من اليمين للشمال، ونسخة إنجليزي لو محتاجها.</span></div></li>
-          <li>{{CHK}}<div><b data-en="Fast loading">تحميل سريع</b><span data-en="Light images and no heavy extras, so it opens on a weak connection.">صور خفيفة ومن غير إضافات تقيلة، عشان يفتح على نت ضعيف.</span></div></li>
-          <li>{{CHK}}<div><b data-en="Easy to use">سهل الاستخدام</b><span data-en="Clear contrast and full keyboard use.">ألوان واضحة وكل حاجة تشتغل بالكيبورد.</span></div></li>
-          <li>{{CHK}}<div><b data-en="Privacy and terms pages">صفحة خصوصية وشروط</b><span data-en="Included before launch, with no data collected that the site does not need.">بتتعمل قبل الإطلاق، ومن غير ما نجمع بيانات الموقع مش محتاجها.</span></div></li>
+          <li>{{NO}}<div><b data-en="Invent reviews for you">أحطلك تقييمات مخترعة</b><span data-en="If you have no customer reviews yet, that section stays out. The samples here say their data is made up.">لو لسه معندكش آراء زباين، القسم ده مش هيتحط. والنماذج هنا مكتوب عليها إن بياناتها وهمية.</span></div></li>
+          <li>{{NO}}<div><b data-en="Start before you know the price">أبدأ وانت مش عارف السعر</b><span data-en="You get the number first, and any addition is agreed before I make it.">الرقم بيتقال الأول، وأي إضافة بنتفق عليها قبل ما تتعمل.</span></div></li>
+          <li>{{NO}}<div><b data-en="Collect your visitors' data for nothing">أجمع بيانات زوارك من غير لازمة</b><span data-en="If the site doesn't need it, the site won't ask for it. The privacy page is ready before launch.">اللي الموقع مش محتاجه مش هيطلبه، وصفحة الخصوصية بتتعمل قبل الإطلاق.</span></div></li>
         </ul>
       </div>
     </div>
@@ -471,7 +528,7 @@ select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:
 
 <footer>
   <div class="wrap">
-    <span data-en="© 2026 Androw Kaoud. All work shown consists of design samples.">© 2026 أندرو قاعود. كل الأعمال المعروضة نماذج تصميم.</span>
+    <span data-en="© 2026 Androw Kaoud. The 60 samples are for display and use made-up data.">© 2026 أندرو قاعود. الـ60 نموذج للعرض وبياناتهم وهمية.</span>
     <nav aria-label="روابط قانونية" data-en-label="Legal links"><a href="privacy/" data-en="Privacy policy">سياسة الخصوصية</a><a href="terms/" data-en="Terms">الشروط</a></nav>
   </div>
 </footer>

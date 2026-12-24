@@ -156,5 +156,27 @@
     ]
    ]
   }
+ ],
+ "notes": [
+  {
+   "slug": "compound-app",
+   "ar": "الشباك المنوّر معناه إن الشقة دفعت. بصّة واحدة على العمارة وتعرف مين عليه، من غير ما تفتح كشف.",
+   "en": "A lit window means that flat has paid. One look at the building tells you who owes, no list to open."
+  },
+  {
+   "slug": "repair-desk",
+   "ar": "مفيش قطعة بتتركب قبل ما الزبون يوافق على السعر. كده محدش بيتخانق وهو بيستلم.",
+   "en": "No part goes in before the customer agrees to the price, so nobody argues at pickup."
+  },
+  {
+   "slug": "parts-store",
+   "ar": "ممكن متعرفش اسم القطعة، بس عارف مكانها في العربية. دوس عليه.",
+   "en": "You may not know the part's name, but you know where it sits in the car. Tap it."
+  },
+  {
+   "slug": "school-desk",
+   "ar": "المدرس شايف الفصل قدامه كده، فالغياب بيتاخد من على المقاعد مش من كشف أسامي.",
+   "en": "This is how the teacher sees the class, so absence is marked on the desks, not in a list of names."
+  }
  ]
 }

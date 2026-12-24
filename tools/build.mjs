@@ -91,9 +91,15 @@ const big=(await Promise.all(F.big.map(async x=>{const p=get(x.slug);return `<ar
       <div class="bt">${tx('span',p.tag,'tag')}<h3><a class="lnk" href="${p.href}" target="_blank" rel="noopener">${tx('span',p.t)}${NEWTAB}</a></h3>${tx('p',x.d)}<ul>${x.pts.map(y=>`<li>${CHK}${tx('span',y)}</li>`).join('')}</ul><span class="go" aria-hidden="true">${tx('span',['جرّبه','Try it'])}${ARROW}</span></div>
     </article>`}))).join('\n    ');
 const gaps=F.gaps.map(x=>{const p=get(x.slug);return `<li><a href="${p.href}" target="_blank" rel="noopener">${tx('b',[x.ar,x.en])}<span class="sol"><span data-en="${esc(x.fix[1])}">${esc(x.fix[0])}</span></span><span class="nm">${tx('span',[p.t[0].split(':')[0],p.t[1].split(':')[0]])}${ARROW}</span>${NEWTAB}</a></li>`}).join('\n      ');
+// notes: a crop from the sample, a pen circle around one detail, and why it is there
+const SPOT=JSON.parse(fs.readFileSync(path.join(here,'notes.json'),'utf8'));
+const PEN='<svg class="pen" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M22 9C50-5 93 2 98 40c4 40-32 60-62 56C4 92-6 52 8 27 20 6 52-1 78 9"/></svg>';
+const ARR='<svg class="arr" viewBox="0 0 60 50" aria-hidden="true"><path d="M52 46C24 45 9 32 10 6M2 16L10 5l10 9"/></svg>';
+const notes=(await Promise.all(F.notes.map(async x=>{const p=get(x.slug),[w,h]=await size(`assets/notes/${x.slug}.webp`),q=SPOT[x.slug];if(!q)throw new Error('no spot in notes.json: '+x.slug);
+  return `<li class="nt"><div class="shot"><img src="assets/notes/${x.slug}.webp" width="${w}" height="${h}" alt="" loading="lazy" decoding="async"><span class="ring" style="left:${q[0]}%;top:${q[1]}%;width:${q[2]}%;height:${q[3]}%">${PEN}</span></div><div class="say">${ARR}${tx('p',[x.ar,x.en])}</div><a href="${p.href}" target="_blank" rel="noopener">${tx('span',[p.t[0].split(':')[0],p.t[1].split(':')[0]])}${ARROW}${NEWTAB}</a></li>`}))).join('\n      ');
 const svc=Object.keys(TYPES).map(t=>`<li>${ico(TYPES[t][3])}${tx('h3',TYPES[t])}${tx('p',SVC[t])}</li>`).join('\n      ');
 const n={all:P.length,types:Object.fromEntries(Object.keys(TYPES).map(t=>[t,byType(t).length]))};
-const fill={WAICON,WA_QUOTE:WAQ,WA,CHK,N_ALL:n.all,TABS:tabs,FIELDS:chips,GROUPS:groups.join('\n'),BIG:big,GAPS:gaps,SVC:svc,TILES:tiles};
+const fill={WAICON,WA_QUOTE:WAQ,WA,CHK,N_ALL:n.all,TABS:tabs,FIELDS:chips,GROUPS:groups.join('\n'),BIG:big,GAPS:gaps,SVC:svc,TILES:tiles,NOTES:notes,ARR,NO:'<svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c5 4 10 9 16 15M19 3C14 9 9 14 4 21"/></svg>'};
 let html=fs.readFileSync(path.join(here,'page.tpl'),'utf8').replace(/\{\{([A-Z_]+)\}\}/g,(m,k)=>k==='SCRIPT_HASH'?m:(k in fill?String(fill[k]):m));
 if(/\{\{(?!SCRIPT_HASH)[A-Z_]+\}\}/.test(html))throw new Error('unfilled '+html.match(/\{\{[A-Z_]+\}\}/)[0]);
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
