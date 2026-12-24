@@ -3,15 +3,17 @@
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), [out, ...slugs] = process.argv.slice(2), R = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 const P = JSON.parse(R('tools/projects.json')), HOME = 'https://androwgg.github.io/androw-portfolio/#work', T = R('tools/test.mjs').split('\n');
-const TYPE = { auto: 'أتمتة', app: 'تطبيق أو منصة', store: 'متجر', system: 'سيستم', site: 'موقع' };
+const TYPE = { auto: 'أتمتة', app: 'تطبيق أو منصة', store: 'متجر', screen: 'شاشة أو جهاز', tool: 'أداة تصميم وحساب', system: 'سيستم', site: 'موقع' };
 const LIVE = {
   auto: 'الرسايل هنا محاكاة جوه الصفحة. النسخة الحقيقية محتاجة سيرفر وقاعدة بيانات، ولو فيها واتساب فمحتاجة حساب WhatsApp Business API مفعّل.',
   app: 'الشاشات كلها شغالة على بيانات المتصفح. النسخة الحقيقية محتاجة سيرفر وقاعدة بيانات وتسجيل دخول بصلاحيات لكل دور، وبوابة دفع لو فيها دفع.',
   store: 'الطلب مبيتبعتش لحد. النسخة الحقيقية محتاجة سيرفر للطلبات والمخزون، والسعر النهائي يتحسب عليه مش في المتصفح، وبوابة دفع.',
+  screen: 'الشاشات هنا في صفحة واحدة. النسخة الحقيقية محتاجة سيرفر يربط الأجهزة ببعض لحظة بلحظة، وتابلت أو تلفزيون، وتوصيل الأجهزة (طابعة، حساس، ماكينة كارت) حسب المكان.',
+  tool: 'الحسبة شغالة في المتصفح والأسعار أمثلة. النسخة الحقيقية محتاجة أسعار ومقاسات المحل نفسه، وسيرفر لو الطلبات هتتبعت أو تتحفظ عندك.',
   system: 'البيانات محفوظة في المتصفح ده بس. النسخة الحقيقية محتاجة سيرفر وقاعدة بيانات ونسخ احتياطي وتسجيل دخول بصلاحيات.',
   site: 'النماذج والحاسبات شغالة في المتصفح والطلب مبيتبعتش. قبل النشر: بيانات النشاط الحقيقية، ربط استقبال الطلبات، وصفحة خصوصية.' };
 for (const slug of slugs) {
-  const p = P.find((x) => x.slug === slug); if (!p) throw new Error('unknown sample ' + slug);
+  const p = P.find((x) => x.slug === slug); if (!p) throw new Error('unknown sample ' + slug); if (!TYPE[p.type] || !LIVE[p.type]) throw new Error('no README text for type ' + p.type);
   const src = path.join(root, 'work', slug), dst = path.join(out, slug), w = (f, d) => { fs.mkdirSync(path.dirname(path.join(dst, f)), { recursive: true }); fs.writeFileSync(path.join(dst, f), d); }, cp = (a, b) => { fs.mkdirSync(path.dirname(path.join(dst, b)), { recursive: true }); fs.copyFileSync(path.join(root, a), path.join(dst, b)); };
   const fix = (t) => t.replaceAll('../_kit/', './kit/').replaceAll('../../#work', HOME);
   for (const f of fs.readdirSync(src)) { if (fs.statSync(path.join(src, f)).isDirectory()) throw new Error(slug + ' has a folder: ' + f); /\.(js|css|html)$/.test(f) ? w(f, fix(fs.readFileSync(path.join(src, f), 'utf8'))) : cp(`work/${slug}/${f}`, f); }

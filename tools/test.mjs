@@ -98,55 +98,67 @@ t('plural', () => { const f = ['طلب', 'طلبين', 'طلبات']; assert.dee
   t('container load', () => { const r = m.load({ 'NT-600': 4801 }); assert.equal(r.n, 201); assert.equal(m.load({}).n, 0); const big = m.load({ 'NT-600': 90000 }); assert.ok(big.count > 1 && big.fill <= 1); });
 }
 // screens and kiosks
-{ const m = await load('queue-screen/logic.js');
+{
+  const m = await load('queue-screen/logic.js');
   t('queue: priority goes first, never three in a row while others wait', () => { const d = m.seed(); d.desks.forEach((k) => { k.svc = ['A', 'B', 'C']; }); m.issue(d, 'A', true); m.issue(d, 'B', true); const got = [1, 2, 3].map(() => m.call(d, 1).t.pri); assert.deepEqual(got, [true, true, false]); });
   t('queue: no-show after three calls, closed desk refuses, no desk means no estimate', () => { const d = m.seed(); m.again(d, 1); m.again(d, 1); assert.equal(m.again(d, 1).gone, true); assert.ok(m.call(d, 4).er); assert.ok(m.toggle(d, 2)); d.desks[2].open = false; assert.equal(m.eta(d, 'C'), null); });
 }
-{ const m = await load('koshary-kiosk/logic.js');
+{
+  const m = await load('koshary-kiosk/logic.js');
   t('koshary: standard bowl costs the base price, extras and sides add up', () => { const b = m.fresh('m'); assert.equal(m.price(b), 35); assert.equal(m.bump(b, 'chick', 1), null); b.side.salad = 1; assert.equal(m.price(b), 35 + 5 + 12); assert.deepEqual(m.notes(b), ['حمص زيادة', 'سلطة خضرا']); });
   t('koshary: a full bowl refuses more and cannot shrink', () => { const b = m.fresh('m'); m.bump(b, 'rice', 1); m.bump(b, 'rice', 1); assert.ok(m.bump(b, 'mac', 1)); assert.ok(m.resize(b, 's')); assert.equal(b.size, 'm'); assert.equal(m.send(m.seed(), [], 'here', ''), null); });
 }
-{ const m = await load('line-board/logic.js');
+{
+  const m = await load('line-board/logic.js');
   t('line: nothing is made while stopped, and the stop is counted once', () => { const d = m.seed(), a = m.figures(d); assert.ok(m.stop(d, 'jam')); assert.equal(m.stop(d, 'mat'), false); m.tick(d, 10); const b = m.figures(d); assert.equal(b.made, a.made); assert.equal(b.down, a.down + 10); m.start(d); assert.equal(m.figures(d).down, b.down); });
   t('line: shift ends on time and efficiency stays between 0 and 1', () => { const d = m.seed(); m.tick(d, 9999); assert.equal(d.t, m.SHIFT); assert.equal(d.hours.length, 8); const f = m.figures(d); assert.ok(f.oee > 0 && f.oee < 1); assert.equal(f.end, f.made); assert.equal(m.stop(d, 'jam'), false); });
 }
-{ const m = await load('quiz-live/logic.js');
+{
+  const m = await load('quiz-live/logic.js');
   t('quiz: speed adds points, one answer each, ranking adds up', () => { assert.equal(m.points(true, 20), 1000); assert.equal(m.points(true, 0), 500); assert.equal(m.points(false, 20), 0); const d = m.seed(); m.begin(d); m.second(d); assert.ok(m.answer(d, 1)); assert.equal(m.answer(d, 0), false); m.reveal(d); assert.equal(d.sc[m.ME], m.points(true, 19)); assert.equal(d.ans.length, 6); const was = d.sc[m.ME]; m.reveal(d); assert.equal(d.sc[m.ME], was); });
   t('quiz: silence counts as a miss and the hardest question is found', () => { const d = m.seed(); m.begin(d); while (d.st !== 'end') { if (d.st === 'show') m.next(d); else m.second(d); } assert.ok(d.miss.every((x) => x >= 1)); assert.equal(m.hardest(d).n, Math.max(...d.miss)); for (const q of m.Q) assert.ok(q.o[q.a]); });
 }
 // design tools
-{ const m = await load('alum-designer/logic.js');
+{
+  const m = await load('alum-designer/logic.js');
   t('window: cutting plan uses every piece once and never overfills a bar', () => { const d = m.seed(), r = m.plan(d.items), n = d.items.reduce((a, x) => a + m.pieces(x).bars.length * x.q, 0); assert.equal(r.sets.flatMap((s) => s.bars.flatMap((b) => b.cuts)).length, n); for (const s of r.sets) for (const b of s.bars) { assert.ok(b.left >= 0); assert.equal(b.left, m.BAR - b.cuts.reduce((a, c) => a + c.len + m.KERF, 0)); } assert.ok(r.waste > 0 && r.waste < 1); });
   t('window: unsafe shapes are refused, bigger and doubled windows cost more', () => { const x = m.blank(); assert.equal(m.problem(x), null); assert.ok(m.problem({ ...x, type: 'h1', w: 1200 })); assert.ok(m.problem({ ...x, h: 600, top: 400 })); assert.ok(m.price({ ...x, w: 2000 }).one > m.price(x).one); assert.equal(m.price({ ...x, q: 3 }).all, m.price(x).one * 3); });
   t('window: longest and shortest sizes still fit a bar', () => { for (const type of Object.keys(m.TYPE)) for (const w of m.LIM.w) for (const h of m.LIM.h) { const p = m.pieces({ ...m.blank(), type, w, h, top: 0 }); assert.ok(p.bars.every((b) => b.len > 0 && b.len + m.KERF <= m.BAR)); assert.ok(p.glass.every((g) => g.w > 0 && g.h > 0)); } });
 }
-{ const m = await load('seating-plan/logic.js');
+{
+  const m = await load('seating-plan/logic.js');
   t('seating: auto seats everyone, keeps families whole and feuds apart', () => { const d = m.seed(); m.seat(d, m.G(d, d.apart[0][0]).id, null); m.auto(d); assert.equal(d.guests.filter((g) => !g.t).length, 0); assert.deepEqual(m.issues(d), []); for (const t of d.tables) { const l = m.at(d, t.n); assert.ok(l.length <= t.cap); assert.equal(new Set(l.map((g) => g.seat)).size, l.length); } });
   t('seating: a full table refuses and a feud is reported', () => { const d = m.seed(); assert.equal(m.issues(d).filter((x) => x.k === 'foe').length, 1); d.tables[0].cap = 4; assert.ok(m.seat(d, 'g4', 1)); assert.equal(m.G(d, 'g4').t, null); });
 }
-{ const m = await load('gold-name/logic.js');
+{
+  const m = await load('gold-name/logic.js');
   t('gold name: one alphabet, no digits, joins counted', () => { assert.equal(m.clean('  مَريـم ').v, 'مريم'); assert.ok(m.clean('Sara1').er); assert.ok(m.clean('مريمAli').er); assert.ok(m.clean('').er); assert.equal(m.parts('منى'), 1); assert.equal(m.parts('مريم'), 2); assert.equal(m.parts('دارين'), 4); });
   t('gold name: 18 karat gram is 18/21 of the 21 price and stones add once', () => { const d = m.seed(), p = m.price(d); assert.equal(Math.round(p.g), Math.round(d.gram * 18 / 21)); assert.ok(p.lo < p.hi); const q = m.price({ ...d, stone: 'none' }); assert.equal(p.stone, 420); assert.ok(p.lo - q.lo >= 400 && p.lo - q.lo <= 450); assert.ok(m.price({ ...d, size: 'l' }).lo > p.lo); });
 }
-{ const m = await load('sales-lens/logic.js');
+{
+  const m = await load('sales-lens/logic.js');
   t('sales sheet: Arabic digits, quotes, semicolons and Egyptian dates are read', () => { assert.equal(m.toNum('١٬٢٥٠٫٥'), 1250.5); assert.equal(m.toNum('1,250 ج.م'.replace(' ج.م', '')), 1250); assert.equal(m.toDay('7/3/2026'), '2026-03-07'); assert.equal(m.toDay('31/2/2026'), null); const r = m.read('التاريخ;الصنف;الكمية;السعر\n٧/٣/٢٠٢٦;"قلم ""أزرق""";2;8\n8/3/2026;كشكول;x;5'); assert.equal(r.rows.length, 1); assert.equal(r.rows[0].item, 'قلم "أزرق"'); assert.equal(r.rows[0].sum, 16); assert.deepEqual(r.bad.map((b) => b.line), [3]); });
   t('sales sheet: totals agree across days, weeks and items; missing columns are named', () => { const s = m.study(m.read(m.sample()).rows), sum = (l) => Math.round(l.reduce((a, x) => a + x.sum, 0)); assert.equal(sum(s.daily), Math.round(s.total)); assert.equal(sum(s.weeks), Math.round(s.total)); assert.equal(sum(s.items), Math.round(s.total)); assert.equal(s.weeks.length, 8); assert.ok(m.tell(s, String).length >= 4); assert.ok(m.read('a,b\n1,2').er); assert.ok(m.read('').er); });
   t('sales sheet: one line and free goods still work', () => { const s = m.study(m.read('التاريخ,الصنف,الكمية,السعر\n1/3/2026,شاي,2,0').rows); assert.equal(s.days, 1); assert.equal(s.total, 0); assert.ok(Array.isArray(m.tell(s, String))); assert.ok(s.items.every((x) => Number.isFinite(x.share))); });
 }
 // new kinds of systems
-{ const m = await load('poultry-desk/logic.js');
+{
+  const m = await load('poultry-desk/logic.js');
   t('poultry: cost, conversion and break-even agree', () => { const d = m.seed(), s = m.sums(d); assert.equal(s.live + s.dead, d.start); assert.ok(Math.abs(m.sell(d, s.kilo).net) <= 1); assert.ok(s.fcr > 1 && s.fcr < 2); assert.equal(m.heat(1), 33); assert.equal(m.heat(60), 21); });
   t('poultry: bad entries are refused, feed cannot go below zero', () => { const d = m.seed(), n = d.days.length; for (const x of [{ dead: 9999, feed: 50, temp: 23 }, { dead: 1, feed: 1e6, temp: 23 }, { dead: 1, feed: 50, temp: 90 }, { dead: 1, feed: 0, temp: 23 }]) assert.ok(m.log(d, x)); assert.equal(d.days.length, n); assert.equal(m.log(d, { dead: 1, feed: 600, temp: 23, w: null }), null); assert.ok(m.alerts(m.seed()).some((a) => a.k === 'bad')); });
 }
-{ const m = await load('charity-desk/logic.js');
+{
+  const m = await load('charity-desk/logic.js');
   t('charity: zakat only reaches approved cases and nothing is given twice', () => { const d = m.seed(); assert.ok(m.give(d, 505, 'ح18', 100)); assert.ok(m.give(d, 508, 'ح24', 100)); assert.ok(m.give(d, 503, 'ح15', 1)); assert.ok(m.give(d, 501, 'ح12', 1501)); m.spread(d); for (const g of d.gifts) assert.ok(m.left(d, g.id) >= 0); for (const c of d.cases) assert.ok(m.need(d, c.id) >= 0); for (const l of d.links) { const g = d.gifts.find((x) => x.id === l.g), c = d.cases.find((x) => x.id === l.c); assert.ok(g.fund !== 'zakat' || c.zakat); assert.ok(c.ok); assert.ok(!g.for || g.for === c.id); } });
   t('charity: money in equals money given plus money left', () => { const d = m.seed(); m.receive(d, { from: '', sum: 700, fund: 'sadaqa' }); assert.ok(m.receive(d, { sum: -5, fund: 'zakat' }).er); m.spread(d); const x = m.totals(d); assert.equal(x.sum, x.left + d.links.reduce((a, l) => a + l.sum, 0)); });
 }
-{ const m = await load('lift-desk/logic.js');
+{
+  const m = await load('lift-desk/logic.js');
   t('lift: trapped people come first and get someone free', () => { const d = m.seed(), q = m.queue(d); assert.equal(q[0].k, 'trap'); assert.equal(m.load(d, m.suggest(d, q[0]).id), 0); assert.ok(m.report(d, 'b3', 'door').er); });
   t('lift: back in service only after brakes, doors and alarm', () => { const d = m.seed(); assert.ok(m.close(d, 317)); m.send(d, 317, 't3'); assert.ok(m.close(d, 317)); d.calls.find((c) => c.id === 317).ck.push(...m.MUST); assert.equal(m.close(d, 317), null); assert.equal(m.B(d, 'b6').st, 'ok'); assert.ok(m.visit(d, 'b6', ['door'])); assert.equal(m.visit(d, 'b6', Object.keys(m.CHECK)), null); assert.equal(m.state(d, m.B(d, 'b6')), 'done'); });
 }
-{ const m = await load('pitch-app/logic.js');
+{
+  const m = await load('pitch-app/logic.js');
   t('pitch: no double booking, ten players cover the price', () => { const d = m.seed(); assert.ok(m.book(d, 0, 20, 'x').er); assert.ok(m.book(d, 0, 16, 'x').er); const { g } = m.book(d, 3, 19, 'إنت'); assert.ok(m.book(d, 3, 19, 'x').er); for (const s of m.free(g)) assert.equal(m.join(g, 'ض', s), null); assert.ok(m.join(g, 'x', 3)); assert.ok(m.share(g) * m.FULL >= g.price); assert.equal(new Set(g.p.map((x) => x.s)).size, 10); });
   t('pitch: late cancelling keeps a quarter, early gives all back', () => { const d = m.seed(), a = d.games.find((g) => g.id === 52), got = m.paid(a); assert.deepEqual(m.cancel(d, a), { back: got - 113, keep: 113 }); const b = d.games.find((g) => g.id === 60); assert.equal(m.cancel(d, b).keep, 0); const c = d.games.find((g) => g.id === 51); m.join(c, 'إنت', m.free(c)[0], true); assert.equal(m.leave(d, c).back, 0); assert.ok(m.leave(d, c).er); });
 }
