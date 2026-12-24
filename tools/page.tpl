@@ -5,11 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '{{SCRIPT_HASH}}'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أندرو قاعود | أتمتة وتطبيقات ومتاجر وسيستمات ومواقع</title>
-<meta name="description" content="أندرو قاعود، مطوّر ويب من المنيا. مواقع وتطبيقات وسيستمات على مقاس شغلك: أتمتة واتساب، تطبيقات، متاجر، سيستمات ومواقع، و{{N_ALL}} نموذج شغال تفتحه من موبايلك.">
+<title>أندرو قاعود | مواقع وتطبيقات وسيستمات وشاشات وأتمتة</title>
+<meta name="description" content="أندرو قاعود، مطوّر ويب من المنيا. مواقع وتطبيقات وسيستمات على مقاس شغلك: أتمتة واتساب، تطبيقات، متاجر، شاشات وأجهزة، أدوات تصميم، سيستمات ومواقع، و{{N_ALL}} نموذج شغال تفتحه من موبايلك.">
 <meta name="theme-color" content="#161c23">
 <meta property="og:title" content="أندرو قاعود | مواقع وتطبيقات وسيستمات على مقاس شغلك">
-<meta property="og:description" content="{{N_ALL}} نموذج شغال: أتمتة وتطبيقات ومتاجر وسيستمات ومواقع، تجربهم من موبايلك.">
+<meta property="og:description" content="{{N_ALL}} نموذج شغال: أتمتة وتطبيقات ومتاجر وشاشات وأدوات تصميم وسيستمات ومواقع، تجربهم من موبايلك.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="أندرو قاعود">
 <meta property="og:locale" content="ar_EG">
@@ -168,7 +168,7 @@ h1 em,h2 em{font-style:normal;color:var(--acc)}
 h1{font-size:clamp(35px,4.7vw,72px);line-height:1.24;text-wrap:balance}
 .lead{font-size:clamp(16.5px,1.25vw,18px);color:var(--muted);max-width:34em}
 .row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-.tiles{display:grid;grid-template-columns:minmax(0,2.31fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:clamp(28px,4vh,48px)}
+.tiles{display:grid;grid-template-columns:minmax(0,2.36fr) repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vh,48px)}
 .tile{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:20px;overflow:hidden;text-decoration:none;background:rgba(255,255,255,.055);box-shadow:0 0 0 1px var(--bd);transition:box-shadow .3s var(--ease),background-color .3s}
 .tile:first-child{grid-row:span 2}
 .tile .stage{flex:1 0 auto;border-radius:0}
@@ -249,13 +249,13 @@ h1 u{text-decoration:none;background:url("data:image/svg+xml,%3Csvg xmlns='http:
 .bar-f{position:sticky;top:76px;z-index:20;display:flex;gap:8px;align-items:center;margin-top:28px;padding:7px;border-radius:18px;background:rgba(27,34,42,.93)}
 .tabs{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:none;display:flex;align-items:center;gap:8px;font-size:15px;padding:0 15px;min-height:46px;border-radius:12px;color:var(--muted);background:transparent;border:0;cursor:pointer;transition:background-color .18s,color .18s}
+.tabs button{flex:none;display:flex;align-items:center;gap:6px;font-size:15px;padding:0 10px;min-height:46px;border-radius:12px;color:var(--muted);background:transparent;border:0;cursor:pointer;transition:background-color .18s,color .18s}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-pressed="true"]{background:var(--ink);color:#12171d}
 .tabs small{font:500 13px/1 var(--fb,'IBM Plex Sans Arabic',sans-serif);opacity:.8}
 .bar-f input,.bar-f select{font:inherit;font-size:15px;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--bd3);border-radius:12px;min-height:46px;padding:0 14px}
-.bar-f select{width:176px;cursor:pointer}.bar-f option{background:#1b222a;color:var(--ink)}
-.bar-f input{width:200px}.bar-f input::placeholder{color:var(--muted)}
+.bar-f select{width:158px;cursor:pointer}.bar-f option{background:#1b222a;color:var(--ink)}
+.bar-f input{width:164px}.bar-f input::placeholder{color:var(--muted)}
 #groups{transition:opacity .16s}#groups.out{opacity:.15}
 .grp{margin-top:clamp(40px,4.4vw,64px);scroll-margin-top:150px}
 .gh{display:grid;grid-template-columns:auto auto 1fr;gap:4px 14px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--bd)}
@@ -285,7 +285,7 @@ h1 u{text-decoration:none;background:url("data:image/svg+xml,%3Csvg xmlns='http:
 
 /* services, process, price */
 .svc{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(30px,3.2vw,48px) clamp(20px,3vw,48px);margin-top:34px}
-.svc li{grid-column:span 2}.svc h3{font-size:21px;margin-top:12px}.svc p{color:var(--muted);margin-top:5px}
+.svc li{grid-column:span 2}.svc li:nth-child(n+7){grid-column:span 3}.svc h3{font-size:21px;margin-top:12px}.svc p{color:var(--muted);margin-top:5px}
 .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px;counter-reset:s}
 .steps li{counter-increment:s;position:relative;padding-inline-end:26px;border-top:1px solid var(--bd3);padding-top:28px}
 .steps li::before{content:"";position:absolute;top:-6px;inset-inline-start:0;width:11px;height:11px;border-radius:50%;background:var(--acc)}
@@ -309,11 +309,11 @@ footer{margin-top:clamp(50px,6vw,84px);padding-block:22px 36px;color:var(--faint
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;align-items:center}
 footer nav{display:flex;gap:10px}footer a{color:var(--muted);display:inline-block;padding:11px 6px}
 
-@media (max-width:1240px){.bar-f{flex-wrap:wrap}.tabs{flex:1 1 100%}.bar-f select,.bar-f input{flex:1;width:auto;min-width:0}}
+@media (max-width:1365px){.bar-f{flex-wrap:wrap}.tabs{flex:1 1 100%}.bar-f select,.bar-f input{flex:1;width:auto;min-width:0}}
 @media (max-width:1100px){
   .seg{display:none}.mbtn{display:grid}
   .intro,.about,.contact,.price,.big,.big:nth-child(even){grid-template-columns:minmax(0,1fr)}.big:nth-child(even) .stage{order:0}
-  .grid,.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .card,.grid .w3,.svc li{grid-column:auto}
+  .grid,.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .card,.grid .w3,.svc li:nth-child(n){grid-column:auto}
   .steps{grid-template-columns:1fr 1fr;row-gap:34px}
   .gaps a{grid-template-columns:minmax(0,1fr) auto}.gaps .sol{grid-column:1}.gaps .nm{grid-row:1/3;grid-column:2}
 }
@@ -461,7 +461,7 @@ select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:
 
   <section class="sec" id="own" aria-labelledby="h-own">
     <h2 id="h-own" data-en="Jarvis and Ultron, my own assistants">جارفيس وألترون، مساعديني أنا</h2>
-    <p class="sub" data-en="Two voice assistants on my own computer. I took an open source project, changed it, and fixed what broke with me.">مساعدين بالصوت على جهازي.</p>
+    <p class="sub" data-en="Two voice assistants on my own computer.">مساعدين بالصوت على جهازي.</p>
     <div class="own">
       <ul class="duo">
         <li><img src="assets/own/jarvis.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><b data-en="Jarvis">جارفيس</b><span data-en="My version: its own name and look">نسختي، باسم وشكل جديد</span></li>
@@ -528,7 +528,7 @@ select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:
 
 <footer>
   <div class="wrap">
-    <span data-en="© 2026 Androw Kaoud. The 60 samples are for display and use made-up data.">© 2026 أندرو قاعود. الـ60 نموذج للعرض وبياناتهم وهمية.</span>
+    <span data-en="© 2026 Androw Kaoud. The {{N_ALL}} samples are for display and use made-up data.">© 2026 أندرو قاعود. الـ{{N_ALL}} نموذج للعرض وبياناتهم وهمية.</span>
     <nav aria-label="روابط قانونية" data-en-label="Legal links"><a href="privacy/" data-en="Privacy policy">سياسة الخصوصية</a><a href="terms/" data-en="Terms">الشروط</a></nav>
   </div>
 </footer>
@@ -542,7 +542,7 @@ select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:
   var finePointer=matchMedia('(hover:hover) and (pointer:fine)').matches;
 
   /* language */
-  var TITLE={ar:document.title,en:"Androw Kaoud | Automation, apps, shops, systems and websites"};
+  var TITLE={ar:document.title,en:"Androw Kaoud | Websites, apps, systems, screens and automation"};
   var nodes=[].slice.call(document.querySelectorAll('[data-en],[data-en-html],[data-en-label]'));
   nodes.forEach(function(n){
     if(n.hasAttribute('data-en'))n._ar=n.textContent;

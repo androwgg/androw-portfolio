@@ -80,7 +80,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 
 /* hero */
 .hero{padding-block:clamp(28px,5vw,64px) clamp(36px,6vw,72px)}
-.hero .wrap{display:grid;gap:clamp(24px,4vw,56px);align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 @media (min-width:900px){.hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
 .hero-where{display:inline-flex;align-items:center;gap:8px;color:var(--sage);font-weight:600;font-size:.98rem;margin-block-end:14px}
 .hero h1{font-size:clamp(1.95rem,1.2rem + 3vw,3.25rem);line-height:1.28;font-weight:700}

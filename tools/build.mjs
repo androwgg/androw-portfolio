@@ -13,9 +13,11 @@ const COLOR=/^#[0-9a-f]{3,8}$/i, SLUG=/^[a-z0-9-]+$/,
   auto:['أتمتة','Automation',['شغل بيتكرر كل يوم، بيخلص لوحده.','Daily repeated work that finishes by itself.'],'<path d="M13 3 5 13h6l-1 8 8-10h-6z"/>'],
   app:['تطبيقات ومنصات','Apps and platforms',['شاشة لكل واحد في الحكاية، وكلهم على نفس البيانات.','A screen for each person involved, all on the same data.'],'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>'],
   store:['متاجر','Shops',['الزبون يختار صح من أول مرة، فالمرتجع يقل.','Customers choose right the first time, so fewer returns.'],'<path d="M4 9h16l-1.5 11h-13zM8 9a4 4 0 0 1 8 0"/>'],
+  screen:['شاشات وأجهزة','Screens and kiosks',['شاشة على الحيطة أو جهاز في المكان، شغال لوحده طول اليوم.','A screen on the wall or a kiosk on the floor that runs by itself all day.'],'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/>'],
+  tool:['أدوات تصميم','Design tools',['الزبون يرسم طلبه ويشوف سعره قبل ما يكلمك.','Customers draw what they want and see the price before they call.'],'<path d="M3 17 17 3l4 4L7 21zM7 13l2 2M10.5 9.5l2 2M14 6l2 2"/>'],
   system:['سيستمات','Systems',['لوحة واحدة للشغل اليومي: مواعيد ومخزن وحسابات.','One desk for the daily work: bookings, stock and accounts.'],'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/>'],
   site:['مواقع','Websites',['صفحة تعرّف بنشاطك وتوصّل الزبون ليك بضغطة.','A page that explains your business and brings the customer to you in one tap.'],'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>']},
-  CATS={health:['صحة وعيادات','Health'],food:['مطاعم وأكل','Food'],trade:['تجارة وتوزيع','Trade'],edu:['تعليم','Education'],cars:['عربيات','Cars'],beauty:['جمال ورياضة','Beauty and sport'],build:['عقارات ومقاولات','Property and building'],office:['خدمات وشركات','Services']};
+  CATS={health:['صحة وعيادات','Health'],food:['مطاعم وأكل','Food'],trade:['تجارة وتوزيع','Trade'],edu:['تعليم','Education'],cars:['عربيات','Cars'],beauty:['جمال ورياضة','Beauty and sport'],build:['عقارات ومقاولات','Property and building'],farm:['زراعة وصناعة','Farming and industry'],social:['خير ومناسبات','Charity and events'],office:['خدمات وشركات','Services']};
 for(const p of P){
   if(!SLUG.test(p.slug))throw new Error('bad slug '+p.slug);
   if(!TYPES[p.type])throw new Error('bad type for '+p.slug+': '+p.type);
@@ -34,6 +36,8 @@ const ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6
 const SVC={auto:['بوت واتساب، تذكير بالمواعيد، تأكيد أوردرات، وربط الشيتات ببعضها.','WhatsApp bots, reminders, order confirmation and sheets that talk to each other.'],
   app:['تطبيق يفتح من الموبايل من غير تحميل، بشاشة للزبون وشاشة ليك.','An app that opens on the phone with no download, with a screen for the customer and one for you.'],
   store:['متجر بمخزون وأسعار حقيقية، ومقاسات وتوافق يقللوا المرتجع.','A shop with real stock and prices, and size or fit help that cuts returns.'],
+  screen:['شاشة انتظار أو جهاز طلب أو لوحة إنتاج، بتشتغل على أي تلفزيون أو تابلت.','A call screen, an order kiosk or a production board on any TV or tablet.'],
+  tool:['أداة يصمم بيها الزبون المنتج بمقاسه وشكله، والورشة تستلم التفاصيل جاهزة.','A tool to design the product to size, with the details ready for your workshop.'],
   system:['لوحة تحكم للمواعيد والمخزن والحسابات، تستخدمها انت وفريقك كل يوم.','A dashboard for bookings, stock and accounts that you and your team use every day.'],
   site:['خدماتك وأسعارك وصورك وعنوانك، بالعربي والإنجليزي، وزرار واتساب.','Your services, prices, photos and address in Arabic and English, with a WhatsApp button.']};
 const DW=[480,800,1200], MW=[300,520];

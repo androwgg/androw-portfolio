@@ -1,0 +1,20 @@
+// Charity rules. No DOM here. Money in whole pounds.
+export const FUND = { zakat: 'زكاة', sadaqa: 'صدقة عامة', kafala: 'كفالة' };
+export const KIND = { med: 'علاج', debt: 'سداد دين', edu: 'تعليم', house: 'سكن', month: 'مصروف شهري' };
+export const given = (d, c) => d.links.filter((l) => l.c === c).reduce((a, l) => a + l.sum, 0);
+export const left = (d, id) => d.gifts.find((g) => g.id === id).sum - d.links.filter((l) => l.g === id).reduce((a, l) => a + l.sum, 0);
+export const need = (d, id) => d.cases.find((c) => c.id === id).need - given(d, id);
+/** Why this gift may not go to this case, or null. The committee decides who is eligible; this only enforces it. */
+export function blocked(d, gid, cid, sum) {
+  const g = d.gifts.find((x) => x.id === gid), c = d.cases.find((x) => x.id === cid);
+  if (!c.ok) return 'الحالة لسه ما اتبحثتش من اللجنة'; if (g.fund === 'zakat' && !c.zakat) return 'الزكاة ما تروحش للحالة دي، اللجنة ما اعتمدتهاش مستحقة زكاة'; if (g.fund === 'kafala' && c.kind !== 'month') return 'الكفالة للمصروف الشهري بس'; if (g.for && g.for !== cid) return `المتبرع حدد الفلوس لحالة رقم ${g.for}`;
+  if (sum !== undefined) { if (!(sum > 0)) return 'اكتب مبلغ'; if (sum > left(d, gid)) return `الباقي من التبرع ${left(d, gid)} بس`; if (sum > need(d, cid)) return `الحالة محتاجة ${need(d, cid)} بس`; } return null;
+}
+export function give(d, gid, cid, sum) { const e = blocked(d, gid, cid, sum); if (e) return e; const l = d.links.find((x) => x.g === gid && x.c === cid); if (l) l.sum += sum; else d.links.push({ g: gid, c: cid, sum }); return null; }
+/** Shares out what is left: urgent cases first, then the ones closest to being finished. */
+export function spread(d) { let n = 0; const cs = [...d.cases].sort((a, b) => (b.urgent ? 1 : 0) - (a.urgent ? 1 : 0) || need(d, a.id) - need(d, b.id)); const gs = [...d.gifts].sort((a, b) => (a.for ? 0 : 1) - (b.for ? 0 : 1) || (a.fund === 'sadaqa' ? 1 : 0) - (b.fund === 'sadaqa' ? 1 : 0)); for (const g of gs) for (const c of cs) { const m = Math.min(left(d, g.id), need(d, c.id)); if (m > 0 && !give(d, g.id, c.id, m)) n += m; } return n; }
+export function receive(d, { from, sum, fund, to }) { sum = Math.round(+sum); if (!(sum > 0) || sum > 1e6) return { er: 'المبلغ مش مظبوط' }; const g = { id: ++d.no, from: from?.trim() || 'فاعل خير', sum, fund, for: to || null }; d.gifts.push(g); return { g }; }
+export function totals(d) { const by = {}; for (const f of Object.keys(FUND)) { const l = d.gifts.filter((g) => g.fund === f); by[f] = { sum: l.reduce((a, g) => a + g.sum, 0), left: l.reduce((a, g) => a + left(d, g.id), 0) }; } return { by, sum: d.gifts.reduce((a, g) => a + g.sum, 0), left: d.gifts.reduce((a, g) => a + left(d, g.id), 0), done: d.cases.filter((c) => need(d, c.id) === 0).length }; }
+export const seed = () => ({ v: 1, no: 508, gifts: [{ id: 501, from: 'م. س.', sum: 5000, fund: 'zakat', for: null }, { id: 502, from: 'فاعل خير', sum: 1200, fund: 'sadaqa', for: null }, { id: 503, from: 'صيدلية المثال', sum: 3000, fund: 'sadaqa', for: 'ح12' }, { id: 504, from: 'أ. ر.', sum: 2400, fund: 'kafala', for: null }, { id: 505, from: 'أسرة ع.', sum: 7500, fund: 'zakat', for: null }, { id: 506, from: 'فاعل خير', sum: 800, fund: 'sadaqa', for: null }, { id: 507, from: 'ن. ج.', sum: 1500, fund: 'kafala', for: null }, { id: 508, from: 'شركة المثال', sum: 4000, fund: 'sadaqa', for: null }],
+  cases: [{ id: 'ح12', kind: 'med', t: 'عملية عين', need: 9000, zakat: true, ok: true, urgent: true }, { id: 'ح15', kind: 'debt', t: 'غارم، إيصال على أب لـ 3', need: 6500, zakat: true, ok: true }, { id: 'ح18', kind: 'edu', t: 'مصاريف جامعة', need: 3200, zakat: false, ok: true }, { id: 'ح21', kind: 'month', t: 'أرملة و4 أولاد', need: 3000, zakat: true, ok: true }, { id: 'ح22', kind: 'house', t: 'تصليح سقف', need: 7800, zakat: false, ok: true }, { id: 'ح24', kind: 'med', t: 'علاج شهري', need: 1400, zakat: false, ok: false }],
+  links: [{ g: 501, c: 'ح12', sum: 3500 }, { g: 503, c: 'ح12', sum: 3000 }, { g: 505, c: 'ح15', sum: 4000 }, { g: 504, c: 'ح21', sum: 1800 }, { g: 502, c: 'ح18', sum: 1200 }] });

@@ -1,4 +1,5 @@
 {
-  "wa-bot": { "all": [{ "click": "عايزة احجز قص", "wait": 1800 }, { "fill": "input[placeholder^='اكتب رسالة']", "text": "مريم" }, { "press": "form:has(input[placeholder^='اكتب رسالة']) button", "wait": 1800 }] },
-  "remind": { "all": [{ "click": "شغّل اليوم", "wait": 9000 }] }
+  "wa-bot": {"all": [{"click": "عايزة احجز قص", "wait": 1800}, {"fill": "input[placeholder^='اكتب رسالة']", "text": "مريم"}, {"press": "form:has(input[placeholder^='اكتب رسالة']) button", "wait": 1800}]},
+  "remind": {"all": [{"click": "شغّل اليوم", "wait": 9000}]},
+  "quiz-live": {"all": [{"click": "ابدأ السباق", "wait": 4300}]}
 }

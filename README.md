@@ -11,14 +11,16 @@ Static bilingual (Arabic/English) portfolio. Sample pages use made-up names and 
 - `work/distribution-desk/`: internal system demo for a wholesale distributor's field sales (Arabic). Reps and their routes stop by stop, deliveries with partial returns and the receiver's name, the truck loading sheet, shop ledgers with debt aging, credit limits and cheques (counted only when cleared), and the rep's end-of-day cash close. Runs fully in the browser; data stays in the visitor's localStorage.
 - `work/dental-desk/`: internal system demo for a dental clinic (Arabic). An interactive FDI tooth chart (adult, child and mixed by age), treatment plans across several sessions with what is due per session, bookings by chair and dentist with clash checks, medical alerts and payments, and a printable estimate. Runs fully in the browser; data stays in the visitor's localStorage.
 
-### Added with the five branches (Arabic, run in the browser, made-up data)
+### Added with the seven branches (Arabic, run in the browser, made-up data)
 
 They share `work/_kit/` (fonts, `kit.css`, `kit.js`: small DOM helpers, storage, dialogs). Each keeps its rules in `logic.js` (no DOM) and its screens in `app.js`. `node tools/test.mjs` checks the rules.
 
 - Automation: `wa-bot` (WhatsApp replies and booking for a salon), `cod-confirm` (risk score and confirmation for cash-on-delivery orders), `remind` (clinic reminders and waiting list), `collect` (instalments and follow-up), `data-clean` (cleans a customer CSV on the device).
-- Apps and platforms: `delivery-platform` (customer, restaurant, driver and admin on the same data), `course-platform` (student portal and teacher desk), `compound-app` (residents' union), `driver-app` (courier), `nursery-app`, `loyalty-app`.
+- Apps and platforms: `delivery-platform` (customer, restaurant, driver and admin on the same data), `course-platform` (student portal and teacher desk), `compound-app` (residents' union), `driver-app` (courier), `nursery-app`, `loyalty-app`, `pitch-app` (five-a-side booking and split payment).
 - Shops: `fashion-store` (size helper), `parts-store` (car parts by model), `wholesale-store` (quantity prices).
-- Systems: `contractor-erp` (seven screens, from quantities to cash), `repair-desk` (phone repair), `payroll-desk` (attendance and pay).
+- Screens and kiosks: `queue-screen` (ticket kiosk, call screen and counters), `koshary-kiosk` (self-order kiosk and kitchen screen), `line-board` (factory production board), `quiz-live` (class quiz on a shared screen).
+- Design tools: `alum-designer` (window designer with a cutting list), `seating-plan` (wedding seating with keep-apart rules), `gold-name` (name necklace with an estimated weight and price), `sales-lens` (reads a sales CSV on the device and says what is in it).
+- Systems: `contractor-erp` (seven screens, from quantities to cash), `repair-desk` (phone repair), `payroll-desk` (attendance and pay), `poultry-desk` (broiler cycle and cost per kilo), `charity-desk` (cases, donations and zakat rules), `lift-desk` (lift maintenance).
 - Websites: `solar` (bill calculator), `factory` (textile mill, Arabic and English, container quote).
 
 They are front-end samples: messages, payments and logins are simulated, and nothing leaves the browser. A live version needs a backend and, for WhatsApp, the business API.
@@ -27,7 +29,7 @@ They are front-end samples: messages, payments and logins are simulated, and not
 
 `node tools/export.mjs <out-dir> <slug>...` writes a sample from the shared kit as a standalone project (kit, fonts, tests, README).
 
-`index.html` is generated. Edit `tools/page.tpl` (page), `tools/projects.json` (one entry per card: slug, type `auto`, `app`, `store`, `system` or `site`, field `cat`, Arabic/English tag, title, description, optional short name `s`, and card colours `bg`, `glow`, `bar`) and `tools/hero.json` (`hero` tiles, one sample per branch, first one large; `big` projects; `gaps` list), then run `node tools/build.mjs`. Types and fields are defined at the top of `tools/build.mjs`; tabs, counts and sections come from the data, so a new type only needs an entry there. The build needs `sharp` to read image sizes (otherwise it uses `tools/sizes.json`), checks every field, and writes the CSP hash of the inline script.
+`index.html` is generated. Edit `tools/page.tpl` (page), `tools/projects.json` (one entry per card: slug, type `auto`, `app`, `store`, `screen`, `tool`, `system` or `site`, field `cat`, Arabic/English tag, title, description, optional short name `s`, and card colours `bg`, `glow`, `bar`) and `tools/hero.json` (`hero` tiles, one sample per branch, first one large; `big` projects; `gaps` list), then run `node tools/build.mjs`. Types and fields are defined at the top of `tools/build.mjs`; tabs, counts and sections come from the data, so a new type only needs an entry there. The build needs `sharp` to read image sizes (otherwise it uses `tools/sizes.json`), checks every field, and writes the CSP hash of the inline script.
 
 Card previews are `assets/shots/<slug>-d480|800|1200.webp` (desktop page at 1440px, about 4 screens tall) and `<slug>-m300|520.webp` (phone page at 390px). On hover or keyboard focus the screenshot scrolls inside its device frame. The play button on every card (and in the hero) opens a full-page viewer, with a desktop/phone switch, gentle auto-scroll that stops when the visitor touches or scrolls, and a link to the live sample.
 

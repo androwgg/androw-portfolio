@@ -1,6 +1,8 @@
 {
  "hero": [
   "compound-app",
+  "queue-screen",
+  "alum-designer",
   "cod-confirm",
   "fashion-store",
   "payroll-desk",
@@ -14,6 +16,15 @@
    "fix": [
     "قايمة يومية بمين تكلمه وتقوله إيه",
     "A daily list of who to call and what to say"
+   ]
+  },
+  {
+   "slug": "queue-screen",
+   "ar": "الناس واقفة طابور ومحدش عارف دوره إمتى",
+   "en": "People stand in line with no idea when their turn comes",
+   "fix": [
+    "رقم ووقت تقريبي، والشاشة تنادي",
+    "A number, an estimated time, and a screen that calls"
    ]
   },
   {
@@ -32,6 +43,15 @@
    "fix": [
     "ملف نضيف في ثواني، من غير ما يخرج من جهازك",
     "A clean file in seconds that never leaves your device"
+   ]
+  },
+  {
+   "slug": "alum-designer",
+   "ar": "كل زبون شباك عايز سعر قبل ما تنزل تعاين",
+   "en": "Every window customer wants a price before you visit",
+   "fix": [
+    "يرسم مقاسه ويشوف السعر، وانت تستلم التقطيع",
+    "They draw the size and see the price, you get the cutting list"
    ]
   },
   {
@@ -71,12 +91,21 @@
    ]
   },
   {
-   "slug": "solar",
-   "ar": "العميل عايز رقم مبدئي قبل ما يكلمك",
-   "en": "Buyers want a rough number before they call",
+   "slug": "charity-desk",
+   "ar": "المتبرع بيسأل: فلوسي راحت لمين؟",
+   "en": "Donors ask where their money went",
    "fix": [
-    "حاسبة في الموقع، وافتراضاتها مكتوبة",
-    "A calculator on the site with its assumptions written down"
+    "رقم الإيصال يوريه الحالة اللي وصلت لها",
+    "The receipt number shows the case it reached"
+   ]
+  },
+  {
+   "slug": "poultry-desk",
+   "ar": "المزارع بيبيع الدورة وهو مش عارف كسب ولا خسر",
+   "en": "Farmers sell the flock without knowing if they made money",
+   "fix": [
+    "تكلفة الكيلو محسوبة كل يوم",
+    "The cost per kilo is worked out every day"
    ]
   }
  ],
