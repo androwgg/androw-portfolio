@@ -35,7 +35,7 @@
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/ibm-plex-sans-arabic-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/ibm-plex-sans-arabic-600-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/ibm-plex-sans-arabic-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Aref Ruqaa';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/aref-ruqaa-400-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Playpen Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/playpen-sans-arabic-400-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
 @font-face{font-family:'Caveat';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/caveat-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @property --bg{syntax:"<color>";inherits:true;initial-value:#151a21}
 @property --glow{syntax:"<color>";inherits:true;initial-value:#d4b26a}
@@ -46,7 +46,7 @@
   --g1:rgba(255,255,255,.045);--g2:rgba(255,255,255,.065);--bd:rgba(255,255,255,.10);--bd2:rgba(255,255,255,.18);--hl:rgba(255,255,255,.13);
   --r:22px;--r2:14px;--r3:11px;--ease:cubic-bezier(.22,1,.36,1);
   --fh:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;--fb:"IBM Plex Sans Arabic",system-ui,sans-serif;
-  --hand:"Caveat","Aref Ruqaa",cursive;--red:#c8321f;--paper:#f4ecdb;--pen:#1d3a6e
+  --hand:"Caveat","Playpen Sans Arabic",cursive;--red:#c8321f;--paper:#f4ecdb;--pen:#1d3a6e
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:92px;background:#12171d}
@@ -215,7 +215,7 @@ h2{font-size:clamp(29px,3.6vw,52px);line-height:1.3;text-wrap:balance}
 
 /* the maker's hand: pen notes, underline, signature */
 h1 u{text-decoration:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 10C46 3 120 2 197 6M26 14c40-5 92-6 140-4' fill='none' stroke='%23f0b35e' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 50% 100%/100% .2em;padding-bottom:.12em}
-.hey{display:flex;align-items:flex-end;gap:10px;width:fit-content;margin:clamp(6px,1vh,14px) 0 0;padding-inline-start:26px;font:400 25px/1.5 var(--hand);color:var(--acc)}
+.hey{display:flex;align-items:flex-end;gap:10px;width:fit-content;margin:clamp(6px,1vh,14px) 0 0;padding-inline-start:26px;font:400 21px/1.75 var(--hand);color:var(--acc)}
 .arr{width:38px;height:32px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .hey .arr{transform:scaleY(-1);margin-bottom:-12px}[dir="ltr"] .hey .arr{transform:scale(1,-1)}
 .hey+.tiles{margin-top:10px}
@@ -227,7 +227,7 @@ h1 u{text-decoration:none;background:url("data:image/svg+xml,%3Csvg xmlns='http:
 .ring{position:absolute}.pen{position:absolute;inset:-6%;width:112%;height:112%;overflow:visible}
 .pen path{fill:none;stroke:#e8402a;stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .say{display:flex;gap:12px;align-items:flex-start;margin-top:22px;color:var(--pen)}.say .arr{color:var(--red);margin-top:2px}
-.say p{font:400 27px/1.65 var(--hand);max-width:19em}[dir="ltr"] .say p{font-size:28px;line-height:1.3}
+.say p{font:400 22px/36px var(--hand);max-width:19em}[dir="ltr"] .hey{font-size:26px;line-height:1.45}[dir="ltr"] .say p{font-size:28px;line-height:1.3}
 .nt a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-inline-start:50px;font-weight:600;font-size:15.5px;color:var(--pen);text-underline-offset:5px;text-decoration-color:rgba(29,58,110,.4)}
 .nt a:hover{text-decoration-color:currentColor}.nt a:focus-visible{outline-color:var(--pen)}
 .nt a svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}[dir="ltr"] .nt a svg{transform:scaleX(-1)}
@@ -331,7 +331,7 @@ footer nav{display:flex;gap:10px}footer a{color:var(--muted);display:inline-bloc
   .top .b1 span{display:none}.top .b1{padding-inline:13px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}#vw-pp{display:none}}
-@media (max-width:760px){.nts,.own{grid-template-columns:minmax(0,1fr)}.hey{font-size:22px;padding-inline-start:10px}.say p{font-size:25px}.nt a{margin-inline-start:0}}
+@media (max-width:760px){.nts,.own{grid-template-columns:minmax(0,1fr)}.hey{font-size:18px;padding-inline-start:10px}.say p{font-size:20px}[dir="ltr"] .hey{font-size:22px}[dir="ltr"] .say p{font-size:25px}.nt a{margin-inline-start:0}}
 /* Safari paints its own white select, which hides light text */
 select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%)!important;background-size:5px 5px!important;background-repeat:no-repeat!important;background-position:left 13px center,left 18px center!important;padding-inline-end:30px!important}
 [dir="ltr"] select:not([multiple]){background-position:right 18px center,right 13px center!important}
