@@ -461,7 +461,7 @@ select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:
 
   <section class="sec" id="own" aria-labelledby="h-own">
     <h2 id="h-own" data-en="Jarvis and Ultron, my own assistants">جارفيس وألترون، مساعديني أنا</h2>
-    <p class="sub" data-en="Two voice assistants on my own computer. I took an open source project, changed it, and fixed what broke with me.">مساعدين بالصوت على جهازي. أخدت مشروع مفتوح المصدر، غيّرت فيه، وصلّحت اللي وقف معايا.</p>
+    <p class="sub" data-en="Two voice assistants on my own computer. I took an open source project, changed it, and fixed what broke with me.">مساعدين بالصوت على جهازي.</p>
     <div class="own">
       <ul class="duo">
         <li><img src="assets/own/jarvis.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><b data-en="Jarvis">جارفيس</b><span data-en="My version: its own name and look">نسختي، باسم وشكل جديد</span></li>
@@ -473,7 +473,7 @@ select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:
         <li><b data-en="If the server stops, it starts again by itself">لو السيرفر وقف، بيقوم لوحده</b><span data-en="And if it keeps stopping, it gives up and tells me instead of trying forever.">ولو فضل يقع، بيبطّل يحاول ويقولي بدل ما يلف في مكانه.</span></li>
       </ul>
     </div>
-    <p class="src"><span data-en="Built on">الأساس:</span> <a class="ltr" href="https://github.com/codeWithNitish01/OpenUltron" rel="noopener" target="_blank">OpenUltron<span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a> <span data-en="(Apache 2.0). This is only part of it, and my copy is private.">(رخصة Apache 2.0). ده جزء بس من الشغل، ونسختي خاصة.</span></p>
+  
   </section>
 
   <section class="sec" id="about" aria-labelledby="h-about">
