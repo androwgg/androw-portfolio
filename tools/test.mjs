@@ -162,6 +162,46 @@ t('plural', () => { const f = ['طلب', 'طلبين', 'طلبات']; assert.dee
   t('pitch: no double booking, ten players cover the price', () => { const d = m.seed(); assert.ok(m.book(d, 0, 20, 'x').er); assert.ok(m.book(d, 0, 16, 'x').er); const { g } = m.book(d, 3, 19, 'إنت'); assert.ok(m.book(d, 3, 19, 'x').er); for (const s of m.free(g)) assert.equal(m.join(g, 'ض', s), null); assert.ok(m.join(g, 'x', 3)); assert.ok(m.share(g) * m.FULL >= g.price); assert.equal(new Set(g.p.map((x) => x.s)).size, 10); });
   t('pitch: late cancelling keeps a quarter, early gives all back', () => { const d = m.seed(), a = d.games.find((g) => g.id === 52), got = m.paid(a); assert.deepEqual(m.cancel(d, a), { back: got - 113, keep: 113 }); const b = d.games.find((g) => g.id === 60); assert.equal(m.cancel(d, b).keep, 0); const c = d.games.find((g) => g.id === 51); m.join(c, 'إنت', m.free(c)[0], true); assert.equal(m.leave(d, c).back, 0); assert.ok(m.leave(d, c).er); });
 }
+{
+  const m = await load('bus-stop/logic.js');
+  t('bus: a taken seat refuses, the last seat sends the car', () => { const d = m.seed(), l = m.L(d, 'mal'); assert.ok(m.book(d, 'mal', [1]).er); assert.ok(m.book(d, 'mal', [11, 11]).er); assert.ok(m.book(d, 'mal', [15]).er); assert.equal(m.eta(l), 5); const r = m.book(d, 'mal', [11, 13, 14]); assert.deepEqual([r.car, r.full, r.sum], [12, true, 75]); assert.equal(l.cars[0].n, 18); assert.equal(m.left(l), m.CAP); assert.equal(d.log[0].car, 12); });
+  t('bus: time fills cars without doubling a seat', () => { const d = m.seed(); assert.ok(m.tick(d, 90).length > 5); for (const l of d.lines) for (const c of l.cars) assert.equal(new Set(c.t).size, c.t.length); assert.equal(m.hm(d.now), '09:10'); });
+}
+{
+  const m = await load('tile-planner/logic.js');
+  t('tiles: pieces cover the floor exactly, any size, start and bond', () => { for (const z of m.SIZES) for (const center of [false, true]) for (const brick of [false, true]) for (const [w, l] of [[410, 365], [300, 300], [123, 457], [1000, 101]]) { const p = m.layout({ w, l, size: z.id, center, brick }); assert.ok(Math.abs(p.reduce((a, x) => a + x.w * x.h, 0) - w * l) < 1); assert.ok(p.every((x) => x.w <= z.w && x.h <= z.l && x.w > 0)); } });
+  t('tiles: boxes cover the need, offcuts share a tile, thin strips are flagged', () => { const c = m.count(m.seed()); assert.equal(c.thin, 5); assert.ok(c.bad); assert.ok(!m.count({ ...m.seed(), center: true }).bad); assert.ok(c.boxes * c.z.box >= c.tiles + c.spare); assert.ok(c.tiles >= Math.ceil(c.area / 0.36)); assert.equal(m.pack([50, 50, 10], 60), 2); const e = m.count({ ...m.seed(), w: 300, l: 300 }); assert.deepEqual([e.cut, e.thin, e.tiles], [0, null, 25]); });
+}
+{
+  const m = await load('tee-designer/logic.js');
+  t('shirts: screen printing wins from 21 pieces, big art changes it', () => { const n = m.turn(false), mk = (x, size) => m.price({ ...m.seed(), size, q: { S: x, M: 0, L: 0, XL: 0, XXL: 0 } }).best.k; assert.equal(n, 21); assert.equal(mk(n - 1, 'm'), 'dtf'); assert.equal(mk(n, 'm'), 'screen'); const b = m.turn(true); assert.equal(mk(b - 1, 'l'), 'dtf'); assert.equal(mk(b, 'l'), 'screen'); assert.equal(m.price(m.seed()).best.sum, 12 * 195); });
+  t('shirts: text is trimmed and low contrast is measurable', () => { assert.equal(m.clean('a<b>\n  c'), 'ab c'); assert.equal(m.clean('x'.repeat(40)).length, m.MAX); assert.equal(Math.round(m.contrast('#000000', '#ffffff')), 21); assert.ok(m.contrast('#c22a1c', '#e8452c') < 2.5); });
+}
+{
+  const m = await load('cold-store/logic.js');
+  t('cold store: right room, no apples near potatoes, no shared slot', () => { const d = m.seed(); assert.ok(/غاز/.test(m.no(d, 'A', 'apple'))); assert.ok(m.no(d, 'C', 'onion')); const { lot } = m.put(d, { who: 'س', good: 'onion', n: 90 }); assert.equal(lot.room, 'B'); assert.equal(lot.slots.length, 3); for (const r of 'ABCD') { const s = m.inRoom(d, r).flatMap((x) => x.slots); assert.equal(new Set(s).size, s.length); } assert.ok(m.put(d, { who: '', good: 'onion', n: 5 }).er); assert.ok(m.put(d, { who: 'س', good: 'onion', n: 960 }).er); });
+  t('cold store: a started month is a whole one, taking frees slots', () => { const d = m.seed(); assert.deepEqual([1, 30, 31, 74].map(m.months), [1, 1, 2, 3]); assert.ok(m.take(d, 201, 999).er); assert.equal(m.take(d, 201, 100).sum, 3600); assert.equal(d.lots[0].slots.length, 6); m.take(d, 201, 220); assert.ok(!d.lots.some((x) => x.id === 201)); d.rooms.B.t = 9; assert.equal(m.alarm(d, 'B').length, 2); });
+}
+{
+  const m = await load('blood-match/logic.js');
+  t('blood: the full red cell table', () => { const T = { 'O-': 'O-', 'O+': 'O- O+', 'A-': 'O- A-', 'A+': 'O- O+ A- A+', 'B-': 'O- B-', 'B+': 'O- O+ B- B+', 'AB-': 'O- A- B- AB-', 'AB+': 'O- O+ A- A+ B- B+ AB- AB+' }; for (const [p, g] of Object.entries(T)) assert.equal(m.givers(p).join(' '), g); });
+  t('blood: only free, near, willing donors are asked and the request closes', () => { const d = m.seed(), r = d.req, l = m.reach(d, r).map((p) => p.id); assert.deepEqual(l, ['p2', 'p1', 'p12', 'p3', 'p6']); assert.ok(m.answer(d, r, 'p4', true).er); m.answer(d, r, 'p2', true); assert.ok(m.answer(d, r, 'p2', true).er); m.answer(d, r, 'p1', true); assert.ok(m.answer(d, r, 'p3', true).full); assert.ok(m.answer(d, r, 'p6', true).er); assert.equal(m.wait({ sex: 'f', last: 100 }), 20); });
+}
+{
+  const m = await load('ride-share/logic.js');
+  t('ride: a seat is sold per leg and never over the car', () => { const d = m.seed(), r = d.rides[2]; assert.equal(m.free(r, 1, 6), 2); assert.equal(m.free(r, 5, 6), 3); assert.ok(m.book(d, 3, 1, 6, 3).er); assert.ok(m.book(d, 3, 0, 6, 1).er); assert.ok(!m.book(d, 3, 1, 6, 2).er); assert.equal(m.free(r, 1, 6), 0); assert.ok(m.book(d, 3, 5, 6, 1).er); for (let i = r.a; i < r.b; i++) assert.ok(m.load(r, i) <= r.cap); assert.ok(m.cancel(d, 3)); assert.equal(m.free(r, 1, 6), 2); });
+  t('ride: the split never earns the driver a profit', () => { const d = m.seed(); for (const r of d.rides) assert.ok(m.share(r, r.a, r.b) * r.cap <= m.km(r.a, r.b) * r.perKm); assert.ok(m.find(d, 0, 6, 1, true).every((r) => r.girls)); assert.deepEqual(m.find(d, 0, 3, 3, false).map((r) => r.id), [4, 5]); });
+}
+{
+  const m = await load('order-reader/logic.js');
+  t('reader: amounts the way people write them', () => { const q = { 'كيلو ونص': 1.5, '2 كيلو ونص': 2.5, 'نص كيلو': 0.5, '٢٥٠ جرام': 0.25, 'كيلوين': 2, 'تلاته كيس': 3, '2كيلو': 2, 'كيلو': 1, 'وربع كيلو': 0.25 }; for (const [a, b] of Object.entries(q)) assert.equal(m.read(a.replace(/^و/, '') + ' رز').lines[0].q, b, a); assert.equal(m.read('رز').lines[0].sure, false); });
+  t('reader: items, address, phone and time come apart, doubts are asked', () => { const [a, b, c] = m.SAMPLES.map((x) => m.read(x.t)); assert.equal(m.sum(a), 588); assert.deepEqual([a.phone, a.addr], ['01000000012', 'شارع الجيش عمارة 12 الدور التالت']); assert.equal(b.when, 'الساعة 6 المغرب'); assert.deepEqual(b.ask[0].or, ['white', 'rumi']); assert.equal(b.ask[0].q, 0.25); assert.equal(c.phone, '01000000034'); assert.equal(c.ask[0].t, '2 كيلو موز'); assert.equal(m.read('').lines.length, 0); });
+}
+{
+  const m = await load('spice-store/logic.js');
+  t('spices: the jar always adds up to its weight', () => { for (const g of [100, 250, 500]) for (const x of [...Object.values(m.MIX).map((v) => v.m), { cumin: 1, chili: 1, clove: 1 }, { cumin: 7, thyme: 9, chili: 0 }]) assert.equal(m.split(x, g).reduce((a, p) => a + p.g, 0), g); assert.deepEqual(m.split({}, 100), []); });
+  t('spices: price by weight, same item merges, shipping is free over the limit', () => { assert.equal(m.cost('cumin', 25), 10.5); const c = []; m.addTo(c, { id: 'cumin', g: 100, cut: 'حبوب' }); m.addTo(c, { id: 'cumin', g: 50, cut: 'حبوب' }); m.addTo(c, { id: 'cumin', g: 50, cut: 'مطحون' }); assert.equal(c.length, 2); assert.equal(m.total(c).all, 84 + m.SHIP); m.addTo(c, { id: 'cardamom', g: 250, cut: 'حبوب' }); assert.equal(m.total(c).ship, 0); assert.equal(m.total([]).all, 0); });
+}
 
 export { t, load, assert, k };
 if (process.argv[1].endsWith('test.mjs')) process.on('exit', () => console.log(n + ' checks passed' + (process.exitCode ? ', SOME FAILED' : '')));

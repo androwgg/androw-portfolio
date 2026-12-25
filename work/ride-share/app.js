@@ -1,0 +1,23 @@
+import { h, s, ic, store, mount, toast, btn, field, demoBar, num, egp, pl, t12 } from '../_kit/kit.js';
+import { STOPS, seed, km, load, free, share, find, book, cancel, pass } from './logic.js';
+const st = store('ride', seed); let go, a = 0, b = 6, n = 1, girls = false, on = 1; const up = () => { st.save(); go(); }, KR = ['كرسي', 'كرسيين', 'كراسي'], to = (t) => (t.startsWith('ال') ? 'لل' + t.slice(2) : 'لـ' + t);
+const hm = (m) => t12(`${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`), Y = (i) => 40 + STOPS[i][1] / 245 * 560, X = (i) => [92, 128, 100, 138, 104, 128, 86][i];
+const swap = (v, k) => { if (k === 'a') { a = v; if (b <= a) b = a + 1; } else { b = v; if (a >= b) a = b - 1; } const l = find(st.d, a, b, n, girls); if (!l.some((r) => r.id === on)) on = l[0]?.id ?? null; go(); };
+const road = (f, t) => { let p = `M${X(f)} ${Y(f)}`; for (let i = f; i < t; i++) { const m = (Y(i) + Y(i + 1)) / 2; p += `C${X(i)} ${m} ${X(i + 1)} ${m} ${X(i + 1)} ${Y(i + 1)}`; } return p; };
+function way() {
+  return h('div.way', { 'aria-hidden': 'true' }, s('svg', { viewBox: '0 0 300 640' }, s('path', { d: 'M44 0C80 130 16 210 58 330S20 520 52 640H0V0z', class: 'nile' }), s('path', { d: road(0, 6), class: 'r1' }), s('path', { d: road(0, 6), class: 'r2' }), s('path', { d: road(a, b), class: 'r3' }),
+    STOPS.map(([t], i) => s('g', { class: i === a || i === b ? 'end' : i > a && i < b ? 'mid' : 'out' }, s('circle', { cx: X(i), cy: Y(i), r: i === a || i === b ? 11 : 7 }), s('text', { x: X(i) + 26, y: Y(i) + 6, direction: 'ltr' }, t)))));
+}
+const legs = (r) => h('div.lg', { 'aria-hidden': 'true' }, Array.from({ length: r.b - r.a }, (_, i) => { const g = r.a + i, l = load(r, g); return h('span', { class: g >= a && g < b ? 'in' : '', css: { '--g': km(g, g + 1) } }, Array.from({ length: r.cap }, (_, k) => h('i', { class: k < l ? 't' : '' }))); }));
+function ride(r) {
+  const mine = r.seats.find((x) => x.me), open = r.id === on, f = free(r, a, b);
+  return h('li', { class: open ? 'open' : '' }, h('button.rd', { type: 'button', 'aria-expanded': String(open), 'data-k': 'r' + r.id, onclick: () => { on = open ? null : r.id; go(); } }, h('time', hm(pass(r, a))), h('span.w', h('b', r.who), h('small', `${r.car}${r.girls ? '، بنات بس' : ''}`)), h('span.c', h('b', egp(share(r, a, b))), h('small', mine ? 'محجوز ليك' : `فاضي ${pl(f, KR)}`))),
+    open ? h('div.dt', h('p', `هيعدّي على ${STOPS[a][0]} ${hm(pass(r, a))} ويوصّلك ${STOPS[b][0]} حوالي ${hm(pass(r, b))}.`), legs(r), h('p.xs.mut', `كل عمود جزء من السكة من ${STOPS[r.a][0]} ${to(STOPS[r.b][0])}، والمليان كرسي محجوز.`), mine ? h('div.row', h('p.fw', `ليك ${pl(mine.n, KR)} من ${STOPS[mine.a][0]} ${to(STOPS[mine.b][0])}`), btn('الغي الحجز', () => { cancel(st.d, r.id); toast('اتلغى والكرسي رجع فاضي'); up(); }, { k: 'cx' })) : btn(`احجز ${pl(n, KR)} بـ ${egp(share(r, a, b) * n)}`, () => { const x = book(st.d, r.id, a, b, n); if (x.er) return toast(x.er, true); toast('اتحجز، وادفع للسواق لما توصل'); up(); }, { c: 'p', k: 'bk' })) : null);
+}
+go = mount(document.getElementById('app'), () => {
+  const l = st.d.rides.filter((r) => find(st.d, a, b, n, girls).includes(r) || (r.seats.some((x) => x.me) && r.a <= a && r.b >= b)).sort((x, y) => pass(x, a) - pass(y, a)), sel = (k, v) => h('select', { value: v, 'data-k': k, onchange: (e) => swap(+e.target.value, k) }, STOPS.map(([t], i) => (k === 'a' ? i < 6 : i > 0) ? h('option', { value: i }, t) : null));
+  return [demoBar(() => { st.reset(); a = 0; b = 6; n = 1; girls = false; on = 1; up(); toast('رجعنا للبيانات الأصلية'); }), h('main', { id: 'main' }, h('div.lay', way(), h('div.co', h('h1', 'رايح نفس السكة؟'), h('p.ld', 'كرسي فاضي في عربية ماشية كده كده، والبنزين بيتقسم.'),
+    h('div.fm', field('من', sel('a', a)), field('لحد', sel('b', b)), field('كام كرسي', h('select', { value: n, 'data-k': 'n', onchange: (e) => { n = +e.target.value; go(); } }, [1, 2, 3].map((x) => h('option', { value: x }, num(x))))), h('label.chk', h('input', { type: 'checkbox', checked: girls, 'data-k': 'gr', onchange: (e) => { girls = e.target.checked; go(); } }), 'عربية بنات بس')),
+    h('h2', { 'aria-live': 'polite' }, l.length ? `${pl(l.length, ['عربية', 'عربيتين', 'عربيات'], 1)} بكرة، والمسافة ${num(km(a, b))} كم` : 'مفيش عربية في السكة دي بكرة'), l.length ? h('ul.rs', l.map(ride)) : h('div.empty', ic('search'), 'جرّب عدد كراسي أقل أو محطة أقرب.'),
+    h('p.foot', 'السواقين والمواعيد وهميين والمسافات تقريبية. المبلغ مشاركة في البنزين والكارتة، مش أجرة. نسخة حقيقية محتاجة توثيق بطاقة ورخصة، ومراجعة قانونية لمشاركة المشاوير قبل التشغيل.'))))];
+});
