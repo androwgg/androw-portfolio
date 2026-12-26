@@ -1,6 +1,6 @@
 // Builds ../index.html from page.tpl + projects.json + hero.json.
 // Run: node tools/build.mjs   (uses sharp for image sizes if installed, otherwise tools/sizes.json)
-import fs from 'fs'; import path from 'path'; import crypto from 'crypto'; import {fileURLToPath} from 'url';
+import fs from 'fs'; import path from 'path'; import crypto from 'crypto'; import {fileURLToPath} from 'url'; import {SHOPS,building} from './street.mjs';
 const here=path.dirname(fileURLToPath(import.meta.url)), root=path.join(here,'..');
 const P=JSON.parse(fs.readFileSync(path.join(here,'projects.json'),'utf8'));
 let sharp=null;try{sharp=(await import(process.env.SHARP||'sharp')).default}catch(e){}
@@ -16,6 +16,7 @@ const COLOR=/^#[0-9a-f]{3,8}$/i, SLUG=/^[a-z0-9-]+$/,
   screen:['شاشات وأجهزة','Screens and kiosks',['شاشة على الحيطة أو جهاز في المكان، شغال لوحده طول اليوم.','A screen on the wall or a kiosk on the floor that runs by itself all day.'],'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/>'],
   tool:['أدوات تصميم','Design tools',['الزبون يرسم طلبه ويشوف سعره قبل ما يكلمك.','Customers draw what they want and see the price before they call.'],'<path d="M3 17 17 3l4 4L7 21zM7 13l2 2M10.5 9.5l2 2M14 6l2 2"/>'],
   system:['سيستمات','Systems',['لوحة واحدة للشغل اليومي: مواعيد ومخزن وحسابات.','One desk for the daily work: bookings, stock and accounts.'],'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/>'],
+  learn:['تعليم وألعاب','Learning and games',['تجربة بيلعب فيها الزائر ويفهم، بدل ما يقرا.','Things people play with and understand, instead of reading.'],'<path d="M3 8l9-4 9 4-9 4zM7 10v5c3 2 7 2 10 0v-5M21 8v6"/>'],
   site:['مواقع','Websites',['صفحة تعرّف بنشاطك وتوصّل الزبون ليك بضغطة.','A page that explains your business and brings the customer to you in one tap.'],'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>']},
   CATS={health:['صحة وعيادات','Health'],food:['مطاعم وأكل','Food'],trade:['تجارة وتوزيع','Trade'],edu:['تعليم','Education'],cars:['عربيات','Cars'],beauty:['جمال ورياضة','Beauty and sport'],build:['عقارات ومقاولات','Property and building'],farm:['زراعة وصناعة','Farming and industry'],social:['خير ومناسبات','Charity and events'],office:['خدمات وشركات','Services']};
 for(const p of P){
@@ -32,6 +33,7 @@ const WAQ='https://wa.me/201119619365?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%
 const WAICON='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.3z"/></svg>';
 const CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg>';
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+const MARK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
 const ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
 const SVC={auto:['بوت واتساب، تذكير بالمواعيد، تأكيد أوردرات، وربط الشيتات ببعضها.','WhatsApp bots, reminders, order confirmation and sheets that talk to each other.'],
   app:['تطبيق يفتح من الموبايل من غير تحميل، بشاشة للزبون وشاشة ليك.','An app that opens on the phone with no download, with a screen for the customer and one for you.'],
@@ -39,6 +41,7 @@ const SVC={auto:['بوت واتساب، تذكير بالمواعيد، تأكي
   screen:['شاشة انتظار أو جهاز طلب أو لوحة إنتاج، بتشتغل على أي تلفزيون أو تابلت.','A call screen, an order kiosk or a production board on any TV or tablet.'],
   tool:['أداة يصمم بيها الزبون المنتج بمقاسه وشكله، والورشة تستلم التفاصيل جاهزة.','A tool to design the product to size, with the details ready for your workshop.'],
   system:['لوحة تحكم للمواعيد والمخزن والحسابات، تستخدمها انت وفريقك كل يوم.','A dashboard for bookings, stock and accounts that you and your team use every day.'],
+  learn:['لعبة أو تجربة تفاعلية لمدرستك أو مركزك أو صفحتك، تشتغل على الموبايل.','A game or an interactive lesson for your school, centre or page that works on phones.'],
   site:['خدماتك وأسعارك وصورك وعنوانك، بالعربي والإنجليزي، وزرار واتساب.','Your services, prices, photos and address in Arabic and English, with a WhatsApp button.']};
 const DW=[480,800,1200], MW=[300,520];
 const shot=(s,t,w)=>`assets/shots/${s}-${t}${w}.webp`;
@@ -74,7 +77,7 @@ const NEWTAB='<span class="vh" data-en="(opens in a new tab)">(يفتح في ت�
 const FIRST=6, byType=t=>P.filter(p=>p.type===t), arN=(n)=>n>2&&n<11?`${n} نماذج`:`${n} نموذج`;
 async function card(p,i){return `<article class="card" data-c="${p.type}" data-f="${p.cat}" data-q="${esc([...p.t,...p.tag,...p.d,...CATS[p.cat],...TYPES[p.type].slice(0,2),p.slug].join(' '))}"${i>=FIRST?' data-more':''} ${vars(p)}>
       ${await stage(p)}
-      <div class="meta"><h4><a class="lnk" href="${p.href}" target="_blank" rel="noopener">${tx('span',p.t)}${NEWTAB}</a></h4><p data-en="${esc(p.d[1])}">${esc(p.d[0])}</p>${tx('span',p.tag,'tag')}</div>
+      <div class="meta"><h4><a class="lnk" href="${p.href}" target="_blank" rel="noopener">${tx('span',p.t)}${NEWTAB}</a></h4><p data-en="${esc(p.d[1])}">${esc(p.d[0])}</p>${tx('span',p.tag,'tag')}<button class="sv" type="button" data-s="${p.slug}" aria-pressed="false" aria-label="احفظ: ${esc(p.t[0])}" data-en-label="Save: ${esc(p.t[1])}">${MARK}</button></div>
       </article>`}
 const groups=[];
 for(const t of Object.keys(TYPES)){const l=byType(t),T=TYPES[t];if(!l.length)continue;
@@ -88,7 +91,7 @@ for(const t of Object.keys(TYPES)){const l=byType(t),T=TYPES[t];if(!l.length)con
 const tabs=[`<button type="button" data-t="all" aria-pressed="true">${tx('span',['الكل','All'])}<small>${P.length}</small></button>`,...Object.keys(TYPES).filter(t=>byType(t).length).map(t=>`<button type="button" data-t="${t}" aria-pressed="false">${tx('span',TYPES[t])}<small>${byType(t).length}</small></button>`)].join('');
 const chips=[`<option value="all" data-en="All fields">كل المجالات</option>`,...Object.entries(CATS).map(([k,v])=>`<option value="${k}" data-en="${esc(v[1])} (${P.filter(p=>p.cat===k).length})">${esc(v[0])} (${P.filter(p=>p.cat===k).length})</option>`)].join('');
 // hero: one tile per branch; a click opens that branch in the work section
-const tiles=(await Promise.all(F.hero.map(async(slug,i)=>{const p=get(slug),T=TYPES[p.type];return `<a class="tile" href="#g-${p.type}" data-go="${p.type}" ${vars(p)}>${await stage(p,i?{mini:true}:{hero:true})}<span class="tl">${tx('b',T)}<small>${byType(p.type).length}</small>${ARROW}</span></a>`}))).join('\n      ');
+const tiles=F.hero.map((slug,i)=>{const p=get(slug),T=TYPES[p.type],S=SHOPS[p.type];return `<a class="tile" href="#g-${p.type}" data-go="${p.type}" style="--sg:${S.sign};--si:${S.ink};--wl:${S.wall};--tm:${S.trim}">${building(p.type,i+1)}<span class="sgn">${tx('span',T)}</span><span class="awn" aria-hidden="true"></span><span class="frt"><span class="vit"><img src="${shot(slug,'m',300)}" srcset="${srcset(slug,'m',MW)}" sizes="(max-width:700px) 30vw, 130px" width="300" height="${sizes[shot(slug,'m',300)]?.[1]||650}" alt="" decoding="async"></span><span class="dr" aria-hidden="true"></span><span class="hn">${byType(p.type).length}<span class="vh" data-en=" samples"> نموذج</span></span></span></a>`}).join('\n      ');
 if(new Set(F.hero.map(x=>get(x).type)).size!==F.hero.length)throw new Error('hero needs one sample per branch');
 const big=(await Promise.all(F.big.map(async x=>{const p=get(x.slug);return `<article class="big card" ${vars(p)}>
       ${await stage(p,{big:true})}
@@ -102,13 +105,19 @@ const ARR='<svg class="arr" viewBox="0 0 60 50" aria-hidden="true"><path d="M52 
 const notes=(await Promise.all(F.notes.map(async x=>{const p=get(x.slug),[w,h]=await size(`assets/notes/${x.slug}.webp`),q=SPOT[x.slug];if(!q)throw new Error('no spot in notes.json: '+x.slug);
   return `<li class="nt"><div class="shot"><img src="assets/notes/${x.slug}.webp" width="${w}" height="${h}" alt="" loading="lazy" decoding="async"><span class="ring" style="left:${q[0]}%;top:${q[1]}%;width:${q[2]}%;height:${q[3]}%">${PEN}</span></div><div class="say">${ARR}${tx('p',[x.ar,x.en])}</div><a href="${p.href}" target="_blank" rel="noopener">${tx('span',[p.t[0].split(':')[0],p.t[1].split(':')[0]])}${ARROW}${NEWTAB}</a></li>`}))).join('\n      ');
 const svc=Object.keys(TYPES).map(t=>`<li>${ico(TYPES[t][3])}${tx('h3',TYPES[t])}${tx('p',SVC[t])}</li>`).join('\n      ');
+// the request sheet: name, then [ar, en] choices
+const pick=(name,kind,l)=>l.map((x,i)=>`<label><input type="${kind}" name="${name}" value="${i}"><span data-en="${esc(x[1])}">${esc(x[0])}</span></label>`).join('');
+const ASK_TYPES=pick('type','radio',[...Object.values(TYPES),['تحسين موقع موجود','Fix an existing site'],['لسه مش عارف','Not sure yet']]),
+  ASK_NEEDS=pick('need','checkbox',[['حجز مواعيد','Bookings'],['بيع ودفع أونلاين','Online sales and payment'],['رسايل واتساب تلقائية','Automatic WhatsApp messages'],['مخزن وجرد','Stock'],['حسابات وتقارير','Accounts and reports'],['صلاحيات للموظفين','Staff permissions'],['عربي وإنجليزي','Arabic and English']]),
+  ASK_HAVE=pick('have','checkbox',[['لوجو','Logo'],['صور','Photos'],['نصوص وأسعار','Text and prices'],['دومين','Domain'],['لسه مفيش','Nothing yet']]),
+  ASK_WHEN=pick('when','radio',[['في أقرب وقت','As soon as possible'],['خلال شهر','Within a month'],['مش مستعجل','No rush']]);
 const n={all:P.length,types:Object.fromEntries(Object.keys(TYPES).map(t=>[t,byType(t).length]))};
-const fill={WAICON,WA_QUOTE:WAQ,WA,CHK,N_ALL:n.all,TABS:tabs,FIELDS:chips,GROUPS:groups.join('\n'),BIG:big,GAPS:gaps,SVC:svc,TILES:tiles,NOTES:notes,ARR,NO:'<svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c5 4 10 9 16 15M19 3C14 9 9 14 4 21"/></svg>'};
+const fill={ASK_TYPES,ASK_NEEDS,ASK_HAVE,ASK_WHEN,WAICON,WA_QUOTE:WAQ,WA,CHK,N_ALL:n.all,TABS:tabs,FIELDS:chips,GROUPS:groups.join('\n'),BIG:big,GAPS:gaps,SVC:svc,TILES:tiles,NOTES:notes,ARR,NO:'<svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c5 4 10 9 16 15M19 3C14 9 9 14 4 21"/></svg>'};
 let html=fs.readFileSync(path.join(here,'page.tpl'),'utf8').replace(/\{\{([A-Z_]+)\}\}/g,(m,k)=>k==='SCRIPT_HASH'?m:(k in fill?String(fill[k]):m));
 if(/\{\{(?!SCRIPT_HASH)[A-Z_]+\}\}/.test(html))throw new Error('unfilled '+html.match(/\{\{[A-Z_]+\}\}/)[0]);
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
-if(scripts.length!==1)throw new Error('expected one inline script, found '+scripts.length);
-const hash='sha256-'+crypto.createHash('sha256').update(scripts[0][1],'utf8').digest('base64');
+if(scripts.length!==2)throw new Error('expected two inline scripts (theme, page), found '+scripts.length);
+const hash=scripts.map(s=>'sha256-'+crypto.createHash('sha256').update(s[1],'utf8').digest('base64')).join("' '");
 html=html.replace('{{SCRIPT_HASH}}',()=>hash);
 fs.writeFileSync(path.join(root,'index.html'),html);
 fs.writeFileSync(sizesFile,JSON.stringify(sizes));

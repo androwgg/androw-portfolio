@@ -202,6 +202,72 @@ t('plural', () => { const f = ['طلب', 'طلبين', 'طلبات']; assert.dee
   t('spices: the jar always adds up to its weight', () => { for (const g of [100, 250, 500]) for (const x of [...Object.values(m.MIX).map((v) => v.m), { cumin: 1, chili: 1, clove: 1 }, { cumin: 7, thyme: 9, chili: 0 }]) assert.equal(m.split(x, g).reduce((a, p) => a + p.g, 0), g); assert.deepEqual(m.split({}, 100), []); });
   t('spices: price by weight, same item merges, shipping is free over the limit', () => { assert.equal(m.cost('cumin', 25), 10.5); const c = []; m.addTo(c, { id: 'cumin', g: 100, cut: 'حبوب' }); m.addTo(c, { id: 'cumin', g: 50, cut: 'حبوب' }); m.addTo(c, { id: 'cumin', g: 50, cut: 'مطحون' }); assert.equal(c.length, 2); assert.equal(m.total(c).all, 84 + m.SHIP); m.addTo(c, { id: 'cardamom', g: 250, cut: 'حبوب' }); assert.equal(m.total(c).ship, 0); assert.equal(m.total([]).all, 0); });
 }
+{
+  const m = await load('change-game/logic.js');
+  t('change: always solvable, stars by notes used, count up lands on the money', () => { const d = m.seed(); for (let L = 1; L <= 3; L++) { m.start(d, L); while (!d.over) { const need = d.q.pay - d.q.price; assert.ok(need > 0 && d.q.price > 0); assert.equal(m.sum(m.best(need)), need); assert.equal(m.countUp(d.q.price, d.q.pay).at(-1).x, d.q.pay); for (const v of m.best(need)) m.put(d, v); assert.equal(m.give(d).stars, 3); assert.equal(m.put(d, 1), false); m.next(d); } assert.equal(d.log.length, m.ROUND); } });
+  t('change: a mistake says by how much and costs stars', () => { const d = m.seed(); d.q = { pay: 20, price: 13 }; m.put(d, 5); assert.equal(m.give(d).diff, -2); m.put(d, 1); m.put(d, 1); assert.equal(m.give(d).stars, 1); });
+}
+{
+  const m = await load('lens-lab/logic.js');
+  t('lens: textbook cases', () => { let i = m.image(10, 20); assert.ok(Math.abs(i.v - 20) < 1e-9 && i.size === 'same' && i.real && !i.up); i = m.image(10, 5); assert.ok(!i.real && i.up && i.size === 'big' && Math.abs(i.v + 10) < 1e-9); assert.ok(m.image(10, 10).none); i = m.image(-10, 20); assert.ok(!i.real && i.up && i.size === 'small'); assert.equal(m.image(10, 30).size, 'small'); });
+  t('lens: every ray passes through the image, and all tasks can be done', () => { for (const [f, u] of [[10, 26], [10, 6], [-12, 30], [15, 50]]) { const i = m.image(f, u); for (const r of m.rays(f, u)) assert.ok(Math.abs(r.y + r.s * i.v - i.h) < 1e-6, f + ' ' + u + ' ' + r.k); } const d = m.seed(); for (const [f, u] of [[10, 20], [10, 10], [10, 5], [10, 40], [-10, 20]]) { d.f = f; d.u = u; m.check(d); } assert.equal(d.done.length, m.TASKS.length); });
+}
+{
+  const m = await load('study-ai/logic.js'), d = m.seed();
+  t('study: summary is shorter, in order, and made of the file’s own sentences', () => { for (const x of d.docs) { const r = m.read(x.t); let last = 0; for (const p of [0.15, 0.3, 0.5]) { const s = m.summary(r, p); assert.ok(s.length >= last && s.length < r.sent.length); last = s.length; s.forEach((y, i) => { assert.ok(x.t.includes(y.t)); assert.ok(!i || y.i > s[i - 1].i); }); } } });
+  t('study: each question has four different answers and the right one completes the sentence', () => { for (const x of d.docs) { const q = m.quiz(m.read(x.t)); assert.ok(q.length >= 4); for (const y of q) { assert.equal(new Set(y.opts).size, 4); assert.ok(x.t.includes(y.q.replace('......', y.opts[y.a]))); } } });
+  t('study: answers come from the file, or it says there is none', () => { const r = m.read(d.docs[0].t); assert.match(m.ask(r, 'إيه وظيفة الكلوروفيل؟').l[0].t, /الكلوروفيل/); assert.ok(m.ask(r, 'سرعة الصوت').none); assert.ok(m.ask(r, 'تاريخ مصر').none); assert.ok(m.ask(r, 'ليه').empty); assert.deepEqual(m.read('').sent, []); });
+}
+{
+  const m = await load('lesson-studio/logic.js');
+  t('lessons: no skipping past a question, and no publishing half done', () => { const d = m.seed(), l = d.lessons[0], a = {}; assert.equal(m.seek(l, a, 500), 140); a[1] = 2; assert.equal(m.seek(l, a, 500), 310); a[2] = 0; a[3] = 1; assert.equal(m.seek(l, a, 9999), l.len); assert.match(m.publish(d.lessons[2]).er, /ملف الفيديو/); assert.ok(m.addStop(l, 145).er); assert.ok(m.addStop(l, 2).er); const n = m.addStop(l, 60).stop; assert.equal(l.stops[0], n); assert.ok(m.missing(l).length); });
+  t('lessons: the report finds the hard question', () => { const d = m.seed(), r = m.report(d, d.lessons[0]); assert.deepEqual([r.done, r.part, r.no], [4, 2, 2]); assert.equal(r.hard.x.id, 2); assert.match(m.nudge(d.lessons[0], r.list[2]), /5:30/); });
+}
+{
+  const m = await load('homework-desk/logic.js'), now = Date.parse('2026-12-20T12:00');
+  t('homework: every question needs a mark, late loses points, never under zero', () => { const d = m.seed(now), s = d.subs[4]; assert.ok(m.send(s).er); m.QS.forEach((q, i) => m.setScore(s, i, 99)); assert.equal(m.total(s), m.FULL); assert.equal(m.late(d, s), 5); assert.equal(m.final(d, s), m.FULL - d.cut); m.QS.forEach((q, i) => m.setScore(s, i, 0)); assert.equal(m.final(d, s), 0); assert.ok(m.send(s).ok); assert.equal(m.setScore(s, 0, 1), false); assert.equal(m.mark(s, { k: 'ok', x: 0, y: 0 }), false); assert.equal(m.nextOne(d, 5).id, 2); assert.deepEqual(m.stats(d).missing, ['سلمى وائل', 'كيرلس نادر']); });
+  t('homework: a stroke keeps its ends and corners but fewer points', () => { const p = Array.from({ length: 101 }, (_, i) => [i / 100, i < 50 ? i / 100 : 1 - i / 100]), q = m.thin(p); assert.ok(q.length < 6); assert.deepEqual(q[0], p[0]); assert.deepEqual(q.at(-1), p.at(-1)); assert.ok(q.some(([x]) => Math.abs(x - 0.5) < 0.02)); });
+}
+{
+  const m = await load('road-signs/logic.js');
+  t('signs: four different options with the right one, and missed signs return', () => { const d = m.seed(); for (const s of m.SIGNS) { const o = m.options(d, s.id); assert.equal(new Set(o).size, 4); assert.ok(o.includes(s.id)); } for (let i = 0; i < 200; i++) { const was = d.q.id; m.answer(d, was); m.pick(d); assert.notEqual(d.q.id, was); } assert.equal(m.known(d), m.SIGNS.length); const id = d.q.id; m.answer(d, d.q.o.find((x) => x !== id)); m.pick(d); m.answer(d, d.q.id); m.pick(d); assert.equal(d.q.id, id); });
+  t('signs: exam passes at the limit, and running out of time counts as wrong', () => { const d = m.seed(); m.begin(d); assert.equal(new Set(d.ex.l.map((x) => x.id)).size, m.EXAM.n); d.ex.l.forEach((x, i) => m.take(d, i < 2 ? null : x.id)); const r = m.result(d.ex); assert.deepEqual([r.ok, r.pass, d.ex.over], [10, true, true]); });
+}
+{
+  const m = await load('letter-trace/logic.js');
+  t('letters: following the path finishes it, jumping ahead does not', () => { for (const l of m.L) { const p = m.walk(l.s[0]); assert.ok(p.every(([x, y]) => x > 5 && x < 95 && y > 5 && y < 95), l.n); assert.equal(m.follow(p, 0, p.at(-1)), 0, l.n); let at = 0; for (const q of p) at = m.follow(p, at, q); assert.equal(at, p.length, l.n); l.dots.forEach((q, i) => assert.equal(m.dotHit(l, [], q), i)); } });
+  t('letters: stars keep the best try', () => { const d = m.seed(); assert.equal(m.finish(d), 3); d.slip = 5; assert.equal(m.finish(d), 1); assert.equal(d.best['ب'], 3); m.open(d, -1); assert.equal(d.i, m.L.length - 1); });
+}
+{
+  const m = await load('shift-maker/logic.js');
+  t('roster: full, legal and even', () => { const d = m.seed(), r = m.check(d, d.g), a = r.l.map((x) => x.all); assert.deepEqual([r.gaps, r.bad], [[], []]); assert.ok(Math.max(...a) - Math.min(...a) <= 1); const nights = r.l.filter((x) => !x.p.noNight).map((x) => x.night); assert.ok(Math.max(...nights) - Math.min(...nights) <= 1); });
+  t('roster: says what is short, keeps what is locked, refuses what is not allowed', () => { const d = m.seed(); d.need = [4, 4, 4]; d.g = m.make(d); let r = m.check(d, d.g); assert.ok(r.gaps.length); assert.deepEqual(r.bad, []); assert.ok(r.l.every((x) => x.all <= x.p.max)); const e = m.seed(); e.g = m.make({ ...e, need: [0, 0, 0] }); assert.ok(m.place(e, 6, 0, 1).er); assert.ok(m.place(e, 1, 2, 1).er); assert.ok(m.place(e, 0, 0, 1).ok); e.g = m.make(e); assert.ok(e.g['0-0'].includes(1)); assert.ok(m.place(e, 0, 1, 1).er); });
+}
+{
+  const m = await load('parking-desk/logic.js'), now = Date.parse('2026-12-20T12:00'), M = 6e4;
+  t('car park: free minutes, hours, daily cap and long stays', () => { const R = m.seed(now).rate, b = (x) => m.bill(R, x * M).sum; assert.deepEqual([b(10), b(11), b(60), b(61), b(660), b(1440), b(1441), b(1530)], [0, 20, 20, 30, 120, 120, 140, 150]); });
+  t('car park: closest place, no car twice, disabled places kept', () => { const d = m.seed(now); assert.ok(m.enter(d, 'سطر ٤٨٢١', now).er); assert.ok(m.enter(d, '4821', now).er); assert.equal(m.enter(d, 'أ ب 77', now).s, 'A3'); assert.equal(m.enter(d, 'أ ج 78', now, true).s, 'A12'); for (let i = 0; i < 40; i++) m.enter(d, 'ز ' + (100 + i), now); assert.ok(!d.on.B12); assert.match(m.enter(d, 'ز 900', now).er, /كامل/); assert.equal(m.due(d, 'A4', now).sum, 0); const was = m.day(d, now).sum; assert.equal(m.leave(d, 'B1', now).sum, 50); assert.equal(m.day(d, now).sum, was + 50); assert.equal(m.near(d), 'B1'); });
+}
+{
+  const m = await load('score-board/logic.js');
+  t('match: the clock stops at zero, undo works, the second half clears fouls', () => { const x = m.match(1, 2); m.toggle(x, 1e3); assert.equal(m.clock(m.left(x, 62e3)), '18:59'); m.toggle(x, 62e3); assert.equal(m.left(x, 9e9), m.HALF - 61); m.goal(x, 0, 62e3); m.foul(x, 1, 62e3); assert.equal(m.undo(x).k, 'f'); assert.equal(m.undo(x).k, 'g'); assert.equal(m.undo(x), null); assert.deepEqual([x.g, x.fouls], [[0, 0], [0, 0]]); m.foul(x, 1, 0); m.half(x, 0); assert.deepEqual(x.fouls, [0, 0]); m.toggle(x, 1e3); assert.equal(m.left(x, 9e9), 0); m.half(x, 0); assert.equal(m.goal(x, 0, 0), false); });
+  t('league: three points, then difference, and the next match starts', () => { const d = m.seed(); assert.deepEqual(m.table(d.res).map((r) => [r.t.id, r.pts]), [[4, 4], [1, 3], [2, 1], [3, 0]]); assert.equal(m.close(d), false); d.m.over = true; m.close(d); assert.deepEqual([d.m.a, d.m.b, d.res.length], [3, 2, 4]); assert.equal(m.table(d.res).reduce((a, r) => a + r.f - r.a, 0), 0); });
+}
+{
+  const m = await load('cake-designer/logic.js'), now = Date.parse('2026-12-20T12:00');
+  t('cake: always enough for the guests, and the lines add up', () => { for (let g = 6; g <= 100; g++) { const d = { ...m.seed(), guests: g }, p = m.plan(g), r = m.price(d); assert.ok(p.feeds + (p.short || 0) >= g); assert.equal(r.sum, r.l.reduce((a, x) => a + x.v, 0)); } assert.equal(m.plan(10).l.length, 1); assert.equal(m.plan(10).l[0].cm, 16); assert.equal(m.plan(55).l.length, 2); assert.equal(m.plan(72).l.length, 3); });
+  t('cake: no order before the kitchen can make it', () => { const d = m.seed(); assert.ok(m.order(d, now).er); d.date = '2026-12-21'; assert.match(m.order(d, now).er, /يومين/); d.date = m.early(d, now); assert.match(m.order(d, now).t, /كل سنة وانتي طيبة/); });
+}
+{
+  const m = await load('medicine-box/logic.js'), now = +new Date(2026, 11, 20, 12, 0);
+  t('medicine: taking a dose lowers the box, and undoing puts it back', () => { const d = m.seed(now), l = m.today(d, now), x = l.find((y) => y.st !== 'done'), was = x.m.left; m.take(d, x.k, 'done'); assert.equal(x.m.left, was - x.m.dose); m.take(d, x.k, 'skip'); assert.equal(x.m.left, was); m.take(d, x.k, 'skip'); assert.equal(d.log[x.k], undefined); x.m.left = 0; assert.ok(m.take(d, x.k, 'done').er); assert.equal(x.m.left, 0); });
+  t('medicine: run-out day counts only the doses ahead, and every third day', () => { const d = { log: {} }, a = { id: 1, at: ['08:00', '20:00'], dose: 1, left: 5, every: 1, from: '2026-12-01' }; assert.equal(m.runsOut(d, a, now).day, '2026-12-22'); d.log['2026-12-20|1|08:00'] = 'done'; assert.equal(m.runsOut(d, a, now).day, '2026-12-23'); assert.equal(m.due({ every: 3, from: '2026-12-17' }, '2026-12-20'), true); assert.equal(m.due({ every: 3, from: '2026-12-17' }, '2026-12-19'), false); assert.ok(m.add({ meds: [] }, { n: 'x', at: [''], dose: 1, left: 1 }).er); });
+}
+{
+  const m = await load('plant-store/logic.js'), now = +new Date(2026, 6, 10, 12);
+  t('plants: the room decides, and the reason is said', () => { const r = { light: 0, pet: true, busy: false, h: 0 }, ok = m.sorted(r).filter((x) => !x.no.length); assert.deepEqual(ok.map((x) => x.p.id), ['fern']); assert.ok(m.not(m.PL.find((p) => p.id === 'cact'), { light: 0 })[0].includes('نور أكتر')); assert.ok(m.not(m.PL.find((p) => p.id === 'fern'), { light: 2 })[0].includes('الشمس')); });
+  t('plants: free delivery over the limit, and winter watering is slower', () => { const d = m.seed(now); d.cart = {}; assert.ok(m.buy(d, now).er); m.add(d, 'areca', 'nur'); assert.equal(m.total(d).sum, 610); m.add(d, 'areca', 'clay'); assert.equal(m.total(d).ship, 0); const n = d.mine.length; m.buy(d, now); assert.equal(d.mine.length, n + 1); assert.equal(m.total(d).n, 0); const p = m.PL.find((x) => x.id === 'mint'); assert.equal(m.gap(p, now), 2); assert.equal(m.gap(p, +new Date(2026, 0, 5)), 3); });
+}
 
 export { t, load, assert, k };
 if (process.argv[1].endsWith('test.mjs')) process.on('exit', () => console.log(n + ' checks passed' + (process.exitCode ? ', SOME FAILED' : '')));
