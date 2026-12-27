@@ -19,6 +19,7 @@ export function h(tag, props, ...kids) {
 }
 export function s(tag, props, ...kids) {
   const el = document.createElementNS(SVG, tag);
+  if (props && (props.nodeType || typeof props !== 'object' || Array.isArray(props))) { kids.unshift(props); props = null; }
   for (const [k, v] of Object.entries(props || {})) if (v !== null && v !== undefined && v !== false) el.setAttribute(k, v);
   return add(el, kids);
 }
