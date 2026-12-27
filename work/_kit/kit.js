@@ -20,7 +20,7 @@ export function h(tag, props, ...kids) {
 export function s(tag, props, ...kids) {
   const el = document.createElementNS(SVG, tag);
   if (props && (props.nodeType || typeof props !== 'object' || Array.isArray(props))) { kids.unshift(props); props = null; }
-  for (const [k, v] of Object.entries(props || {})) if (v !== null && v !== undefined && v !== false) el.setAttribute(k, v);
+  for (const [k, v] of Object.entries(props || {})) if (typeof v === 'function') el.addEventListener(k.slice(2), v); else if (v !== null && v !== undefined && v !== false) el.setAttribute(k, v);
   return add(el, kids);
 }
 const I = {
@@ -61,17 +61,44 @@ export function store(key, seed) {
   return st;
 }
 
+/** Swap old for next but leave one node, `keep`, attached: a slider or colour picker stops working the moment it leaves the page. */
+function around(old, next, keep, twin) {
+  while (twin !== next) {
+    const a = keep.parentNode, b = twin.parentNode; if (a === old !== (b === next)) return false;
+    keep = a; twin = b;
+  }
+  return true;
+}
+function patch(old, next, keep, twin) {
+  if (!around(old, next, keep, twin)) return false;
+  for (let a = keep, b = twin, own = true; ; own = false) {
+    for (const x of [...a.attributes]) if (!b.hasAttribute(x.name)) a.removeAttribute(x.name);
+    for (const x of [...b.attributes]) if (!(own && x.name === 'value') && a.getAttribute(x.name) !== x.value) a.setAttribute(x.name, x.value);
+    const pa = a.parentNode, pb = b.parentNode, before = [], after = []; let seen = false;
+    for (const x of [...pb.childNodes]) if (x === b) seen = true; else (seen ? after : before).push(x);
+    for (const x of [...pa.childNodes]) if (x !== a) x.remove();
+    a.before(...before); a.after(...after);
+    if (pa === old) return true;
+    a = pa; b = pb;
+  }
+}
 // render the whole view, then put focus, caret and inner scroll positions back
 export function mount(root, view) {
-  let queued = false;
+  let queued = false, held = null;
+  const drop = () => { if (held) { held = null; go(); } };
+  root.addEventListener('pointerdown', (e) => { held = e.target.matches?.('input[type=range],input[type=color]') ? e.target : null; });
+  root.addEventListener('change', (e) => { if (e.target === held) drop(); });
+  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { if (held?.type === 'range') drop(); });
   const paint = () => {
     queued = false;
     const a = document.activeElement, fk = a && root.contains(a) ? a.getAttribute('data-k') : null; let sel = null;
     if (fk) try { sel = [a.selectionStart, a.selectionEnd]; } catch { /* not a text field */ }
     const sc = {}; root.querySelectorAll('[data-scroll]').forEach((x) => { sc[x.dataset.scroll] = [x.scrollTop, x.scrollLeft, x.scrollHeight - x.scrollTop - x.clientHeight < 30]; });
-    root.replaceChildren(...[view()].flat(Infinity).filter(Boolean));
+    const kids = [view()].flat(Infinity).filter(Boolean), hk = held?.isConnected ? held.getAttribute('data-k') : null; let kept = false;
+    if (hk) { const next = h('div', kids), twin = next.querySelector(`[data-k="${CSS.escape(hk)}"]`); kept = !!twin && patch(root, next, held, twin); if (!kept) kids.splice(0, kids.length, ...next.childNodes); }
+    if (!kept) root.replaceChildren(...kids);
     root.querySelectorAll('[data-scroll]').forEach((x) => { const p = sc[x.dataset.scroll]; if (x.dataset.stick !== undefined && (!p || p[2])) x.scrollTop = x.scrollHeight; else if (p) { x.scrollTop = p[0]; x.scrollLeft = p[1]; } });
-    if (fk) { const n = root.querySelector(`[data-k="${CSS.escape(fk)}"]`); if (n) { n.focus({ preventScroll: true }); if (sel && sel[0] !== null) try { n.setSelectionRange(...sel); } catch { /* same */ } } }
+    if (fk && !kept) { const n = root.querySelector(`[data-k="${CSS.escape(fk)}"]`); if (n) { n.focus({ preventScroll: true }); if (sel && sel[0] !== null) try { n.setSelectionRange(...sel); } catch { /* same */ } } }
   };
   const go = () => { if (!queued) { queued = true; queueMicrotask(paint); } };
   paint(); return go;

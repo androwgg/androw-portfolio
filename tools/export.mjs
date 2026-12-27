@@ -24,7 +24,7 @@ for (const slug of slugs) {
   const fix = (t) => t.replaceAll('../_kit/', './kit/').replaceAll('../../#work', HOME);
   for (const f of fs.readdirSync(src)) { if (fs.statSync(path.join(src, f)).isDirectory()) throw new Error(slug + ' has a folder: ' + f); /\.(js|css|html)$/.test(f) ? w(f, fix(fs.readFileSync(path.join(src, f), 'utf8'))) : cp(`work/${slug}/${f}`, f); }
   w('kit/kit.js', fix(R('work/_kit/kit.js'))); w('kit/kit.css', R('work/_kit/kit.css'));
-  const use = fs.readFileSync(path.join(src, 'style.css'), 'utf8') + R('work/_kit/kit.css');
+  const use = fs.readFileSync(path.join(src, 'style.css'), 'utf8') + fs.readFileSync(path.join(src, 'app.js'), 'utf8') + R('work/_kit/kit.css');
   const css = R('work/_kit/fonts.css').split('\n').filter((l) => { const m = l.match(/font-family:'([^']+)'/); return !m || use.includes(m[1]); });
   const fonts = css.map((l) => l.match(/url\(([^)]+)\)/)?.[1]).filter(Boolean);
   for (const f of fonts) cp(path.join('work/_kit', f), 'kit/fonts/' + path.basename(f));

@@ -1,0 +1,36 @@
+import { h, ic, store, mount, demoBar, num, toast, btn, seg, digits } from '../_kit/kit.js';
+import { SIZE, LOOK, off, check, fit, seed } from './logic.js';
+const st = store('poster', seed); let go, pic = null, frame = 0; const up = () => { st.save(); go(); draw(); };
+function product(x, cx, cy, z) { // a drawn blender until the shop adds its own photo
+  const f = (p, c) => { x.fillStyle = c; x.fill(new Path2D(p)); }; x.save(); x.translate(cx - 150 * z, cy - 230 * z); x.scale(z, z);
+  x.fillStyle = 'rgba(0,0,0,.18)'; x.beginPath(); x.ellipse(150, 452, 128, 20, 0, 0, 7); x.fill();
+  f('M70 60H230L208 288H92z', '#dfeff0'); f('M79 150H221L208 288H92z', '#f08a24'); f('M79 150q36-20 71 0t71 0l-2 22q-34 18-69 0t-69 0z', '#ffb14f'); f('M70 60H112L122 288H92z', 'rgba(255,255,255,.55)'); f('M228 92h36q20 0 18 22l-10 96q-2 22-26 22h-30l2-24h18q8 0 9-10l7-72q1-10-8-10h-18z', '#2b2f36'); f('M58 40H242V64H58zM118 16H182V42H118z', '#2b2f36');
+  f('M86 288H214L236 430Q238 450 216 450H84Q62 450 64 430z', '#d8dde0'); f('M86 288H128L112 450H84Q62 450 64 430z', '#eef2f3'); x.fillStyle = '#2b2f36'; x.beginPath(); x.arc(150, 374, 34, 0, 7); x.fill(); x.fillStyle = '#ff5a3c'; x.fillRect(146, 344, 8, 26); x.restore();
+}
+const F = (z, w = 800) => `${w} ${z}px Alexandria, sans-serif`;
+function paint(cv, z) {
+  const d = st.d, [, W, H] = SIZE[d.size], [, bg, ac, ink, on] = LOOK[d.look], x = cv.getContext('2d'); cv.width = Math.round(W * z); cv.height = Math.round(H * z); x.scale(cv.width / W, cv.height / H); x.direction = 'rtl'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  const cx = W / 2, m = W * 0.07, M = (t, q) => { x.font = F(q); return x.measureText(t).width; }, pct = off(d.was, d.now), py = H * (d.size === 'sq' ? 0.52 : 0.47), ph = H * (d.size === 'sq' ? 0.4 : 0.36);
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  if (d.look === 'burst') { x.save(); x.translate(cx, py); x.fillStyle = '#ffc400'; for (let i = 0; i < 20; i++) { x.rotate(Math.PI / 10); x.beginPath(); x.moveTo(0, 0); x.lineTo(-W * 0.24, -H * 1.3); x.lineTo(W * 0.02, -H * 1.3); x.fill(); } x.restore(); }
+  if (d.look === 'tag') { x.fillStyle = ac; const r = W * 0.39; x.beginPath(); x.moveTo(cx - r, py - ph * 0.42); x.lineTo(cx, py - ph * 0.72); x.lineTo(cx + r, py - ph * 0.42); x.lineTo(cx + r, py + ph * 0.56); x.lineTo(cx - r, py + ph * 0.56); x.fill(); x.fillStyle = bg; x.beginPath(); x.arc(cx, py - ph * 0.57, W * 0.018, 0, 7); x.fill(); }
+  if (d.look === 'night') { x.fillStyle = '#23252b'; x.beginPath(); x.arc(cx, py, W * 0.36, 0, 7); x.fill(); }
+  const t = fit(d.name || ' ', W - 2 * m, W * 0.115, 2, M); x.fillStyle = ink; t.l.forEach((l, i) => { x.font = F(t.z); x.fillText(l, cx, H * (d.size === 'sq' ? 0.135 : 0.13) + i * t.z * 1.25 - (t.l.length > 1 ? t.z * 0.28 : 0)); });
+  if (pic) { const k = Math.min(W * 0.66 / pic.width, ph / pic.height), w = pic.width * k, q = pic.height * k; x.drawImage(pic, cx - w / 2, py - q / 2, w, q); } else product(x, cx, py, ph / 520);
+  if (pct) { const r = W * 0.135, bx = W - m - r * 0.95, by = py - ph * 0.3; x.save(); x.translate(bx, by); x.rotate(0.12); x.fillStyle = d.look === 'tag' ? '#d8401f' : ac; x.beginPath(); for (let i = 0; i < 32; i++) { const a = i / 32 * Math.PI * 2, q = i % 2 ? r : r * 0.88; x.lineTo(Math.cos(a) * q, Math.sin(a) * q); } x.fill(); x.fillStyle = '#fff'; if (d.look === 'night') x.fillStyle = '#17181c'; x.font = F(r * 0.68); x.fillText(num(pct) + '%', 0, r * 0.2); x.font = F(r * 0.27, 700); x.fillText('خصم', 0, r * 0.56); x.restore(); }
+  const by = H * (d.size === 'sq' ? 0.725 : 0.72), bh = H * (d.size === 'sq' ? 0.15 : 0.11); x.fillStyle = d.look === 'tag' ? '#d8401f' : ac; x.beginPath(); x.moveTo(m, by + bh * 0.1); x.lineTo(W - m, by); x.lineTo(W - m, by + bh); x.lineTo(m, by + bh * 0.94); x.fill();
+  const c2 = d.look === 'tag' ? '#fff' : on, big = fit(`${num(d.now || 0)} ج`, W * (d.was ? 0.5 : 0.8), bh * 0.72, 1, M); x.fillStyle = c2; x.font = F(big.z); x.fillText(big.l[0], d.was ? W * 0.64 : cx, by + bh * 0.48 + big.z * 0.27);
+  if (d.was) { x.font = F(bh * 0.4, 600); const o = `${num(d.was)} ج`, w = x.measureText(o).width; x.globalAlpha = 0.92; x.fillText(o, W * 0.245, by + bh * 0.63); x.globalAlpha = 1; x.strokeStyle = c2; x.lineWidth = bh * 0.045; x.beginPath(); x.moveTo(W * 0.245 - w / 2 - 8, by + bh * 0.57); x.lineTo(W * 0.245 + w / 2 + 8, by + bh * 0.4); x.stroke(); }
+  x.fillStyle = ink; const a = fit(d.shop || ' ', W * 0.6, W * 0.052, 1, M); x.font = F(a.z); x.fillText(a.l[0], cx, H * 0.94 - W * 0.008); if (d.till) { const b = fit(d.till, W - 2 * m, W * 0.034, 1, (q, v) => { x.font = F(v, 600); return x.measureText(q).width; }); x.font = F(b.z, 600); x.fillText(b.l[0], cx, H * 0.94 + W * 0.036); }
+}
+function draw() { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { const c = document.getElementById('cv'); if (c) paint(c, 0.8); }); }
+async function load(f) { if (!f) return; if (!/^image\/(png|jpeg|webp)$/.test(f.type) || f.size > 25e6) return toast('اختار صورة JPG أو PNG أقل من 25 ميجا', true); try { pic = await createImageBitmap(f, { imageOrientation: 'from-image' }); up(); } catch { toast('الصورة دي مش بتفتح', true); } }
+function save() { const e = check(st.d); if (e) return toast(e, true); const c = document.createElement('canvas'); paint(c, 1); c.toBlob((b) => { const u = URL.createObjectURL(b); h('a', { href: u, download: `offer-${st.d.size}.png` }).click(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast('البوستر نزل'); }, 'image/png'); }
+go = mount(document.getElementById('app'), () => {
+  const d = st.d, e = check(d), t = (k, l, m, n) => h('label', h('span', l), h('input', { type: 'text', inputmode: n ? 'numeric' : null, maxlength: m, value: d[k] || '', 'data-k': k, oninput: (q) => { d[k] = n ? +digits(q.target.value).replace(/[^\d]/g, '') : q.target.value; up(); } }));
+  return [demoBar(() => { st.reset(); pic = null; up(); }, 'البوستر بيتعمل على جهازك، والصورة مبتترفعش.'), h('main.wrap', { id: 'main' }, h('section.vw', { class: d.size }, h('canvas', { id: 'cv', role: 'img', 'aria-label': `بوستر ${d.name}، ${num(d.now)} جنيه${off(d.was, d.now) ? ` بخصم ${off(d.was, d.now)}%` : ''}` })),
+    h('section.ed', h('h1', off(d.was, d.now) ? `خصم ${num(off(d.was, d.now))}%، اكتب الباقي` : 'اكتب العرض'), h('div.g', t('name', 'المنتج', 40), t('shop', 'اسم المحل', 28), t('was', 'السعر قبل', 7, 1), t('now', 'السعر بعد', 7, 1), t('till', 'العرض لحد إمتى', 40)), e ? h('p.er', { role: 'alert' }, ic('alert'), e) : null,
+      h('div.lk', { role: 'group', 'aria-label': 'شكل البوستر' }, Object.entries(LOOK).map(([k, v]) => h('button', { type: 'button', 'aria-pressed': String(k === d.look), css: { '--a': v[1], '--b': v[2] }, 'data-k': 'l' + k, onclick: () => { d.look = k; up(); } }, h('i'), v[0]))),
+      seg('المقاس', Object.entries(SIZE).map(([k, v]) => [k, v[0]]), d.size, (v) => { d.size = v; up(); }, 's'), h('div.row', btn('نزّل البوستر', save, { c: 'p', i: 'down', k: 'dl' }), h('label.btn.ph', ic('camera'), pic ? 'غيّر الصورة' : 'حط صورة المنتج', h('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', 'data-k': 'fl', onchange: (q) => load(q.target.files[0]) })))))];
+});
+draw(); document.fonts.load('800 60px Alexandria', 'خصم 20').then(draw);
