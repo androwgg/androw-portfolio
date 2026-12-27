@@ -30,7 +30,7 @@ for (const slug of slugs) {
   for (const f of fonts) cp(path.join('work/_kit', f), 'kit/fonts/' + path.basename(f));
   w('kit/fonts.css', css.join('\n').replaceAll('../../assets/fonts/', 'fonts/'));
   for (const f of fs.readdirSync(path.join(root, 'work/_kit/fonts'))) if (f.startsWith('OFL-') && fonts.some((x) => path.basename(x).startsWith(f.slice(4, -4)))) cp('work/_kit/fonts/' + f, 'kit/fonts/' + f);
-  const i = T.findIndex((l) => l.includes(`load('${slug}/logic.js')`)), a = T.lastIndexOf('{', i), b = T.indexOf('}', i), body = T.slice(a + 1, b).map((l) => l.replace(/^ {2}/, '').replaceAll(`await load('${slug}/logic.js')`, `await import('../logic.js')`).replace(/^t\(/, 'test('));
+  const i = T.findIndex((l) => l.includes(`load('${slug}/logic.js')`)), a = T.lastIndexOf('{', i), b = T.indexOf('}', i), one = /^\{ .* \}$/.test(T[i]), body = (one ? [T[i].slice(2, -2)] : T.slice(a + 1, b)).map((l) => l.replace(/^ {2}/, '').replaceAll(`await load('${slug}/logic.js')`, `await import('../logic.js')`).replace(/^t\(/, 'test('));
   w('test/logic.test.mjs', `import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport * as k from '../kit/kit.js';\n\n${body.join('\n')}\n`);
   w('package.json', JSON.stringify({ name: slug, version: '1.0.0', private: true, type: 'module', scripts: { start: 'python3 -m http.server 8080', test: 'node --test' } }, null, 2) + '\n');
   cp(`assets/full/${slug}-d.webp`, 'docs/desktop.webp'); cp(`assets/full/${slug}-m.webp`, 'docs/phone.webp');
