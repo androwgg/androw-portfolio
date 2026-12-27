@@ -1,0 +1,12 @@
+import { h, ic, store, mount, demoBar, num, egp, pl, toast, btn, day, dshort } from '../_kit/kit.js';
+import { list, cart, frozen, buy, receive, SAY, seed } from './logic.js';
+const st = store('stock', seed); let go; const up = () => { st.save(); go(); }, D = 60;
+const range = (d, k, t, lo, hi, step, show) => h('label', h('span', t, h('b', show)), h('input', { type: 'range', min: lo, max: hi, step, value: d[k], 'data-k': k, oninput: (e) => { d[k] = +e.target.value; up(); } }));
+go = mount(document.getElementById('app'), () => {
+  const d = st.d, l = list(d), c = cart(d), urgent = l.filter((x) => x.k === 'late' || x.k === 'now').length, fz = frozen(d);
+  return [demoBar(() => { st.reset(); up(); }), h('main.wrap', { id: 'main' }, h('header', h('div', h('h1', { 'aria-live': 'polite' }, urgent ? `${pl(urgent, ['صنف', 'صنفين', 'أصناف'])} مينفعش يستنوا` : 'مفيش حاجة مستعجلة'), h('p', c.n ? `الطلب المقترح ${egp(c.sum)}${fz > 0 ? `، وعندك ${egp(fz)} بضاعة راكدة` : ''}` : 'كل الأصناف مكفّية')), c.n ? btn(`اطلب الـ${num(c.n)}`, () => { c.l.forEach((x) => buy(d, x.id)); up(); toast('الطلبات اتسجلت على إنها في الطريق'); }, { c: 'p', k: 'all', i: 'truck' }) : null),
+    h('div.ct', range(d, 'grow', 'المبيعات هتزيد', -40, 100, 5, num(d.grow) + '%'), range(d, 'safe', 'أيام أمان', 0, 14, 1, num(d.safe)), range(d, 'span', 'الطلب يكفّي', 7, 45, 1, num(d.span) + ' يوم')),
+    h('div.hd3', { 'aria-hidden': 'true' }, h('span'), h('div', [0, 15, 30, 45, 60].map((x) => h('i', { css: { '--x': x / D } }, x === 60 ? '60+' : num(x))))),
+    h('ul.it', l.map((x) => h('li', { class: 'k-' + x.k }, h('div.nm', h('b', x.n), h('small', `${num(x.q)} قطعة${x.way ? ` و${num(x.way)} في الطريق` : ''}، بيتباع ${num(x.r, 1)} في اليوم`)), h('div.tk', { role: 'img', 'aria-label': `يكفّي ${num(x.cover)} يوم، والتوريد بياخد ${x.lead}`, css: { '--c': Math.min(1, x.cover / D), '--l': x.lead / D } }, h('i'), h('u'), h('span', x.cover >= 90 ? `${num(x.cover)} يوم` : `لحد ${dshort(day(Math.floor(x.cover)))}`)), h('p.sy', x.k === 'late' || x.k === 'now' ? ic('alert') : null, SAY[x.k]), h('div.ac', x.order ? btn(`اطلب ${num(x.order)}`, () => { const n = buy(d, x.id); up(); toast(`${num(n)} ${x.n} في الطريق`); }, { k: 'b' + x.id }) : x.way ? btn('وصلوا', () => { receive(d, x.id); up(); }, { k: 'r' + x.id }) : null)))),
+    h('p.ky', h('i'), 'أيام المخزون', h('u'), 'مدة التوريد. لو العمود قبل العلامة، هتفضى قبل ما البضاعة توصل.'))];
+});

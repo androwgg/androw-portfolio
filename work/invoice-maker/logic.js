@@ -1,0 +1,10 @@
+// Invoice and quote totals, and the amount in Arabic words. No DOM here.
+const ONE = ['', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة', 'عشرة', 'أحد عشر', 'اثنا عشر', 'ثلاثة عشر', 'أربعة عشر', 'خمسة عشر', 'ستة عشر', 'سبعة عشر', 'ثمانية عشر', 'تسعة عشر'], TEN = ['', '', 'عشرون', 'ثلاثون', 'أربعون', 'خمسون', 'ستون', 'سبعون', 'ثمانون', 'تسعون'], HUN = ['', 'مائة', 'مائتان', 'ثلاثمائة', 'أربعمائة', 'خمسمائة', 'ستمائة', 'سبعمائة', 'ثمانمائة', 'تسعمائة'];
+const three = (n) => { const p = [], h = n / 100 | 0, r = n % 100; if (h) p.push(HUN[h]); if (r && r < 20) p.push(ONE[r]); else if (r) { if (r % 10) p.push(ONE[r % 10]); p.push(TEN[r / 10 | 0]); } return p.join(' و'); };
+const scale = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : `${three(n)} ${n % 100 >= 3 && n % 100 <= 10 ? few : many}`;
+export function words(n) { n = Math.floor(n); if (!n) return 'صفر'; const m = n / 1e6 | 0, t = (n % 1e6) / 1000 | 0, r = n % 1000; return [m && scale(m, 'مليون', 'مليونان', 'ملايين', 'مليون'), t && scale(t, 'ألف', 'ألفان', 'آلاف', 'ألف'), r && three(r)].filter(Boolean).join(' و'); }
+const unit = (n) => n % 100 >= 3 && n % 100 <= 10 ? 'جنيهات' : 'جنيه';
+export function amount(v) { const c = Math.round(v * 100), a = c / 100 | 0, q = c % 100; return `فقط ${words(a)} ${unit(a)}${q ? ` و${words(q)} قرش` : ''} لا غير`; }
+export const line = (i) => Math.round(i.q * i.p * 100) / 100;
+export function sum(d) { const r = (x) => Math.round(x * 100) / 100, sub = r(d.items.reduce((a, i) => a + line(i), 0)), off = r(sub * d.off / 100), tax = d.vat ? r((sub - off) * 0.14) : 0, all = r(sub - off + tax); return { sub, off, tax, all, rest: r(Math.max(0, all - d.paid)) }; }
+export const seed = () => ({ v: 1, kind: 'inv', no: 118, date: '', from: 'ورشة المثال للألوميتال', phone: '01000000000', to: 'أ. هشام السيد', items: [{ id: 1, n: 'شباك جرار 160×130', q: 3, p: 4200 }, { id: 2, n: 'باب بلكونة', q: 1, p: 7800 }, { id: 3, n: 'سلك ناموس بالمتر', q: 6.5, p: 180 }], off: 5, vat: false, paid: 10000, note: 'الضمان سنة على الإكسسوار.' });

@@ -1,0 +1,11 @@
+import { h, ic, store, mount, demoBar, num, toast, btn } from '../_kit/kit.js';
+import { KEYS, N, TRIES, word, mark, keys, state, type, enter, next, seed } from './logic.js';
+const st = store('word', seed); let go; const up = () => { st.save(); go(); }, SAY = { hit: 'في مكانه', near: 'موجود في مكان تاني', no: 'مش موجود' };
+const send = () => { const e = enter(st.d); if (e) toast(e, true); up(); }, key = (c) => { type(st.d, c); up(); };
+addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === 'Enter') { if (e.target.closest?.("button,a")) return; e.preventDefault(); send(); } else if (e.key === 'Backspace') key('del'); else if (/^[ء-ي]$/.test(e.key)) key(e.key); });
+go = mount(document.getElementById('app'), () => {
+  const d = st.d, s = state(d), k = keys(d), rows = Array.from({ length: TRIES }, (_, i) => i < d.g.length ? { t: d.g[i], m: mark(d.g[i], word(d)) } : { t: i === d.g.length ? d.cur : '', cur: i === d.g.length && s === 'on' });
+  return [demoBar(() => { st.reset(); up(); }, 'أي خمس حروف مقبولة، ومش فارقة ة من ه ولا أ من ا.'), h('main.wrap', { id: 'main' }, h('section.tx', h('h1', { 'aria-live': 'polite' }, s === 'won' ? `صح: ${word(d)}` : s === 'lost' ? `كانت ${word(d)}` : 'خمّن الكلمة'), h('ul.lg', [['hit', 'ف', 'الحرف في مكانه'], ['near', 'ن', 'موجود في مكان تاني'], ['no', 'س', 'مش في الكلمة']].map(([c, l, t]) => h('li', h('b.t', { class: c }, l), t))), h('p.stt', `لعبت ${num(d.st.n)}، كسبت ${num(d.st.w)}، وأطول سلسلة ${num(d.st.b)}`), s === 'on' ? null : btn('كلمة تانية', () => { next(d); up(); }, { c: 'p', k: 'nx' })),
+    h('section.gm', h('ol.gr', rows.map((r) => h('li', { class: (r.cur ? 'cur' : '') + (r.m ? ' dn' : '') }, Array.from({ length: N }, (_, i) => h('b.t', { class: r.m?.[i] || (r.t[i] ? 'f' : ''), css: { '--i': i }, 'aria-label': r.m ? `${r.t[i]} ${SAY[r.m[i]]}` : r.t[i] || 'فاضي', role: 'img' }, r.t[i] || ''))))),
+      h('div.kb', KEYS.map((l, i) => h('div', [...l].map((c) => h('button', { type: 'button', class: k[c], 'data-k': 'k' + c, 'aria-label': c + (k[c] ? '، ' + SAY[k[c]] : ''), onclick: () => key(c) }, c)), i === 2 ? h('button.w', { type: 'button', 'aria-label': 'امسح حرف', 'data-k': 'dl', onclick: () => key('del') }, ic('back')) : null)), h('button.en', { type: 'button', 'data-k': 'en', disabled: s !== 'on', onclick: send }, 'جرّبها'))))];
+});

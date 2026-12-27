@@ -1,6 +1,6 @@
 // Builds ../index.html from page.tpl + projects.json + hero.json.
 // Run: node tools/build.mjs   (uses sharp for image sizes if installed, otherwise tools/sizes.json)
-import fs from 'fs'; import path from 'path'; import crypto from 'crypto'; import {fileURLToPath} from 'url'; import {SHOPS,building} from './street.mjs';
+import fs from 'fs'; import path from 'path'; import crypto from 'crypto'; import {fileURLToPath} from 'url'; import {SHOPS,building,skyline} from './street.mjs';
 const here=path.dirname(fileURLToPath(import.meta.url)), root=path.join(here,'..');
 const P=JSON.parse(fs.readFileSync(path.join(here,'projects.json'),'utf8'));
 let sharp=null;try{sharp=(await import(process.env.SHARP||'sharp')).default}catch(e){}
@@ -16,8 +16,13 @@ const COLOR=/^#[0-9a-f]{3,8}$/i, SLUG=/^[a-z0-9-]+$/,
   screen:['شاشات وأجهزة','Screens and kiosks',['شاشة على الحيطة أو جهاز في المكان، شغال لوحده طول اليوم.','A screen on the wall or a kiosk on the floor that runs by itself all day.'],'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/>'],
   tool:['أدوات تصميم','Design tools',['الزبون يرسم طلبه ويشوف سعره قبل ما يكلمك.','Customers draw what they want and see the price before they call.'],'<path d="M3 17 17 3l4 4L7 21zM7 13l2 2M10.5 9.5l2 2M14 6l2 2"/>'],
   system:['سيستمات','Systems',['لوحة واحدة للشغل اليومي: مواعيد ومخزن وحسابات.','One desk for the daily work: bookings, stock and accounts.'],'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/>'],
-  learn:['تعليم وألعاب','Learning and games',['تجربة بيلعب فيها الزائر ويفهم، بدل ما يقرا.','Things people play with and understand, instead of reading.'],'<path d="M3 8l9-4 9 4-9 4zM7 10v5c3 2 7 2 10 0v-5M21 8v6"/>'],
-  site:['مواقع','Websites',['صفحة تعرّف بنشاطك وتوصّل الزبون ليك بضغطة.','A page that explains your business and brings the customer to you in one tap.'],'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>']},
+  learn:['تعليم','Learning',['تجربة بيلعب فيها الزائر ويفهم، بدل ما يقرا.','Things people play with and understand, instead of reading.'],'<path d="M3 8l9-4 9 4-9 4zM7 10v5c3 2 7 2 10 0v-5M21 8v6"/>'],
+  site:['مواقع','Websites',['صفحة تعرّف بنشاطك وتوصّل الزبون ليك بضغطة.','A page that explains your business and brings the customer to you in one tap.'],'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'],
+  game:['ألعاب','Games',['ألعاب نعرفها كلنا، مرسومة من جديد وبتتلعب من الموبايل.','Games we all grew up with, drawn again and playable on a phone.'],'<path d="M7 8h10a4 4 0 0 1 4 4v2a3.5 3.5 0 0 1-6.4 2H9.4A3.5 3.5 0 0 1 3 14v-2a4 4 0 0 1 4-4zM8 11v3M6.5 12.5h3M16 12.5h.01"/>'],
+  doc:['مستندات','Documents',['ورق بتكتبه كل أسبوع، يطلع مظبوط وجاهز للطباعة.','Paperwork you write every week, tidy and ready to print.'],'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>'],
+  calc:['حاسبات','Calculators',['سؤال واحد بفلوس، وإجابته بالرقم.','One question that costs money, answered with a number.'],'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>'],
+  dash:['لوحات متابعة','Dashboards',['أرقام كتير في شاشة تقولك تعمل إيه النهارده.','Many numbers on one screen that says what to do today.'],'<path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/>'],
+  media:['صوت وصورة','Photo and sound',['صور وصوت بيتظبطوا جوه المتصفح، من غير ما ملف يترفع.','Photos and sound handled in the browser, with nothing uploaded.'],'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 5M15.5 9h.01"/>']},
   CATS={health:['صحة وعيادات','Health'],food:['مطاعم وأكل','Food'],trade:['تجارة وتوزيع','Trade'],edu:['تعليم','Education'],cars:['عربيات','Cars'],beauty:['جمال ورياضة','Beauty and sport'],build:['عقارات ومقاولات','Property and building'],farm:['زراعة وصناعة','Farming and industry'],social:['خير ومناسبات','Charity and events'],office:['خدمات وشركات','Services']};
 for(const p of P){
   if(!SLUG.test(p.slug))throw new Error('bad slug '+p.slug);
@@ -28,6 +33,8 @@ for(const p of P){
   p.href=`work/${p.slug}/`;
   if(!fs.existsSync(path.join(root,p.href,'index.html')))throw new Error('no page at '+p.href);
 }
+// the branches run from the most samples to the fewest, everywhere on the page
+const ORDER=Object.keys(TYPES).map(t=>[t,P.filter(p=>p.type===t).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
 const WA='https://wa.me/201119619365?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D9%86%D8%AF%D8%B1%D9%88%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%86%D8%B4%D8%A7%D8%B7%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D9%88%D9%82%D8%B9';
 const WAQ='https://wa.me/201119619365?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D9%86%D8%AF%D8%B1%D9%88%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D9%86%D8%B4%D8%A7%D8%B7%D9%8A';
 const WAICON='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.3z"/></svg>';
@@ -42,7 +49,12 @@ const SVC={auto:['بوت واتساب، تذكير بالمواعيد، تأكي
   tool:['أداة يصمم بيها الزبون المنتج بمقاسه وشكله، والورشة تستلم التفاصيل جاهزة.','A tool to design the product to size, with the details ready for your workshop.'],
   system:['لوحة تحكم للمواعيد والمخزن والحسابات، تستخدمها انت وفريقك كل يوم.','A dashboard for bookings, stock and accounts that you and your team use every day.'],
   learn:['لعبة أو تجربة تفاعلية لمدرستك أو مركزك أو صفحتك، تشتغل على الموبايل.','A game or an interactive lesson for your school, centre or page that works on phones.'],
-  site:['خدماتك وأسعارك وصورك وعنوانك، بالعربي والإنجليزي، وزرار واتساب.','Your services, prices, photos and address in Arabic and English, with a WhatsApp button.']};
+  site:['خدماتك وأسعارك وصورك وعنوانك، بالعربي والإنجليزي، وزرار واتساب.','Your services, prices, photos and address in Arabic and English, with a WhatsApp button.'],
+  game:['لعبة باسم محلك أو مدرستك، بقواعد نعرفها ورسم معمول لها مخصوص.','A game carrying your shop or school name, with rules people know and art made for it.'],
+  doc:['فاتورة وعقد وشهادة وتيكيت بشكل نشاطك، تتملي في دقيقة وتطبع.','Invoices, contracts, certificates and labels in your look, filled in a minute and printed.'],
+  calc:['حاسبة على موقعك تجاوب الزبون بدل ما يسأل، ويوصلك طلبه بالأرقام.','A calculator on your site that answers customers and sends you their numbers.'],
+  dash:['أرقام فروعك أو إعلاناتك أو مصنعك في شاشة واحدة، من الشيت بتاعك.','Your branches, ads or factory on one screen, fed from your own sheet.'],
+  media:['أداة للصور أو الصوت أو الأكواد شغالة جوه المتصفح، من غير رفع ملفات.','A photo, sound or QR tool that runs in the browser with no uploads.']};
 const DW=[480,800,1200], MW=[300,520];
 const shot=(s,t,w)=>`assets/shots/${s}-${t}${w}.webp`;
 const srcset=(s,t,ws)=>ws.map(w=>`${shot(s,t,w)} ${w}w`).join(', ');
@@ -74,25 +86,26 @@ async function stage(p,{hero=false,mini=false,big=false}={}){
 const F=JSON.parse(fs.readFileSync(path.join(here,'hero.json'),'utf8')), get=s=>{const p=P.find(x=>x.slug===s);if(!p)throw new Error('not in projects.json: '+s);return p};
 const tx=(tag,[ar,en],cls='')=>`<${tag}${cls?` class="${cls}"`:''} data-en="${esc(en)}">${esc(ar)}</${tag}>`;
 const NEWTAB='<span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span>', vars=p=>`style="--bg:${p.bg};--glow:${p.glow};--bar:${p.bar}"`, ico=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-const FIRST=6, byType=t=>P.filter(p=>p.type===t), arN=(n)=>n>2&&n<11?`${n} نماذج`:`${n} نموذج`;
-async function card(p,i){return `<article class="card" data-c="${p.type}" data-f="${p.cat}" data-q="${esc([...p.t,...p.tag,...p.d,...CATS[p.cat],...TYPES[p.type].slice(0,2),p.slug].join(' '))}"${i>=FIRST?' data-more':''} ${vars(p)}>
+const FIRST=ORDER.slice(0,2), byType=t=>P.filter(p=>p.type===t), arN=(n)=>n>2&&n<11?`${n} نماذج`:`${n} نموذج`;
+async function card(p,i){return `<article class="card" data-c="${p.type}" data-f="${p.cat}" data-q="${esc([...p.t,...p.tag,...p.d,...CATS[p.cat],...TYPES[p.type].slice(0,2),p.slug].join(' '))}"${i>=(FIRST.includes(p.type)?6:3)?' data-more':''} ${vars(p)}>
       ${await stage(p)}
       <div class="meta"><h4><a class="lnk" href="${p.href}" target="_blank" rel="noopener">${tx('span',p.t)}${NEWTAB}</a></h4><p data-en="${esc(p.d[1])}">${esc(p.d[0])}</p>${tx('span',p.tag,'tag')}<button class="sv" type="button" data-s="${p.slug}" aria-pressed="false" aria-label="احفظ: ${esc(p.t[0])}" data-en-label="Save: ${esc(p.t[1])}">${MARK}</button></div>
       </article>`}
 const groups=[];
-for(const t of Object.keys(TYPES)){const l=byType(t),T=TYPES[t];if(!l.length)continue;
+for(const t of ORDER){const l=byType(t),T=TYPES[t];
   groups.push(`    <section class="grp" data-g="${t}" aria-labelledby="g-${t}">
     <div class="gh">${ico(T[3])}<h3 id="g-${t}">${tx('span',[T[0],T[1]])} <small>${l.length}</small></h3>${tx('p',T[2])}</div>
     <div class="grid">
       ${(await Promise.all(l.map(card))).join('\n      ')}
-    </div>${l.length>FIRST?`
+    </div>${l.length>(FIRST.includes(t)?6:3)?`
     <button class="btn b2 more" type="button" data-en="Show all ${l.length} ${esc(T[1].toLowerCase())}">اعرض الـ${l.length} كلهم</button>`:''}
     </section>`)}
-const tabs=[`<button type="button" data-t="all" aria-pressed="true">${tx('span',['الكل','All'])}<small>${P.length}</small></button>`,...Object.keys(TYPES).filter(t=>byType(t).length).map(t=>`<button type="button" data-t="${t}" aria-pressed="false">${tx('span',TYPES[t])}<small>${byType(t).length}</small></button>`)].join('');
+const tabs=[`<button type="button" data-t="all" aria-pressed="true">${tx('span',['الكل','All'])}<small>${P.length}</small></button>`,...ORDER.map(t=>`<button type="button" data-t="${t}" aria-pressed="false">${tx('span',TYPES[t])}<small>${byType(t).length}</small></button>`)].join('');
 const chips=[`<option value="all" data-en="All fields">كل المجالات</option>`,...Object.entries(CATS).map(([k,v])=>`<option value="${k}" data-en="${esc(v[1])} (${P.filter(p=>p.cat===k).length})">${esc(v[0])} (${P.filter(p=>p.cat===k).length})</option>`)].join('');
 // hero: one tile per branch; a click opens that branch in the work section
-const tiles=F.hero.map((slug,i)=>{const p=get(slug),T=TYPES[p.type],S=SHOPS[p.type];return `<a class="tile" href="#g-${p.type}" data-go="${p.type}" style="--sg:${S.sign};--si:${S.ink};--wl:${S.wall};--tm:${S.trim}">${building(p.type,i+1)}<span class="sgn">${tx('span',T)}</span><span class="awn" aria-hidden="true"></span><span class="frt"><span class="vit"><img src="${shot(slug,'m',300)}" srcset="${srcset(slug,'m',MW)}" sizes="(max-width:700px) 30vw, 130px" width="300" height="${sizes[shot(slug,'m',300)]?.[1]||650}" alt="" decoding="async"></span><span class="dr" aria-hidden="true"></span><span class="hn">${byType(p.type).length}<span class="vh" data-en=" samples"> نموذج</span></span></span></a>`}).join('\n      ');
-if(new Set(F.hero.map(x=>get(x).type)).size!==F.hero.length)throw new Error('hero needs one sample per branch');
+// more samples, taller building: equal counts share a height
+const STEPS=[...new Set(ORDER.map(t=>byType(t).length))].sort((a,b)=>a-b), shop=t=>{const s=F.hero.filter(x=>get(x).type===t);if(s.length!==1)throw new Error('hero needs one sample for '+t);return s[0]};
+const tiles=ORDER.map(shop).map((slug,i)=>{const p=get(slug),T=TYPES[p.type],S=SHOPS[p.type];return `<a class="tile" href="#g-${p.type}" data-go="${p.type}" style="--sg:${S.sign};--si:${S.ink};--wl:${S.wall};--tm:${S.trim}${S.stripe?`;--s2:${S.stripe}`:''}">${building(p.type,i+1,STEPS.indexOf(byType(p.type).length)+1)}<span class="sgn">${tx('span',T)}</span><span class="awn" aria-hidden="true"></span><span class="frt"><span class="vit"><img src="${shot(slug,'m',300)}" srcset="${srcset(slug,'m',MW)}" sizes="(max-width:700px) 22vw, 90px" width="300" height="${sizes[shot(slug,'m',300)]?.[1]||650}" alt="" decoding="async"></span><span class="dr" aria-hidden="true"></span><span class="hn">${byType(p.type).length}<span class="vh" data-en=" samples"> نموذج</span></span></span></a>`}).join('\n      ');
 const big=(await Promise.all(F.big.map(async x=>{const p=get(x.slug);return `<article class="big card" ${vars(p)}>
       ${await stage(p,{big:true})}
       <div class="bt">${tx('span',p.tag,'tag')}<h3><a class="lnk" href="${p.href}" target="_blank" rel="noopener">${tx('span',p.t)}${NEWTAB}</a></h3>${tx('p',x.d)}<ul>${x.pts.map(y=>`<li>${CHK}${tx('span',y)}</li>`).join('')}</ul><span class="go" aria-hidden="true">${tx('span',['جرّبه','Try it'])}${ARROW}</span></div>
@@ -104,15 +117,15 @@ const PEN='<svg class="pen" viewBox="0 0 100 100" preserveAspectRatio="none" ari
 const ARR='<svg class="arr" viewBox="0 0 60 50" aria-hidden="true"><path d="M52 46C24 45 9 32 10 6M2 16L10 5l10 9"/></svg>';
 const notes=(await Promise.all(F.notes.map(async x=>{const p=get(x.slug),[w,h]=await size(`assets/notes/${x.slug}.webp`),q=SPOT[x.slug];if(!q)throw new Error('no spot in notes.json: '+x.slug);
   return `<li class="nt"><div class="shot"><img src="assets/notes/${x.slug}.webp" width="${w}" height="${h}" alt="" loading="lazy" decoding="async"><span class="ring" style="left:${q[0]}%;top:${q[1]}%;width:${q[2]}%;height:${q[3]}%">${PEN}</span></div><div class="say">${ARR}${tx('p',[x.ar,x.en])}</div><a href="${p.href}" target="_blank" rel="noopener">${tx('span',[p.t[0].split(':')[0],p.t[1].split(':')[0]])}${ARROW}${NEWTAB}</a></li>`}))).join('\n      ');
-const svc=Object.keys(TYPES).map(t=>`<li>${ico(TYPES[t][3])}${tx('h3',TYPES[t])}${tx('p',SVC[t])}</li>`).join('\n      ');
+const svc=ORDER.map(t=>`<li>${ico(TYPES[t][3])}${tx('h3',TYPES[t])}${tx('p',SVC[t])}</li>`).join('\n      ');
 // the request sheet: name, then [ar, en] choices
 const pick=(name,kind,l)=>l.map((x,i)=>`<label><input type="${kind}" name="${name}" value="${i}"><span data-en="${esc(x[1])}">${esc(x[0])}</span></label>`).join('');
-const ASK_TYPES=pick('type','radio',[...Object.values(TYPES),['تحسين موقع موجود','Fix an existing site'],['لسه مش عارف','Not sure yet']]),
+const ASK_TYPES=pick('type','radio',[...ORDER.map(t=>TYPES[t]),['تحسين موقع موجود','Fix an existing site'],['لسه مش عارف','Not sure yet']]),
   ASK_NEEDS=pick('need','checkbox',[['حجز مواعيد','Bookings'],['بيع ودفع أونلاين','Online sales and payment'],['رسايل واتساب تلقائية','Automatic WhatsApp messages'],['مخزن وجرد','Stock'],['حسابات وتقارير','Accounts and reports'],['صلاحيات للموظفين','Staff permissions'],['عربي وإنجليزي','Arabic and English']]),
   ASK_HAVE=pick('have','checkbox',[['لوجو','Logo'],['صور','Photos'],['نصوص وأسعار','Text and prices'],['دومين','Domain'],['لسه مفيش','Nothing yet']]),
   ASK_WHEN=pick('when','radio',[['في أقرب وقت','As soon as possible'],['خلال شهر','Within a month'],['مش مستعجل','No rush']]);
-const n={all:P.length,types:Object.fromEntries(Object.keys(TYPES).map(t=>[t,byType(t).length]))};
-const fill={ASK_TYPES,ASK_NEEDS,ASK_HAVE,ASK_WHEN,WAICON,WA_QUOTE:WAQ,WA,CHK,N_ALL:n.all,TABS:tabs,FIELDS:chips,GROUPS:groups.join('\n'),BIG:big,GAPS:gaps,SVC:svc,TILES:tiles,NOTES:notes,ARR,NO:'<svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c5 4 10 9 16 15M19 3C14 9 9 14 4 21"/></svg>'};
+const n={all:P.length,types:Object.fromEntries(ORDER.map(t=>[t,byType(t).length]))};
+const fill={ASK_TYPES,ASK_NEEDS,ASK_HAVE,ASK_WHEN,WAICON,WA_QUOTE:WAQ,WA,CHK,N_ALL:n.all,TABS:tabs,FIELDS:chips,GROUPS:groups.join('\n'),BIG:big,GAPS:gaps,SVC:svc,TILES:tiles,SKYLINE:skyline(),NOTES:notes,ARR,NO:'<svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c5 4 10 9 16 15M19 3C14 9 9 14 4 21"/></svg>'};
 let html=fs.readFileSync(path.join(here,'page.tpl'),'utf8').replace(/\{\{([A-Z_]+)\}\}/g,(m,k)=>k==='SCRIPT_HASH'?m:(k in fill?String(fill[k]):m));
 if(/\{\{(?!SCRIPT_HASH)[A-Z_]+\}\}/.test(html))throw new Error('unfilled '+html.match(/\{\{[A-Z_]+\}\}/)[0]);
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];

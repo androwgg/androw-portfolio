@@ -1,0 +1,10 @@
+// Concrete volumes to site quantities. Mix figures are the usual rules of thumb per cubic metre. No DOM here.
+export const MIX = { plain: ['عادية', 250, 0.4, 0.8, 0], b300: ['مسلحة 300', 300, 0.4, 0.8, 1], b350: ['مسلحة 350', 350, 0.4, 0.8, 1] }; // name, cement kg, sand m3, gravel m3, steel
+export const SHAPE = { slab: ['سقف', 90, ['l', 'w', 't']], foot: ['قاعدة', 80, ['l', 'w', 't']], col: ['عمود', 150, ['l', 'w', 't']], beam: ['كمرة', 120, ['l', 'w', 't']] }; // name, steel kg per m3
+export const LAB = { slab: ['الطول م', 'العرض م', 'السمك سم'], foot: ['الطول م', 'العرض م', 'الارتفاع سم'], col: ['الارتفاع م', 'العرض سم', 'العمق سم'], beam: ['الطول م', 'العرض سم', 'السقوط سم'] };
+export const vol = (x) => (x.k === 'slab' || x.k === 'foot' ? x.l * x.w * x.t / 100 : x.l * x.w * x.t / 1e4) * x.q;
+export function need(d) { const r = { v: 0, cem: 0, sand: 0, grav: 0, steel: 0 }; for (const x of d.i) { const m = MIX[x.k === 'foot' && x.plain ? 'plain' : d.mix], v = vol(x) * (1 + d.waste / 100); r.v += v; r.cem += v * m[1]; r.sand += v * m[2]; r.grav += v * m[3]; r.steel += m[4] ? vol(x) * SHAPE[x.k][1] * 1.05 : 0; } return { ...r, bags: Math.ceil(r.cem / 50 - 1e-9), water: r.cem * 0.5, cars: Math.ceil(r.v / 7 - 1e-9) }; }
+export const price = (d) => { const n = need(d); return n.bags * d.p.bag + n.sand * d.p.sand + n.grav * d.p.grav + n.steel / 1000 * d.p.steel; };
+export function warn(x) { if (x.k === 'slab' && x.t < 10) return 'سمك السقف أقل من 10 سم، راجع المهندس'; if (x.k === 'col' && Math.min(x.w, x.t) < 20) return 'ضلع العمود أقل من 20 سم، راجع المهندس'; return null; }
+export const NEW = { slab: { l: 5, w: 4, t: 12 }, foot: { l: 1.4, w: 1.4, t: 50 }, col: { l: 3, w: 25, t: 50 }, beam: { l: 4, w: 25, t: 60 } };
+export const seed = () => ({ v: 1, mix: 'b350', waste: 5, sel: 4, p: { bag: 210, sand: 260, grav: 420, steel: 39000 }, i: [{ id: 1, k: 'slab', l: 10, w: 8, t: 12, q: 1 }, { id: 2, k: 'beam', l: 8, w: 25, t: 50, q: 4 }, { id: 3, k: 'col', l: 3, w: 25, t: 50, q: 8 }, { id: 4, k: 'foot', l: 1.4, w: 1.4, t: 50, q: 8 }] });

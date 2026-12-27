@@ -1,0 +1,9 @@
+// Wedding invitation with a personal line per guest and the seats behind each reply. No DOM here.
+export const LOOK = { rose: ['ورد', '#7b2f3e', '#fbeee8', '#d98f8a'], night: ['ليل', '#f0d9a0', '#1d2440', '#c9a24a'], olive: ['زيتون', '#3f4f2c', '#f3f1e2', '#8a9b5f'] };
+export const greet = (g) => `${{ f: 'عيلة', m: 'أستاذ', w: 'أستاذة', x: '' }[g.k]} ${g.n}`.trim();
+export const seats = (n) => n === 1 ? 'دعوة لفرد واحد' : n === 2 ? 'دعوة لفردين' : `دعوة لـ${n} أفراد`;
+export function text(d, g) { return `${greet(g)}، يسعدنا حضوركم فرح ${d.a} و${d.b} يوم ${d.day} الساعة ${d.time} في ${d.place}. ${seats(g.s)}. ياريت تأكدوا الحضور.`; }
+export function count(d) { const o = { yes: 0, no: 0, wait: 0, inv: 0 }; for (const g of d.g) { o.inv += g.s; if (g.r === 'yes') o.yes += Math.min(g.c ?? g.s, g.s); else if (g.r === 'no') o.no += g.s; else o.wait += g.s; } return { ...o, tables: Math.ceil(o.yes / d.per) }; }
+export function reply(d, id, r, c) { const g = d.g.find((x) => x.id === id); if (!g) return; g.r = r; g.c = r === 'yes' ? Math.max(1, Math.min(g.s, c ?? g.s)) : null; }
+export function add(d, n, s, k = 'f') { n = n.trim().replace(/\s+/g, ' '); if (!n) return 'اكتب الاسم'; if (d.g.some((g) => g.n === n && g.k === k)) return 'الاسم ده موجود'; d.g.push({ id: Math.max(0, ...d.g.map((g) => g.id)) + 1, n, k, s: Math.max(1, Math.min(12, s | 0)), r: null, c: null }); return null; }
+export const seed = () => ({ v: 1, look: 'rose', a: 'نادين', b: 'كريم', day: 'الجمعة 12 فبراير', time: '7 مساءً', place: 'قاعة المثال، المنيا', per: 8, cur: 1, g: [{ id: 1, n: 'عم صلاح', k: 'f', s: 5, r: null, c: null }, { id: 2, n: 'رامي فوزي', k: 'm', s: 2, r: 'yes', c: 2 }, { id: 3, n: 'خالة عفاف', k: 'f', s: 6, r: 'yes', c: 4 }, { id: 4, n: 'هدير حسام', k: 'w', s: 1, r: 'no', c: null }, { id: 5, n: 'الجيران', k: 'f', s: 4, r: null, c: null }] });

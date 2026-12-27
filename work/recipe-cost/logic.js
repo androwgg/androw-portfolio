@@ -1,0 +1,7 @@
+// A dish priced from what is bought: pack price, pack size, trim loss, then portions. No DOM here.
+export const cost = (i) => i.pack ? i.price / i.pack * i.use / (1 - i.waste / 100) : 0;
+export function dish(d) { const l = d.i.map((i) => ({ ...i, c: cost(i) })), raw = l.reduce((a, i) => a + i.c, 0), one = raw / d.por + d.box + d.gas; return { l: l.map((i) => ({ ...i, pc: raw ? i.c / raw * 100 : 0 })).sort((a, b) => b.c - a.c), raw, one, price: one / (d.food / 100), sell: Math.ceil(one / (d.food / 100) / 5) * 5 }; }
+export const profit = (d) => { const x = dish(d), p = d.now || x.sell; return { p, gain: p - x.one, food: x.one / p * 100, day: (p - x.one) * d.sold }; };
+/** What the plate costs after one ingredient moves by a percentage. */
+export const shock = (d, id, pc) => dish({ ...d, i: d.i.map((i) => i.id === id ? { ...i, price: i.price * (1 + pc / 100) } : i) });
+export const seed = () => ({ v: 1, n: 'طاجن بامية باللحمة', por: 10, food: 35, box: 6, gas: 4, now: 190, sold: 25, up: 15, sel: 1, i: [{ id: 1, n: 'لحمة', price: 420, pack: 1000, use: 1500, waste: 12, u: 'جم' }, { id: 2, n: 'بامية', price: 60, pack: 1000, use: 2000, waste: 15, u: 'جم' }, { id: 3, n: 'صلصة', price: 45, pack: 700, use: 900, waste: 0, u: 'جم' }, { id: 4, n: 'بصل وتوم', price: 25, pack: 1000, use: 600, waste: 10, u: 'جم' }, { id: 5, n: 'سمنة', price: 210, pack: 800, use: 180, waste: 0, u: 'جم' }, { id: 6, n: 'رز', price: 38, pack: 1000, use: 1200, waste: 0, u: 'جم' }] });
