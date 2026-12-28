@@ -478,6 +478,16 @@ select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:
     </ol>
   </section>
 
+  <section class="sec" id="code" aria-labelledby="h-code">
+    <h2 id="h-code" data-en="Code you can read">كود تقدر تقراه</h2>
+    <p class="sub" data-en="Three backend projects with their tests on GitHub. The samples above run in the browser, these run on a server.">تلات مشاريع باك إند بالتستات بتاعتها على GitHub. النماذج اللي فوق شغالة في المتصفح، ودول بيشتغلوا على سيرفر.</p>
+    <ul class="gaps">
+      <li><a href="https://github.com/androwgg/leadbox" target="_blank" rel="noopener"><b data-en="Leads from a website form must arrive and never get lost">رسايل العملاء من الموقع لازم توصل ومتضيعش</b><span class="sol"><span data-en="A TypeScript and PostgreSQL API that keeps each shop's data apart">API بـ TypeScript وPostgreSQL، وكل تاجر بياناته معزولة عن غيره</span></span><span class="nm"><span dir="ltr">leadbox</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></li>
+      <li><a href="https://github.com/androwgg/sitewatch" target="_blank" rel="noopener"><b data-en="A site goes down and its owner is the last to know">الموقع بيقع وصاحبه آخر واحد يعرف</b><span class="sol"><span data-en="A Python monitor that alerts when the outage is real">مراقبة بـ Python، وتنبيه لما العطل يبقى حقيقي</span></span><span class="nm"><span dir="ltr">sitewatch</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></li>
+      <li><a href="https://github.com/androwgg/aws-launchpad" target="_blank" rel="noopener"><b data-en="Setting up a server by hand goes wrong in a new way each time">رفع السيرفر بالإيد بيغلط كل مرة غلطة شكل</b><span class="sol"><span data-en="The AWS setup written in Terraform and tested, not yet run on a live account">إعداد AWS كله مكتوب بـ Terraform ومتجرّب، لسه متشغّلش على حساب حقيقي</span></span><span class="nm"><span dir="ltr">aws-launchpad</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span><span class="vh" data-en="(opens in a new tab)">(يفتح في تبويب جديد)</span></a></li>
+    </ul>
+  </section>
+
   <section class="sec price" id="pricing" aria-labelledby="h-price">
     <div>
       <h2 id="h-price" data-en="How I price">إزاي بسعّر</h2>
