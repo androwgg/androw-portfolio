@@ -397,7 +397,7 @@ const SQL = await box.exports({ locateFile: (f) => SQLDIR + f }), { wrap } = awa
 { const m = await load('harvest-loss/logic.js'); t('harvest-loss: some fixes pay back', () => { const d = m.seed(); assert.ok(Object.keys(m.FIX).some((f) => m.gain(d, f).net > 0)); }); }
 { const m = await load('herd-desk/logic.js'); t('herd-desk: today has work in it', () => { assert.ok(m.today(m.seed().H).length); }); }
 { const m = await load('solar-pump/logic.js'); t('solar-pump: the day has a peak at noon', () => { const h = m.hours(m.seed()), i = h.indexOf(Math.max(...h)); assert.ok(i > h.length / 4 && i < h.length * 3 / 4); }); }
-{ const m = await load('store-sell/logic.js'); t('store-sell: the break-even price leaves you where you started', () => { const d = m.seed(); close(m.value(d, 3, m.even(d, 3)).net, d.ton * d.now, 1); }); }
+{ const m = await load('store-sell/logic.js'); t('store-sell: the break-even price leaves you where you started', () => { const d = m.seed(); close(m.value(d, 3, m.even(d, 3)).net, d.ton * d.now, 1); const z = m.best({ ...m.seed(), ton: 0 }); assert.ok(z.L.every((x) => Number.isFinite(x.even))); }); }
 { const m = await load('route-best/logic.js'); t('route-best: as short as trying every order', () => { const d = m.seed(); close(m.walk(d.S, m.solve(d.S)).cost, m.walk(d.S, m.best(d.S, true)).cost); }); }
 { const m = await load('zone-price/logic.js'); t('zone-price: orders get a price or a clear no', () => { const d = m.seed(); assert.ok(d.O.some(([x, y, v]) => m.quote(d.Z, x, y, v))); assert.ok(m.cover(d.Z)); }); }
 { const m = await load('branch-spot/logic.js'); t('branch-spot: suggests places', () => assert.ok(m.spots(m.seed()).length)); }

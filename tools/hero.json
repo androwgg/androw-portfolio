@@ -1,19 +1,4 @@
 {
- "hero": [
-  "compound-app",
-  "queue-screen",
-  "alum-designer",
-  "road-signs",
-  "cod-confirm",
-  "fashion-store",
-  "payroll-desk",
-  "solar",
-  "siga",
-  "wedding-invite",
-  "greenhouse-dash",
-  "concrete-calc",
-  "tabla-beat"
- ],
  "gaps": [
   {
    "slug": "collect",
@@ -112,6 +97,51 @@
    "fix": [
     "تكلفة الكيلو محسوبة كل يوم",
     "The cost per kilo is worked out every day"
+   ]
+  },
+  {
+   "slug": "fake-receipt",
+   "ar": "الزبون بيوريك سكرين تحويل، والفلوس مجتش",
+   "en": "A customer shows a transfer screenshot and the money never came",
+   "fix": [
+    "الأوردر مبيخرجش غير لما المبلغ يبان في الحساب",
+    "No order leaves until the amount is in the account"
+   ]
+  },
+  {
+   "slug": "branch-sync",
+   "ar": "النت بيقطع، والفرعين بيبيعوا نفس القطعة",
+   "en": "The line drops and two branches sell the same piece",
+   "fix": [
+    "كل فرع يبيع من غير نت، والرصيد يتظبط أول ما يرجع",
+    "Each branch sells offline and stock settles when the line is back"
+   ]
+  },
+  {
+   "slug": "backup-drill",
+   "ar": "الجهاز بيتحرق أو يتسرق، وشغل السنين راح",
+   "en": "The computer burns or is stolen and years of work are gone",
+   "fix": [
+    "جرّب الكارثة قبل ما تحصل، واعرف هتخسر كام يوم",
+    "Rehearse the disaster and see how many days you would lose"
+   ]
+  },
+  {
+   "slug": "route-best",
+   "ar": "السواق بيلف على مزاجه، والبنزين بيغلى",
+   "en": "The driver picks his own route while fuel gets dearer",
+   "fix": [
+    "أقصر ترتيب للمشاوير على خريطة شوارع",
+    "The shortest order of stops on a street map"
+   ]
+  },
+  {
+   "slug": "price-guard",
+   "ar": "السعر اتغير، ومحدش عارف مين ولا إمتى",
+   "en": "A price changed and nobody knows who did it or when",
+   "fix": [
+    "كل تغيير متسجل باسم صاحبه، والكبير محتاج موافقة",
+    "Every change carries a name, and big ones need approval"
    ]
   }
  ],

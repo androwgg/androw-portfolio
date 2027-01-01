@@ -1,6 +1,6 @@
 // Builds ../index.html from page.tpl + projects.json + hero.json.
 // Run: node tools/build.mjs   (uses sharp for image sizes if installed, otherwise tools/sizes.json)
-import fs from 'fs'; import path from 'path'; import crypto from 'crypto'; import {fileURLToPath} from 'url'; import {SHOPS,building,skyline} from './street.mjs';
+import fs from 'fs'; import path from 'path'; import crypto from 'crypto'; import {fileURLToPath} from 'url';
 const here=path.dirname(fileURLToPath(import.meta.url)), root=path.join(here,'..');
 const P=JSON.parse(fs.readFileSync(path.join(here,'projects.json'),'utf8'));
 let sharp=null;try{sharp=(await import(process.env.SHARP||'sharp')).default}catch(e){}
@@ -22,7 +22,14 @@ const COLOR=/^#[0-9a-f]{3,8}$/i, SLUG=/^[a-z0-9-]+$/,
   doc:['مستندات','Documents',['ورق بتكتبه كل أسبوع، يطلع مظبوط وجاهز للطباعة.','Paperwork you write every week, tidy and ready to print.'],'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>'],
   calc:['حاسبات','Calculators',['سؤال واحد بفلوس، وإجابته بالرقم.','One question that costs money, answered with a number.'],'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>'],
   dash:['لوحات متابعة','Dashboards',['أرقام كتير في شاشة تقولك تعمل إيه النهارده.','Many numbers on one screen that says what to do today.'],'<path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/>'],
-  media:['صوت وصورة','Photo and sound',['صور وصوت بيتظبطوا جوه المتصفح، من غير ما ملف يترفع.','Photos and sound handled in the browser, with nothing uploaded.'],'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 5M15.5 9h.01"/>']},
+  media:['صوت وصورة','Photo and sound',['صور وصوت بيتظبطوا جوه المتصفح، من غير ما ملف يترفع.','Photos and sound handled in the browser, with nothing uploaded.'],'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 5M15.5 9h.01"/>'],
+  db:['قواعد بيانات','Databases',['بيانات منظمة، بتجاوب على سؤالك ومبتضيعش.','Organised data that answers questions and never gets lost.'],'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/>'],
+  sec:['أمن سيبراني','Cybersecurity',['اعرف الثغرة قبل ما حد تاني يعرفها.','Find the weak spot before someone else does.'],'<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4"/>'],
+  ai:['ذكاء اصطناعي','On-device AI',['بيتعلم ويقرر على جهازك، من غير ما بياناتك تخرج.','Learns and decides on your device, with no data leaving it.'],'<circle cx="12" cy="5" r="2"/><circle cx="5" cy="13" r="2"/><circle cx="19" cy="13" r="2"/><circle cx="12" cy="20" r="2"/><path d="M10.500 6.500l-4 5M13.500 6.500l4 5M6.500 14.500l4 4M17.500 14.500l-4 4"/>'],
+  agri:['زراعة','Farming',['مية وسماد ومواعيد بيع، محسوبين للفدان بتاعك.','Water, fertiliser and selling time worked out for your acre.'],'<path d="M12 21v-9M12 14c-5 0-7-3-7-7 5 0 7 3 7 7zM12 12c0-4 2-7 7-7 0 4-2 7-7 7z"/>'],
+  map:['خرايط ومشاوير','Maps and routes',['أقصر طريق وأنسب مكان، مرسومين قدامك.','The shortest way and the best spot, drawn in front of you.'],'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/>'],
+  three:['عرض 3D','3D views',['الزبون يلف حوالين الحاجة قبل ما تتعمل.','Customers walk around a thing before it is made.'],'<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>'],
+  access:['سهولة الوصول','Accessibility',['أدوات لكبار السن، وللي مش بيشوف أو مش بيتكلم.','Tools for older people and for those who cannot see or speak.'],'<circle cx="12" cy="4.500" r="1.800"/><path d="M5 9h14M12 9v5M12 14l-3 7M12 14l3 7"/>']},
   CATS={health:['صحة وعيادات','Health'],food:['مطاعم وأكل','Food'],trade:['تجارة وتوزيع','Trade'],edu:['تعليم','Education'],cars:['عربيات','Cars'],beauty:['جمال ورياضة','Beauty and sport'],build:['عقارات ومقاولات','Property and building'],farm:['زراعة وصناعة','Farming and industry'],social:['خير ومناسبات','Charity and events'],office:['خدمات وشركات','Services']};
 for(const p of P){
   if(!SLUG.test(p.slug))throw new Error('bad slug '+p.slug);
@@ -54,7 +61,14 @@ const SVC={auto:['بوت واتساب، تذكير بالمواعيد، تأكي
   doc:['فاتورة وعقد وشهادة وتيكيت بشكل نشاطك، تتملي في دقيقة وتطبع.','Invoices, contracts, certificates and labels in your look, filled in a minute and printed.'],
   calc:['حاسبة على موقعك تجاوب الزبون بدل ما يسأل، ويوصلك طلبه بالأرقام.','A calculator on your site that answers customers and sends you their numbers.'],
   dash:['أرقام فروعك أو إعلاناتك أو مصنعك في شاشة واحدة، من الشيت بتاعك.','Your branches, ads or factory on one screen, fed from your own sheet.'],
-  media:['أداة للصور أو الصوت أو الأكواد شغالة جوه المتصفح، من غير رفع ملفات.','A photo, sound or QR tool that runs in the browser with no uploads.']};
+  media:['أداة للصور أو الصوت أو الأكواد شغالة جوه المتصفح، من غير رفع ملفات.','A photo, sound or QR tool that runs in the browser with no uploads.'],
+  db:['قاعدة بيانات لشغلك بدل الشيتات: أرصدة وأسعار وعملاء، وكل تعديل متسجل باسم صاحبه.','A database in place of your sheets: stock, prices and customers, with a name on every change.'],
+  sec:['فحص لموقعك وصلاحيات موظفينك ونسخك الاحتياطي، وتدريب يحمي فريقك من النصب.','A check of your site, staff permissions and backups, and training that protects your team from scams.'],
+  ai:['توقع مبيعات، تصنيف رسايل، وقراءة تقييمات، شغالين على بياناتك انت.','Sales forecasts, message sorting and review reading that run on your own data.'],
+  agri:['حاسبة ري وتسميد ومتابعة قطيع ومحصول، بتشتغل من الموبايل في الغيط.','Irrigation, feeding, herd and harvest tools that work on a phone in the field.'],
+  map:['خريطة توصيل بمناطق وأسعار، وأقصر ترتيب للمشاوير، ومتابعة السواق.','A delivery map with zones and prices, the shortest order of stops, and driver tracking.'],
+  three:['عرض مجسم لمنتجك أو مطبخك أو مبناك، يتلف ويتغير لونه قدام الزبون.','A 3D view of your product, kitchen or building that customers can turn and recolour.'],
+  access:['صفحة أو أداة يقدر يستخدمها أي حد، بخط واضح وقارئ شاشة ولوحة مفاتيح.','A page or tool anyone can use, with clear type, screen reader and keyboard support.']};
 const DW=[480,800,1200], MW=[300,520];
 const shot=(s,t,w)=>`assets/shots/${s}-${t}${w}.webp`;
 const srcset=(s,t,ws)=>ws.map(w=>`${shot(s,t,w)} ${w}w`).join(', ');
@@ -102,10 +116,8 @@ for(const t of ORDER){const l=byType(t),T=TYPES[t];
     </section>`)}
 const tabs=[`<button type="button" data-t="all" aria-pressed="true">${tx('span',['الكل','All'])}<small>${P.length}</small></button>`,...ORDER.map(t=>`<button type="button" data-t="${t}" aria-pressed="false">${tx('span',TYPES[t])}<small>${byType(t).length}</small></button>`)].join('');
 const chips=[`<option value="all" data-en="All fields">كل المجالات</option>`,...Object.entries(CATS).map(([k,v])=>`<option value="${k}" data-en="${esc(v[1])} (${P.filter(p=>p.cat===k).length})">${esc(v[0])} (${P.filter(p=>p.cat===k).length})</option>`)].join('');
-// hero: one tile per branch; a click opens that branch in the work section
-// more samples, taller building: equal counts share a height
-const STEPS=[...new Set(ORDER.map(t=>byType(t).length))].sort((a,b)=>a-b), shop=t=>{const s=F.hero.filter(x=>get(x).type===t);if(s.length!==1)throw new Error('hero needs one sample for '+t);return s[0]};
-const tiles=ORDER.map(shop).map((slug,i)=>{const p=get(slug),T=TYPES[p.type],S=SHOPS[p.type];return `<a class="tile" href="#g-${p.type}" data-go="${p.type}" style="--sg:${S.sign};--si:${S.ink};--wl:${S.wall};--tm:${S.trim}${S.stripe?`;--s2:${S.stripe}`:''}">${building(p.type,i+1,STEPS.indexOf(byType(p.type).length)+1)}<span class="sgn">${tx('span',T)}</span><span class="awn" aria-hidden="true"></span><span class="frt"><span class="vit"><img src="${shot(slug,'m',300)}" srcset="${srcset(slug,'m',MW)}" sizes="(max-width:700px) 22vw, 90px" width="300" height="${sizes[shot(slug,'m',300)]?.[1]||650}" alt="" decoding="async"></span><span class="dr" aria-hidden="true"></span><span class="hn">${byType(p.type).length}<span class="vh" data-en=" samples"> نموذج</span></span></span></a>`}).join('\n      ');
+// hero: one link per branch. city.js stands each one over its building; without WebGL they are a bar list
+const tiles=ORDER.map(k=>{const T=TYPES[k],c=byType(k).length;return `<a class="tile" href="#g-${k}" data-go="${k}" data-n="${c}" style="--n:${c}"><span data-en="${esc(T[1])}">${esc(T[0])}</span><b>${c}</b><span class="vh" data-en=" samples"> نموذج</span></a>`}).join('\n      ');
 const big=(await Promise.all(F.big.map(async x=>{const p=get(x.slug);return `<article class="big card" ${vars(p)}>
       ${await stage(p,{big:true})}
       <div class="bt">${tx('span',p.tag,'tag')}<h3><a class="lnk" href="${p.href}" target="_blank" rel="noopener">${tx('span',p.t)}${NEWTAB}</a></h3>${tx('p',x.d)}<ul>${x.pts.map(y=>`<li>${CHK}${tx('span',y)}</li>`).join('')}</ul><span class="go" aria-hidden="true">${tx('span',['جرّبه','Try it'])}${ARROW}</span></div>
@@ -125,11 +137,11 @@ const ASK_TYPES=pick('type','radio',[...ORDER.map(t=>TYPES[t]),['تحسين مو
   ASK_HAVE=pick('have','checkbox',[['لوجو','Logo'],['صور','Photos'],['نصوص وأسعار','Text and prices'],['دومين','Domain'],['لسه مفيش','Nothing yet']]),
   ASK_WHEN=pick('when','radio',[['في أقرب وقت','As soon as possible'],['خلال شهر','Within a month'],['مش مستعجل','No rush']]);
 const n={all:P.length,types:Object.fromEntries(ORDER.map(t=>[t,byType(t).length]))};
-const fill={ASK_TYPES,ASK_NEEDS,ASK_HAVE,ASK_WHEN,WAICON,WA_QUOTE:WAQ,WA,CHK,N_ALL:n.all,TABS:tabs,FIELDS:chips,GROUPS:groups.join('\n'),BIG:big,GAPS:gaps,SVC:svc,TILES:tiles,SKYLINE:skyline(),NOTES:notes,ARR,NO:'<svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c5 4 10 9 16 15M19 3C14 9 9 14 4 21"/></svg>'};
+const fill={ASK_TYPES,ASK_NEEDS,ASK_HAVE,ASK_WHEN,WAICON,WA_QUOTE:WAQ,WA,CHK,N_ALL:n.all,TABS:tabs,FIELDS:chips,GROUPS:groups.join('\n'),BIG:big,GAPS:gaps,SVC:svc,TILES:tiles,CITY:fs.readFileSync(path.join(here,'city.js'),'utf8').replace(/^\/\/.*\n/gm,''),NOTES:notes,ARR,NO:'<svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c5 4 10 9 16 15M19 3C14 9 9 14 4 21"/></svg>'};
 let html=fs.readFileSync(path.join(here,'page.tpl'),'utf8').replace(/\{\{([A-Z_]+)\}\}/g,(m,k)=>k==='SCRIPT_HASH'?m:(k in fill?String(fill[k]):m));
 if(/\{\{(?!SCRIPT_HASH)[A-Z_]+\}\}/.test(html))throw new Error('unfilled '+html.match(/\{\{[A-Z_]+\}\}/)[0]);
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
-if(scripts.length!==2)throw new Error('expected two inline scripts (theme, page), found '+scripts.length);
+if(scripts.length!==3)throw new Error('expected three inline scripts (theme, page, city), found '+scripts.length);
 const hash=scripts.map(s=>'sha256-'+crypto.createHash('sha256').update(s[1],'utf8').digest('base64')).join("' '");
 html=html.replace('{{SCRIPT_HASH}}',()=>hash);
 fs.writeFileSync(path.join(root,'index.html'),html);

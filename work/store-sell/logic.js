@@ -6,7 +6,7 @@ export const MAX = 6;
 /** Value in today's money of selling in month m, after shrinkage, rent and what the money could have earned. */
 export function value(d, m, price) { const keep = (1 - C[d.crop][d.cold ? 2 : 1]) ** m, rent = Array.from({ length: m }, (_, i) => d.ton * d.rent / (1 + d.rate / 100) ** (i + 1)).reduce((a, b) => a + b, 0); return { keep, left: d.ton * keep, rent: d.ton * d.rent * m, net: d.ton * keep * price / (1 + d.rate / 100) ** m - rent }; }
 /** The price per ton that makes waiting m months equal to selling today. */
-export const even = (d, m) => { const v = value(d, m, 0), g = (1 + d.rate / 100) ** m; return (d.ton * d.now - v.net) * g / v.left; };
+export const even = (d, m) => { const v = value({ ...d, ton: 1 }, m, 0); return (d.now - v.net) * (1 + d.rate / 100) ** m / v.left; };
 export function best(d) { const L = Array.from({ length: MAX + 1 }, (_, m) => ({ m, ...value(d, m, m ? d.guess[m] : d.now), even: m ? even(d, m) : d.now })); return { L, top: L.reduce((a, b) => b.net > a.net ? b : a) }; }
 /** If the price climbs only half as much as hoped, is it still worth it? */
 export const half = (d, m) => value(d, m, d.now + (d.guess[m] - d.now) / 2).net - d.ton * d.now;
