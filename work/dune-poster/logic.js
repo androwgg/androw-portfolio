@@ -1,0 +1,16 @@
+// One number in, one poster out: sky, sun, dunes, and small things on the ridges, always the same for the same number.
+export const rng = (s) => () => { s |= 0; s = s + 0x6d2b79f5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+export const PAL = [['العصر', ['#ffd9a0', '#f7a35c'], '#fff3d6', ['#f0944d', '#d9713c', '#b5502f', '#843527', '#4d1f20']], ['الفجر', ['#b9d6dc', '#f6c7a8'], '#fff0dc', ['#e8a98a', '#cb8272', '#9a5c5e', '#663f4d', '#33253a']], ['بالليل', ['#0b1f3a', '#2c5478'], '#f6efd2', ['#3a6384', '#2b4d6d', '#1f3a56', '#142a42', '#0a1728']], ['الضهر', ['#8fd0d6', '#e9f2da'], '#fffbe6', ['#f3d79a', '#e6bd70', '#d09b4a', '#a87331', '#6d471f']], ['عاصفة', ['#c9b489', '#e5cf9f'], '#fbf0cf', ['#d3b77c', '#b8965c', '#96743f', '#6c512b', '#3f2e18']]];
+export const W = 700, H = 990;
+export const seed = () => ({ v: 1, n: 2027, pal: 0, sun: 1, t: 'الواحة البحرية', sub: 'على بعد رملة' });
+/** Smooth ridge made of a few waves; returns height at any x. */
+export function ridge(r, base, amp) { const q = Array.from({ length: 4 }, (_, i) => [amp / (i + 1) ** 1.3, (.6 + r() * .9) * (i + 1) / W * 2 * Math.PI * .55, r() * 7]); return (x) => base - q.reduce((a, [k, f, p]) => a + k * (1 - Math.abs(Math.sin(x * f / 2 + p)) ** .8 * 1.3), 0); }
+export function make(n) {
+  const r = rng(n * 7919 + 13), L = [], o = { sun: [W * (.2 + r() * .6), H * (.2 + r() * .17), 62 + r() * 62], L, star: Array.from({ length: 70 }, () => [r() * W, r() * H * .48, .7 + r() * 1.7]), palms: [], tents: [], camels: [], rocks: [] };
+  for (let i = 0; i < 5; i++) { const f = ridge(r, H * (.5 + i * .105), 34 + i * 15), P = []; for (let x = 0; x <= W; x += 10) P.push([x, Math.round(f(x) * 10) / 10]); L.push(P); }
+  const at = (i, x) => L[i][Math.max(0, Math.min(70, Math.round(x / 10)))][1]; const k = 2 + Math.floor(r() * 4), px = W * (.12 + r() * .6); for (let i = 0; i < k; i++) { const x = Math.min(W - 60, px + i * (26 + r() * 30)); o.palms.push([x, at(2, x) + 6, .7 + r() * .6, r() < .5 ? -1 : 1]); }
+  if (r() < .75) { const m = 3 + Math.floor(r() * 4), cx = W * (.12 + r() * .3); for (let i = 0; i < m; i++) { const x = cx + i * 62; o.camels.push([x, at(1, x) + 3, .6]); } } if (r() < .6) { const x = W * (.6 + r() * .25); o.tents.push([x, at(3, x) + 8, .9 + r() * .4]); } if (r() < .45) { const x = W * (.1 + r() * .7); o.rocks.push([x, at(0, x) + 10, 1 + r() * .7]); } return o;
+}
+export const d = (P) => `M0 ${H}L` + P.map((p) => p.join(' ')).join('L') + `L${W} ${H}z`;
+/** The lit side of a dune: where the ridge climbs toward the sun. */
+export function lit(P, sx) { const o = []; let c = null; for (let i = 1; i < P.length; i++) { const up = P[i][0] < sx ? P[i][1] < P[i - 1][1] : P[i][1] > P[i - 1][1]; if (!up) { c ||= [P[i - 1]]; c.push(P[i]); } else if (c) { o.push(c); c = null; } } if (c) o.push(c); return o.filter((q) => q.length > 3).map((q) => { const a = q[0], b = q.at(-1), dir = P[0] && a[0] < sx ? 1 : -1; return 'M' + q.map((p) => p.join(' ')).join('L') + `Q${b[0] - 30 * dir} ${b[1] + 90} ${(a[0] + b[0]) / 2} ${Math.max(a[1], b[1]) + 190}Q${a[0] + 26 * dir} ${a[1] + 90} ${a[0]} ${a[1]}z`; }); }

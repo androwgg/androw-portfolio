@@ -1,0 +1,11 @@
+import { h, s, store, mount, demoBar, btn, pl } from '../_kit/kit.js';
+import { seed, T, IDS, up as live, cause, alerts, naive, depth, order } from './logic.js';
+const st = store('device-pulse', seed), d = () => st.d, up = () => { st.save(); go(); }; let go;
+const wave = (i) => { let p = 'M0 30'; for (let x = 0; x < 6; x++) { const a = x * 100 + 20 + (i * 17) % 40; p += `H${a}l6-5 6 5h5l5 8 7-34 7 40 6-14h6l7-8 8 8`; } return p + 'H640'; };
+const cut = (k) => { d().dead = d().dead.includes(k) ? d().dead.filter((x) => x !== k) : [...d().dead, k]; up(); };
+go = mount(document.getElementById('app'), () => {
+  const A = alerts(d()), n = naive(d());
+  return [demoBar(() => { st.reset(); up(); }, 'الأجهزة محاكاة، مفيش شبكة حقيقية بتتفحص.'), h('main', { id: 'main' }, h('header', h('h1', { 'aria-live': 'polite' }, A.length ? (A.length === 1 ? `المشكلة في ${T[A[0].c][0]}` : `${A.length === 2 ? 'مشكلتين' : A.length + ' مشاكل'} بس`) : 'كله بينبض'), h('p', A.length ? n > A.length ? `${pl(n, ['جهاز', 'جهازين', 'أجهزة'])} وقفوا، والتنبيه ${A.length === 1 ? 'واحد' : A.length}.` : 'جهاز واقف لوحده، والباقي شغال.' : 'دوس "افصله" على أي جهاز وشوف إيه اللي هيقف معاه.')),
+    h('div.g', h('ul.ls', order().map((k) => { const i = IDS.indexOf(k), on = live(d(), k), dead = d().dead.includes(k), c = on ? null : cause(d(), k); return h('li', { class: on ? 'on' : c === k ? 'root' : 'kid', css: { '--d': depth(k) } }, h('div.nm', h('b', T[k][0]), h('small', on ? 'شغال' : c === k ? 'ده السبب' : dead ? 'عطلان هو كمان' : `مستني ${T[c][0]}`)), h('div.wv', { 'aria-hidden': 'true' }, s('svg', { viewBox: '0 0 400 60', preserveAspectRatio: 'none' }, s('path', { class: 'w' + i % 4, d: on ? wave(i) : 'M0 30H640' }))), h('button.cu', { type: 'button', 'aria-pressed': String(dead), 'data-k': k, 'aria-label': `${dead ? 'وصّل' : 'افصل'} ${T[k][0]}`, onclick: () => cut(k) }, dead ? 'وصّله' : 'افصله')); })),
+      h('aside', h('h2', 'الرسالة اللي هتوصلك'), A.length ? A.map((a) => h('div.ms', h('b', `${T[a.c][0]} واقف`), h('p', a.hit.length ? `وعشان كده واقف معاه: ${a.hit.map((x) => T[x][0]).join('، ')}.` : 'مفيش حاجة تانية متأثرة.'), a.also.length ? h('p', `خد بالك: ${a.also.map((x) => T[x][0]).join('، ')} عطلان كمان لوحده.`) : null, btn('اتصلح', () => cut(a.c), { k: 'f' + a.c }))) : h('p.qt', 'ولا رسالة. السكوت هنا خبر حلو.'))))];
+});

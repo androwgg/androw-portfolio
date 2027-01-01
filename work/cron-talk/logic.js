@@ -1,0 +1,22 @@
+// Reads a five-field cron line, says it in Arabic and finds the next runs. Day of month and day of week combine the way cron does (either one).
+export const DAY = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'], MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+const F = [['الدقيقة', 0, 59], ['الساعة', 0, 23], ['يوم الشهر', 1, 31], ['الشهر', 1, 12], ['يوم الأسبوع', 0, 7]], NM = [null, null, null, 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' '), 'SUN MON TUE WED THU FRI SAT'.split(' ')];
+export const EX = [['نسخة احتياطية كل ليلة', '0 3 * * *'], ['كل ربع ساعة وقت الشغل', '*/15 9-17 * * 0-4'], ['تقرير آخر الأسبوع', '30 16 * * THU'], ['أول الشهر', '0 8 1 * *'], ['كل ساعتين', '0 */2 * * *']];
+export const seed = () => ({ v: 1, c: '*/15 9-17 * * 0-4' });
+export function parse(c) {
+  const P = c.trim().split(/\s+/); if (P.length !== 5 || !c.trim()) return { err: `محتاج 5 خانات، وانت كاتب ${c.trim() ? P.length : 0}` }; const o = [];
+  for (let f = 0; f < 5; f++) { const [n, a, b] = F[f], S = new Set(), num = (x) => { const k = NM[f]?.indexOf(x.toUpperCase()); return k >= 0 ? k + (f === 3) : /^\d+$/.test(x) ? +x : NaN; }; for (const q of P[f].split(',')) { const m = /^(\*|[\w]+(?:-[\w]+)?)(?:\/(\d+))?$/.exec(q); if (!m) return { err: `${n}: "${q}" مش مفهومة`, f }; let [lo, hi] = m[1] === '*' ? [a, f === 4 ? 6 : b] : m[1].includes('-') ? m[1].split('-').map(num) : [num(m[1]), m[2] ? b : num(m[1])]; if (![lo, hi].every(Number.isFinite) || lo < a || hi > b) return { err: `${n} لازم من ${a} لـ ${b}`, f }; if (lo > hi) return { err: `${n}: ${q} مقلوبة`, f }; const s = +(m[2] ?? 1); if (!s) return { err: `${n}: الخطوة مينفعش تبقى صفر`, f }; for (let v = lo; v <= hi; v += s) S.add(f === 4 ? v % 7 : v); } o.push({ S, raw: P[f], any: P[f] === '*', star: P[f].startsWith('*') }); }
+  return { o };
+}
+const hm = (h, m = 0) => `${(h + 11) % 12 + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'ص' : 'م'}`, list = (A) => A.length < 2 ? A.join('') : A.slice(0, -1).join('، ') + ' و' + A.at(-1), every = (raw) => +(/^\*\/(\d+)$/.exec(raw)?.[1] ?? 0);
+const run3 = (A) => A.length > 2 && A.every((v, i) => !i || v === A[i - 1] + 1), cnt = (n, [a, b, c]) => n === 1 ? a : n === 2 ? b : n < 11 ? `${n} ${c}` : `${n} ${a}`;
+export function say(p) {
+  const [m, h, D, M, W] = p.o, A = (x) => [...x.S].sort((a, b) => a - b), mi = A(m), ho = A(h); let t; const em = every(m.raw), eh = every(h.raw);
+  const span = h.any ? '' : eh ? `، كل ${cnt(eh, ['ساعة', 'ساعتين', 'ساعات'])}` : run3(ho) ? `، من ${hm(ho[0])} لـ ${hm(ho.at(-1), mi.at(-1))}` : `، الساعة ${list(ho.map((x) => hm(x).replace(':00', '')))}`;
+  if (m.any) t = 'كل دقيقة' + span; else if (em) t = `كل ${cnt(em, ['دقيقة', 'دقيقتين', 'دقايق'])}` + span; else if (h.any) t = `كل ساعة في الدقيقة ${list(mi)}`; else if (eh) t = `كل ${cnt(eh, ['ساعة', 'ساعتين', 'ساعات'])}${mi.length === 1 && !mi[0] ? '' : ` في الدقيقة ${list(mi)}`}`; else if (ho.length * mi.length <= 4) t = `الساعة ${list(ho.flatMap((x) => mi.map((y) => hm(x, y))))}`; else t = `في الدقيقة ${list(mi)}` + span;
+  const dw = A(W), ds = run3(dw) ? `من ${DAY[dw[0]]} لـ ${DAY[dw.at(-1)]}` : `يوم ${list(dw.map((x) => DAY[x]))}`, dm = `يوم ${list(A(D))} في الشهر`; t += D.any && W.any ? (em || m.any || h.any || eh ? '، كل يوم' : ' كل يوم') : D.any ? `، ${ds}` : W.any ? `، ${dm}` : `، ${dm} أو ${ds}`; if (!M.any) t += `، في ${list(A(M).map((x) => MON[x - 1]))}`; return t;
+}
+export const hits = (p, x) => { const [m, h, D, M, W] = p.o, d = D.S.has(x.getDate()), w = W.S.has(x.getDay()); return m.S.has(x.getMinutes()) && h.S.has(x.getHours()) && M.S.has(x.getMonth() + 1) && (D.star || W.star ? d && w : d || w); };
+export function next(p, from, n = 5) { const o = [], x = new Date(from); x.setSeconds(0, 0); x.setMinutes(x.getMinutes() + 1); const [m, h, D, M, W] = p.o; for (let g = 0; g < 200000 && o.length < n; g++) { const d = D.S.has(x.getDate()), w = W.S.has(x.getDay()), day = M.S.has(x.getMonth() + 1) && (D.star || W.star ? d && w : d || w); if (!day) { x.setDate(x.getDate() + 1); x.setHours(0, 0); } else if (!h.S.has(x.getHours())) x.setHours(x.getHours() + 1, 0); else { if (m.S.has(x.getMinutes())) o.push(new Date(x)); x.setMinutes(x.getMinutes() + 1); } if (x - from > 5 * 366 * 864e5) break; } return o; }
+export const grid = (p) => DAY.map((_, w) => Array.from({ length: 24 }, (_, h) => p.o[4].S.has(w) && p.o[1].S.has(h) ? p.o[0].S.size : 0));
+export { F };

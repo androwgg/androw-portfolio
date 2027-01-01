@@ -1,0 +1,16 @@
+import { h, s, ic, store, mount, demoBar, num, t12 } from '../_kit/kit.js';
+import { seed, run, verdict, SAFE } from './logic.js';
+const st = store('fridge-watch', seed), d = () => st.d, up = () => { st.save(); go(); }; let go;
+const ck = (m) => t12(`${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(Math.round(m % 60)).padStart(2, '0')}`), rr = (t) => 90 + Math.max(-2, Math.min(24, t)) * 8.2, P = (m, t) => { const a = m / 1440 * 6.28319 - 1.5708; return `${(300 + rr(t) * Math.cos(a)).toFixed(1)} ${(300 + rr(t) * Math.sin(a)).toFixed(1)}`; };
+const R = (k, t, a, b, q, f = num) => h('label.sl', h('span', t, h('b.n', f(d()[k]))), h('input', { type: 'range', min: a, max: b, step: q, value: d()[k], 'data-k': k, oninput: (e) => { d()[k] = +e.target.value; up(); } }));
+const SAY = { ok: 'سليم', soon: 'بيعه الأول', bin: 'ميتباعش' };
+go = mount(document.getElementById('app'), () => {
+  const r = run(d()), m = Math.round(d().at * 60), x = r.S[Math.min(1439, m)], a0 = d().cut * 60, a1 = Math.min(1439, (d().cut + d().len) * 60), V = verdict(r, m), sec = d().len ? `M300 300L${P(a0, 24)}A${rr(24)} ${rr(24)} 0 ${a1 - a0 > 720 ? 1 : 0} 1 ${P(a1, 24)}z` : '';
+  return [demoBar(() => { st.reset(); up(); }, 'الحساس محاكاة، ومدد الأكل مثال. اتبع تعليمات سلامة الغذاء الرسمية.'), h('main', { id: 'main' },
+    h('section.dk', s('svg', { viewBox: '0 0 600 600', role: 'img', 'aria-label': 'ورقة تسجيل الحرارة على 24 ساعة' }, s('circle', { cx: 300, cy: 300, r: 292, class: 'pp' }), sec ? s('path', { d: sec, class: 'cu' }) : null, [0, 5, 10, 15, 20].map((t) => s('circle', { cx: 300, cy: 300, r: rr(t), class: t === SAFE ? 'g s5' : 'g' })), Array.from({ length: 24 }, (_, i) => [s('path', { class: 'g', d: `M${P(i * 60, 0)}L${P(i * 60, 23)}` }), i % 3 ? null : s('text', { x: 300 + 273 * Math.cos(i / 24 * 6.28319 - 1.5708), y: 306 + 273 * Math.sin(i / 24 * 6.28319 - 1.5708) }, i === 0 ? 24 : i)]),
+      s('path', { class: 'pen', d: 'M' + r.S.filter((_, i) => i % 4 === 0 && i <= m).map((q, i) => P(i * 4, q.t)).join('L') }), s('path', { class: 'ne', d: `M300 300L${P(m, x.t)}` }), s('circle', { cx: 300, cy: 300, r: 62, class: 'hub' })), h('div.now', h('strong.n', num(x.t, 1)), h('span', 'درجة'))),
+    h('section.in', h('h1', { 'aria-live': 'polite' }, r.alert === null ? 'مفيش إنذار النهارده' : `الإنذار رن ${ck(r.alert)}`), h('p.mt', r.alert === null ? `أعلى حرارة ${num(r.max, 1)} درجة.` : r.alert >= a0 && d().len ? `بعد ${Math.round(r.alert - a0)} دقيقة من قطع النور، ووصلت ${num(r.max, 1)} درجة.` : `وصلت ${num(r.max, 1)} درجة.`),
+      h('label.tm', h('span', `الساعة ${ck(m)}`, x.off ? h('em', 'النور قاطع') : null), h('input', { type: 'range', min: 0, max: 23.75, step: .25, value: d().at, 'data-k': 'at', 'aria-valuetext': ck(m), oninput: (e) => { d().at = +e.target.value; up(); } })),
+      h('ul', V.map((v) => h('li', { class: 'z-' + v.s }, ic(v.s === 'ok' ? 'check' : 'alert'), h('b', v.t), h('span', SAY[v.s]), h('small', v.left > 0 ? `فاضل ${num(v.left, 1)} ساعة فوق 5 درجات` : 'عدّى المدة')))),
+      h('div.sg2', R('cut', 'النور بيقطع الساعة', 0, 23, 1, (v) => ck(v * 60)), R('len', 'مدة القطع بالساعات', 0, 12, .5), R('full', 'التلاجة مليانة %', 0, 100, 10), R('room', 'حرارة المكان', 18, 44, 1), R('alarm', 'الإنذار فوق كام درجة', 4, 12, .5), R('wait', 'يستنى كام دقيقة', 0, 60, 5))))];
+});

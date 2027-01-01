@@ -1,6 +1,60 @@
 {
  "gaps": [
   {
+   "slug": "honest-timer",
+   "ar": "عرض بيخلص كل يوم ويرجع تاني، والزبون بطّل يصدق",
+   "en": "The offer ends every day and comes back, so nobody believes it",
+   "fix": [
+    "عدّاد بيقفل بجد والسعر بيرجع لوحده",
+    "A countdown that truly ends and puts the price back"
+   ]
+  },
+  {
+   "slug": "fridge-watch",
+   "ar": "النور قطع بالليل، والبضاعة باظت ومحدش عرف",
+   "en": "The power went at night and the stock spoiled before anyone knew",
+   "fix": [
+    "تسجيل حرارة وتنبيه، وتبيع إيه وترمي إيه",
+    "A temperature log with alerts, and what to keep or bin"
+   ]
+  },
+  {
+   "slug": "shift-swap",
+   "ar": "تبديل الشيفتات في جروب واتساب، والمكان بيفضى",
+   "en": "Shifts get swapped in a WhatsApp group and the place is left empty",
+   "fix": [
+    "الموظفين يبدّلوا، والسيستم يرفض الغلط",
+    "Staff swap, and the system refuses bad ones"
+   ]
+  },
+  {
+   "slug": "tour-group",
+   "ar": "الأوتوبيس اتحرك وفيه سايح ناقص",
+   "en": "The bus left with one visitor missing",
+   "fix": [
+    "كشف على خريطة الكراسي ورسالة جاهزة",
+    "A seat-map count and a ready message"
+   ]
+  },
+  {
+   "slug": "queue-sim",
+   "ar": "بتزود كاشير بالإحساس، والطابور زي ما هو",
+   "en": "You add a cashier by feel and the queue stays the same",
+   "fix": [
+    "محاكاة بتقولك الانتظار بالدقيقة",
+    "A model that gives the wait in minutes"
+   ]
+  },
+  {
+   "slug": "diff-view",
+   "ar": "العقد رجع متعدّل، ومحدش قالك إيه اللي اتغير",
+   "en": "The contract came back changed and nobody said where",
+   "fix": [
+    "مقارنة كلمة بكلمة، والأرقام لوحدها",
+    "Word by word, with the numbers listed"
+   ]
+  },
+  {
    "slug": "collect",
    "ar": "البيع بالقسط متسجل في كشكول، والمتأخر بيتنسي",
    "en": "Instalment sales live in a notebook and late payers are forgotten",
@@ -220,6 +274,131 @@
      "Parent follow-up"
     ]
    ]
+  },
+  {
+   "slug": "nile-cruise",
+   "d": [
+    "موقع لمركب نيلي: خط السير مرسوم على النيل، والكابينة وسعرها في نفس الصفحة.",
+    "A site for a Nile boat: the route is drawn on the river, with the cabin and its price on the same page."
+   ],
+   "pts": [
+    [
+     "يوم بيوم على الخريطة",
+     "Day by day on the map"
+    ],
+    [
+     "3 مدد للرحلة",
+     "Three trip lengths"
+    ],
+    [
+     "اختيار الكابينة",
+     "Pick a cabin"
+    ],
+    [
+     "السعر بيتحسب قدامك",
+     "The price adds up live"
+    ]
+   ]
+  },
+  {
+   "slug": "leave-desk",
+   "d": [
+    "رصيد كل موظف محسوب على قانون العمل الجديد، والسنة كلها قدامك بمين غايب إمتى.",
+    "Each person's leave worked out from the new labour law, with the whole year and who is away when."
+   ],
+   "pts": [
+    [
+     "السن والخدمة والشغل الخطر",
+     "Age, service and risky work"
+    ],
+    [
+     "السنوية والعارضة",
+     "Annual and casual leave"
+    ],
+    [
+     "بيشيل الإجازات الرسمية",
+     "Skips public holidays"
+    ],
+    [
+     "تنبيه لو اتنين غايبين",
+     "Warns when two are away"
+    ]
+   ]
+  },
+  {
+   "slug": "home-panel",
+   "d": [
+    "البيت على شاشة واحدة: دوس على أوضة تنوّرها، وشوف كل جهاز بياكل كام جنيه.",
+    "The house on one screen: tap a room to light it, and see what each device costs."
+   ],
+   "pts": [
+    [
+     "كل أوضة وأجهزتها",
+     "Every room and its devices"
+    ],
+    [
+     "أوضاع جاهزة",
+     "Ready scenes"
+    ],
+    [
+     "الاستهلاك بالجنيه",
+     "Use in pounds"
+    ],
+    [
+     "مين بيصرف على الفاضي",
+     "What is wasting power"
+    ]
+   ]
+  },
+  {
+   "slug": "abu-simbel",
+   "d": [
+    "المعبد مقطوع من النص: غيّر اليوم، وشوف الشعاع بيوصل لحد مين.",
+    "The temple cut in half: change the day and see how far the light reaches."
+   ],
+   "pts": [
+    [
+     "مجسم بتلفه بصباعك",
+     "A model you turn by hand"
+    ],
+    [
+     "كل أيام السنة",
+     "Every day of the year"
+    ],
+    [
+     "حساب حقيقي للشمس",
+     "Real sun maths"
+    ],
+    [
+     "ليه بتاح بيفضل ضلمة",
+     "Why Ptah stays dark"
+    ]
+   ]
+  },
+  {
+   "slug": "star-pattern",
+   "d": [
+    "زخرفة إسلامية بتطلع من زاوية واحدة، تتحكم فيها وتحمّلها للقص أو الطباعة.",
+    "An Islamic pattern that grows from a single angle, yours to adjust and save for cutting or print."
+   ],
+   "pts": [
+    [
+     "3 شبكات أساس",
+     "Three base grids"
+    ],
+    [
+     "زاوية وحجم وخط",
+     "Angle, size and line"
+    ],
+    [
+     "4 ألوان جاهزة",
+     "Four colour sets"
+    ],
+    [
+     "ملف SVG نضيف",
+     "A clean SVG file"
+    ]
+   ]
   }
  ],
  "notes": [
@@ -243,5 +422,19 @@
    "ar": "المدرس شايف الفصل قدامه كده، فالغياب بيتاخد من على المقاعد مش من كشف أسامي.",
    "en": "This is how the teacher sees the class, so absence is marked on the desks, not in a list of names."
   }
+ ],
+ "picks": [
+  "queue-sim",
+  "skill-map",
+  "fridge-watch",
+  "clean-quote",
+  "cron-talk",
+  "hiero-name",
+  "tour-group",
+  "stitch-chart",
+  "foul-cart",
+  "dune-poster",
+  "shift-swap",
+  "smart-search"
  ]
 }

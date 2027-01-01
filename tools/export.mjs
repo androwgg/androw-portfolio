@@ -3,7 +3,7 @@
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), [out, ...slugs] = process.argv.slice(2), R = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 const P = JSON.parse(R('tools/projects.json')), HOME = 'https://androwgg.github.io/androw-portfolio/#work', T = R('tools/test.mjs').split('\n');
-const TYPE = { auto: 'أتمتة', app: 'تطبيق أو منصة', store: 'متجر', screen: 'شاشة أو جهاز', tool: 'أداة تصميم وحساب', learn: 'تعليم', game: 'لعبة', doc: 'مستند جاهز للطباعة', dash: 'لوحة متابعة', calc: 'حاسبة', media: 'أداة صوت وصورة', system: 'سيستم', site: 'موقع', db: 'قاعدة بيانات', sec: 'أمن سيبراني', ai: 'ذكاء اصطناعي على الجهاز', agri: 'زراعة', map: 'خرايط ومشاوير', three: 'عرض 3D', access: 'سهولة الوصول' };
+const TYPE = { auto: 'أتمتة', app: 'تطبيق أو منصة', store: 'متجر', screen: 'شاشة أو جهاز', tool: 'أداة تصميم وحساب', learn: 'تعليم', game: 'لعبة', doc: 'مستند جاهز للطباعة', dash: 'لوحة متابعة', calc: 'حاسبة', media: 'أداة صوت وصورة', system: 'سيستم', site: 'موقع', db: 'قاعدة بيانات', sec: 'أمن سيبراني', ai: 'ذكاء اصطناعي على الجهاز', agri: 'زراعة', map: 'خرايط ومشاوير', three: 'عرض 3D', access: 'سهولة الوصول', widget: 'إضافة لموقع', iot: 'أجهزة ذكية', sim: 'محاكاة', tour: 'سياحة وتراث', hr: 'توظيف وموظفين', dev: 'أداة مبرمجين', art: 'فن وزخرفة' };
 const LIVE = {
   auto: 'الرسايل هنا محاكاة جوه الصفحة. النسخة الحقيقية محتاجة سيرفر وقاعدة بيانات، ولو فيها واتساب فمحتاجة حساب WhatsApp Business API مفعّل.',
   app: 'الشاشات كلها شغالة على بيانات المتصفح. النسخة الحقيقية محتاجة سيرفر وقاعدة بيانات وتسجيل دخول بصلاحيات لكل دور، وبوابة دفع لو فيها دفع.',
@@ -24,7 +24,14 @@ const LIVE = {
   agri: 'الحسبة تقديرية والأسعار أمثلة. النسخة الحقيقية محتاجة تحليل التربة والمية وأسعار المنطقة، ورأي مهندس زراعي.',
   map: 'الخريطة هنا مدينة مرسومة مش خريطة حقيقية. النسخة الحقيقية محتاجة خدمة خرايط وعناوين العملاء، وGPS من موبايل السواق لو فيه تتبع.',
   three: 'المجسم مرسوم بالمتصفح من غير مكتبات. النسخة الحقيقية محتاجة مقاسات منتجاتك وألوانها وأسعارها.',
-  access: 'الأداة شغالة في المتصفح ده بس. النسخة الحقيقية محتاجة تجربة مع ناس هتستخدمها فعلًا، ومش بديل عن مختص.' };
+  access: 'الأداة شغالة في المتصفح ده بس. النسخة الحقيقية محتاجة تجربة مع ناس هتستخدمها فعلًا، ومش بديل عن مختص.',
+  widget: 'الإضافة شغالة لوحدها في الصفحة دي. التركيب على موقعك محتاج ربط بأسعارك ومواعيدك ورقمك الحقيقي.',
+  iot: 'القراءات هنا محاكاة. النسخة الحقيقية محتاجة حساسات أو أجهزة فعلية وسيرفر يستقبل قراءاتها، وأي توصيل كهربا يعمله فني.',
+  sim: 'نموذج مبسّط للفهم والتجربة. قبل أي قرار حقيقي لازم يتظبط على أرقام مكانك ويتراجع مع مختص.',
+  tour: 'الأسعار والمواعيد أمثلة. النسخة الحقيقية محتاجة بيانات النشاط وربط الحجز، ومراجعة المعلومات التاريخية مع مرشد.',
+  hr: 'الأسماء والمرتبات وهمية. النسخة الحقيقية محتاجة سيرفر بصلاحيات، ومراجعة لايحة الشركة ومحامي عمالي.',
+  dev: 'الأداة كاملة وشغالة في المتصفح، ومفيش بيانات بتتبعت لأي مكان.',
+  art: 'الرسم بيتولد في المتصفح، والملف اللي بتحمّله بتاعك. للتصنيع أو الطباعة الكبيرة اعمل عينة الأول.' };
 // the in-memory database helpers of test.mjs, pointed at the exported kit
 const line = T.find((l) => l.startsWith('const SQL = ')), CLOSE = 'const close = ' + line.slice(line.indexOf('close = ') + 8) + '\n', SQLMEM = "import fs from 'node:fs';\nimport { createRequire } from 'node:module';\nimport { wrap } from '../kit/db.js';\n\n" + T.find((l) => l.startsWith('const SQLDIR')).replace('../work/_kit/sql/', '../kit/sql/') + "\nconst SQL = await box.exports({ locateFile: (f) => SQLDIR + f }), mem = (build) => { const q = wrap(new SQL.Database()); q.tx(() => build(q)); return q; };\n";
 for (const slug of slugs) {

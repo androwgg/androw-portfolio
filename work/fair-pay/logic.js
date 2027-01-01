@@ -1,0 +1,10 @@
+// Pay against experience: one fair line from the team itself, and who sits far from it.
+export const seed = () => ({ v: 1, gap: 10, P: [['ندى', 1, 8200, 'f', 3], ['كريم', 1.5, 9400, 'm', 3], ['هالة', 2, 8900, 'f', 3], ['باسم', 3, 11800, 'm', 3], ['ليلى', 3.5, 9900, 'f', 4], ['عماد', 4, 13200, 'm', 3], ['سارة', 5, 12100, 'f', 4], ['وائل', 5, 15200, 'm', 3], ['منال', 6, 15900, 'f', 3], ['رامي', 7, 18400, 'm', 4], ['دينا', 8, 15600, 'f', 4], ['عادل', 9, 21500, 'm', 3], ['نهى', 10, 22400, 'f', 4], ['سمير', 12, 25200, 'm', 3]].map(([n, y, pay, g, rate], i) => ({ i, n, y, pay, g, rate })) });
+export function line(P) { const n = P.length, mx = P.reduce((a, p) => a + p.y, 0) / n, my = P.reduce((a, p) => a + p.pay, 0) / n, sxy = P.reduce((a, p) => a + (p.y - mx) * (p.pay - my), 0), sxx = P.reduce((a, p) => a + (p.y - mx) ** 2, 0), b = sxx ? sxy / sxx : 0; return { b, a: my - b * mx }; }
+/** Theil-Sen: the middle of all slopes, so one very high salary cannot pull the line. */
+export function fair(P) { const S = []; P.forEach((p, i) => P.slice(i + 1).forEach((q) => { if (q.y !== p.y) S.push((q.pay - p.pay) / (q.y - p.y)); })); const med = (A) => { A = [...A].sort((a, b) => a - b); const m = A.length >> 1; return A.length % 2 ? A[m] : (A[m - 1] + A[m]) / 2; }; const b = S.length ? med(S) : 0; return { b, a: med(P.map((p) => p.pay - b * p.y)) }; }
+export const off = (p, L) => (p.pay - (L.a + L.b * p.y)) / (L.a + L.b * p.y) * 100;
+export const under = (d, L = fair(d.P)) => d.P.map((p) => ({ ...p, off: off(p, L), need: Math.round((L.a + L.b * p.y - p.pay) / 50) * 50 })).filter((p) => p.off < -d.gap).sort((a, b) => a.off - b.off);
+/** Same experience, different pay: the gap left between women and men once experience is taken out. */
+export const sides = (d, L = fair(d.P)) => { const m = (g) => { const A = d.P.filter((p) => p.g === g); return A.reduce((a, p) => a + off(p, L), 0) / (A.length || 1); }; return { f: m('f'), m: m('m') }; };
+export const raise = (d, i) => { const L = fair(d.P), p = d.P[i]; p.was ??= p.pay; p.pay = Math.round((L.a + L.b * p.y) / 50) * 50; };
