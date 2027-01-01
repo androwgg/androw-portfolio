@@ -2,7 +2,7 @@
 export const SCHEMA = `
 create table items(id integer primary key, name text not null, price integer not null);
 create table ops(branch text not null check(branch in ('A','B')), seq integer not null, item_id integer not null references items(id), kind text not null check(kind in ('open','sale','fix')), qty integer not null, at text not null, primary key(branch,seq));`;
-export const ITEMS = [['بلوفر صوف', 620], ['جاكت جينز', 890], ['كوفية', 180]], NAME = { A: 'فرع المنيا', B: 'فرع ملوي' };
+export const ITEMS = [['بلوفر صوف', 620], ['جاكت جينز', 890], ['كوفية', 180]], NAME = { A: 'فرع الجيزة', B: 'فرع ملوي' };
 export function build(q) { q.exec(SCHEMA); ITEMS.forEach((x) => q.run('insert into items(name,price) values(?,?)', x)); [6, 4, 15].forEach((n, i) => q.run("insert into ops values('A',?,?,'open',?,'')", [i + 1, i + 1, n])); }
 export const stock = (q) => q.all('select i.*, coalesce(sum(o.qty),0) n from items i left join ops o on o.item_id=i.id group by i.id');
 export const add = (q, b, item, kind, qty, at) => q.run('insert into ops(branch,seq,item_id,kind,qty,at) values(?,(select coalesce(max(seq),0)+1 from ops where branch=?),?,?,?,?)', [b, b, item, kind, qty, at]);

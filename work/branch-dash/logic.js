@@ -1,5 +1,5 @@
 // Branch sales against target. Numbers are generated once from a fixed seed. No DOM here.
-export const BR = [['minya', 'المنيا', 21000, 1.08], ['mallawi', 'ملوي', 14500, 0.93], ['samalut', 'سمالوط', 11800, 1.02], ['beni', 'بني مزار', 9600, 0.84], ['maghagha', 'مغاغة', 8200, 0.99]].map(([k, n, t, f]) => ({ k, n, t, f }));
+export const BR = [['giza', 'الجيزة', 21000, 1.08], ['mallawi', 'ملوي', 14500, 0.93], ['samalut', 'سمالوط', 11800, 1.02], ['beni', 'بني مزار', 9600, 0.84], ['maghagha', 'مغاغة', 8200, 0.99]].map(([k, n, t, f]) => ({ k, n, t, f }));
 export const DAY = ['سبت', 'حد', 'اتنين', 'تلات', 'أربع', 'خميس', 'جمعة'], WK = [0.96, 0.88, 0.86, 0.92, 1, 1.32, 1.06];
 export const DAYS = 56; // eight whole weeks, Saturday first
 const DATA = (() => { let s = 4711; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; return Object.fromEntries(BR.map((b, i) => [b.k, Array.from({ length: DAYS }, (_, d) => { const trend = i === 3 ? 1.1 - d * 0.0052 : i === 0 ? 0.95 + d * 0.0024 : 1; return Math.round(b.t * b.f * WK[d % 7] * trend * (0.9 + r() * 0.2) / 10) * 10; })])); })();

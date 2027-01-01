@@ -1,6 +1,6 @@
 // Five-a-side match and league table. The clock is kept as a start time, so it stays right in a sleeping tab. No DOM here.
 export const HALF = 20 * 60;
-export const TEAMS = [{ id: 1, n: 'شبرا', c: '#e23b2e' }, { id: 2, n: 'الجيزة', c: '#2f7de1' }, { id: 3, n: 'حلوان', c: '#f2b705' }, { id: 4, n: 'المنيا', c: '#18a35b' }];
+export const TEAMS = [{ id: 1, n: 'شبرا', c: '#e23b2e' }, { id: 2, n: 'الجيزة', c: '#2f7de1' }, { id: 3, n: 'حلوان', c: '#f2b705' }, { id: 4, n: 'طنطا', c: '#18a35b' }];
 export const el = (m, now) => Math.min(HALF, m.el + (m.at ? (now - m.at) / 1000 : 0));
 export const left = (m, now) => Math.max(0, HALF - el(m, now));
 export const clock = (s) => { s = Math.ceil(s); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };

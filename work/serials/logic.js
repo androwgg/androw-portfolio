@@ -11,7 +11,7 @@ const AB = 'ACDEFHJKLMNPRTUVWXY';
 export const letter = (s) => AB[[...s].reduce((a, c, i) => a + c.charCodeAt(0) * (i * 2 + 3), 0) % AB.length];
 export const serial = (code, n) => { const s = code + String(n).padStart(5, '0'); return s + letter(s); };
 export const clean = (s) => digits(s).toUpperCase().replace(/[^A-Z0-9]/g, '');
-export const GOV = ['المنيا', 'القاهرة', 'أسيوط', 'الإسكندرية', 'سوهاج'];
+export const GOV = ['الجيزة', 'القاهرة', 'أسيوط', 'الإسكندرية', 'سوهاج'];
 export function build(q) {
   q.exec(SCHEMA); [['KT', 'غلاية 1.7 لتر', 12], ['BL', 'خلاط 600 وات', 24], ['IR', 'مكواة بخار', 18]].forEach((m) => q.run('insert into models(code,name,months) values(?,?,?)', m));
   let n = 1200; const mk = (m, sold, g) => { const s = serial(['KT', 'BL', 'IR'][m], n += 7); q.run('insert into units values(?,?,?,?,?,?)', [s, m + 1, iso(day((sold ?? -20) - 60)), sold === null ? null : iso(day(sold)), sold === null ? null : ['المدينة', 'النور', 'الحرمين'][n % 3], sold === null ? null : GOV[g]]); return s; };

@@ -1,0 +1,5 @@
+@font-face{font-family:Plex;src:url(assets/fonts/IBMPlexSansArabic-Regular.ttf)}
+@font-face{font-family:Plex;font-weight:600;src:url(assets/fonts/IBMPlexSansArabic-SemiBold.ttf)}
+html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#08281f;color:#fff;font:16px/1.5 Plex,system-ui,sans-serif}
+.bar{margin:0;display:flex;flex-wrap:wrap;gap:0 18px;justify-content:space-between;padding:7px 18px;background:#041811;color:#d5e6dd;font-size:14px}.bar a{color:#fff;display:inline-block;padding:3px 0;margin-inline-start:14px;text-underline-offset:4px}.bar a:first-child{margin-inline-start:0}.bar a:focus-visible{outline:3px solid #9fe8c2;outline-offset:2px}
+#app{flex:1;min-height:0;position:relative;direction:ltr;overflow:clip}#app>p{direction:rtl}body{overflow:clip}#app>p{text-align:center;padding-top:20vh;font-size:20px;margin:0}

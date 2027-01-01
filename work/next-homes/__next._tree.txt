@@ -1,0 +1,4 @@
+:HL["/androw-portfolio/work/next-homes/_next/static/chunks/0astqx6df_teu.css","style"]
+:HL["/androw-portfolio/work/_kit/fonts.css","style"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"7Crsh0e9PS_nZayOPziKm","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

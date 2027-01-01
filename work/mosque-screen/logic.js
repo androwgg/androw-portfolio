@@ -1,5 +1,5 @@
 // Prayer times from the sun's position (Egyptian General Authority angles: Fajr 19.5, Isha 17.5). No DOM here.
-export const CITY = { minya: ['المنيا', 28.0871, 30.7618], cairo: ['القاهرة', 30.0444, 31.2357], alex: ['الإسكندرية', 31.2001, 29.9187], assiut: ['أسيوط', 27.1809, 31.1837], aswan: ['أسوان', 24.0889, 32.8998], tanta: ['طنطا', 30.7865, 31.0004] };
+export const CITY = { cairo: ['القاهرة', 30.0444, 31.2357], alex: ['الإسكندرية', 31.2001, 29.9187], assiut: ['أسيوط', 27.1809, 31.1837], aswan: ['أسوان', 24.0889, 32.8998], tanta: ['طنطا', 30.7865, 31.0004] };
 export const P = [['fajr', 'الفجر'], ['dhuhr', 'الظهر'], ['asr', 'العصر'], ['maghrib', 'المغرب'], ['isha', 'العشاء']];
 const D = Math.PI / 180, sin = (x) => Math.sin(x * D), cos = (x) => Math.cos(x * D), tan = (x) => Math.tan(x * D), fix = (a, n) => ((a % n) + n) % n;
 function sun(jd) { const d = jd - 2451545, g = fix(357.529 + 0.98560028 * d, 360), q = fix(280.459 + 0.98564736 * d, 360), L = fix(q + 1.915 * sin(g) + 0.02 * sin(2 * g), 360), e = 23.439 - 0.00000036 * d; const ra = fix(Math.atan2(cos(e) * sin(L), cos(L)) / D / 15, 24); let eq = q / 15 - ra; if (eq > 12) eq -= 24; if (eq < -12) eq += 24; return { dec: Math.asin(sin(e) * sin(L)) / D, eq }; }
@@ -27,4 +27,4 @@ export function phase(st, ts) {
 export function jump(st, ts, what) { const { c, t } = today(st, ts), k = 'maghrib', a = t[k] * 60, to = { adhan: a - 8, iqama: a + st.gap[k] * 60 - 12, pray: a + st.gap[k] * 60 + 1 }[what]; return (to - c.sec) * 1000; }
 export const hijri = (ts, adj = 0) => new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura-nu-latn', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', year: 'numeric' }).format(ts + adj * 864e5);
 export const hms = (s) => { s = Math.max(0, Math.ceil(s)); const z = (n) => String(n).padStart(2, '0'), h = s / 3600 | 0; return (h ? h + ':' : '') + z((s % 3600) / 60 | 0) + ':' + z(s % 60); };
-export const seed = () => ({ v: 1, city: 'minya', gap: { fajr: 20, dhuhr: 15, asr: 15, maghrib: 7, isha: 15 }, adj: 0, msg: 'درس الفقه الثلاثاء بعد صلاة العشاء، ومكان للسيدات في الدور التاني.', shift: 0 });
+export const seed = () => ({ v: 1, city: 'cairo', gap: { fajr: 20, dhuhr: 15, asr: 15, maghrib: 7, isha: 15 }, adj: 0, msg: 'درس الفقه الثلاثاء بعد صلاة العشاء، ومكان للسيدات في الدور التاني.', shift: 0 });

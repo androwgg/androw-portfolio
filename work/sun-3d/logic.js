@@ -1,6 +1,6 @@
 // Sun position for a latitude, day and solar hour, and how many hours each side of a flat is lit past the neighbour.
 import { Mesh } from '../_kit/gl.js';
-export const CITY = { cairo: ['القاهرة', 30.04], alex: ['الإسكندرية', 31.2], minya: ['المنيا', 28.1], aswan: ['أسوان', 24.09] }, SIDE = ['بحري', 'شرقي', 'قبلي', 'غربي'];
+export const CITY = { cairo: ['القاهرة', 30.04], alex: ['الإسكندرية', 31.2], aswan: ['أسوان', 24.09] }, SIDE = ['بحري', 'شرقي', 'قبلي', 'غربي'];
 export const seed = () => ({ v: 1, city: 'cairo', day: 355, hour: 10, turn: 2, street: 10, me: 5, them: 7, fl: 2 }); const R = Math.PI / 180;
 /** Altitude and azimuth in degrees; azimuth counts from north, clockwise. Solar time. */
 export function sun(lat, day, h) { const dec = 23.45 * Math.sin(R * 360 * (284 + day) / 365), H = 15 * (h - 12), sa = Math.sin(lat * R) * Math.sin(dec * R) + Math.cos(lat * R) * Math.cos(dec * R) * Math.cos(H * R), alt = Math.asin(sa) / R; let az = Math.acos(Math.max(-1, Math.min(1, (Math.sin(dec * R) - sa * Math.sin(lat * R)) / (Math.cos(alt * R) * Math.cos(lat * R) || 1e-9)))) / R; if (H > 0) az = 360 - az; return { alt, az, dec }; }

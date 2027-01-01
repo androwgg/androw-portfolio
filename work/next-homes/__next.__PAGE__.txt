@@ -1,0 +1,28 @@
+1:"$Sreact.fragment"
+2:"/androw-portfolio/work/next-homes/_next/static/chunks/12zzghlqdi8c5.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+5:"/androw-portfolio/work/next-homes/_next/static/chunks/2-ue40fbvxqhl.js"
+6:I[22016,["$2","$5"],""]
+a:"$Sreact.suspense"
+b:"/androw-portfolio/work/next-homes/_next/static/chunks/2xi4c3u973jko.js"
+c:I[57365,["$2","$b"],"Results"]
+d:I[57365,["$2","$b"],"Search"]
+e:I[97367,["$2"],"OutletBoundary"]
+11:"ViewportBoundary"
+12:I[97367,["$2"],"$11"]
+13:"MetadataBoundary"
+14:I[97367,["$2"],"$13"]
+15:I[27201,["$2"],"IconMark"]
+:HL["/androw-portfolio/work/next-homes/_next/static/chunks/0astqx6df_teu.css","style"]
+:HL["/androw-portfolio/work/_kit/fonts.css","style"]
+8:X
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"children":[["$","header",null,{"className":"top","children":[["$","h1",null,{"children":"الدور المنوّر هو اللي للبيع"}],["$","p",null,{"children":"اختار من الشارع أو من القايمة. كل شقة بمسقطها وقسطها، وعيبها مكتوب قبل ما تنزل تشوفها."}]]}],["$","$a",null,{"fallback":["$","$Lc",null,{}],"children":["$","$Ld",null,{}]}]]}],[["$","script","script-0",{"src":"/androw-portfolio/work/next-homes/_next/static/chunks/2xi4c3u973jko.js","async":true}]],["$","$Le",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":null,"s":"$8"}}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/androw-portfolio/work/next-homes/_next/static/chunks/0astqx6df_teu.css","precedence":"next"}],["$","script","script-0",{"src":"/androw-portfolio/work/next-homes/_next/static/chunks/12zzghlqdi8c5.js","async":true}]],["$","html",null,{"lang":"ar","dir":"rtl","children":[["$","head",null,{"children":["$","link",null,{"rel":"stylesheet","href":"/androw-portfolio/work/_kit/fonts.css"}]}],["$","body",null,{"children":[["$","p",null,{"className":"demo","children":[["$","span",null,{"children":[["$","b",null,{"children":"نسخة تجريبية:"}]," الشقق والأسعار أمثلة."]}]," ",["$","a",null,{"href":"/androw-portfolio/#work","children":"كل الأعمال"}]]}],["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"lost","children":[["$","h1",null,{"children":"الشقة دي مش موجودة"}],["$","p",null,{"children":"يمكن اتباعت أو الرابط ناقص."}],["$","$L6",null,{"className":"back","href":"/","children":"كل الشقق"}]]}],[]]}],["$","footer",null,{"children":"مكتوب بـ Next.js و TypeScript. كل شقة صفحة جاهزة من وقت البناء، بتفتح حتى من غير JavaScript."}]]}]]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f2e2c8"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$a",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"شقق للبيع بمسقطها وقسطها: Next.js"}],["$","meta","1",{"name":"description","content":"8 شقق مرسومة بمسقطها، وعيب كل شقة مكتوب جنب ميزتها، والقسط بيتحسب قدامك."}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","link","3",{"rel":"icon","href":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a8431f'/%3E%3Cpath d='M7 27V12l9-7 9 7v15z' fill='%23fff6e6'/%3E%3Cpath d='M13 27v-8a3 3 0 0 1 6 0v8z' fill='%230f5f5f'/%3E%3C/svg%3E"}],["$","$L15","4",{}]]}]}],null]}],null]}],"p":"$@16","v":null,"s":"$8"}},"u":"$@17","b":"7Crsh0e9PS_nZayOPziKm"}
+f:null
+8:300
+17:true
+8:C
+7:"$undefined"
+16:"$undefined"
+10:"$undefined"

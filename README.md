@@ -62,6 +62,10 @@ Card previews are `assets/shots/<slug>-d480|800|1200.webp` (desktop page at 1440
 
 The viewer uses full-length captures in `assets/full/<slug>-d.webp` (1440px page, 1200 to 1800px wide) and `<slug>-m.webp` (390px page, 520px wide). Pages taller than 15000px are split into `-2`, `-3`... tiles that stack. `node tools/capture.mjs <slug>...` makes these and the card previews (needs a local server on :8080, Playwright and sharp; `tools/capture-steps.json` holds clicks to run before the shot). `node tools/og.mjs` makes the share image, and `tools/new-demo.sh` starts a new sample from the shared kit. If a card has no full captures yet, the build still works and the viewer shows the card's own preview images, so add them when you add a card. Off-screen card previews use `content-visibility:auto` to keep phones smooth, so a full-page screenshot of the portfolio shows them blank: capture it screen by screen, or inject `.grid .stage{content-visibility:visible!important}` first. Fonts are self-hosted in `assets/fonts` (Alexandria and IBM Plex Sans Arabic, SIL Open Font License). `_headers` is ignored by GitHub Pages.
 
+## Counting visits
+
+`node tools/track.mjs G-XXXXXXX` switches Google Analytics on for every page (`off` removes it again, and it is run again after a build or a new sample). `--verify=<code>` adds the Search Console tag. Nothing is requested from Google before the visitor agrees, and ads stay off. Events: `sample_open`, `sample_preview`, `sample_view`, `sample_try`, `whatsapp_click`, each with the sample's name only.
+
 ## Rights
 
 Copyright Androw Kaoud. All rights reserved. The samples are here to be tried on the site. Copying, downloading or reusing the code needs written permission.

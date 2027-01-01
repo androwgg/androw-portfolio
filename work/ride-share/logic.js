@@ -1,5 +1,5 @@
 // One road, stops in order. A seat is free or taken per leg, so it can be sold twice in one trip. No DOM here.
-export const STOPS = [['المنيا', 0], ['سمالوط', 25], ['بني مزار', 50], ['مغاغة', 65], ['الفشن', 85], ['بني سويف', 125], ['القاهرة', 245]];
+export const STOPS = [['أبو قرقاص', 0], ['سمالوط', 45], ['بني مزار', 70], ['مغاغة', 85], ['الفشن', 105], ['بني سويف', 145], ['القاهرة', 265]];
 export const km = (a, b) => STOPS[b][1] - STOPS[a][1];
 export const load = (r, leg) => r.seats.filter((x) => x.a <= leg && x.b > leg).reduce((s, x) => s + x.n, 0);
 export const free = (r, a, b) => { let m = r.cap; for (let i = a; i < b; i++) m = Math.min(m, r.cap - load(r, i)); return m; };

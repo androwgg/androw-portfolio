@@ -13,4 +13,4 @@ export const strength = (d, t) => now(d, t).reduce((s, x) => s + x.v, 0);
 export function lasts(d) { if (!Object.keys(d.mix).length) return 0; for (let t = 1; t <= 24; t += 0.5) if (strength(d, t) < 0.55) return t; return 24; }
 export const gaps = (d) => LAY.filter((_, l) => !Object.keys(d.mix).some((k) => note(k).l === l));
 export function price(d) { const w = Object.entries(d.mix), t = w.reduce((s, [, v]) => s + v, 0); if (!t) return 0; const oil = w.reduce((s, [k, v]) => s + note(k).p * v / t, 0) * 14; return Math.round((90 + d.ml * 2 + oil * d.ml * CON[d.con][1]) / 5) * 5; }
-export const seed = () => ({ v: 1, mix: { orange: 2, cardamom: 1, rose: 3, jasmine: 1, oud: 2, amber: 2 }, con: 'edp', ml: 50, t: 1, nm: 'ليل المنيا', cart: 0 });
+export const seed = () => ({ v: 1, mix: { orange: 2, cardamom: 1, rose: 3, jasmine: 1, oud: 2, amber: 2 }, con: 'edp', ml: 50, t: 1, nm: 'ليل القاهرة', cart: 0 });

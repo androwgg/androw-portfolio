@@ -15,13 +15,13 @@ const DAY = 86400000;
 const EXP_SOON = 45; // days: a batch closer than this to its date is flagged
 
 const WAREHOUSES = [
-  { id: 'w1', name: 'المخزن الرئيسي', place: 'المنيا، المنطقة الصناعية' },
+  { id: 'w1', name: 'المخزن الرئيسي', place: 'المنطقة الصناعية' },
   { id: 'w2', name: 'مخزن ملوي', place: 'ملوي، طريق المحطة' },
 ];
 const WH = table(Object.fromEntries(WAREHOUSES.map((w) => [w.id, w])));
 
 const ROUTES = [
-  { id: 'r1', name: 'خط المنيا', wh: 'w1' },
+  { id: 'r1', name: 'خط المدينة', wh: 'w1' },
   { id: 'r2', name: 'خط ملوي', wh: 'w2' },
   { id: 'r3', name: 'خط سمالوط', wh: 'w1' },
 ];
@@ -437,7 +437,7 @@ function buildShell() {
       navLinks[k] = h('a', { href: '#/' + k }, icon(ic), l, k === 'orders' ? newBadge : null);
       return h('li', null, navLinks[k]);
     }))),
-    h('div', { class: 'side-foot' }, svg(VAN, 'side-art'), h('span', null, 'مخزنين و3 خطوط توزيع'), h('span', null, 'المنيا، ملوي، سمالوط')));
+    h('div', { class: 'side-foot' }, svg(VAN, 'side-art'), h('span', null, 'مخزنين و3 خطوط توزيع'), h('span', null, 'المدينة، ملوي، سمالوط')));
   clockEl = h('span', { class: 'clock' }, icon(I.clock, 'ic-sm'), h('span', null, clockText()));
   const top = h('header', { class: 'topbar' }, brand(true), titleEl, h('div', { class: 'top-tools' }, clockEl,
     h('a', { class: 'btn btn-primary btn-sm', href: '#/new' }, icon(I.plus), h('span', null, 'طلبية', h('span', { class: 'lbl-long' }, ' جديدة')))));

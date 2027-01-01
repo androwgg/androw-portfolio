@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أندرو قاعود | مواقع وتطبيقات وسيستمات وشاشات وأتمتة</title>
-<meta name="description" content="أندرو قاعود، مطوّر ويب من المنيا. مواقع وتطبيقات وسيستمات على مقاس شغلك: أتمتة واتساب، تطبيقات، متاجر، شاشات وأجهزة، قواعد بيانات، أمن سيبراني، عرض 3D، سيستمات ومواقع، و{{N_ALL}} نموذج شغال تفتحه من موبايلك.">
+<meta name="description" content="أندرو قاعود، مطوّر ويب من مصر. مواقع وتطبيقات وسيستمات على مقاس شغلك: أتمتة واتساب، تطبيقات، متاجر، شاشات وأجهزة، قواعد بيانات، أمن سيبراني، عرض 3D، سيستمات ومواقع، و{{N_ALL}} نموذج شغال تفتحه من موبايلك.">
 <meta name="theme-color" content="#1b1b1c">
 <meta property="og:title" content="أندرو قاعود | مواقع وتطبيقات وسيستمات على مقاس شغلك">
 <meta property="og:description" content="{{N_ALL}} نموذج شغال: سيستمات ومواقع وتطبيقات ومتاجر وأتمتة وشاشات ولوحات متابعة وحاسبات وألعاب، تجربهم من موبايلك.">
@@ -406,7 +406,7 @@ select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:
     </nav></div>
     <div class="wrap"><div class="intro">
       <h1 data-en-html="Websites, apps and systems <em>built around your <u>business</u></em>">مواقع وتطبيقات وسيستمات <em>على&nbsp;مقاس&nbsp;<u>شغلك</u></em></h1>
-      <p class="lead" data-en="I'm Androw, a developer from Minya, Egypt. I work with shops, clinics and companies, from a simple site to a full platform, and you try a working sample before you decide.">أنا أندرو، مطوّر من المنيا. بشتغل مع المحلات والعيادات والشركات، من موقع بسيط لحد منصة كاملة، وبتجرب نموذج شغال قبل ما تقرر.</p>
+      <p class="lead" data-en="I'm Androw, a developer from Egypt. I work with shops, clinics and companies, from a simple site to a full platform, and you try a working sample before you decide.">أنا أندرو، مطوّر من مصر. بشتغل مع المحلات والعيادات والشركات، من موقع بسيط لحد منصة كاملة، وبتجرب نموذج شغال قبل ما تقرر.</p>
       <div class="row">
         <a class="btn b1" href="{{WA}}" rel="noopener">{{WAICON}}<span data-en="Message me on WhatsApp">كلمني على واتساب</span></a>
         <a class="btn b2" href="#work" data-en="See all {{N_ALL}} samples">شوف الـ{{N_ALL}} نموذج</a>
@@ -515,7 +515,7 @@ select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:
   <section class="sec" id="about" aria-labelledby="h-about">
     <div class="about">
       <div>
-        <h2 id="h-about" data-en-html="I'm Androw, a web developer <em>from Minya</em>">أنا أندرو، مطوّر&nbsp;ويب <em>من المنيا</em></h2>
+        <h2 id="h-about" data-en-html="I'm Androw, a web developer <em>from Egypt</em>">أنا أندرو، مطوّر&nbsp;ويب <em>من مصر</em></h2>
         <p data-en="I work freelance, and I work with my clients remotely.">بشتغل فريلانسر، وبشتغل مع العملاء ريموت.</p>
         <p data-en="I'm one person, not a company. Whoever answers you on WhatsApp is the one who does the work and hands it over, so nothing gets lost in between.">أنا شخص واحد، مش شركة. اللي بيرد عليك على واتساب هو نفسه اللي بيعمل الشغل ويسلّمه، فمفيش كلام بيضيع في النص.</p>
         <p data-en="And don't take my word for it. Open any sample here, use it, and judge for yourself.">ومتاخدش بكلامي. افتح أي نموذج هنا، استخدمه، واحكم بنفسك.</p>
@@ -549,7 +549,7 @@ select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:
     <div class="ask">
       <div id="askf">
         <fieldset><label class="lb" for="atype" data-en="What do you want made?">عايز تعمل إيه؟</label><select id="atype">{{ASK_TYPES}}</select></fieldset>
-        <fieldset><label class="lb" for="biz" data-en="What is your business?">نشاطك إيه؟</label><input type="text" id="biz" maxlength="80" autocomplete="off" placeholder="مثلاً: محل موبايلات في المنيا" data-en-ph="For example: a phone shop in Minya"></fieldset>
+        <fieldset><label class="lb" for="biz" data-en="What is your business?">نشاطك إيه؟</label><input type="text" id="biz" maxlength="80" autocomplete="off" placeholder="مثلاً: محل موبايلات" data-en-ph="For example: a phone shop"></fieldset>
         <fieldset><legend data-en="What should it do?">محتاج فيه إيه؟</legend><div class="opt">{{ASK_NEEDS}}</div></fieldset>
         <fieldset><legend data-en="What do you have ready?">إيه الجاهز عندك؟</legend><div class="opt">{{ASK_HAVE}}</div></fieldset>
         <fieldset><legend data-en="When do you need it?">محتاجه إمتى؟</legend><div class="opt">{{ASK_WHEN}}</div></fieldset>
@@ -567,7 +567,7 @@ select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:
     </div>
     <dl>
       <div><dt data-en="WhatsApp">واتساب</dt><dd><bdi class="ltr">+20 111 961 9365</bdi></dd></div>
-      <div><dt data-en="Location">المكان</dt><dd data-en="Minya, Egypt, working with clients anywhere online">المنيا، مصر، وبشتغل مع أي مكان أونلاين</dd></div>
+      <div><dt data-en="Location">المكان</dt><dd data-en="Egypt, working with clients anywhere online">مصر، وبشتغل مع أي مكان أونلاين</dd></div>
       <div><dt data-en="Languages">اللغات</dt><dd data-en="Arabic and English">عربي وإنجليزي</dd></div>
     </dl>
   </section>

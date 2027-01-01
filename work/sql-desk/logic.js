@@ -7,7 +7,7 @@ create table items(id integer primary key, name text not null, cat_id integer no
 create table sales(id integer primary key, day text not null, hour integer not null, branch_id integer not null references branches(id), pay text not null);
 create table lines(sale_id integer not null references sales(id), item_id integer not null references items(id), qty integer not null check(qty>0), price real not null, cost real not null);
 create index sales_day on sales(day); create index lines_sale on lines(sale_id);`;
-const BR = ['المنيا', 'ملوي', 'بني مزار'], CT = ['ألبان', 'مخبوزات', 'مشروبات', 'حلويات', 'منظفات'];
+const BR = ['الجيزة', 'ملوي', 'بني مزار'], CT = ['ألبان', 'مخبوزات', 'مشروبات', 'حلويات', 'منظفات'];
 const IT = [['لبن كامل لتر', 0, 46, 40], ['جبنة قريش كيلو', 0, 95, 78], ['زبادي', 0, 9, 6.8], ['عيش فينو', 1, 25, 16], ['كرواسون', 1, 18, 9], ['بقسماط', 1, 40, 27], ['مية معدنية', 2, 10, 6.5], ['عصير مانجو', 2, 28, 19], ['شاي 250 جم', 2, 75, 66], ['بسكويت', 3, 12, 8.5], ['شوكولاتة', 3, 35, 25], ['حلاوة طحينية', 3, 68, 50], ['صابون سائل', 4, 62, 47], ['مسحوق غسيل', 4, 145, 124]];
 export function build(q) {
   q.exec(SCHEMA); BR.forEach((n) => q.run('insert into branches(name) values(?)', [n])); CT.forEach((n) => q.run('insert into cats(name) values(?)', [n])); IT.forEach(([n, c, p, k]) => q.run('insert into items(name,cat_id,price,cost) values(?,?,?,?)', [n, c + 1, p, k]));
@@ -47,7 +47,7 @@ export function toSql(o) {
 }
 /** The chips under the question: how the sentence was read. */
 export const heard = (o) => [MEAS[o.m][0], o.by && 'حسب ' + DIMS[o.by][0], o.branch && 'فرع ' + o.branch, o.cat && 'قسم ' + o.cat, o.item, o.pay && 'دفع ' + o.pay, o.n && `${o.asc ? 'أقل' : 'أعلى'} ${o.n}`, !o.n && o.by && o.asc && 'من الأقل', o.from ? (o.from === o.to ? o.from : `من ${o.from} لـ ${o.to}`) : 'كل الفترة'].filter(Boolean);
-export const ASK = ['أعلى 5 أصناف الشهر ده', 'مكسب كل فرع آخر 30 يوم', 'أنهي يوم في الأسبوع بنبيع أكتر', 'المبيعات كل يوم آخر 14 يوم', 'أقل 3 أصناف في ملوي', 'متوسط الفاتورة في كل ساعة', 'طرق الدفع في المنيا', 'كسبنا كام امبارح'];
+export const ASK = ['أعلى 5 أصناف الشهر ده', 'مكسب كل فرع آخر 30 يوم', 'أنهي يوم في الأسبوع بنبيع أكتر', 'المبيعات كل يوم آخر 14 يوم', 'أقل 3 أصناف في ملوي', 'متوسط الفاتورة في كل ساعة', 'طرق الدفع في الجيزة', 'كسبنا كام امبارح'];
 /** Runs a statement that may only read. SQLite itself refuses writes while query_only is on. */
 export function read(q, sql) { q.raw.run('pragma query_only=on'); try { const a = performance.now(), r = q.raw.exec(sql); q.log.unshift({ sql: sql.replace(/\s+/g, ' ').trim(), ms: performance.now() - a, n: r[0]?.values.length || 0 }); return { cols: r[0]?.columns || [], rows: r[0]?.values || [], ms: performance.now() - a }; } finally { q.raw.run('pragma query_only=off'); } }
 export const fmt = (v) => typeof v === 'number' ? num(v, 1) : String(v ?? '');
