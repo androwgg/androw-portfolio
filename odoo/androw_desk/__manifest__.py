@@ -4,7 +4,7 @@
     "summary": "A dark glass look for Odoo, a home screen with live numbers, and the chart pieces my other modules are drawn with",
     "author": "Androw Kaoud",
     "website": "https://androwgg.github.io/androw-portfolio/",
-    "license": "LGPL-3",
+    "license": "OPL-1",
     "category": "Themes/Backend",
     "depends": ["web", "mail"],
     "data": ["views/page_frame.xml", "views/home_views.xml"],

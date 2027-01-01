@@ -4,7 +4,7 @@
     "summary": "Book without clashes, give every patient a number, and show the turn on a waiting-room screen",
     "author": "Androw Kaoud",
     "website": "https://androwgg.github.io/androw-portfolio/",
-    "license": "LGPL-3",
+    "license": "OPL-1",
     "category": "Services/Appointment",
     "depends": ["androw_desk", "mail", "calendar"],
     "data": [

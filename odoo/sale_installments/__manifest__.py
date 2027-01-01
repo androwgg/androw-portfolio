@@ -4,7 +4,7 @@
     "summary": "Split a sale into monthly installments and know who is late today",
     "author": "Androw Kaoud",
     "website": "https://androwgg.github.io/androw-portfolio/",
-    "license": "LGPL-3",
+    "license": "OPL-1",
     "category": "Sales/Sales",
     "depends": ["androw_desk", "sale_management"],
     "data": [

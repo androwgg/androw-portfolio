@@ -36,26 +36,25 @@ function stage(steps, base) {
   return h('section.cs-stage.wrap', { 'aria-label': 'جولة في الشاشات' }, list, h('div.cs-view', frame, h('div.cs-bar', h('div.cs-nav', h('button.btn', { type: 'button', onclick: () => go(at - 1) }, ic('back'), 'السابقة'), n, h('button.btn.p', { type: 'button', onclick: () => go(at + 1) }, 'اللي بعدها', ic('next'))), ways, big)));
 }
 function code(files) {
-  const why = h('p.cs-why'), pre = h('pre', { tabindex: 0, dir: 'ltr', id: 'pan-code', role: 'tabpanel' }), copy = h('button.btn', { type: 'button', onclick: async () => { try { await navigator.clipboard.writeText(files[at].t); copy.lastChild.textContent = 'اتنسخ'; } catch { copy.lastChild.textContent = 'حدّد الكود وانسخه'; } setTimeout(() => { copy.lastChild.textContent = 'انسخ'; }, 1800); } }, ic('copy'), h('span', 'انسخ')); let at = 0;
+  const why = h('p.cs-why'), pre = h('pre', { tabindex: 0, dir: 'ltr', id: 'pan-code', role: 'tabpanel' }); let at = 0;
   const [row, go] = pick('ملفات الكود', files.map((x, i) => ['code-' + i, ltr(x.f.split('/').pop())]), (i) => {
     at = i; const x = files[i], rows = [h('span.l')]; why.replaceChildren(ltr(x.f, 'cs-path'), x.why);
     for (const [t, k] of lex(x.t.trimEnd())) t.split('\n').forEach((part, j) => { if (j) rows.push(h('span.l')); if (part) rows.at(-1).append(k ? h('i', { class: k }, part) : part); });
     pre.replaceChildren(h('code', rows)); pre.scrollTo(0, 0); pre.setAttribute('aria-label', x.f);
   });
   go(0);
-  return h('div.cs-code', h('div.cs-codebar', row, copy), why, pre);
+  return h('div.cs-code', h('div.cs-codebar', row), why, pre);
 }
-/** p: { icon, kicker, t, d, facts, shots, steps, rule, files, tests, testRun, get, note } */
+/** p: { icon, kicker, t, d, facts, shots, steps, rule, files, tests, testRun, note } */
 export function casePage(root, p) {
   const rule = h('div.cs-try');
   const sec = (id, t, d, ...kids) => h('section.cs-sec', { id }, h('div.wrap', h('header', h('h2', t), d ? h('p', d) : null), ...kids));
   root.replaceChildren(demoBar(null, p.bar), h('main', { id: 'main' },
-    h('header.cs-top', h('div.wrap', h('div.cs-id', p.icon, h('span', p.kicker)), h('h1', p.t), h('p.cs-lead', p.d), h('ul.cs-facts', p.facts.map(([b, t]) => h('li', h('b', b), ' ', t))), h('div.row', p.get?.zip ? h('a.btn.p', { href: p.get.zip, download: '' }, ic('down'), p.get.label || 'حمّل الموديول') : null, h('a.btn', { href: '#try' }, p.rule.cta || 'جرّبه هنا')))),
+    h('header.cs-top', h('div.wrap', h('div.cs-id', p.icon, h('span', p.kicker)), h('h1', p.t), h('p.cs-lead', p.d), h('ul.cs-facts', p.facts.map(([b, t]) => h('li', h('b', b), ' ', t))), h('div.row', h('a.btn.p', { href: '#try' }, p.rule.cta || 'جرّبه هنا')))),
     stage(p.steps, p.shots || 'shots/'),
     sec('try', p.rule.t, p.rule.d, rule),
     sec('code', p.codeT || 'الكود نفسه', p.codeD || 'الملفات دي من الموديول زي ما هي، مش أمثلة معمولة للصفحة.', code(p.files)),
     sec('tests', pl(p.tests.length, ['اختبار', 'اختبارين', 'اختبارات']), p.testRun, h('ol.cs-tests', p.tests.map(([id, t]) => h('li', ic('check'), h('div', h('p', t), ltr(id, 'cs-path')))))),
-    p.get ? sec('get', p.get.t || 'تركيبه عندك', p.get.d, h('ol.cs-do', p.get.steps.map((x) => h('li', Array.isArray(x) ? [h('p', x[0]), h('pre', { tabindex: 0, dir: 'ltr' }, x[1])] : h('p', x)))), h('div.row', p.get.zip ? h('a.btn.p', { href: p.get.zip, download: '' }, ic('down'), p.get.label || 'حمّل الموديول') : null, h('a.btn', { href: p.get.repo, rel: 'noopener' }, ic('link'), 'الكود كله على GitHub'))) : null,
     h('section.cs-note', h('div.wrap', h('h2', 'بصراحة'), p.note.map((x) => h('p', x))))));
   p.rule.view(rule);
 }

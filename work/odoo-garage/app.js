@@ -15,7 +15,5 @@ casePage(document.getElementById('app'), {
   facts: [[num(SIZE), 'سطر كود'], ['كل الاختبارات', 'ناجحة'], ['عربي وإنجليزي', 'بالكامل']],
   steps: STEPS, rule: { t: "انت صاحب العربية", d: "البنود اللي مينفعش تستنى متعلّم عليها. وافق على اللي يناسبك، والورشة تشتغل في اللي وافقت عليه بس.", view: rule }, files: CODE, tests: TESTS,
   testRun: 'اتشغلت على Odoo 18 وقاعدة PostgreSQL حقيقية، وكلها نجحت. تقدر تشغلها عندك بنفس الأمر اللي تحت.',
-  get: { zip: 'garage_jobs.zip', repo: 'https://github.com/androwgg/androw-portfolio/tree/main/odoo/garage_jobs', d: 'محتاج Odoo 18 شغال عندك. الملف فيه الموديول ومعاه androw_desk اللي بيدّيه الشكل ده.',
-    steps: [['فك الملف في فولدر الإضافات بتاعك، وضيفه في addons_path.', 'unzip garage_jobs.zip -d /opt/odoo/custom'], ['ثبّت الموديول على قاعدة تجريبية الأول.', 'odoo-bin -d test -i garage_jobs --addons-path=addons,/opt/odoo/custom'], ['شغّل الاختبارات.', 'odoo-bin -d test -u garage_jobs --test-tags /garage_jobs --stop-after-init']] },
   note: ['Odoo برنامج بيشتغل على سيرفر، فمينفعش يشتغل جوه الصفحة دي. اللي فوق لقطات حقيقية منه، والجزء التفاعلي نسخة صغيرة من نفس القاعدة مكتوبة للمتصفح.', 'الموديول نموذج شغال ومتجرب، بس لسه متركبش عند شركة. قبل الاستخدام الحقيقي لازم يتجرب على نسخة من بياناتك.', 'Odoo علامة تجارية لشركة Odoo S.A، ومفيش علاقة بيني وبينها.'],
 });

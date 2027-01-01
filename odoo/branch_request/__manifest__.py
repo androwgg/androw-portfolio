@@ -4,7 +4,7 @@
     "summary": "Branches ask the main warehouse for goods, and the approved quantity becomes a real transfer",
     "author": "Androw Kaoud",
     "website": "https://androwgg.github.io/androw-portfolio/",
-    "license": "LGPL-3",
+    "license": "OPL-1",
     "category": "Inventory/Inventory",
     "depends": ["androw_desk", "stock"],
     "data": [

@@ -4,7 +4,7 @@
     "summary": "Rent with a yearly increase, dues worked out to the end of the contract, and invoices made on time",
     "author": "Androw Kaoud",
     "website": "https://androwgg.github.io/androw-portfolio/",
-    "license": "LGPL-3",
+    "license": "OPL-1",
     "category": "Real Estate",
     "depends": ["androw_desk", "account"],
     "data": [

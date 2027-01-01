@@ -4,7 +4,7 @@
     "summary": "Buy ten, get one free: the paper stamp card, inside the till",
     "author": "Androw Kaoud",
     "website": "https://androwgg.github.io/androw-portfolio/",
-    "license": "LGPL-3",
+    "license": "OPL-1",
     "category": "Sales/Point of Sale",
     "depends": ["androw_desk", "point_of_sale"],
     "data": [

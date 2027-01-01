@@ -4,7 +4,7 @@
     "summary": "Every driver gets a page on the phone, and hands over exactly the money of the orders they delivered",
     "author": "Androw Kaoud",
     "website": "https://androwgg.github.io/androw-portfolio/",
-    "license": "LGPL-3",
+    "license": "OPL-1",
     "category": "Inventory/Delivery",
     "depends": ["androw_desk", "mail"],
     "data": [

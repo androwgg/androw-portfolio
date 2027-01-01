@@ -4,7 +4,7 @@
     "summary": "Who came late, who did not come, and a month sheet that closes before the salaries",
     "author": "Androw Kaoud",
     "website": "https://androwgg.github.io/androw-portfolio/",
-    "license": "LGPL-3",
+    "license": "OPL-1",
     "category": "Human Resources/Attendances",
     "depends": ["androw_desk", "hr_attendance"],
     "data": ["security/groups.xml", "security/ir.model.access.csv", "views/shift_views.xml", "views/overview.xml"],

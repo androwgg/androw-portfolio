@@ -4,7 +4,7 @@
     "summary": "Count the drawer by banknote, compare it with the expected cash, and get it approved",
     "author": "Androw Kaoud",
     "website": "https://androwgg.github.io/androw-portfolio/",
-    "license": "LGPL-3",
+    "license": "OPL-1",
     "category": "Accounting/Accounting",
     "depends": ["androw_desk", "mail"],
     "data": [

@@ -4,7 +4,7 @@
     "summary": "Mark the scratches when the car comes in, send a quote the owner answers line by line, and see every lift",
     "author": "Androw Kaoud",
     "website": "https://androwgg.github.io/androw-portfolio/",
-    "license": "LGPL-3",
+    "license": "OPL-1",
     "category": "Services/Repair",
     "depends": ["androw_desk", "mail"],
     "data": [
