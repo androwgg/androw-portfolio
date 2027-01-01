@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="driver_cash.Overview">
+        <div class="desk driver_page">
+            <div class="desk_top"><div><h1>The money on the road</h1><p>Each road is a driver, and each stop is an order.</p></div>
+                <div class="desk_acts"><button type="button" class="btn btn-primary" t-on-click="() => this.go('driver_cash.run_action', { viewType: 'form' })">New run</button></div></div>
+            <div class="nums"><div class="num acc"><b t-esc="n(state.d.road)"/><span>Cash with the drivers</span></div><div class="num good"><b t-esc="n(state.d.safe)"/><span>Handed over today</span></div><div class="num"><b t-esc="state.d.open"/><span>Orders still out</span></div><div class="num bad"><b t-esc="state.d.back"/><span>Returned</span></div></div>
+            <section t-foreach="state.d.runs" t-as="run" t-key="run.id" class="pane lane1" t-att-class="{ over: run.due > run.limit and run.state === 'out', shut: run.state === 'settled' }">
+                <header><span class="face" t-esc="first(run.driver)"/><span><b t-esc="run.driver"/><small dir="ltr" t-esc="run.phone"/></span>
+                    <span t-if="run.state === 'settled'" class="chip good">Money handed over</span><span t-elif="run.due > run.limit" class="chip bad">Over the limit</span></header>
+                <div class="way"><div class="tar"><i t-attf-style="inline-size:{{at(run)}}%"/></div>
+                    <svg class="bike" t-attf-style="inset-inline-start:{{at(run)}}%" viewBox="0 0 64 44" aria-hidden="true"><g t-att-transform="rtl ? 'translate(64 0) scale(-1 1)' : ''"><circle cx="14" cy="34" r="8" fill="#0e1214" stroke="#c5cbca" stroke-width="3"/><circle cx="50" cy="34" r="8" fill="#0e1214" stroke="#c5cbca" stroke-width="3"/><path d="M14 34h22l8-18h6" fill="none" stroke="var(--acc)" stroke-width="5" stroke-linecap="round"/><path d="M44 16l6 18" stroke="var(--acc)" stroke-width="4"/><rect x="3" y="6" width="22" height="17" rx="3" fill="#d9a86a"/><path d="M14 6v17" stroke="#8c6230" stroke-width="2"/><circle cx="35" cy="6" r="5.500" fill="#f1f3ef"/><path d="M33 12l-4 12h10" fill="none" stroke="#f1f3ef" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g></svg>
+                    <ol><li t-foreach="run.parcels" t-as="parcel" t-key="parcel.id" t-att-class="parcel.state" t-attf-style="inset-inline-start:{{(parcel_index + 1) / run.parcels.length * 100}}%" t-att-title="parcel.customer"><i/><small t-esc="parcel.area"/></li></ol></div>
+                <div class="bag1"><svg width="58" height="64" viewBox="0 0 58 64" aria-hidden="true"><defs><clipPath t-att-id="'dcBag' + run.id"><path d="M18 14h22q16 20 16 34 0 14-14 14H16Q2 62 2 48q0-14 16-34z"/></clipPath></defs><g t-attf-clip-path="url(#dcBag{{run.id}})"><rect width="58" height="64" fill="rgba(255,255,255,.12)"/><rect width="58" height="64" t-att-y="64 - fill(run) * .5" t-att-fill="run.due > run.limit ? 'var(--bad)' : 'var(--acc)'"/></g><path d="M18 14l-5-9q16 5 32 0l-5 9z" fill="#c5cbca"/></svg>
+                    <span><b t-esc="n(run.due)"/><small>of <t t-esc="n(run.limit)"/></small></span></div>
+                <button t-if="run.state === 'out' and !run.open" type="button" class="btn btn-primary" t-on-click="() => this.press('delivery.run', [run.id], 'action_settle_exact')">Take the money</button>
+                <button t-else="" type="button" class="btn btn-secondary" t-on-click="() => this.open('delivery.run', run.id)">Open</button>
+            </section>
+            <p t-if="!state.d.runs.length" class="pane nothing">No drivers are out.</p>
+            <div class="desk_row low">
+                <section class="pane w6"><div class="pane_h"><h2>Why orders came back</h2><small>Last 30 days</small></div>
+                    <div class="why"><div t-foreach="state.d.why" t-as="row" t-key="row_index"><span t-esc="row.text"/><i><u t-attf-style="inline-size:{{row.count / state.d.why[0].count * 100}}%"/></i><b t-esc="row.count"/></div><p t-if="!state.d.why.length" class="nothing">Nothing came back.</p></div></section>
+                <section class="pane w6"><div class="pane_h"><h2>Who owes the shop</h2></div>
+                    <div class="rows"><button t-foreach="state.d.owed" t-as="driver" t-key="driver.id" type="button" class="row1" t-on-click="() => this.open('delivery.driver', driver.id)"><span class="face" t-esc="first(driver.name)"/><span class="grow"><b t-esc="driver.name"/></span><span class="amt" dir="ltr" t-esc="n(driver.balance)"/></button><p t-if="!state.d.owed.length" class="nothing">Every driver handed over the exact amount.</p></div></section>
+            </div>
+        </div>
+    </t>
+</templates>

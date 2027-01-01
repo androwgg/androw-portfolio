@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_doctor_reception,doctor reception,model_clinic_doctor,group_reception,1,0,0,0
+access_doctor_manager,doctor manager,model_clinic_doctor,group_manager,1,1,1,1
+access_visit_reception,visit reception,model_clinic_appointment,group_reception,1,1,1,0
+access_visit_manager,visit manager,model_clinic_appointment,group_manager,1,1,1,1

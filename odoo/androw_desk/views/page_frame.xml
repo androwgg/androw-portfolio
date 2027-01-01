@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- a bare page for people without a login: a car owner, a driver. Set `title` and `css`, then fill it. -->
+    <template id="page_frame">&lt;!DOCTYPE html&gt;
+        <html t-att-lang="(request.env.lang or 'en').split('_')[0]" t-att-dir="env['res.lang']._get_data(code=request.env.lang).direction or 'ltr'">
+            <head>
+                <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <title t-esc="title"/>
+                <link rel="stylesheet" t-att-href="css"/>
+            </head>
+            <body><main><t t-out="0"/></main></body>
+        </html>
+    </template>
+</odoo>

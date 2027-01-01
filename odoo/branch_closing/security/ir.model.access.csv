@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_branch_cashier,branch cashier,model_shop_branch,group_cashier,1,0,0,0
+access_branch_manager,branch manager,model_shop_branch,group_manager,1,1,1,1
+access_closing_cashier,closing cashier,model_branch_closing,group_cashier,1,1,1,0
+access_closing_manager,closing manager,model_branch_closing,group_manager,1,1,1,1
+access_count_cashier,count cashier,model_branch_closing_count,group_cashier,1,1,1,1
+access_expense_cashier,expense cashier,model_branch_closing_expense,group_cashier,1,1,1,1

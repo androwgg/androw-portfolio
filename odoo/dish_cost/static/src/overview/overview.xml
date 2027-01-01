@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="dish_cost.Overview">
+        <div class="desk plate_page">
+            <div class="desk_top"><div><h1>What the menu really costs</h1><p>The coloured rim is what each plate is made of.</p></div>
+                <div class="desk_acts"><button type="button" class="btn btn-secondary" t-on-click="() => this.go('dish_cost.ingredient_action')">Ingredients</button><button type="button" class="btn btn-primary" t-on-click="() => this.go('dish_cost.dish_action', { viewType: 'form' })">New dish</button></div></div>
+            <section class="pane what" t-if="item">
+                <div><h2>What if a price goes up?</h2>
+                    <div class="what_pick"><button t-foreach="state.d.items.slice(0, 7)" t-as="one" t-key="one.id" type="button" t-att-aria-pressed="item.id === one.id ? 'true' : 'false'" t-on-click="() => state.item = one.id"><t t-esc="one.name"/><small t-if="one.change" dir="ltr" t-att-class="{ up: one.change > 0 }" t-esc="signed(one.change, '%')"/></button></div>
+                    <label><span><t t-esc="item.name"/> <b dir="ltr" t-esc="signed(state.rise, '%')"/></span><input type="range" min="-30" max="100" step="5" t-model.number="state.rise"/></label></div>
+                <div class="what_sum"><span t-att-class="{ bad: bad }"><b t-esc="bad"/><small>dishes above target</small></span><span><b t-esc="n(average, 1) + '%'"/><small>average cost</small></span></div>
+            </section>
+            <div class="plates">
+                <button t-foreach="plates" t-as="plate" t-key="plate.id" type="button" class="plate" t-att-class="[plate.status, plate.hit ? 'hit' : ''].join(' ')" t-on-click="() => this.open('kitchen.dish', plate.id)">
+                    <span class="dish1"><Ring parts="plate.arcs" size="164" thick="17"><b t-esc="n(plate.share) + '%'"/><small>cost</small></Ring></span>
+                    <span class="plate_t"><b t-esc="plate.name"/><span class="chip" t-att-class="{ good: plate.status === 'good', warn: plate.status === 'tight', bad: plate.status === 'loss' }"><t t-if="plate.status === 'good'">Good</t><t t-elif="plate.status === 'tight'">Above target</t><t t-else="">Sold at a loss</t></span></span>
+                    <span class="plate_n"><span><small>Costs</small><b t-esc="n(plate.cost, 1)"/></span><span><small>Sells for</small><b t-esc="n(plate.price)"/></span><span><small>Should be</small><b t-esc="n(plate.suggested)"/></span></span>
+                    <span class="plate_l"><span t-foreach="plate.legend.slice(0, 3)" t-as="part" t-key="part_index"><i t-attf-style="background:{{part.c}}"/><t t-esc="part.name"/></span></span>
+                </button>
+            </div>
+        </div>
+    </t>
+</templates>

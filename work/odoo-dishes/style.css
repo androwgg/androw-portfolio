@@ -1,0 +1,2 @@
+:root{--hue:#ffb3a1;--hue2:#f58a70;--hi:#35130a}
+.dish{justify-items:center;text-align:center}.dish svg{width:min(230px,70%);filter:drop-shadow(0 14px 18px rgba(0,0,0,.18))}.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 18px}.key li{display:flex;align-items:center;gap:8px}.key i{width:14px;height:14px;border-radius:4px}.key b{margin-inline-start:auto}

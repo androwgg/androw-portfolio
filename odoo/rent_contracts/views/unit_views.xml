@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="unit_kanban" model="ir.ui.view">
+        <field name="name">rent.unit.kanban</field>
+        <field name="model">rent.unit</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="building" records_draggable="0" group_create="0">
+                <field name="status"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between"><field name="name" class="fw-bold fs-5"/>
+                            <field name="status" widget="badge" decoration-success="status == 'rented'" decoration-warning="status == 'ending'" decoration-danger="status == 'free'"/></div>
+                        <span class="text-muted"><field name="kind"/>, <field name="area"/> m²</span>
+                        <field name="tenant_id"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="unit_form" model="ir.ui.view">
+        <field name="name">rent.unit.form</field>
+        <field name="model">rent.unit</field>
+        <field name="arch" type="xml">
+            <form><sheet>
+                <group><group><field name="building"/><field name="name"/></group><group><field name="kind"/><field name="area"/><field name="status" widget="badge"/></group></group>
+                <field name="contract_ids" readonly="1"><list><field name="name"/><field name="tenant_id"/><field name="date_start"/><field name="date_end"/><field name="state"/></list></field>
+            </sheet></form>
+        </field>
+    </record>
+    <record id="unit_action" model="ir.actions.act_window">
+        <field name="name">Units</field><field name="res_model">rent.unit</field><field name="view_mode">kanban,list,form</field>
+    </record>
+    <menuitem id="menu_root" name="Rent" web_icon="rent_contracts,static/description/icon.png" groups="account.group_account_invoice"/>
+    <menuitem id="menu_unit" parent="menu_root" action="unit_action" sequence="1"/>
+    <menuitem id="menu_contract" parent="menu_root" action="contract_action" sequence="2"/>
+    <menuitem id="menu_due" parent="menu_root" action="due_action" sequence="3"/>
+</odoo>

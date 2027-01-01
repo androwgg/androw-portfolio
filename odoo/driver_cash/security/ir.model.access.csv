@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+driver_user,delivery.driver user,model_delivery_driver,group_user,1,0,0,0
+driver_manager,delivery.driver manager,model_delivery_driver,group_manager,1,1,1,1
+run_user,delivery.run user,model_delivery_run,group_user,1,1,1,0
+run_manager,delivery.run manager,model_delivery_run,group_manager,1,1,1,1
+parcel_user,delivery.parcel user,model_delivery_parcel,group_user,1,1,1,1

@@ -1,0 +1,9 @@
+.o_login_auth, body:has(.oe_login_form) { --acc: #d6f25f; }
+body:has(.oe_login_form) {
+    background: radial-gradient(50rem 36rem at 100% 0, rgba(74, 96, 108, .6), transparent 65%), radial-gradient(44rem 36rem at 0 100%, rgba(96, 64, 42, .55), transparent 65%), linear-gradient(160deg, #1d2326, #161818 48%, #1f1813) !important;
+    font-family: "IBM Plex Sans Arabic", sans-serif; color: #f1f3ef;
+    .card { background: rgba(255, 255, 255, .06) !important; border: 1px solid rgba(255, 255, 255, .12) !important; border-radius: 20px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 40px 80px -40px #000; }
+    label, .text-muted, a { color: #c5cbca !important; }
+    .form-control { background: rgba(0, 0, 0, .22); border-color: rgba(255, 255, 255, .16); color: #fff; border-radius: 11px; min-height: 46px; &:focus { border-color: var(--acc); box-shadow: 0 0 0 2px rgba(214, 242, 95, .3); } }
+    .btn-primary { background: var(--acc); border-color: var(--acc); color: #141a0a; border-radius: 11px; min-height: 48px; font-weight: 600; }
+}

@@ -1,0 +1,20 @@
+{
+    "name": "Clinic Queue",
+    "version": "18.0.1.0.0",
+    "summary": "Book without clashes, give every patient a number, and show the turn on a waiting-room screen",
+    "author": "Androw Kaoud",
+    "website": "https://androwgg.github.io/androw-portfolio/",
+    "license": "LGPL-3",
+    "category": "Services/Appointment",
+    "depends": ["androw_desk", "mail", "calendar"],
+    "data": [
+        "security/groups.xml",
+        "security/ir.model.access.csv",
+        "views/appointment_views.xml",
+        "views/doctor_views.xml",
+        "views/screen_templates.xml",
+        "views/overview.xml",
+    ],
+    "assets": {"web.assets_backend": ["clinic_queue/static/src/overview/*"]},
+    "application": True,
+}

@@ -1,0 +1,2 @@
+:root{--hue:#93bfff;--hue2:#5f9bf2;--hi:#081c3c}
+.lane{position:relative;height:64px;border-radius:12px;background:var(--card);border:1px dashed var(--line2);overflow:hidden}.lane i{position:absolute;top:0;bottom:0}.lane .gr{background:#ffe2a3}.lane .in{inset-inline-end:0;background:var(--hue2);border-radius:10px 0 0 10px}[dir=rtl] .lane .in{border-radius:0 10px 10px 0}.lane span{position:absolute;bottom:2px;inset-inline-start:33.3%;font-size:13px;padding-inline-start:4px;font-weight:600}.lane span:last-child{inset-inline-start:auto;inset-inline-end:4px}

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dish_form" model="ir.ui.view">
+        <field name="name">kitchen.dish.form</field>
+        <field name="model">kitchen.dish</field>
+        <field name="arch" type="xml">
+            <form>
+                <header><button name="action_use_suggested" type="object" string="Use the Suggested Price" class="btn-primary" groups="dish_cost.group_manager" invisible="is_base or status == 'good'"/></header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="Dish name"/></h1></div>
+                    <div class="alert alert-danger" role="status" invisible="is_base or status != 'loss'">This dish costs more than its price.</div>
+                    <group>
+                        <group><field name="is_base"/><field name="makes" invisible="not is_base"/><field name="price" invisible="is_base"/><field name="target" invisible="is_base"/></group>
+                        <group><field name="cost" class="fw-bold"/><field name="share" invisible="is_base" digits="[16, 1]"/><field name="margin" invisible="is_base"/><field name="suggested" invisible="is_base"/><field name="status" invisible="1"/><field name="currency_id" invisible="1"/></group>
+                    </group>
+                    <field name="line_ids"><list editable="bottom"><field name="ingredient_id" readonly="base_id"/><field name="base_id" readonly="ingredient_id"/><field name="quantity"/><field name="cost" sum="Cost" digits="[16, 2]"/></list></field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="dish_list" model="ir.ui.view">
+        <field name="name">kitchen.dish.list</field>
+        <field name="model">kitchen.dish</field>
+        <field name="arch" type="xml"><list><field name="name"/><field name="is_base"/><field name="cost"/><field name="price"/><field name="share" digits="[16, 1]"/><field name="margin"/><field name="status" widget="badge" decoration-success="status == 'good'" decoration-warning="status == 'tight'" decoration-danger="status == 'loss'"/><field name="currency_id" column_invisible="1"/></list></field>
+    </record>
+    <record id="dish_action" model="ir.actions.act_window"><field name="name">Dishes</field><field name="res_model">kitchen.dish</field><field name="view_mode">list,form</field></record>
+    <record id="ingredient_list" model="ir.ui.view">
+        <field name="name">kitchen.ingredient.list</field>
+        <field name="model">kitchen.ingredient</field>
+        <field name="arch" type="xml"><list><field name="name"/><field name="pack_size"/><field name="unit"/><field name="pack_price"/><field name="waste"/><field name="unit_cost" digits="[16, 3]"/><field name="change" digits="[16, 1]" decoration-danger="change &gt; 0" decoration-success="change &lt; 0"/><field name="currency_id" column_invisible="1"/></list></field>
+    </record>
+    <record id="ingredient_form" model="ir.ui.view">
+        <field name="name">kitchen.ingredient.form</field>
+        <field name="model">kitchen.ingredient</field>
+        <field name="arch" type="xml">
+            <form><sheet><group><group><field name="name"/><field name="unit"/><field name="pack_size"/></group><group><field name="pack_price"/><field name="waste"/><field name="unit_cost" digits="[16, 3]"/><field name="currency_id" invisible="1"/></group></group>
+                <field name="price_ids"><list><field name="date"/><field name="price"/><field name="size"/><field name="currency_id" column_invisible="1"/></list></field></sheet></form>
+        </field>
+    </record>
+    <record id="ingredient_action" model="ir.actions.act_window"><field name="name">Ingredients</field><field name="res_model">kitchen.ingredient</field><field name="view_mode">list,form</field></record>
+    <menuitem id="menu_root" name="Dish Cost" web_icon="dish_cost,static/description/icon.png" groups="group_user"/>
+    <menuitem id="menu_dish" parent="menu_root" action="dish_action" sequence="1"/>
+    <menuitem id="menu_ingredient" parent="menu_root" action="ingredient_action" sequence="2"/>
+</odoo>

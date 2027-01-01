@@ -36,7 +36,9 @@ const COLOR=/^#[0-9a-f]{3,8}$/i, SLUG=/^[a-z0-9-]+$/,
   tour:['سياحة وتراث','Tourism and heritage',['مصر بتتحكي لضيوفها، بالصورة والحركة.','Egypt told to its guests, with pictures you can move.'],'<path d="M3 20h18M5 20l7-14 7 14M12 6v14M8.500 13h7"/>'],
   hr:['توظيف وموظفين','Hiring and staff',['تعيين وإجازات وشيفتات من غير زعل.','Hiring, leave and shifts without the arguments.'],'<circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M16 5.500a3 3 0 0 1 0 5.500M18 14.500c2 .8 3 2.700 3 5.500"/>'],
   dev:['أدوات مبرمجين','Developer tools',['الأدوات اللي بفتحها كل يوم، بشرح عربي.','Tools I open every day, explained in Arabic.'],'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.500 4l-3 16"/>'],
-  art:['فن وزخرفة','Art and patterns',['رسم بيطلع من معادلة، وتحمّله وتطبعه.','Drawings that grow out of a rule, ready to save and print.'],'<path d="M12 3l2.200 5.300L19.500 6l-2.300 5.300L21 13l-4.800 1.500.8 5.500-5-3.200L7 20l.8-5.500L3 13l3.800-1.700L4.500 6l5.300 2.300z"/>']},
+  art:['فن وزخرفة','Art and patterns',['رسم بيطلع من معادلة، وتحمّله وتطبعه.','Drawings that grow out of a rule, ready to save and print.'],'<path d="M12 3l2.200 5.300L19.500 6l-2.300 5.300L21 13l-4.800 1.500.8 5.500-5-3.200L7 20l.8-5.500L3 13l3.800-1.700L4.500 6l5.300 2.300z"/>'],
+  odoo:['موديولات Odoo','Odoo modules',['إضافات لـ Odoo 18 بقاعدة بيانات واختبارات، وشاشة رئيسية مرسومة لكل واحدة.','Odoo 18 add-ons with a real database, tests and a drawn home screen for each.'],'<circle cx="7.500" cy="12" r="4"/><circle cx="16.500" cy="7.500" r="3.500"/><circle cx="16.500" cy="17" r="3"/>'],
+  stack:['تقنيات الشركات','Company stacks',['نفس اللي الشركات بتطلبه في إعلانات الوظايف، كل تقنية في مشروع صغير كامل.','What companies ask for in job ads, each one in a small complete project.'],'<path d="M12 3l9 4.500-9 4.500-9-4.500zM3 12l9 4.500 9-4.500M3 16.500L12 21l9-4.500"/>']},
   CATS={health:['صحة وعيادات','Health'],food:['مطاعم وأكل','Food'],trade:['تجارة وتوزيع','Trade'],edu:['تعليم','Education'],cars:['عربيات','Cars'],beauty:['جمال ورياضة','Beauty and sport'],build:['عقارات ومقاولات','Property and building'],farm:['زراعة وصناعة','Farming and industry'],social:['خير ومناسبات','Charity and events'],office:['خدمات وشركات','Services']};
 for(const p of P){
   if(!SLUG.test(p.slug))throw new Error('bad slug '+p.slug);
@@ -82,7 +84,9 @@ const SVC={auto:['بوت واتساب، تذكير بالمواعيد، تأكي
   tour:['موقع لمركبك أو فندقك أو شركتك، وأداة للمرشد، وتجربة تفاعلية للمتحف.','A site for your boat, hotel or agency, a tool for the guide, a piece for the museum.'],
   hr:['تقديم وإجازات وشيفتات ومرتبات في مكان واحد، بقواعد شركتك.','Applications, leave, shifts and pay in one place, by your company rules.'],
   dev:['أداة داخلية لفريقك بدل المواقع اللي بترفعوا عليها بيانات الشغل.','An internal tool for your team, so work data stays off random websites.'],
-  art:['زخارف وبوسترات وباترونات تتولد بألوانك، جاهزة للقص أو الطباعة.','Patterns, posters and charts made in your colours, ready to cut or print.']};
+  art:['زخارف وبوسترات وباترونات تتولد بألوانك، جاهزة للقص أو الطباعة.','Patterns, posters and charts made in your colours, ready to cut or print.'],
+  odoo:['موديول على مقاس شغلك فوق Odoo: شاشات وصلاحيات وتقارير PDF بالعربي.','A module made for your work on top of Odoo: screens, access rules and Arabic PDF reports.'],
+  stack:['API أو واجهة بالتقنية اللي فريقك شغال بيها، ومعاها اختباراتها.','An API or a front end in the technology your team already uses, with its tests.']};
 const DW=[480,800,1200], MW=[300,520];
 const shot=(s,t,w)=>`assets/shots/${s}-${t}${w}.webp`;
 const srcset=(s,t,ws)=>ws.map(w=>`${shot(s,t,w)} ${w}w`).join(', ');

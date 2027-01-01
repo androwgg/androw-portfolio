@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="closing_form" model="ir.ui.view">
+        <field name="name">branch.closing.form</field>
+        <field name="model">branch.closing</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                            groups="branch_closing.group_manager" invisible="state != 'submitted'"/>
+                    <button name="action_recount" type="object" string="Send Back for Recount"
+                            groups="branch_closing.group_manager" invisible="state != 'submitted'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <div class="alert alert-success" role="status" invisible="difference != 0 or counted_cash == 0">The drawer matches to the pound.</div>
+                    <div class="alert alert-danger" role="status" invisible="not needs_reason or counted_cash == 0">
+                        The difference is <field name="difference" readonly="1" class="fw-bold"/>. Write the reason before you submit.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="branch_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="cashier_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="approved_by_id" invisible="state != 'approved'"/>
+                        </group>
+                        <group>
+                            <field name="opening_float" readonly="state != 'draft'"/>
+                            <field name="cash_sales" readonly="state != 'draft'"/>
+                            <field name="paid_out"/>
+                            <field name="expected_cash" class="fw-bold"/>
+                            <field name="counted_cash" class="fw-bold"/>
+                            <field name="difference" decoration-danger="difference &lt; 0" decoration-warning="difference &gt; 0" class="fw-bold"/>
+                            <field name="needs_reason" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="reason" placeholder="For example: a refund was paid and not recorded" readonly="state != 'draft'"
+                           invisible="not needs_reason and not reason" nolabel="1"/>
+                    <notebook>
+                        <page string="Banknotes" name="count">
+                            <field name="count_ids" readonly="state != 'draft'">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="banknote" readonly="1" force_save="1"/>
+                                    <field name="quantity"/>
+                                    <field name="subtotal" sum="Counted"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Cash Paid Out" name="expenses">
+                            <field name="expense_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="amount" sum="Paid out"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="closing_list" model="ir.ui.view">
+        <field name="name">branch.closing.list</field>
+        <field name="model">branch.closing</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="needs_reason">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="branch_id"/>
+                <field name="cashier_id" widget="many2one_avatar_user"/>
+                <field name="expected_cash" sum="Expected"/>
+                <field name="counted_cash" sum="Counted"/>
+                <field name="difference" sum="Difference"/>
+                <field name="state" widget="badge" decoration-success="state == 'approved'" decoration-info="state == 'submitted'"/>
+                <field name="needs_reason" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="closing_graph" model="ir.ui.view">
+        <field name="name">branch.closing.graph</field>
+        <field name="model">branch.closing</field>
+        <field name="arch" type="xml">
+            <graph type="bar" stacked="0">
+                <field name="date" interval="day"/>
+                <field name="branch_id"/>
+                <field name="difference" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="closing_search" model="ir.ui.view">
+        <field name="name">branch.closing.search</field>
+        <field name="model">branch.closing</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="branch_id"/>
+                <field name="cashier_id"/>
+                <filter name="to_approve" string="Waiting for approval" domain="[('state', '=', 'submitted')]"/>
+                <filter name="short" string="Short of cash" domain="[('difference', '&lt;', 0)]"/>
+                <separator/>
+                <filter name="date" date="date"/>
+                <group>
+                    <filter name="by_branch" string="Branch" context="{'group_by': 'branch_id'}"/>
+                    <filter name="by_cashier" string="Cashier" context="{'group_by': 'cashier_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="closing_action" model="ir.actions.act_window">
+        <field name="name">Daily Closings</field>
+        <field name="res_model">branch.closing</field>
+        <field name="view_mode">list,form,graph</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Close your first day</p>
+            <p>Count the drawer by banknote and Odoo compares it with the cash that should be there.</p></field>
+    </record>
+    <menuitem id="menu_root" name="Daily Closing" web_icon="branch_closing,static/description/icon.png" groups="group_cashier"/>
+    <menuitem id="menu_closing" parent="menu_root" action="closing_action" sequence="1"/>
+</odoo>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_schedule" model="ir.actions.report">
+        <field name="name">Installment Schedule</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sale_installments.report_schedule</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+    </record>
+    <template id="report_schedule">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Installment schedule for <span t-field="doc.name"/></h2>
+                        <div class="small text-muted">Customer</div>
+                        <div class="mb-3 fw-bold" t-field="doc.partner_id"/>
+                        <table class="table table-sm">
+                            <thead><tr><th>No.</th><th>Due date</th><th class="text-end">Amount</th><th class="text-end">Collected</th><th class="text-end">Still due</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.installment_ids" t-as="line">
+                                    <td><t t-if="line.sequence" t-out="line.sequence"/><t t-else="">Down payment</t></td>
+                                    <td><span t-field="line.due_date"/></td>
+                                    <td class="text-end"><span t-field="line.amount"/></td>
+                                    <td class="text-end"><span t-field="line.paid"/></td>
+                                    <td class="text-end"><span t-field="line.residual"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="text-end"><strong>Still to collect: <span t-field="doc.installment_due"/></strong></p>
+                        <div class="row mt-5"><div class="col-6">Customer signature</div><div class="col-6">Seller signature</div></div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

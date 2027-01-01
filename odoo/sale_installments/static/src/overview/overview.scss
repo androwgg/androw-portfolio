@@ -1,0 +1,10 @@
+.pay_page {
+    .tubes { display: grid; grid-template-columns: repeat(12, minmax(42px, 1fr)); gap: 8px; overflow-x: auto; padding-bottom: 4px;
+        button { background: none; border: 0; border-radius: 14px; color: inherit; padding: 8px 2px; display: grid; gap: 8px; justify-items: center; transition: background .15s; &:hover { background: var(--g1); } &[aria-pressed="true"] { background: var(--g2); } b { font-size: 13px; font-weight: 500; height: 20px; } small { font-size: 13px; color: var(--mute); } &.now small { color: var(--on-acc); background: var(--acc); border-radius: 7px; padding: 1px 8px; font-weight: 600; } } }
+    .tube { width: 100%; max-width: 40px; height: 210px; border-radius: 13px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(90deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .02) 35%, rgba(255, 255, 255, .02) 75%, rgba(255, 255, 255, .08)); i { display: block; transition: height .6s var(--ease); } .paid { background: linear-gradient(90deg, #7ae8b8, #37b57e); } .late { background: linear-gradient(90deg, #ffa39b, #e5594e); } .left { background: rgba(255, 255, 255, .24); } }
+    .k_left { background: rgba(255, 255, 255, .3); }
+    .pay_ring { display: grid; justify-items: center; align-content: space-between; gap: 14px; h2 { justify-self: start; } }
+    .pay_two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; span { background: var(--g2); border-radius: 13px; padding: 10px 13px; } small { display: block; color: var(--mute); font-size: 13px; } b { font-size: 19px; font-weight: 600; } .bad b { color: var(--bad); } }
+    .date_tile { display: grid; place-items: center; width: 46px; border-radius: 11px; background: color-mix(in srgb, var(--acc) 18%, transparent); color: var(--acc); padding: 4px 0; b { font-size: 18px; line-height: 1.1; font-weight: 600; } small { font-size: 13px; } }
+    @media (max-width: 575px) { .row1 { flex-wrap: wrap; .grow { flex-basis: 60%; } } }
+}

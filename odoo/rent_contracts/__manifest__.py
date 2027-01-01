@@ -1,0 +1,20 @@
+{
+    "name": "Rent Contracts",
+    "version": "18.0.1.0.0",
+    "summary": "Rent with a yearly increase, dues worked out to the end of the contract, and invoices made on time",
+    "author": "Androw Kaoud",
+    "website": "https://androwgg.github.io/androw-portfolio/",
+    "license": "LGPL-3",
+    "category": "Real Estate",
+    "depends": ["androw_desk", "account"],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/rules.xml",
+        "data/data.xml",
+        "views/contract_views.xml",
+        "views/unit_views.xml",
+        "views/overview.xml",
+    ],
+    "assets": {"web.assets_backend": ["rent_contracts/static/src/overview/*"]},
+    "application": True,
+}

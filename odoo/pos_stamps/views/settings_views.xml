@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="settings_form" model="ir.ui.view">
+        <field name="name">res.config.settings.stamps</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='pos_pricing_section']" position="inside">
+                <setting string="Stamp card" help="Paid cups before one is free. 0 turns it off."><field name="pos_stamps_needed"/></setting>
+            </xpath>
+        </field>
+    </record>
+    <record id="product_form" model="ir.ui.view">
+        <field name="name">product.template.form.stamp</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='options']" position="inside">
+                <span class="d-inline-flex" invisible="not sale_ok"><field name="gives_stamp"/><label for="gives_stamp"/></span>
+            </xpath>
+        </field>
+    </record>
+</odoo>

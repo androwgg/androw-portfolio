@@ -1,0 +1,12 @@
+.plate_page {
+    .what { display: grid; grid-template-columns: 1fr auto; gap: 18px 34px; align-items: center; margin-bottom: 16px; h2 { margin-bottom: 12px; } label { display: grid; gap: 4px; margin-top: 14px; b { color: var(--acc); } input { width: 100%; accent-color: var(--acc); height: 28px; } } }
+    .what_pick { display: flex; flex-wrap: wrap; gap: 6px; button { border: 1px solid transparent; background: var(--g2); color: var(--ink); border-radius: 10px; min-height: 40px; padding: 0 13px; display: flex; gap: 7px; align-items: center; &[aria-pressed="true"] { background: var(--acc); color: var(--on-acc); font-weight: 600; small, small.up { color: inherit; } } small { color: var(--good); font-size: 13px; &.up { color: #ffa39b; } } } }
+    .what_sum { display: flex; gap: 26px; b { display: block; font-size: 32px; font-weight: 600; line-height: 1.2; } small { color: var(--mute); font-size: 13px; } .bad b { color: var(--bad); } }
+    .plates { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: 16px; }
+    .plate { border: 1px solid var(--line); border-radius: 22px; background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .022) 0 2px, transparent 2px 9px), var(--g1); color: inherit; padding: 18px 16px 15px; display: grid; gap: 13px; text-align: start; transition: border-color .15s, transform .2s var(--ease); &:hover { transform: translateY(-3px); border-color: rgba(255, 255, 255, .3); } &.loss { border-color: rgba(255, 122, 112, .7); } &.hit { box-shadow: 0 0 0 2px color-mix(in srgb, var(--acc) 60%, transparent); } }
+    .dish1 { justify-self: center; border-radius: 50%; padding: 9px; background: radial-gradient(circle, #f6f1e7 0 47%, #e8dfcf 48% 51%, #f6f1e7 52%); box-shadow: 0 18px 26px -14px #000, inset 0 0 0 3px #fff; .ring .in { b { color: #2b1b12; } small { color: #6c5444; } } .ring circle:first-child { stroke: rgba(70, 45, 25, .14); } }
+    .plate_t { display: flex; justify-content: space-between; align-items: center; gap: 8px; > b { font-weight: 600; font-size: 16px; } }
+    .plate_n { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; small { display: block; color: var(--mute); font-size: 13px; } b { font-size: 18px; font-weight: 600; } }
+    .plate_l { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: var(--mute); i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 5px; } }
+    @media (max-width: 767px) { .what { grid-template-columns: 1fr; } }
+}

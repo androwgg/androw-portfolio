@@ -1,0 +1,810 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* garage_jobs
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+
+#. module: garage_jobs
+#. odoo-python
+#: code:addons/garage_jobs/models/garage_job.py:0
+msgid "%(car)s is still on %(lift)s."
+msgstr "%(car)s لسه على %(lift)s."
+
+#. module: garage_jobs
+#. odoo-python
+#: code:addons/garage_jobs/models/garage_job.py:0
+msgid "%(name)s answered the quote: %(yes)s of %(all)s lines approved."
+msgstr "%(name)s رد على عرض السعر: وافق على %(yes)s بنود من %(all)s."
+
+#. module: garage_jobs
+#. odoo-python
+#: code:addons/garage_jobs/models/garage_job.py:0
+msgid "%(name)s is already “%(state)s”."
+msgstr "%(name)s حالته بالفعل «%(state)s»."
+
+#. module: garage_jobs
+#: model:ir.model.fields,help:garage_jobs.field_garage_car__color
+msgid "A CSS colour, used to draw the car."
+msgstr "لون العربية في الرسمة."
+
+#. module: garage_jobs
+#. odoo-javascript
+#: code:addons/garage_jobs/static/src/overview/overview.xml:0
+msgid "A car came in"
+msgstr "استلام عربية"
+
+#. module: garage_jobs
+#: model:ir.model.constraint,message:garage_jobs.constraint_garage_car_plate_uniq
+msgid "A car with this plate is already registered."
+msgstr "فيه عربية متسجلة بنفس النمرة."
+
+#. module: garage_jobs
+#. odoo-javascript
+#: code:addons/garage_jobs/static/src/overview/overview.xml:0
+msgid ""
+"A raised car is being fixed. A car on the ground waits for its owner's "
+"answer."
+msgstr "العربية المرفوعة بتتصلح، واللي على الأرض مستنية رد صاحبها."
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_bay__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: garage_jobs
+#. odoo-python
+#: code:addons/garage_jobs/models/garage_job.py:0
+msgid "Add the work and parts first."
+msgstr "ضيف الشغل وقطع الغيار الأول."
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job_line__answer
+msgid "Answer"
+msgstr "الرد"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__answered_by
+msgid "Answered By"
+msgstr "اللي رد"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__answered_on
+msgid "Answered On"
+msgstr "وقت الرد"
+
+#. module: garage_jobs
+#. odoo-javascript
+#: code:addons/garage_jobs/static/src/overview/overview.xml:0
+msgid "Approved work in the garage"
+msgstr "شغل متوافق عليه في الورشة"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: garage_jobs
+#. odoo-javascript
+#: code:addons/garage_jobs/static/src/overview/overview.xml:0
+#: model:ir.model.fields.selection,name:garage_jobs.selection__garage_job__state__working
+msgid "Being fixed"
+msgstr "بتتصلح"
+
+#. module: garage_jobs
+#. odoo-javascript
+#: code:addons/garage_jobs/static/src/marks/car_marks.js:0
+msgid "Broken"
+msgstr "كسر"
+
+#. module: garage_jobs
+#: model_terms:ir.ui.view,arch_db:garage_jobs.car_form
+msgid "Came In"
+msgstr "دخلت يوم"
+
+#. module: garage_jobs
+#: model_terms:ir.ui.view,arch_db:garage_jobs.quote_page
+msgid "Can wait"
+msgstr "ممكن تستنى"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job_line__urgent
+msgid "Cannot Wait"
+msgstr "مستعجل"
+
+#. module: garage_jobs
+#: model_terms:ir.ui.view,arch_db:garage_jobs.quote_page
+msgid "Cannot wait"
+msgstr "مينفعش يستنى"
+
+#. module: garage_jobs
+#: model:ir.model,name:garage_jobs.model_garage_car
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_car__model
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__car_id
+msgid "Car"
+msgstr "العربية"
+
+#. module: garage_jobs
+#: model_terms:ir.ui.view,arch_db:garage_jobs.job_form
+msgid "Car Is Ready"
+msgstr "العربية جاهزة"
+
+#. module: garage_jobs
+#. odoo-javascript
+#: code:addons/garage_jobs/static/src/overview/overview.xml:0
+msgid "Car is ready"
+msgstr "العربية جاهزة"
+
+#. module: garage_jobs
+#: model:ir.actions.act_window,name:garage_jobs.car_action
+#: model:ir.ui.menu,name:garage_jobs.menu_car
+msgid "Cars"
+msgstr "العربيات"
+
+#. module: garage_jobs
+#: model:ir.model.constraint,message:garage_jobs.constraint_garage_job_line_positive
+msgid "Check the quantity and the price."
+msgstr "راجع الكمية والسعر."
+
+#. module: garage_jobs
+#: model:ir.model.fields.selection,name:garage_jobs.selection__garage_job__state__in
+msgid "Checked in"
+msgstr "اتستلمت"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_car__color
+msgid "Color"
+msgstr "اللون"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_bay__create_uid
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_car__create_uid
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__create_uid
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job_line__create_uid
+msgid "Created by"
+msgstr "أنشأه"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_bay__create_date
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_car__create_date
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__create_date
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job_line__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__currency_id
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job_line__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: garage_jobs
+#: model:ir.model.fields.selection,name:garage_jobs.selection__garage_job__state__out
+msgid "Delivered"
+msgstr "اتسلّم"
+
+#. module: garage_jobs
+#. odoo-javascript
+#: code:addons/garage_jobs/static/src/marks/car_marks.js:0
+msgid "Dent"
+msgstr "خبطة"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job_line__name
+msgid "Description"
+msgstr "الوصف"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_bay__display_name
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_car__display_name
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__display_name
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job_line__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__message_follower_ids
+msgid "Followers"
+msgstr "المتابعين"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعين (الشركاء)"
+
+#. module: garage_jobs
+#: model:ir.model.fields,help:garage_jobs.field_garage_job__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة من Font awesome مثل fa-tasks"
+
+#. module: garage_jobs
+#: model_terms:ir.ui.view,arch_db:garage_jobs.job_form
+msgid "For example: a noise when braking"
+msgstr "مثلاً: صوت وأنا بفرمل"
+
+#. module: garage_jobs
+#: model:ir.ui.menu,name:garage_jobs.menu_root
+msgid "Garage"
+msgstr "الورشة"
+
+#. module: garage_jobs
+#: model:ir.model,name:garage_jobs.model_garage_job
+msgid "Garage Job"
+msgstr "شغلانة في الورشة"
+
+#. module: garage_jobs
+#: model:res.groups,name:garage_jobs.group_manager
+msgid "Garage: Manager"
+msgstr "الورشة: مدير"
+
+#. module: garage_jobs
+#: model:res.groups,name:garage_jobs.group_user
+msgid "Garage: Reception"
+msgstr "الورشة: استقبال"
+
+#. module: garage_jobs
+#: model_terms:ir.ui.view,arch_db:garage_jobs.job_form
+msgid "Hand It Over"
+msgstr "تسليم العربية"
+
+#. module: garage_jobs
+#. odoo-javascript
+#: code:addons/garage_jobs/static/src/overview/overview.xml:0
+msgid "Hand it over"
+msgstr "سلّمها"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__has_message
+msgid "Has Message"
+msgstr "فيه رسالة"
+
+#. module: garage_jobs
+#: model:ir.model,name:garage_jobs.model_desk_home
+msgid "Home Screen"
+msgstr "الشاشة الرئيسية"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_bay__id
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_car__id
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__id
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job_line__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: garage_jobs
+#: model:ir.model.fields,help:garage_jobs.field_garage_job__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة توضح نشاط استثنائي."
+
+#. module: garage_jobs
+#: model:ir.model.fields,help:garage_jobs.field_garage_job__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "لو متعلّم، فيه رسايل جديدة محتاجة تشوفها."
+
+#. module: garage_jobs
+#: model:ir.model.fields,help:garage_jobs.field_garage_job__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "لو متعلّم، فيه رسايل موصلتش."
+
+#. module: garage_jobs
+#: model_terms:ir.ui.view,arch_db:garage_jobs.job_search
+msgid "In the garage"
+msgstr "في الورشة"
+
+#. module: garage_jobs
+#. odoo-javascript
+#: code:addons/garage_jobs/static/src/overview/overview.xml:0
+msgid "In the yard"
+msgstr "في الحوش"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job_line__job_id
+msgid "Job"
+msgstr "الشغلانة"
+
+#. module: garage_jobs
+#: model:ir.actions.act_window,name:garage_jobs.job_action
+#: model:ir.ui.menu,name:garage_jobs.menu_job
+msgid "Jobs"
+msgstr "الشغل"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__kilometers
+msgid "Kilometers"
+msgstr "العداد (كم)"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job_line__kind
+msgid "Kind"
+msgstr "النوع"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_car__kilometers
+msgid "Last Reading (km)"
+msgstr "آخر قراية (كم)"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_bay__write_uid
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_car__write_uid
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__write_uid
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job_line__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_bay__write_date
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_car__write_date
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__write_date
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job_line__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: garage_jobs
+#: model:ir.model,name:garage_jobs.model_garage_bay
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__bay_id
+msgid "Lift"
+msgstr "الرافعة"
+
+#. module: garage_jobs
+#: model:ir.actions.act_window,name:garage_jobs.bay_action
+#: model:ir.ui.menu,name:garage_jobs.menu_bay
+msgid "Lifts"
+msgstr "الروافع"
+
+#. module: garage_jobs
+#: model:ir.model.fields,help:garage_jobs.field_garage_car__model
+msgid "Make and model."
+msgstr "الماركة والموديل."
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__marks
+msgid "Marks on the Car"
+msgstr "علامات على العربية"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في توصيل الرسالة"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "آخر موعد لنشاطي"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_bay__name
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "آخر موعد للنشاط التالي"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: garage_jobs
+#: model:ir.model.fields.selection,name:garage_jobs.selection__garage_job_line__answer__no
+msgid "No"
+msgstr "لأ"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: garage_jobs
+#: model:ir.model.fields,help:garage_jobs.field_garage_job__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل اللي محتاجة إجراء"
+
+#. module: garage_jobs
+#: model:ir.model.fields,help:garage_jobs.field_garage_job__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل اللي موصلتش"
+
+#. module: garage_jobs
+#. odoo-python
+#: code:addons/garage_jobs/models/garage_job.py:0
+msgid "Only the owner answers the quote."
+msgstr "صاحب العربية بس اللي يرد على عرض السعر."
+
+#. module: garage_jobs
+#: model:ir.model.fields,help:garage_jobs.field_garage_job__total
+msgid "Only what the owner said yes to."
+msgstr "اللي صاحب العربية وافق عليه بس."
+
+#. module: garage_jobs
+#. odoo-javascript
+#: code:addons/garage_jobs/static/src/overview/overview.xml:0
+msgid "Open"
+msgstr "فتح"
+
+#. module: garage_jobs
+#: model_terms:ir.ui.view,arch_db:garage_jobs.job_form
+msgid "Open the Quote Page"
+msgstr "افتح صفحة عرض السعر"
+
+#. module: garage_jobs
+#: model:ir.actions.client,name:garage_jobs.overview_action
+#: model:ir.ui.menu,name:garage_jobs.menu_overview
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_car__owner_id
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__owner_id
+msgid "Owner"
+msgstr "صاحب العربية"
+
+#. module: garage_jobs
+#: model:ir.model.fields.selection,name:garage_jobs.selection__garage_job_line__kind__part
+msgid "Part"
+msgstr "قطعة غيار"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_car__phone
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__phone
+msgid "Phone"
+msgstr "التليفون"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_car__plate
+msgid "Plate"
+msgstr "النمرة"
+
+#. module: garage_jobs
+#. odoo-javascript
+#: code:addons/garage_jobs/static/src/marks/car_marks.xml:0
+msgid "Press the car where the mark is. Press a mark to remove it."
+msgstr "دوس على مكان العلامة في العربية. ولو دوست على العلامة نفسها تتشال."
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job_line__price
+msgid "Price"
+msgstr "السعر"
+
+#. module: garage_jobs
+#. odoo-javascript
+#: code:addons/garage_jobs/static/src/overview/overview.xml:0
+msgid "Promised"
+msgstr "ميعاد التسليم"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__promised
+msgid "Promised For"
+msgstr "ميعاد التسليم"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job_line__quantity
+msgid "Quantity"
+msgstr "العدد"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__asked_total
+msgid "Quote"
+msgstr "عرض السعر"
+
+#. module: garage_jobs
+#: model:ir.model.fields.selection,name:garage_jobs.selection__garage_job__state__ready
+msgid "Ready"
+msgstr "جاهزة"
+
+#. module: garage_jobs
+#. odoo-javascript
+#: code:addons/garage_jobs/static/src/overview/overview.xml:0
+msgid "Ready to go"
+msgstr "جاهزة للتسليم"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__activity_user_id
+msgid "Responsible User"
+msgstr "المسؤول"
+
+#. module: garage_jobs
+#. odoo-javascript
+#: code:addons/garage_jobs/static/src/marks/car_marks.js:0
+msgid "Scratch"
+msgstr "خدش"
+
+#. module: garage_jobs
+#: model:ir.model.fields,help:garage_jobs.field_garage_job__marks
+msgid "Scratches and dents that were there when the car came in."
+msgstr "الخدوش والخبطات اللي كانت موجودة وقت الاستلام."
+
+#. module: garage_jobs
+#. odoo-javascript
+#: code:addons/garage_jobs/static/src/overview/overview.xml:0
+msgid "See the quote page"
+msgstr "شوف صفحة عرض السعر"
+
+#. module: garage_jobs
+#: model_terms:ir.ui.view,arch_db:garage_jobs.quote_page
+msgid "Send my answer"
+msgstr "ابعت ردي"
+
+#. module: garage_jobs
+#: model_terms:ir.ui.view,arch_db:garage_jobs.job_form
+msgid "Send the Quote"
+msgstr "ابعت عرض السعر"
+
+#. module: garage_jobs
+#. odoo-javascript
+#: code:addons/garage_jobs/static/src/overview/overview.xml:0
+msgid "Send the quote"
+msgstr "ابعت عرض السعر"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_bay__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: garage_jobs
+#: model:ir.model.fields,help:garage_jobs.field_garage_job__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "الحالة حسب الأنشطة\nمتأخر: ميعاده فات\nاليوم: ميعاده النهارده\nمخطط: أنشطة جاية."
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job_line__subtotal
+msgid "Subtotal"
+msgstr "الإجمالي"
+
+#. module: garage_jobs
+#. odoo-javascript
+#: code:addons/garage_jobs/static/src/overview/overview.xml:0
+msgid "The garage floor"
+msgstr "أرضية الورشة"
+
+#. module: garage_jobs
+#. odoo-python
+#: code:addons/garage_jobs/models/garage_job.py:0
+msgid "The marks on the car are not valid."
+msgstr "العلامات على العربية مش مظبوطة."
+
+#. module: garage_jobs
+#. odoo-python
+#: code:addons/garage_jobs/models/garage_job.py:0
+msgid "The marks were recorded when the car came in and cannot change now."
+msgstr "العلامات اتسجلت وقت الاستلام ومينفعش تتغير دلوقت."
+
+#. module: garage_jobs
+#. odoo-python
+#: code:addons/garage_jobs/models/garage_job.py:0
+msgid "The owner already answered this line. Add a new one instead."
+msgstr "صاحب العربية رد على البند ده خلاص. ضيف بند جديد."
+
+#. module: garage_jobs
+#. odoo-python
+#: code:addons/garage_jobs/models/garage_job.py:0
+msgid "The owner already said yes to this line."
+msgstr "صاحب العربية وافق على البند ده خلاص."
+
+#. module: garage_jobs
+#. odoo-python
+#: code:addons/garage_jobs/models/garage_job.py:0
+msgid ""
+"The owner did not answer every line yet. Ask again, or remove what is not "
+"needed."
+msgstr "صاحب العربية لسه مردش على كل البنود. ابعتله تاني، أو شيل اللي مش محتاجه."
+
+#. module: garage_jobs
+#. odoo-python
+#: code:addons/garage_jobs/models/garage_job.py:0
+msgid ""
+"The quote is with the owner or the job is finished, so its lines are closed."
+msgstr "العرض عند صاحب العربية أو الشغل خلص، فالبنود مقفولة."
+
+#. module: garage_jobs
+#: model:ir.model.constraint,message:garage_jobs.constraint_garage_job_kilometers_positive
+msgid "The reading cannot be negative."
+msgstr "العداد مينفعش يكون بالسالب."
+
+#. module: garage_jobs
+#: model_terms:ir.ui.view,arch_db:garage_jobs.quote_thanks
+msgid "The work you agreed to"
+msgstr "الشغل اللي وافقت عليه"
+
+#. module: garage_jobs
+#. odoo-python
+#: code:addons/garage_jobs/models/garage_job.py:0
+msgid "There is no open quote on this job."
+msgstr "مفيش عرض سعر مفتوح على الشغلانة دي."
+
+#. module: garage_jobs
+#. odoo-python
+#: code:addons/garage_jobs/models/garage_job.py:0
+msgid "This car was already at %s km on an earlier visit."
+msgstr "العربية كانت على %s كم في زيارة قبل كده."
+
+#. module: garage_jobs
+#. odoo-javascript
+#: code:addons/garage_jobs/static/src/overview/overview.xml:0
+msgid "This lift is free"
+msgstr "الرافعة فاضية"
+
+#. module: garage_jobs
+#: model_terms:ir.ui.view,arch_db:garage_jobs.quote_page
+msgid "Tick what you agree to. Nothing is done without your yes."
+msgstr "علّم على اللي موافق عليه. مفيش حاجة هتتعمل من غير موافقتك."
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__total
+msgid "To Pay"
+msgstr "المطلوب دفعه"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__token
+msgid "Token"
+msgstr "الرمز"
+
+#. module: garage_jobs
+#: model_terms:ir.ui.view,arch_db:garage_jobs.job_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: garage_jobs
+#: model:ir.model.fields,help:garage_jobs.field_garage_job__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي."
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__unanswered
+msgid "Unanswered"
+msgstr "من غير رد"
+
+#. module: garage_jobs
+#. odoo-python
+#: code:addons/garage_jobs/models/garage_job.py:0
+msgid "Use the buttons to move a job forward."
+msgstr "استخدم الزراير عشان تنقل الشغلانة."
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_car__job_ids
+msgid "Visits"
+msgstr "الزيارات"
+
+#. module: garage_jobs
+#. odoo-javascript
+#: code:addons/garage_jobs/static/src/overview/overview.xml:0
+#: model:ir.model.fields.selection,name:garage_jobs.selection__garage_job__state__waiting
+msgid "Waiting for the owner"
+msgstr "مستنية رد صاحبها"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__complaint
+msgid "What the Owner Says"
+msgstr "شكوى صاحب العربية"
+
+#. module: garage_jobs
+#: model:ir.model.fields.selection,name:garage_jobs.selection__garage_job_line__kind__labour
+msgid "Work"
+msgstr "مصنعية"
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_job__line_ids
+#: model_terms:ir.ui.view,arch_db:garage_jobs.job_form
+msgid "Work and Parts"
+msgstr "الشغل وقطع الغيار"
+
+#. module: garage_jobs
+#: model:ir.model,name:garage_jobs.model_garage_job_line
+msgid "Work or Part"
+msgstr "شغل أو قطعة غيار"
+
+#. module: garage_jobs
+#: model_terms:ir.ui.view,arch_db:garage_jobs.quote_page
+msgid "Write your name so the garage knows who answered."
+msgstr "اكتب اسمك عشان الورشة تعرف مين اللي رد."
+
+#. module: garage_jobs
+#: model:ir.model.fields,field_description:garage_jobs.field_garage_car__year
+msgid "Year"
+msgstr "سنة الصنع"
+
+#. module: garage_jobs
+#: model:ir.model.fields.selection,name:garage_jobs.selection__garage_job_line__answer__yes
+msgid "Yes"
+msgstr "أيوه"
+
+#. module: garage_jobs
+#: model_terms:ir.ui.view,arch_db:garage_jobs.quote_thanks
+msgid "Your answer arrived"
+msgstr "ردك وصل"
+
+#. module: garage_jobs
+#: model_terms:ir.ui.view,arch_db:garage_jobs.quote_thanks
+msgid "Your car is promised for"
+msgstr "عربيتك هتكون جاهزة"
+
+#. module: garage_jobs
+#: model_terms:ir.ui.view,arch_db:garage_jobs.quote_page
+msgid "Your name"
+msgstr "اسمك"
+
+#. module: garage_jobs
+#. odoo-python
+#: code:addons/garage_jobs/models/overview.py:0
+msgid "cars in the garage"
+msgstr "عربيات في الورشة"
+
+#. module: garage_jobs
+#. odoo-javascript
+#: code:addons/garage_jobs/static/src/marks/car_marks.xml:0
+msgid "marks when the car came in"
+msgstr "علامات وقت الاستلام"

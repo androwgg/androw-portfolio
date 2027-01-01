@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="visit_form" model="ir.ui.view">
+        <field name="name">clinic.appointment.form</field>
+        <field name="model">clinic.appointment</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_arrive" type="object" string="Patient Arrived" class="btn-primary" invisible="state not in ('booked', 'missed')"/>
+                    <button name="action_call" type="object" string="Call In" class="btn-primary" invisible="state != 'waiting'"/>
+                    <button name="action_done" type="object" string="Finished" class="btn-primary" invisible="state != 'inside'"/>
+                    <button name="action_missed" type="object" string="Did Not Come" invisible="state not in ('booked', 'waiting')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="booked,waiting,inside,done"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group><field name="patient_id"/><field name="phone" widget="phone" options="{'enable_sms': false}"/><field name="reason"/></group>
+                        <group><field name="doctor_id"/><field name="start"/><field name="minutes"/><field name="number" invisible="not number"/></group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="visit_calendar" model="ir.ui.view">
+        <field name="name">clinic.appointment.calendar</field>
+        <field name="model">clinic.appointment</field>
+        <field name="arch" type="xml">
+            <calendar date_start="start" date_stop="stop" color="doctor_id" mode="day" hide_time="1" event_open_popup="1" quick_create="0">
+                <field name="patient_id"/><field name="doctor_id" filters="1"/><field name="state"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="visit_kanban" model="ir.ui.view">
+        <field name="name">clinic.appointment.kanban</field>
+        <field name="model">clinic.appointment</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" records_draggable="0" group_create="0" quick_create="0" highlight_color="color" default_order="number, start">
+                                <field name="state"/><field name="number"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="patient_id" class="fw-bold fs-5"/>
+                            <span t-if="record.number.raw_value" class="badge text-bg-dark fs-5"><field name="number"/></span>
+                        </div>
+                        <field name="doctor_id" class="text-muted"/>
+                        <span><field name="start_time" class="fw-bold"/> <field name="reason" class="text-muted ms-1"/></span>
+                        <footer>
+                            <button t-if="record.state.raw_value == 'booked'" name="action_arrive" type="object" class="btn btn-sm btn-primary">Patient Arrived</button>
+                            <button t-if="record.state.raw_value == 'waiting'" name="action_call" type="object" class="btn btn-sm btn-primary">Call In</button>
+                            <button t-if="record.state.raw_value == 'inside'" name="action_done" type="object" class="btn btn-sm btn-secondary">Finished</button>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="visit_list" model="ir.ui.view">
+        <field name="name">clinic.appointment.list</field>
+        <field name="model">clinic.appointment</field>
+        <field name="arch" type="xml">
+            <list><field name="start"/><field name="number"/><field name="patient_id"/><field name="phone"/><field name="doctor_id"/><field name="reason"/><field name="state" widget="badge"/></list>
+        </field>
+    </record>
+    <record id="visit_search" model="ir.ui.view">
+        <field name="name">clinic.appointment.search</field>
+        <field name="model">clinic.appointment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="patient_id"/><field name="phone"/><field name="doctor_id"/>
+                <filter name="today" string="Today" domain="[('start', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0, 0, 0)).to_utc()), ('start', '&lt;', datetime.datetime.combine(context_today() + datetime.timedelta(days=1), datetime.time(0, 0, 0)).to_utc())]"/>
+                <group><filter name="by_doctor" string="Doctor" context="{'group_by': 'doctor_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="visit_action" model="ir.actions.act_window">
+        <field name="name">Today's Queue</field>
+        <field name="res_model">clinic.appointment</field>
+        <field name="view_mode">kanban,calendar,list,form</field>
+        <field name="context">{'search_default_today': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No visits today</p>
+            <p>Book a visit, then press Patient Arrived to give the patient a number.</p></field>
+    </record>
+    <record id="visit_calendar_action" model="ir.actions.act_window">
+        <field name="name">Bookings</field>
+        <field name="res_model">clinic.appointment</field>
+        <field name="view_mode">calendar,list,form</field>
+    </record>
+    <menuitem id="menu_root" name="Clinic" web_icon="clinic_queue,static/description/icon.png" groups="group_reception"/>
+    <menuitem id="menu_queue" parent="menu_root" action="visit_action" sequence="1"/>
+    <menuitem id="menu_calendar" parent="menu_root" action="visit_calendar_action" sequence="2"/>
+</odoo>

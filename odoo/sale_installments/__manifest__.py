@@ -1,0 +1,22 @@
+{
+    "name": "Sale Installments",
+    "version": "18.0.1.0.0",
+    "summary": "Split a sale into monthly installments and know who is late today",
+    "author": "Androw Kaoud",
+    "website": "https://androwgg.github.io/androw-portfolio/",
+    "license": "LGPL-3",
+    "category": "Sales/Sales",
+    "depends": ["androw_desk", "sale_management"],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/rules.xml",
+        "views/overview.xml",
+        "data/cron.xml",
+        "wizard/plan_wizard_views.xml",
+        "report/schedule_report.xml",
+        "views/installment_views.xml",
+        "views/sale_order_views.xml",
+    ],
+    "assets": {"web.assets_backend": ["sale_installments/static/src/overview/*"]},
+    "application": True,
+}

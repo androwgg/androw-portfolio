@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="car_form" model="ir.ui.view">
+        <field name="name">garage.car.form</field>
+        <field name="model">garage.car</field>
+        <field name="arch" type="xml">
+            <form><sheet>
+                <group><group><field name="plate"/><field name="model"/><field name="year" options="{'format': false}"/><field name="color" widget="color"/></group>
+                    <group><field name="owner_id"/><field name="phone" widget="phone" options="{'enable_sms': false}"/><field name="kilometers"/></group></group>
+                <field name="job_ids" readonly="1"><list><field name="name"/><field name="create_date" string="Came In"/><field name="kilometers"/><field name="total"/><field name="state" widget="badge"/><field name="currency_id" column_invisible="1"/></list></field>
+            </sheet></form>
+        </field>
+    </record>
+    <record id="car_action" model="ir.actions.act_window">
+        <field name="name">Cars</field>
+        <field name="res_model">garage.car</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="bay_list" model="ir.ui.view">
+        <field name="name">garage.bay.list</field>
+        <field name="model">garage.bay</field>
+        <field name="arch" type="xml"><list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/></list></field>
+    </record>
+    <record id="bay_action" model="ir.actions.act_window">
+        <field name="name">Lifts</field>
+        <field name="res_model">garage.bay</field>
+        <field name="view_mode">list</field>
+    </record>
+    <menuitem id="menu_car" parent="menu_root" action="car_action" sequence="2"/>
+    <menuitem id="menu_bay" parent="menu_root" action="bay_action" sequence="9" groups="group_manager"/>
+</odoo>

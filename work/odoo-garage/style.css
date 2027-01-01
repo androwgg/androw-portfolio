@@ -1,0 +1,2 @@
+:root{--hue:#ff8a5c;--hue2:#ee6430;--hi:#330f02}
+.bit{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}.bit.on{border-color:var(--hue2);background:#fff3ed}.bit small{display:block;color:var(--mut);font-size:13.5px}.plate{justify-self:start;border:2px solid #1b1e1d;border-radius:8px;background:#fff;font-weight:600;font-size:19px;padding:0 14px 4px;overflow:hidden;text-align:center;letter-spacing:.06em}.plate small{display:block;margin:0 -14px 2px;background:var(--hue);font-size:13px;letter-spacing:0}

@@ -1,0 +1,2 @@
+:root{--hue:#e3b07c;--hue2:#c98d53;--hi:#2a1606}
+.cs-try .kraft{background:#f3e2c8;color:#3a210d}.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.stamps i{aspect-ratio:1;border:2px dashed #a98a66;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:600;color:#6f5232}.stamps .on{background:#8c2f1c;color:#fff;border:3px double #f3e2c8;transform:rotate(-8deg)}.stamps .soon{border:2px solid #8c2f1c;color:#8c2f1c}

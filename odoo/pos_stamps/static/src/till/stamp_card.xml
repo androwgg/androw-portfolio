@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pos_stamps.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//SelectPartnerButton" position="after">
+            <button t-if="!props.showRemainingButtons and currentOrder?.stampCard" class="stamp-button btn btn-lg lh-lg"
+                    t-att-class="currentOrder.stampCard.ready ? 'btn-success' : 'btn-light'" t-on-click="openStampCard">
+                <i class="fa fa-coffee me-2" aria-hidden="true"/>
+                <t t-if="currentOrder.stampCard.ready">Free cup</t>
+                <t t-else=""><span dir="ltr"><t t-esc="Math.max(0, currentOrder.stampCard.saved)"/> / <t t-esc="currentOrder.stampCard.needed"/></span></t>
+            </button>
+        </xpath>
+        <!-- on a phone the till has no button bar, so the card is the first thing in the "Actions" window -->
+        <xpath expr="//div[hasclass('control-buttons-modal')]" position="inside">
+            <button t-if="ui.isSmall and currentOrder?.stampCard" class="stamp-button btn btn-lg py-5 order-first"
+                    t-att-class="currentOrder.stampCard.ready ? 'btn-success' : 'btn-secondary'" t-on-click="openStampCard">
+                <i class="fa fa-coffee me-2" aria-hidden="true"/>
+                <t t-if="currentOrder.stampCard.ready">Free cup</t>
+                <t t-else="">Stamp card</t>
+            </button>
+        </xpath>
+    </t>
+    <t t-name="pos_stamps.StampCardPopup">
+        <Dialog title="props.order.get_partner().name" size="'md'">
+            <ul class="stamp-card" t-attf-aria-label="{{ card.saved }} / {{ card.needed }}">
+                <li t-foreach="dots" t-as="dot" t-key="dot_index" t-att-class="dot"><i t-if="dot !== 'empty'" class="fa fa-coffee" aria-hidden="true"/></li>
+            </ul>
+            <p class="fs-4 mb-1" t-if="card.ready">The card is full. One cup in this order can be free.</p>
+            <p class="fs-4 mb-1" t-else=""><t t-esc="card.needed - Math.max(0, card.saved)"/> more stamps for a free cup.</p>
+            <p class="text-muted" t-if="card.paid"><t t-esc="card.paid"/> will be added when this order is paid.</p>
+            <p class="text-danger" t-if="state.empty">Add the cup to the order first.</p>
+            <p class="text-warning" t-if="state.offline">No connection: this is the last balance the till knew.</p>
+            <t t-set-slot="footer">
+                <button class="btn btn-lg btn-primary" t-if="card.ready" t-on-click="useReward">Make one cup free</button>
+                <button class="btn btn-lg btn-secondary" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

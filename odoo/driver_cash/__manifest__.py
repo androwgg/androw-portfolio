@@ -1,0 +1,20 @@
+{
+    "name": "Driver Cash",
+    "version": "18.0.1.0.0",
+    "summary": "Every driver gets a page on the phone, and hands over exactly the money of the orders they delivered",
+    "author": "Androw Kaoud",
+    "website": "https://androwgg.github.io/androw-portfolio/",
+    "license": "LGPL-3",
+    "category": "Inventory/Delivery",
+    "depends": ["androw_desk", "mail"],
+    "data": [
+        "security/groups.xml",
+        "security/ir.model.access.csv",
+        "data/data.xml",
+        "views/driver_page.xml",
+        "views/run_views.xml",
+        "views/overview.xml",
+    ],
+    "assets": {"web.assets_backend": ["driver_cash/static/src/overview/*"]},
+    "application": True,
+}

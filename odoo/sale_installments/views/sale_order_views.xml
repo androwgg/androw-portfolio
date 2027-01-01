@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.installments</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[last()]" position="after">
+                <button name="action_plan_installments" type="object" string="Split into Installments"
+                        invisible="state != 'sale' or installment_count != 0"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_installments" type="object" class="oe_stat_button" icon="fa-calendar-check-o"
+                        invisible="installment_count == 0">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value" invisible="installment_late"><field name="installment_due"/></span>
+                        <span class="o_stat_value text-danger" invisible="not installment_late"><field name="installment_due"/></span>
+                        <span class="o_stat_text">Still to collect</span>
+                    </div>
+                    <field name="installment_count" invisible="1"/>
+                    <field name="installment_late" invisible="1"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

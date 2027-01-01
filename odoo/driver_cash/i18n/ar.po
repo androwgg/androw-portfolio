@@ -1,0 +1,629 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* driver_cash
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+
+#. module: driver_cash
+#: model_terms:ir.ui.view,arch_db:driver_cash.driver_page
+msgid "#{len(done)} / #{len(run.parcel_ids)}"
+msgstr "#{len(done)} / #{len(run.parcel_ids)}"
+
+#. module: driver_cash
+#. odoo-python
+#: code:addons/driver_cash/models/driver_run.py:0
+msgid "%s already has an open run. Settle it first."
+msgstr "%s معاه خط سير مفتوح. حاسبه الأول."
+
+#. module: driver_cash
+#. odoo-python
+#: code:addons/driver_cash/models/driver_run.py:0
+msgid "%s orders have no result yet. Mark each one before you take the money."
+msgstr "%s أوردر لسه من غير نتيجة. حدد حصل إيه في كل واحد قبل ما تستلم الفلوس."
+
+#. module: driver_cash
+#: model_terms:ir.ui.view,arch_db:driver_cash.driver_page
+msgid "<small>Cash with you</small>"
+msgstr "<small>معاك كاش</small>"
+
+#. module: driver_cash
+#: model_terms:ir.ui.view,arch_db:driver_cash.driver_page
+msgid "<small>Hello</small>"
+msgstr "<small>أهلاً</small>"
+
+#. module: driver_cash
+#: model:ir.model.fields,help:driver_cash.field_delivery_driver__cash_limit
+msgid "Above this, the driver should come back and hand over the cash."
+msgstr "فوق المبلغ ده المندوب يرجع يسلّم الفلوس."
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_driver__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_parcel__address
+msgid "Address"
+msgstr "العنوان"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_parcel__by_card
+msgid "Already Paid"
+msgstr "مدفوع قبل كده"
+
+#. module: driver_cash
+#: model:ir.model.fields.selection,name:driver_cash.selection__delivery_parcel__state__later
+#: model_terms:ir.ui.view,arch_db:driver_cash.driver_page
+msgid "Another day"
+msgstr "يوم تاني"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_parcel__area
+msgid "Area"
+msgstr "المنطقة"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_driver__balance
+msgid "Balance"
+msgstr "الرصيد"
+
+#. module: driver_cash
+#: model_terms:ir.ui.view,arch_db:driver_cash.run_list
+msgid "Cash"
+msgstr "كاش"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_driver__cash_limit
+msgid "Cash Limit"
+msgstr "حد الكاش"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__cash_in
+msgid "Cash Received"
+msgstr "الكاش المستلم"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__cash_due
+msgid "Cash to Hand Over"
+msgstr "الكاش المطلوب تسليمه"
+
+#. module: driver_cash
+#. odoo-javascript
+#: code:addons/driver_cash/static/src/overview/overview.xml:0
+msgid "Cash with the drivers"
+msgstr "كاش مع المناديب"
+
+#. module: driver_cash
+#. odoo-python
+#: code:addons/driver_cash/models/driver_run.py:0
+msgid "Choose what happened."
+msgstr "اختار حصل إيه."
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_driver__company_id
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_driver__create_uid
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_parcel__create_uid
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__create_uid
+msgid "Created by"
+msgstr "أنشأه"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_driver__create_date
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_parcel__create_date
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_driver__currency_id
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_parcel__currency_id
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_parcel__customer
+msgid "Customer"
+msgstr "العميل"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: driver_cash
+#: model:ir.model.fields.selection,name:driver_cash.selection__delivery_parcel__state__delivered
+#: model_terms:ir.ui.view,arch_db:driver_cash.driver_page
+msgid "Delivered"
+msgstr "اتسلّم"
+
+#. module: driver_cash
+#: model:ir.model,name:driver_cash.model_delivery_run
+msgid "Delivery Run"
+msgstr "خط سير"
+
+#. module: driver_cash
+#: model:res.groups,name:driver_cash.group_user
+msgid "Delivery: Dispatcher"
+msgstr "التوصيل: منسق"
+
+#. module: driver_cash
+#: model:res.groups,name:driver_cash.group_manager
+msgid "Delivery: Manager"
+msgstr "التوصيل: مدير"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__difference
+#: model_terms:ir.ui.view,arch_db:driver_cash.run_list
+msgid "Difference"
+msgstr "الفرق"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_driver__display_name
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_parcel__display_name
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_parcel__done_at
+msgid "Done At"
+msgstr "وقت النتيجة"
+
+#. module: driver_cash
+#: model:ir.model,name:driver_cash.model_delivery_driver
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__driver_id
+msgid "Driver"
+msgstr "المندوب"
+
+#. module: driver_cash
+#: model:ir.actions.act_window,name:driver_cash.driver_action
+#: model:ir.ui.menu,name:driver_cash.menu_driver
+#: model:ir.ui.menu,name:driver_cash.menu_root
+msgid "Drivers"
+msgstr "المناديب"
+
+#. module: driver_cash
+#. odoo-javascript
+#: code:addons/driver_cash/static/src/overview/overview.xml:0
+msgid "Each road is a driver, and each stop is an order."
+msgstr "كل طريق مندوب، وكل محطة أوردر."
+
+#. module: driver_cash
+#. odoo-javascript
+#: code:addons/driver_cash/static/src/overview/overview.xml:0
+msgid "Every driver handed over the exact amount."
+msgstr "كل المناديب سلّموا المبلغ بالظبط."
+
+#. module: driver_cash
+#: model_terms:ir.ui.view,arch_db:driver_cash.driver_page
+msgid "Finished"
+msgstr "خلصوا"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__message_follower_ids
+msgid "Followers"
+msgstr "المتابعين"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعين (الشركاء)"
+
+#. module: driver_cash
+#. odoo-javascript
+#: code:addons/driver_cash/static/src/overview/overview.xml:0
+msgid "Handed over today"
+msgstr "اتسلّم النهارده"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__has_message
+msgid "Has Message"
+msgstr "فيه رسالة"
+
+#. module: driver_cash
+#: model:ir.model,name:driver_cash.model_desk_home
+msgid "Home Screen"
+msgstr "الشاشة الرئيسية"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_driver__id
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_parcel__id
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: driver_cash
+#: model:ir.model.fields,help:driver_cash.field_delivery_run__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "لو متعلّم، فيه رسايل جديدة محتاجة تشوفها."
+
+#. module: driver_cash
+#: model:ir.model.fields,help:driver_cash.field_delivery_run__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "لو متعلّم، فيه رسايل موصلتش."
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: driver_cash
+#: model_terms:ir.ui.view,arch_db:driver_cash.driver_page
+msgid "It was not delivered"
+msgstr "ماتسلّمش"
+
+#. module: driver_cash
+#. odoo-javascript
+#: code:addons/driver_cash/static/src/overview/overview.xml:0
+msgid "Last 30 days"
+msgstr "آخر 30 يوم"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_driver__write_uid
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_parcel__write_uid
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_driver__write_date
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_parcel__write_date
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في توصيل الرسالة"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: driver_cash
+#. odoo-javascript
+#: code:addons/driver_cash/static/src/overview/overview.xml:0
+#: model:ir.model.fields.selection,name:driver_cash.selection__delivery_run__state__settled
+msgid "Money handed over"
+msgstr "سلّم الفلوس"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_driver__name
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: driver_cash
+#: model_terms:ir.ui.view,arch_db:driver_cash.driver_form
+msgid "New Link"
+msgstr "رابط جديد"
+
+#. module: driver_cash
+#. odoo-javascript
+#: code:addons/driver_cash/static/src/overview/overview.xml:0
+msgid "New run"
+msgstr "خط سير جديد"
+
+#. module: driver_cash
+#. odoo-javascript
+#: code:addons/driver_cash/static/src/overview/overview.xml:0
+msgid "No drivers are out."
+msgstr "مفيش مناديب بره دلوقت."
+
+#. module: driver_cash
+#. odoo-python
+#: code:addons/driver_cash/models/overview.py:0
+msgid "No reason"
+msgstr "من غير سبب"
+
+#. module: driver_cash
+#. odoo-javascript
+#: code:addons/driver_cash/static/src/overview/overview.xml:0
+msgid "Nothing came back."
+msgstr "مفيش حاجة رجعت."
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: driver_cash
+#: model:ir.model.fields,help:driver_cash.field_delivery_run__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل اللي محتاجة إجراء"
+
+#. module: driver_cash
+#: model:ir.model.fields,help:driver_cash.field_delivery_run__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل اللي موصلتش"
+
+#. module: driver_cash
+#: model:ir.model.fields.selection,name:driver_cash.selection__delivery_run__state__out
+msgid "On the road"
+msgstr "في الطريق"
+
+#. module: driver_cash
+#. odoo-python
+#: code:addons/driver_cash/models/driver_run.py:0
+msgid "Only a manager can change a driver's link."
+msgstr "المدير بس اللي يغيّر رابط المندوب."
+
+#. module: driver_cash
+#. odoo-javascript
+#: code:addons/driver_cash/static/src/overview/overview.xml:0
+msgid "Open"
+msgstr "فتح"
+
+#. module: driver_cash
+#: model_terms:ir.ui.view,arch_db:driver_cash.driver_form
+msgid "Open the Driver's Page"
+msgstr "افتح صفحة المندوب"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_parcel__reference
+msgid "Order"
+msgstr "الأوردر"
+
+#. module: driver_cash
+#: model:ir.model,name:driver_cash.model_delivery_parcel
+msgid "Order to Deliver"
+msgstr "أوردر للتوصيل"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__parcel_ids
+msgid "Orders"
+msgstr "الأوردرات"
+
+#. module: driver_cash
+#. odoo-javascript
+#: code:addons/driver_cash/static/src/overview/overview.xml:0
+msgid "Orders still out"
+msgstr "أوردرات لسه بره"
+
+#. module: driver_cash
+#. odoo-javascript
+#: code:addons/driver_cash/static/src/overview/overview.xml:0
+msgid "Over the limit"
+msgstr "عدّى الحد"
+
+#. module: driver_cash
+#: model:ir.actions.client,name:driver_cash.overview_action
+#: model:ir.ui.menu,name:driver_cash.menu_overview
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#. module: driver_cash
+#: model_terms:ir.ui.view,arch_db:driver_cash.driver_page
+msgid "Paid"
+msgstr "مدفوع"
+
+#. module: driver_cash
+#: model:ir.model.fields,help:driver_cash.field_delivery_parcel__by_card
+msgid "Paid online, so the driver collects nothing."
+msgstr "مدفوع أونلاين، المندوب مش هيحصّل حاجة."
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_driver__phone
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_parcel__phone
+msgid "Phone"
+msgstr "التليفون"
+
+#. module: driver_cash
+#: model_terms:ir.ui.view,arch_db:driver_cash.run_list
+msgid "Received"
+msgstr "اتستلم"
+
+#. module: driver_cash
+#. odoo-javascript
+#: code:addons/driver_cash/static/src/overview/overview.xml:0
+#: model:ir.model.fields.selection,name:driver_cash.selection__delivery_parcel__state__returned
+#: model_terms:ir.ui.view,arch_db:driver_cash.driver_page
+msgid "Returned"
+msgstr "رجع"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_driver__run_ids
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_parcel__run_id
+msgid "Run"
+msgstr "خط السير"
+
+#. module: driver_cash
+#: model:ir.actions.act_window,name:driver_cash.run_action
+#: model:ir.ui.menu,name:driver_cash.menu_run
+msgid "Runs"
+msgstr "خطوط السير"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_parcel__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: driver_cash
+#: model_terms:ir.ui.view,arch_db:driver_cash.run_form
+msgid "Settle"
+msgstr "محاسبة"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__settled_by_id
+msgid "Settled By"
+msgstr "اللي استلم"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_parcel__state
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__open_count
+msgid "Still to Deliver"
+msgstr "لسه ماتسلّمش"
+
+#. module: driver_cash
+#. odoo-javascript
+#: code:addons/driver_cash/static/src/overview/overview.xml:0
+msgid "Take the money"
+msgstr "استلم الفلوس"
+
+#. module: driver_cash
+#: model:ir.model.constraint,message:driver_cash.constraint_delivery_parcel_amount_positive
+msgid "The amount cannot be negative."
+msgstr "المبلغ مينفعش يكون بالسالب."
+
+#. module: driver_cash
+#: model:ir.model.constraint,message:driver_cash.constraint_delivery_run_cash_positive
+msgid "The cash cannot be negative."
+msgstr "الكاش مينفعش يكون بالسالب."
+
+#. module: driver_cash
+#. odoo-python
+#: code:addons/driver_cash/models/driver_run.py:0
+msgid "The cash is off by %s. Write the reason."
+msgstr "الكاش فيه فرق %s. اكتب السبب."
+
+#. module: driver_cash
+#: model:ir.model.constraint,message:driver_cash.constraint_delivery_driver_limit_positive
+msgid "The limit cannot be negative."
+msgstr "الحد مينفعش يكون بالسالب."
+
+#. module: driver_cash
+#. odoo-python
+#: code:addons/driver_cash/models/driver_run.py:0
+msgid "The money of this run was already handed over."
+msgstr "فلوس خط السير ده اتسلّمت خلاص."
+
+#. module: driver_cash
+#. odoo-javascript
+#: code:addons/driver_cash/static/src/overview/overview.xml:0
+msgid "The money on the road"
+msgstr "الفلوس اللي في الطريق"
+
+#. module: driver_cash
+#: model_terms:ir.ui.view,arch_db:driver_cash.driver_form
+msgid "The old link stops working at once. Continue?"
+msgstr "الرابط القديم هيقف فورًا. نكمل؟"
+
+#. module: driver_cash
+#: model:ir.model.constraint,message:driver_cash.constraint_delivery_driver_token_uniq
+msgid "This link is already in use."
+msgstr "الرابط ده مستخدم."
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_parcel__amount
+msgid "To Collect"
+msgstr "المطلوب تحصيله"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_driver__token
+msgid "Token"
+msgstr "الرمز"
+
+#. module: driver_cash
+#: model_terms:ir.ui.view,arch_db:driver_cash.run_form
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: driver_cash
+#. odoo-python
+#: code:addons/driver_cash/models/driver_run.py:0
+msgid "Use “Settle” to close a run."
+msgstr "استخدم «محاسبة» عشان تقفل خط السير."
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_parcel__note
+msgid "What Happened"
+msgstr "حصل إيه"
+
+#. module: driver_cash
+#: model_terms:ir.ui.view,arch_db:driver_cash.driver_page
+msgid "What happened?"
+msgstr "حصل إيه؟"
+
+#. module: driver_cash
+#: model:ir.model.fields,help:driver_cash.field_delivery_driver__balance
+msgid ""
+"What the driver still owes from closed runs. Negative means the driver is "
+"owed."
+msgstr "اللي على المندوب من خطوط سير مقفولة. السالب معناه إن له فلوس."
+
+#. module: driver_cash
+#. odoo-javascript
+#: code:addons/driver_cash/static/src/overview/overview.xml:0
+msgid "Who owes the shop"
+msgstr "مين عليه فلوس للمحل"
+
+#. module: driver_cash
+#: model:ir.model.fields,field_description:driver_cash.field_delivery_run__reason
+msgid "Why is there a difference?"
+msgstr "ليه فيه فرق؟"
+
+#. module: driver_cash
+#. odoo-javascript
+#: code:addons/driver_cash/static/src/overview/overview.xml:0
+msgid "Why orders came back"
+msgstr "الأوردرات بترجع ليه"
+
+#. module: driver_cash
+#: model:ir.model.fields.selection,name:driver_cash.selection__delivery_parcel__state__out
+msgid "With the driver"
+msgstr "مع المندوب"
+
+#. module: driver_cash
+#. odoo-python
+#: code:addons/driver_cash/models/driver_run.py:0
+msgid "Write why the order came back."
+msgstr "اكتب الأوردر رجع ليه."
+
+#. module: driver_cash
+#: model_terms:ir.ui.view,arch_db:driver_cash.driver_page
+msgid "You carry more than the limit. Pass by the shop and hand it over."
+msgstr "معاك أكتر من الحد. عدّي على المحل وسلّم الفلوس."
+
+#. module: driver_cash
+#: model_terms:ir.ui.view,arch_db:driver_cash.driver_page
+msgid "You have no orders right now."
+msgstr "معندكش أوردرات دلوقت."
+
+#. module: driver_cash
+#. odoo-python
+#: code:addons/driver_cash/models/overview.py:0
+msgid "cash with the drivers now"
+msgstr "كاش مع المناديب دلوقت"
+
+#. module: driver_cash
+#. odoo-javascript
+#: code:addons/driver_cash/static/src/overview/overview.xml:0
+msgid "of"
+msgstr "من"

@@ -1,0 +1,19 @@
+.stamp-card {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    padding: 0;
+    margin: 0 0 20px;
+    list-style: none;
+
+    li {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1;
+        border: 3px dashed #c9b7a3;
+        border-radius: 50%;
+        font-size: 28px;
+    }
+    .full { border: 3px solid #5a3a22; background: #5a3a22; color: #ffe7c2; }
+    .new { border: 3px solid #d98a2b; color: #a8640f; }
+}

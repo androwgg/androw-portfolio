@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="shift_clock.Overview">
+        <div class="desk shift_page">
+            <div class="desk_top"><div><h1>Who is here today</h1><p>The outline is the shift, and the filled bar is the real time.</p></div>
+                <div class="desk_acts"><button type="button" class="btn btn-secondary" t-on-click="() => this.go('shift_clock.excuse_action')">Excuses</button><button type="button" class="btn btn-primary" t-on-click="() => this.go('shift_clock.sheet_action')">Month sheets</button></div></div>
+            <div class="nums"><div class="num good"><b t-esc="count('ok')"/><span>Came on time</span></div><div class="num warn"><b t-esc="count('late')"/><span>Came late</span></div><div class="num bad"><b t-esc="count('absent')"/><span>Did not come</span></div><div class="num"><b t-esc="count('later')"/><span>Shift not started</span></div></div>
+            <section class="pane lanes">
+                <div class="lane lane_h"><span/><div class="track"><small t-foreach="hours" t-as="hour" t-key="hour_index" dir="ltr" t-attf-style="inset-inline-start:{{hour.at}}%" t-esc="hour.text"/></div><span/></div>
+                <div t-foreach="state.d.people" t-as="person" t-key="person.id" class="lane" t-att-class="person.today.state">
+                    <button type="button" class="who" t-on-click="() => this.open('hr.employee', person.id)"><span class="face" t-esc="first(person.name)"/><span><b t-esc="person.name"/><small t-esc="person.shift"/></span></button>
+                    <div class="track"><i t-if="person.today.state !== 'off'" class="plan" t-att-style="bar(person.today.from, person.today.to)"/>
+                        <i t-if="person.today.late" class="gap" t-att-style="bar(person.today.from, person.today.in)"/>
+                        <i t-if="person.today.in !== false" class="real" t-att-class="{ live: person.today.out === false }" t-att-style="bar(person.today.in, person.today.out === false ? Math.max(Math.min(state.d.now, person.today.to), person.today.in + 6) : person.today.out)"/>
+                        <u t-if="state.d.now > span.from and span.from + span.size > state.d.now" t-attf-style="inset-inline-start:{{at(state.d.now)}}%"/></div>
+                    <span class="chip" t-att-class="{ good: person.today.state === 'ok', warn: person.today.state === 'late', bad: person.today.state === 'absent' }">
+                        <t t-if="person.today.state === 'ok'">In at <bdi t-esc="clock(person.today.in)"/></t><t t-elif="person.today.state === 'late'"><bdi t-esc="person.today.late"/> min late</t><t t-elif="person.today.state === 'absent'">Did not come</t><t t-elif="person.today.state === 'excused'" t-esc="person.today.excuse"/><t t-elif="person.today.state === 'later'">Starts <bdi t-esc="clock(person.today.from)"/></t><t t-else="">Day off</t></span>
+                </div>
+                <p t-if="!state.d.people.length" class="nothing">Give each person a shift to see them here.</p>
+            </section>
+            <section class="pane card1">
+                <div class="pane_h"><h2><t t-esc="day(state.d.month, { month: 'long', year: 'numeric' })"/></h2><div class="desk_acts"><button type="button" class="btn btn-secondary" t-on-click="() => this.month(-1)">Month before</button><button type="button" class="btn btn-secondary" t-att-disabled="state.d.current" t-on-click="() => this.month(1)">Month after</button></div></div>
+                <div class="grid1" t-if="state.d.people.length"><table>
+                    <thead><tr><th>Name</th><th t-foreach="state.d.people[0].days" t-as="one" t-key="one.date" t-att-class="{ today: one.date === state.d.today }" t-esc="+one.date.slice(8)"/><th>Late</th><th>Absent</th></tr></thead>
+                    <tbody><tr t-foreach="state.d.people" t-as="person" t-key="person.id"><th t-esc="person.name"/>
+                        <td t-foreach="person.days" t-as="one" t-key="one.date"><button t-if="one.state === 'late' or one.state === 'absent'" type="button" class="hole" t-att-class="one.state" t-attf-title="{{one.date}}" t-attf-aria-label="{{person.name}} {{one.date}}" t-on-click="() => this.excuse(person, one)"/><i t-else="" class="hole" t-att-class="one.state" t-att-title="one.excuse"/></td>
+                        <td class="sum"><t t-esc="person.late"/></td><td class="sum" t-att-class="{ bad: person.absent }" t-esc="person.absent"/></tr></tbody></table></div>
+                <div class="key"><span><i class="ok"/>On time</span><span><i class="late"/>Late</span><span><i class="absent"/>Absent</span><span><i class="excused"/>Excused</span><span>Press a late or absent day to write an excuse.</span></div>
+            </section>
+        </div>
+    </t>
+</templates>

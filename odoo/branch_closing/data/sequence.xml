@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_closing" model="ir.sequence">
+        <field name="name">Branch Closing</field>
+        <field name="code">branch.closing</field>
+        <field name="prefix">CL/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

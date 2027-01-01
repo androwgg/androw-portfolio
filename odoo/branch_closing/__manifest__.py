@@ -1,0 +1,21 @@
+{
+    "name": "Branch Daily Closing",
+    "version": "18.0.1.0.0",
+    "summary": "Count the drawer by banknote, compare it with the expected cash, and get it approved",
+    "author": "Androw Kaoud",
+    "website": "https://androwgg.github.io/androw-portfolio/",
+    "license": "LGPL-3",
+    "category": "Accounting/Accounting",
+    "depends": ["androw_desk", "mail"],
+    "data": [
+        "security/groups.xml",
+        "security/ir.model.access.csv",
+        "data/sequence.xml",
+        "report/closing_report.xml",
+        "views/closing_views.xml",
+        "views/branch_views.xml",
+        "views/overview.xml",
+    ],
+    "assets": {"web.assets_backend": ["branch_closing/static/src/overview/*"]},
+    "application": True,
+}

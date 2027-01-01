@@ -1,0 +1,51 @@
+// Dark glass. Odoo computes the rest of its colours from these.
+$o-webclient-color-scheme: dark;
+$o-white: #ffffff;
+$o-black: #0c0f10;
+$o-gray-100: #1a1e20;
+$o-gray-200: #24292b;
+$o-gray-300: #363d3f;
+$o-gray-400: #4d5557;
+$o-gray-500: #7d8688;
+$o-gray-600: #a2aaab;
+$o-gray-700: #c5cbca;
+$o-gray-800: #dde1df;
+$o-gray-900: #f1f3ef;
+
+$o-community-color: #d6f25f;
+$o-brand-odoo: #d6f25f;
+$o-brand-primary: #d6f25f;
+$o-action: #d6f25f;
+$o-success: #4fd59a;
+$o-info: #6cc7f2;
+$o-warning: #ffc24a;
+$o-danger: #ff7a70;
+$o-theme-text-colors: ("success": #6fe0ae, "info": #8ad3f5, "warning": #ffcb66, "danger": #ff958d);
+
+$o-main-text-color: #d6dad7;
+$o-main-headings-color: #f4f6f1;
+$o-main-link-color: #d6f25f;
+$o-view-background-color: #1d2224;
+$o-webclient-background-color: #15191a;
+$o-component-active-color: #f4f6f1;
+$o-component-active-bg: #343b2a;
+$o-form-lightsecondary: #3a4143;
+$o-shadow-color: #000000;
+$o-input-invalid-bg: #3c2422;
+
+$o-border-radius: 10px;
+$o-border-radius-sm: 8px;
+$o-border-radius-lg: 14px;
+
+$o-font-family-sans-serif: ("IBM Plex Sans Arabic", -apple-system, "Segoe UI", Roboto, "Odoo Unicode Support Noto", sans-serif);
+$o-headings-font-family: $o-font-family-sans-serif;
+
+$o-navbar-height: 56px;
+$o-navbar-background: transparent;
+$o-navbar-border-bottom: 1px solid rgba(255, 255, 255, .08);
+$o-navbar-entry-color: #c5cbca;
+$o-navbar-entry-color--hover: #ffffff;
+$o-navbar-entry-bg--hover: rgba(255, 255, 255, .07);
+$o-navbar-entry-border-radius: 10px;
+$o-navbar-badge-text-shadow: none;
+$o-navbar-badge-color: #0c0f10;

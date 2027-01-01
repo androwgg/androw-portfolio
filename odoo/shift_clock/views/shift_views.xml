@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sheet_form" model="ir.ui.view">
+        <field name="name">shift.sheet.form</field>
+        <field name="model">shift.sheet</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_close" type="object" string="Close the Month" class="btn-primary" invisible="state == 'closed'" confirm="After closing, the numbers and the excuses of this month cannot change. Close it?"/>
+                    <button name="action_fill" type="object" string="Read the Clock Again" invisible="state == 'closed'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group><field name="month" readonly="id"/></group>
+                    <field name="line_ids"><list>
+                        <field name="employee_id" widget="many2one_avatar"/><field name="came"/><field name="late_days"/><field name="late_minutes" sum="Minutes" decoration-warning="late_minutes &gt; 60"/>
+                        <field name="absent" sum="Absent" decoration-danger="absent &gt; 0"/><field name="excused"/><field name="hours" widget="float_time" sum="Hours"/>
+                    </list></field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="sheet_list" model="ir.ui.view">
+        <field name="name">shift.sheet.list</field>
+        <field name="model">shift.sheet</field>
+        <field name="arch" type="xml"><list><field name="display_name" string="Month"/><field name="state" widget="badge" decoration-success="state == 'closed'"/></list></field>
+    </record>
+    <record id="sheet_action" model="ir.actions.act_window"><field name="name">Month Sheets</field><field name="res_model">shift.sheet</field><field name="view_mode">list,form</field></record>
+    <record id="excuse_list" model="ir.ui.view">
+        <field name="name">shift.excuse.list</field>
+        <field name="model">shift.excuse</field>
+        <field name="arch" type="xml"><list editable="top"><field name="date"/><field name="employee_id" widget="many2one_avatar"/><field name="reason"/></list></field>
+    </record>
+    <record id="excuse_form" model="ir.ui.view">
+        <field name="name">shift.excuse.form</field>
+        <field name="model">shift.excuse</field>
+        <field name="arch" type="xml"><form><sheet><group><field name="employee_id"/><field name="date"/><field name="reason" placeholder="For example: doctor's visit"/></group></sheet></form></field>
+    </record>
+    <record id="excuse_action" model="ir.actions.act_window"><field name="name">Excuses</field><field name="res_model">shift.excuse</field><field name="view_mode">list,form</field></record>
+    <record id="shift_list" model="ir.ui.view">
+        <field name="name">work.shift.list</field>
+        <field name="model">work.shift</field>
+        <field name="arch" type="xml"><list><field name="name"/><field name="start" widget="float_time"/><field name="end" widget="float_time"/><field name="grace"/><field name="employee_ids" widget="many2many_tags"/></list></field>
+    </record>
+    <record id="shift_form" model="ir.ui.view">
+        <field name="name">work.shift.form</field>
+        <field name="model">work.shift</field>
+        <field name="arch" type="xml">
+            <form><sheet><group>
+                <group><field name="name"/><field name="start" widget="float_time"/><field name="end" widget="float_time"/><field name="hours" widget="float_time"/><field name="grace"/></group>
+                <group string="Working Days"><field name="sat"/><field name="sun"/><field name="mon"/><field name="tue"/><field name="wed"/><field name="thu"/><field name="fri"/></group>
+            </group></sheet></form>
+        </field>
+    </record>
+    <record id="shift_action" model="ir.actions.act_window"><field name="name">Shifts</field><field name="res_model">work.shift</field><field name="view_mode">list,form</field></record>
+    <record id="employee_form" model="ir.ui.view">
+        <field name="name">hr.employee.form.shift</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml"><xpath expr="//field[@name='resource_calendar_id']" position="after"><field name="shift_id"/><field name="shift_from" invisible="not shift_id"/></xpath></field>
+    </record>
+    <menuitem id="menu_root" name="Shifts" web_icon="shift_clock,static/description/icon.png" groups="group_manager"/>
+    <menuitem id="menu_sheet" parent="menu_root" action="sheet_action" sequence="1"/>
+    <menuitem id="menu_excuse" parent="menu_root" action="excuse_action" sequence="2"/>
+    <menuitem id="menu_shift" parent="menu_root" action="shift_action" sequence="3"/>
+</odoo>

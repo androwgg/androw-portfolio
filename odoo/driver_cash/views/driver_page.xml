@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="driver_page">
+        <t t-call="androw_desk.page_frame">
+            <t t-set="title" t-value="driver.name"/><t t-set="css" t-value="'/driver_cash/static/src/driver.css'"/>
+            <header><div><small>Hello</small><h1 t-field="driver.name"/></div><div class="bag"><small>Cash with you</small><strong t-field="run.cash_due" t-if="run"/><strong t-else="">0</strong></div></header>
+            <p t-if="run and run.cash_due &gt; driver.cash_limit" class="alarm" role="alert">You carry more than the limit. Pass by the shop and hand it over.</p>
+            <p t-if="error" class="alarm" role="alert" t-esc="error"/>
+            <p t-if="not run" class="none">You have no orders right now.</p>
+            <t t-else=""><div class="bar" role="img" t-attf-aria-label="#{len(done)} / #{len(run.parcel_ids)}"><i t-foreach="done" t-as="parcel" t-att-class="parcel.state"/><i t-foreach="todo" t-as="parcel"/></div></t>
+            <article t-foreach="todo" t-as="parcel" t-att-class="'next' if parcel_first else ''">
+                <div class="who"><span><b t-field="parcel.customer"/><small><t t-esc="parcel.area"/> <t t-esc="parcel.address"/></small></span><strong t-if="parcel.by_card" class="paid">Paid</strong><strong t-else="" t-field="parcel.amount"/></div>
+                <a t-if="parcel.phone" t-attf-href="tel:#{parcel.phone}" dir="ltr" t-esc="parcel.phone"/>
+                <form method="post" t-attf-action="/driver/#{driver.token}/#{parcel.id}">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <button name="result" value="delivered" class="yes">Delivered</button>
+                    <details><summary>It was not delivered</summary>
+                        <label>What happened?<input name="note" maxlength="120"/></label>
+                        <div><button name="result" value="returned">Returned</button><button name="result" value="later">Another day</button></div>
+                    </details>
+                </form>
+            </article>
+            <section t-if="done"><h2>Finished</h2><p t-foreach="done" t-as="parcel" class="old"><span t-field="parcel.customer"/><em t-att-class="parcel.state" t-field="parcel.state"/></p></section>
+        </t>
+    </template>
+</odoo>

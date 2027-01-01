@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_closing" model="ir.module.category">
+        <field name="name">Daily Closing</field>
+    </record>
+    <record id="group_cashier" model="res.groups">
+        <field name="name">Cashier</field>
+        <field name="category_id" ref="module_category_closing"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_manager" model="res.groups">
+        <field name="name">Branch Manager</field>
+        <field name="category_id" ref="module_category_closing"/>
+        <field name="implied_ids" eval="[(4, ref('group_cashier'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <!-- a cashier sees the branches they work in and nothing else -->
+    <record id="rule_branch_cashier" model="ir.rule">
+        <field name="name">Branch: own branches</field>
+        <field name="model_id" ref="model_shop_branch"/>
+        <field name="domain_force">[('user_ids', 'in', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_cashier'))]"/>
+    </record>
+    <record id="rule_closing_cashier" model="ir.rule">
+        <field name="name">Closing: own branches</field>
+        <field name="model_id" ref="model_branch_closing"/>
+        <field name="domain_force">[('branch_id.user_ids', 'in', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_cashier'))]"/>
+    </record>
+    <record id="rule_branch_manager" model="ir.rule">
+        <field name="name">Branch: manager sees all</field>
+        <field name="model_id" ref="model_shop_branch"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_manager'))]"/>
+    </record>
+    <record id="rule_closing_manager" model="ir.rule">
+        <field name="name">Closing: manager sees all</field>
+        <field name="model_id" ref="model_branch_closing"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_manager'))]"/>
+    </record>
+    <record id="rule_closing_company" model="ir.rule">
+        <field name="name">Closing: company</field>
+        <field name="model_id" ref="model_branch_closing"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_branch_company" model="ir.rule">
+        <field name="name">Branch: company</field>
+        <field name="model_id" ref="model_shop_branch"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_count_closing" model="ir.rule">
+        <field name="name">Banknotes: own branches</field>
+        <field name="model_id" ref="model_branch_closing_count"/>
+        <field name="domain_force">[('closing_id.branch_id.user_ids', 'in', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_cashier'))]"/>
+    </record>
+    <record id="rule_expense_closing" model="ir.rule">
+        <field name="name">Cash paid out: own branches</field>
+        <field name="model_id" ref="model_branch_closing_expense"/>
+        <field name="domain_force">[('closing_id.branch_id.user_ids', 'in', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_cashier'))]"/>
+    </record>
+    <record id="rule_count_manager" model="ir.rule">
+        <field name="name">Banknotes: manager sees all</field>
+        <field name="model_id" ref="model_branch_closing_count"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_manager'))]"/>
+    </record>
+    <record id="rule_expense_manager" model="ir.rule">
+        <field name="name">Cash paid out: manager sees all</field>
+        <field name="model_id" ref="model_branch_closing_expense"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_manager'))]"/>
+    </record>
+</odoo>

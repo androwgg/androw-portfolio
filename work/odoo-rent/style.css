@@ -1,0 +1,2 @@
+:root{--hue:#ffd75e;--hue2:#f0b92b;--hi:#2a1f02}
+.tower{display:grid;gap:5px}.tower li{display:flex;justify-content:space-between;gap:12px;width:max(190px,calc(var(--w)*100%));background:var(--hue);color:var(--hi);border-radius:7px;padding:5px 12px;max-width:100%}

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="rent_contracts.Unit">
+        <button type="button" t-att-class="'unit ' + kind + ' ' + look(unit)" t-att-aria-pressed="picked.id === unit.id ? 'true' : 'false'" t-att-aria-label="unit.name + ' ' + (unit.tenant || '')" t-on-click="() => state.unit = unit.id">
+            <span class="glass"><i/><i/></span><small t-esc="unit.name"/>
+        </button>
+    </t>
+    <t t-name="rent_contracts.Overview">
+        <div class="desk rent_page">
+            <div class="desk_top"><div><h1>Your buildings tonight</h1><p>A lit window is rented. Press a window to see who lives there.</p></div>
+                <div class="desk_acts"><button type="button" class="btn btn-primary" t-on-click="() => this.go('rent_contracts.contract_action', { viewType: 'form' })">New contract</button></div></div>
+            <div class="desk_row">
+                <section class="pane w8 street">
+                    <svg class="moon" viewBox="0 0 60 60" aria-hidden="true"><path d="M40 8a24 24 0 1 0 12 32A20 20 0 0 1 40 8z" fill="#f6ead0"/></svg>
+                    <div class="houses">
+                        <div t-foreach="street" t-as="house" t-key="house.name" class="house">
+                            <div class="roof"><i/><i/></div>
+                            <div class="wall">
+                                <div t-foreach="house.floors" t-as="floor" t-key="floor_index" class="floor"><t t-foreach="floor" t-as="unit" t-key="unit.id"><t t-call="rent_contracts.Unit"><t t-set="kind" t-value="'flat'"/></t></t></div>
+                                <div class="floor ground"><t t-foreach="house.ground" t-as="unit" t-key="unit.id"><t t-call="rent_contracts.Unit"><t t-set="kind" t-value="'shop'"/></t></t><span class="gate" aria-hidden="true"/></div>
+                            </div>
+                            <b t-esc="house.name"/>
+                        </div>
+                    </div>
+                    <div class="key"><span><i class="k_rented"/>Rented</span><span><i class="k_ending"/>Ends within 60 days</span><span><i class="k_late"/>Owes rent</span><span><i class="k_free"/>Empty</span></div>
+                </section>
+                <div class="w4 rent_side">
+                    <section class="pane unit_card" t-if="picked">
+                        <small t-esc="picked.building"/><h2 t-esc="picked.name"/>
+                        <t t-if="picked.contract">
+                            <p class="who"><span class="face" t-esc="first(picked.tenant)"/><span><b t-esc="picked.tenant"/><small class="ltr" dir="ltr" t-esc="picked.phone"/></span></p>
+                            <dl><div><dt>Rent today</dt><dd t-esc="n(picked.rent)"/></div><div t-att-class="{ bad: picked.late }"><dt>Late rent</dt><dd t-esc="n(picked.late)"/></div><div><dt>Ends</dt><dd t-esc="day(picked.ends, { day: 'numeric', month: 'short', year: 'numeric' })"/></div></dl>
+                            <button type="button" class="btn btn-primary" t-on-click="() => this.open('rent.contract', picked.contract)">Open the contract</button>
+                        </t>
+                        <t t-else=""><p class="nothing">Empty. <t t-esc="n(picked.area)"/> m²</p><button type="button" class="btn btn-primary" t-on-click="() => this.newContract(picked)">Rent it out</button></t>
+                    </section>
+                    <div class="nums"><div class="num acc"><b t-esc="n(state.d.income)"/><span>Rent per month</span></div><div class="num bad"><b t-esc="n(state.d.late)"/><span>Late</span></div><div class="num"><b dir="ltr"><t t-esc="state.d.count - state.d.empty"/> / <t t-esc="state.d.count"/></b><span>Rented</span></div><div class="num warn"><b t-esc="state.d.ending"/><span>Ending soon</span></div></div>
+                </div>
+            </div>
+            <section class="pane">
+                <div class="pane_h"><h2>Rent over twelve months</h2><div class="key"><span><i style="background:var(--good)"/>Paid</span><span><i style="background:var(--bad)"/>Late</span><span><i style="background:rgba(255,255,255,.22)"/>Coming</span></div></div>
+                <div class="rent_bars"><div t-foreach="bars" t-as="bar" t-key="bar.key" t-att-class="{ now: bar.key === state.d.now }" t-att-title="n(bar.paid + bar.late + bar.left)"><span><i class="left" t-attf-style="height:{{bar.h[2]}}%"/><i class="late" t-attf-style="height:{{bar.h[1]}}%"/><i class="paid" t-attf-style="height:{{bar.h[0]}}%"/></span><small t-esc="day(bar.key, { month: 'short' })"/></div></div>
+            </section>
+        </div>
+    </t>
+</templates>

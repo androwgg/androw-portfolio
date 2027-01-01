@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="installment_list" model="ir.ui.view">
+        <field name="name">sale.installment.list</field>
+        <field name="model">sale.installment</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-muted="status == 'paid'">
+                <header><button name="action_collect" type="object" string="Collect"/></header>
+                <field name="due_date"/>
+                <field name="partner_id"/>
+                <field name="phone" widget="phone" options="{'enable_sms': false}"/>
+                <field name="order_id"/>
+                <field name="sequence"/>
+                <field name="amount" sum="Total"/>
+                <field name="paid" sum="Collected"/>
+                <field name="residual" sum="Still due"/>
+                <field name="days_late" decoration-danger="days_late &gt; 0"/>
+                <field name="status" widget="badge" decoration-success="status == 'paid'" decoration-danger="status == 'late'" decoration-warning="status == 'due'"/>
+                <field name="currency_id" column_invisible="1"/>
+                <button name="action_collect" type="object" string="Collect" icon="fa-money" invisible="status == 'paid'"/>
+            </list>
+        </field>
+    </record>
+    <record id="installment_pivot" model="ir.ui.view">
+        <field name="name">sale.installment.pivot</field>
+        <field name="model">sale.installment</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="partner_id" type="row"/>
+                <field name="due_date" interval="month" type="col"/>
+                <field name="residual" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="installment_search" model="ir.ui.view">
+        <field name="name">sale.installment.search</field>
+        <field name="model">sale.installment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="order_id"/>
+                <filter name="late" string="Late" domain="[('days_late', '&gt;', 0)]"/>
+                <filter name="open" string="Not paid" domain="[('residual', '&gt;', 0)]"/>
+                <separator/>
+                <filter name="due_date" date="due_date"/>
+                <group>
+                    <filter name="by_customer" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="by_month" string="Month" context="{'group_by': 'due_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="installment_action" model="ir.actions.act_window">
+        <field name="name">Installments</field>
+        <field name="res_model">sale.installment</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No installments yet</p>
+            <p>Open a confirmed order and press Split into Installments.</p></field>
+    </record>
+    <menuitem id="menu_installments" parent="menu_root" action="installment_action" sequence="1"/>
+</odoo>

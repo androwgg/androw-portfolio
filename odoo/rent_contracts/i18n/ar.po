@@ -1,0 +1,712 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* rent_contracts
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+
+#. module: rent_contracts
+#. odoo-python
+#: code:addons/rent_contracts/models/rent_contract.py:0
+msgid "%(unit)s is rented to %(tenant)s until %(date)s."
+msgstr "%(unit)s مؤجرة لـ %(tenant)s لحد %(date)s."
+
+#. module: rent_contracts
+#. odoo-python
+#: code:addons/rent_contracts/models/rent_due.py:0
+msgid "%s already has an invoice."
+msgstr "%s ليه فاتورة بالفعل."
+
+#. module: rent_contracts
+#: model_terms:ir.ui.view,arch_db:rent_contracts.contract_form
+msgid "<span class=\"o_stat_text\">Late rent</span>"
+msgstr "<span class=\"o_stat_text\">إيجار متأخر</span>"
+
+#. module: rent_contracts
+#. odoo-javascript
+#: code:addons/rent_contracts/static/src/overview/overview.xml:0
+msgid "A lit window is rented. Press a window to see who lives there."
+msgstr "الشباك المنور متأجر. دوس على أي شباك وشوف مين فيه."
+
+#. module: rent_contracts
+#. odoo-python
+#: code:addons/rent_contracts/models/rent_contract.py:0
+msgid ""
+"A running contract cannot change its terms. End it and write a new one."
+msgstr "شروط العقد الساري مينفعش تتغير. أنهيه واعمل عقد جديد."
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_unit__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_due__amount
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: rent_contracts
+#: model:ir.model.fields.selection,name:rent_contracts.selection__rent_unit__kind__home
+msgid "Apartment"
+msgstr "شقة"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_unit__area
+msgid "Area (m²)"
+msgstr "المساحة (م²)"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_unit__building
+msgid "Building"
+msgstr "العمارة"
+
+#. module: rent_contracts
+#: model:ir.model.constraint,message:rent_contracts.constraint_rent_contract_years_range
+msgid "Choose between 1 and 59 years."
+msgstr "اختار من سنة لـ 59 سنة."
+
+#. module: rent_contracts
+#. odoo-javascript
+#: code:addons/rent_contracts/static/src/overview/overview.xml:0
+#: model:ir.model.fields.selection,name:rent_contracts.selection__rent_due__status__coming
+msgid "Coming"
+msgstr "جاي"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__company_id
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_due__company_id
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_unit__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_due__contract_id
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_unit__contract_ids
+msgid "Contract"
+msgstr "العقد"
+
+#. module: rent_contracts
+#: model:ir.actions.act_window,name:rent_contracts.contract_action
+#: model:ir.ui.menu,name:rent_contracts.menu_contract
+msgid "Contracts"
+msgstr "العقود"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__create_uid
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_due__create_uid
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_unit__create_uid
+msgid "Created by"
+msgstr "أنشأه"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__create_date
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_due__create_date
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_unit__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__currency_id
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_due__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_unit__current_contract_id
+msgid "Current Contract"
+msgstr "العقد الحالي"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_due__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__deposit
+msgid "Deposit"
+msgstr "التأمين"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__display_name
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_due__display_name
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_unit__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__due_ids
+#: model_terms:ir.ui.view,arch_db:rent_contracts.contract_form
+msgid "Dues"
+msgstr "الاستحقاقات"
+
+#. module: rent_contracts
+#: model_terms:ir.ui.view,arch_db:rent_contracts.contract_form
+msgid "Dues that were not invoiced will be removed. Continue?"
+msgstr "الاستحقاقات اللي لسه ملهاش فواتير هتتشال. نكمل؟"
+
+#. module: rent_contracts
+#. odoo-javascript
+#: code:addons/rent_contracts/static/src/overview/overview.xml:0
+#: model:ir.model.fields.selection,name:rent_contracts.selection__rent_unit__status__free
+msgid "Empty"
+msgstr "فاضية"
+
+#. module: rent_contracts
+#. odoo-javascript
+#: code:addons/rent_contracts/static/src/overview/overview.xml:0
+msgid "Empty."
+msgstr "فاضي."
+
+#. module: rent_contracts
+#: model_terms:ir.ui.view,arch_db:rent_contracts.contract_form
+msgid "End Contract"
+msgstr "إنهاء العقد"
+
+#. module: rent_contracts
+#: model:ir.model.fields.selection,name:rent_contracts.selection__rent_contract__state__ended
+msgid "Ended"
+msgstr "منتهي"
+
+#. module: rent_contracts
+#. odoo-javascript
+#: code:addons/rent_contracts/static/src/overview/overview.xml:0
+#: model:ir.model.fields.selection,name:rent_contracts.selection__rent_unit__status__ending
+msgid "Ending soon"
+msgstr "قرب يخلص"
+
+#. module: rent_contracts
+#. odoo-javascript
+#: code:addons/rent_contracts/static/src/overview/overview.xml:0
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__date_end
+msgid "Ends"
+msgstr "ينتهي"
+
+#. module: rent_contracts
+#. odoo-javascript
+#: code:addons/rent_contracts/static/src/overview/overview.xml:0
+msgid "Ends within 60 days"
+msgstr "بيخلص خلال 60 يوم"
+
+#. module: rent_contracts
+#: model:ir.actions.act_window,name:rent_contracts.due_action
+#: model:ir.ui.menu,name:rent_contracts.menu_due
+msgid "Expected Income"
+msgstr "الدخل المتوقع"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__rent
+msgid "First Year Rent"
+msgstr "إيجار أول سنة"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__message_follower_ids
+msgid "Followers"
+msgstr "المتابعين"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعين (الشركاء)"
+
+#. module: rent_contracts
+#: model:ir.model.fields,help:rent_contracts.field_rent_contract__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة من Font awesome مثل fa-tasks"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__has_message
+msgid "Has Message"
+msgstr "فيه رسالة"
+
+#. module: rent_contracts
+#: model:ir.model,name:rent_contracts.model_desk_home
+msgid "Home Screen"
+msgstr "الشاشة الرئيسية"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__id
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_due__id
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_unit__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: rent_contracts
+#: model:ir.model.fields,help:rent_contracts.field_rent_contract__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة توضح نشاط استثنائي."
+
+#. module: rent_contracts
+#: model:ir.model.fields,help:rent_contracts.field_rent_contract__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "لو متعلّم، فيه رسايل جديدة محتاجة تشوفها."
+
+#. module: rent_contracts
+#: model:ir.model.fields,help:rent_contracts.field_rent_contract__message_has_error
+#: model:ir.model.fields,help:rent_contracts.field_rent_contract__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "لو متعلّم، فيه رسايل موصلتش."
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_due__invoice_id
+#: model_terms:ir.ui.view,arch_db:rent_contracts.contract_form
+msgid "Invoice"
+msgstr "الفاتورة"
+
+#. module: rent_contracts
+#: model:ir.model.fields.selection,name:rent_contracts.selection__rent_due__status__open
+msgid "Invoiced"
+msgstr "اتعملت فاتورة"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_unit__kind
+msgid "Kind"
+msgstr "النوع"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__write_uid
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_due__write_uid
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_unit__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__write_date
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_due__write_date
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_unit__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: rent_contracts
+#. odoo-javascript
+#: code:addons/rent_contracts/static/src/overview/overview.xml:0
+#: model:ir.model.fields.selection,name:rent_contracts.selection__rent_due__status__late
+msgid "Late"
+msgstr "متأخر"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__unpaid
+msgid "Late Rent"
+msgstr "إيجار متأخر"
+
+#. module: rent_contracts
+#. odoo-javascript
+#: code:addons/rent_contracts/static/src/overview/overview.xml:0
+msgid "Late rent"
+msgstr "إيجار متأخر"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في توصيل الرسالة"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: rent_contracts
+#: model:product.template,name:rent_contracts.product_rent_product_template
+msgid "Monthly Rent"
+msgstr "إيجار شهري"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "آخر موعد لنشاطي"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: rent_contracts
+#: model:ir.model.fields.selection,name:rent_contracts.selection__rent_contract__state__draft
+msgid "New"
+msgstr "جديد"
+
+#. module: rent_contracts
+#. odoo-javascript
+#: code:addons/rent_contracts/static/src/overview/overview.xml:0
+msgid "New contract"
+msgstr "عقد جديد"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث النشاط التالي"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "آخر موعد للنشاط التالي"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: rent_contracts
+#: model_terms:ir.actions.act_window,help:rent_contracts.contract_action
+msgid "No contracts yet"
+msgstr "لسه مفيش عقود"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: rent_contracts
+#: model:ir.model.fields,help:rent_contracts.field_rent_contract__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل اللي محتاجة إجراء"
+
+#. module: rent_contracts
+#: model:ir.model.fields,help:rent_contracts.field_rent_contract__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل اللي موصلتش"
+
+#. module: rent_contracts
+#: model:ir.model.fields.selection,name:rent_contracts.selection__rent_unit__kind__office
+msgid "Office"
+msgstr "مكتب"
+
+#. module: rent_contracts
+#. odoo-python
+#: code:addons/rent_contracts/models/rent_contract.py:0
+msgid "Only a contract that did not start can be deleted."
+msgstr "العقد بيتمسح بس قبل ما يبدأ."
+
+#. module: rent_contracts
+#. odoo-javascript
+#: code:addons/rent_contracts/static/src/overview/overview.xml:0
+msgid "Open the contract"
+msgstr "افتح العقد"
+
+#. module: rent_contracts
+#: model:ir.actions.client,name:rent_contracts.overview_action
+#: model:ir.ui.menu,name:rent_contracts.menu_overview
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#. module: rent_contracts
+#. odoo-javascript
+#: code:addons/rent_contracts/static/src/overview/overview.xml:0
+msgid "Owes rent"
+msgstr "عليه إيجار"
+
+#. module: rent_contracts
+#. odoo-javascript
+#: code:addons/rent_contracts/static/src/overview/overview.xml:0
+#: model:ir.model.fields.selection,name:rent_contracts.selection__rent_due__status__paid
+msgid "Paid"
+msgstr "مدفوع"
+
+#. module: rent_contracts
+#: model:ir.model.fields,help:rent_contracts.field_rent_contract__rent
+msgid "Per month."
+msgstr "في الشهر."
+
+#. module: rent_contracts
+#: model:ir.ui.menu,name:rent_contracts.menu_root
+#: model_terms:ir.ui.view,arch_db:rent_contracts.contract_list
+msgid "Rent"
+msgstr "الإيجارات"
+
+#. module: rent_contracts
+#: model:ir.model,name:rent_contracts.model_rent_contract
+msgid "Rent Contract"
+msgstr "عقد إيجار"
+
+#. module: rent_contracts
+#: model:ir.model,name:rent_contracts.model_rent_due
+msgid "Rent Due"
+msgstr "استحقاق إيجار"
+
+#. module: rent_contracts
+#. odoo-python
+#: code:addons/rent_contracts/models/rent_contract.py:0
+msgid "Rent Invoices"
+msgstr "فواتير الإيجار"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__current_rent
+msgid "Rent Today"
+msgstr "إيجار الشهر الحالي"
+
+#. module: rent_contracts
+#. odoo-javascript
+#: code:addons/rent_contracts/static/src/overview/overview.xml:0
+msgid "Rent it out"
+msgstr "أجّرها"
+
+#. module: rent_contracts
+#. odoo-python
+#: code:addons/rent_contracts/models/rent_due.py:0
+msgid "Rent of %(unit)s, month of %(date)s"
+msgstr "إيجار %(unit)s عن شهر %(date)s"
+
+#. module: rent_contracts
+#. odoo-javascript
+#: code:addons/rent_contracts/static/src/overview/overview.xml:0
+msgid "Rent over twelve months"
+msgstr "الإيجار في 12 شهر"
+
+#. module: rent_contracts
+#. odoo-javascript
+#: code:addons/rent_contracts/static/src/overview/overview.xml:0
+msgid "Rent per month"
+msgstr "إيجار الشهر"
+
+#. module: rent_contracts
+#. odoo-javascript
+#: code:addons/rent_contracts/static/src/overview/overview.xml:0
+msgid "Rent today"
+msgstr "الإيجار النهارده"
+
+#. module: rent_contracts
+#: model:ir.actions.server,name:rent_contracts.cron_invoice_ir_actions_server
+msgid "Rent: make the invoices that are due"
+msgstr "الإيجارات: عمل الفواتير المستحقة"
+
+#. module: rent_contracts
+#: model:ir.model,name:rent_contracts.model_rent_unit
+msgid "Rental Unit"
+msgstr "وحدة إيجار"
+
+#. module: rent_contracts
+#. odoo-javascript
+#: code:addons/rent_contracts/static/src/overview/overview.xml:0
+#: model:ir.model.fields.selection,name:rent_contracts.selection__rent_unit__status__rented
+msgid "Rented"
+msgstr "مؤجرة"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__activity_user_id
+msgid "Responsible User"
+msgstr "المسؤول"
+
+#. module: rent_contracts
+#: model:ir.model.fields.selection,name:rent_contracts.selection__rent_contract__state__running
+msgid "Running"
+msgstr "ساري"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في توصيل الرسالة القصيرة"
+
+#. module: rent_contracts
+#: model:ir.model.fields.selection,name:rent_contracts.selection__rent_unit__kind__shop
+msgid "Shop"
+msgstr "محل"
+
+#. module: rent_contracts
+#: model_terms:ir.ui.view,arch_db:rent_contracts.contract_form
+msgid "Start Contract"
+msgstr "ابدأ العقد"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__date_start
+msgid "Starts"
+msgstr "يبدأ"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_due__status
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_unit__status
+msgid "Status"
+msgstr "الحالة"
+
+#. module: rent_contracts
+#: model:ir.model.fields,help:rent_contracts.field_rent_contract__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "الحالة حسب الأنشطة\nمتأخر: ميعاده فات\nاليوم: ميعاده النهارده\nمخطط: أنشطة جاية."
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_due__residual
+msgid "Still Due"
+msgstr "الباقي"
+
+#. module: rent_contracts
+#: model:ir.model.fields.selection,name:rent_contracts.selection__rent_unit__kind__store
+msgid "Storage"
+msgstr "مخزن"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__tenant_id
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_due__tenant_id
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_unit__tenant_id
+msgid "Tenant"
+msgstr "المستأجر"
+
+#. module: rent_contracts
+#. odoo-python
+#: code:addons/rent_contracts/models/rent_due.py:0
+msgid "The invoice of %(date)s was not made: %(error)s"
+msgstr "فاتورة %(date)s متعملتش: %(error)s"
+
+#. module: rent_contracts
+#: model:ir.model.constraint,message:rent_contracts.constraint_rent_contract_rent_positive
+msgid "The rent must be more than zero."
+msgstr "الإيجار لازم يكون أكبر من صفر."
+
+#. module: rent_contracts
+#: model:ir.model.constraint,message:rent_contracts.constraint_rent_contract_increase_range
+msgid "The yearly increase is between 0 and 100%."
+msgstr "الزيادة السنوية من 0 لـ 100%."
+
+#. module: rent_contracts
+#. odoo-python
+#: code:addons/rent_contracts/models/rent_contract.py:0
+msgid "This contract already started."
+msgstr "العقد ده بدأ بالفعل."
+
+#. module: rent_contracts
+#. odoo-python
+#: code:addons/rent_contracts/models/rent_contract.py:0
+msgid "This contract is not running."
+msgstr "العقد ده مش ساري."
+
+#. module: rent_contracts
+#: model:ir.model.constraint,message:rent_contracts.constraint_rent_due_date_uniq
+msgid "This month is already in the contract."
+msgstr "الشهر ده موجود في العقد."
+
+#. module: rent_contracts
+#: model:ir.model.constraint,message:rent_contracts.constraint_rent_unit_name_uniq
+msgid "This unit is already registered."
+msgstr "الوحدة دي متسجلة بالفعل."
+
+#. module: rent_contracts
+#: model:ir.model.fields,help:rent_contracts.field_rent_contract__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي."
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__unit_id
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_due__unit_id
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_unit__name
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: rent_contracts
+#: model:ir.actions.act_window,name:rent_contracts.unit_action
+#: model:ir.ui.menu,name:rent_contracts.menu_unit
+msgid "Units"
+msgstr "الوحدات"
+
+#. module: rent_contracts
+#. odoo-python
+#: code:addons/rent_contracts/models/rent_contract.py:0
+msgid "Use the buttons to start or end a contract."
+msgstr "استخدم الأزرار عشان تبدأ العقد أو تنهيه."
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع"
+
+#. module: rent_contracts
+#: model:ir.model.fields,help:rent_contracts.field_rent_contract__website_message_ids
+msgid "Website communication history"
+msgstr "سجل تواصل الموقع"
+
+#. module: rent_contracts
+#: model_terms:ir.actions.act_window,help:rent_contracts.contract_action
+msgid "Write the first one and Odoo works out every due until it ends."
+msgstr "اكتب أول عقد، وOdoo يحسب كل الاستحقاقات لآخره."
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__increase
+msgid "Yearly Increase %"
+msgstr "الزيادة السنوية %"
+
+#. module: rent_contracts
+#: model:ir.model.fields,field_description:rent_contracts.field_rent_contract__years
+msgid "Years"
+msgstr "عدد السنين"
+
+#. module: rent_contracts
+#. odoo-javascript
+#: code:addons/rent_contracts/static/src/overview/overview.xml:0
+msgid "Your buildings tonight"
+msgstr "عماراتك الليلة"
+
+#. module: rent_contracts
+#. odoo-javascript
+#: code:addons/rent_contracts/static/src/overview/overview.xml:0
+#: model_terms:ir.ui.view,arch_db:rent_contracts.unit_kanban
+msgid "m²"
+msgstr "م²"
+
+#. module: rent_contracts
+#. odoo-python
+#: code:addons/rent_contracts/models/overview.py:0
+msgid "units rented"
+msgstr "وحدات متأجرة"

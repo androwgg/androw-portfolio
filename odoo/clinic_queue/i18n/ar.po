@@ -1,0 +1,613 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* clinic_queue
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+
+#. module: clinic_queue
+#. odoo-python
+#: code:addons/clinic_queue/models/clinic_appointment.py:0
+msgid "%(doctor)s already has a visit at %(time)s."
+msgstr "%(doctor)s عنده كشف تاني الساعة %(time)s."
+
+#. module: clinic_queue
+#. odoo-python
+#: code:addons/clinic_queue/models/clinic_appointment.py:0
+msgid "%s already has a place in the queue."
+msgstr "%s واخد دور بالفعل."
+
+#. module: clinic_queue
+#. odoo-python
+#: code:addons/clinic_queue/models/clinic_appointment.py:0
+msgid "A visit takes at least 5 minutes."
+msgstr "الكشف مش أقل من 5 دقايق."
+
+#. module: clinic_queue
+#: model:ir.model.constraint,message:clinic_queue.constraint_clinic_doctor_visit_minutes_range
+msgid "A visit takes between 5 and 240 minutes."
+msgstr "مدة الكشف من 5 لـ 240 دقيقة."
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_doctor__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: clinic_queue
+#. odoo-javascript
+#: code:addons/clinic_queue/static/src/overview/overview.xml:0
+msgid "Arrived"
+msgstr "وصل"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: clinic_queue
+#: model_terms:ir.actions.act_window,help:clinic_queue.visit_action
+msgid "Book a visit, then press Patient Arrived to give the patient a number."
+msgstr "احجز كشف، ولما المريض يوصل دوس «المريض وصل» عشان ياخد رقم."
+
+#. module: clinic_queue
+#. odoo-javascript
+#: code:addons/clinic_queue/static/src/overview/overview.xml:0
+#: model:ir.model.fields.selection,name:clinic_queue.selection__clinic_appointment__state__booked
+msgid "Booked"
+msgstr "محجوز"
+
+#. module: clinic_queue
+#. odoo-javascript
+#: code:addons/clinic_queue/static/src/overview/overview.xml:0
+msgid "Booked, not here yet"
+msgstr "حاجز ولسه موصلش"
+
+#. module: clinic_queue
+#: model:ir.actions.act_window,name:clinic_queue.visit_calendar_action
+#: model:ir.ui.menu,name:clinic_queue.menu_calendar
+msgid "Bookings"
+msgstr "الحجوزات"
+
+#. module: clinic_queue
+#. odoo-javascript
+#: code:addons/clinic_queue/static/src/overview/overview.xml:0
+msgid "Calendar"
+msgstr "التقويم"
+
+#. module: clinic_queue
+#: model_terms:ir.ui.view,arch_db:clinic_queue.visit_form
+#: model_terms:ir.ui.view,arch_db:clinic_queue.visit_kanban
+msgid "Call In"
+msgstr "دخول"
+
+#. module: clinic_queue
+#. odoo-javascript
+#: code:addons/clinic_queue/static/src/overview/overview.xml:0
+msgid "Call number"
+msgstr "نداء رقم"
+
+#. module: clinic_queue
+#: model_terms:ir.ui.view,arch_db:clinic_queue.doctor_form
+msgid "Change the Screen Link"
+msgstr "تغيير رابط الشاشة"
+
+#. module: clinic_queue
+#: model:ir.module.category,name:clinic_queue.module_category_clinic
+#: model:ir.ui.menu,name:clinic_queue.menu_root
+msgid "Clinic"
+msgstr "العيادة"
+
+#. module: clinic_queue
+#: model:ir.model,name:clinic_queue.model_clinic_appointment
+msgid "Clinic Appointment"
+msgstr "كشف"
+
+#. module: clinic_queue
+#: model:res.groups,name:clinic_queue.group_manager
+msgid "Clinic Manager"
+msgstr "مدير العيادة"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__color
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_doctor__color
+msgid "Color"
+msgstr "اللون"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__create_uid
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_doctor__create_uid
+msgid "Created by"
+msgstr "أنشأه"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__create_date
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_doctor__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: clinic_queue
+#: model_terms:ir.ui.view,arch_db:clinic_queue.visit_form
+msgid "Did Not Come"
+msgstr "لم يحضر"
+
+#. module: clinic_queue
+#. odoo-javascript
+#: code:addons/clinic_queue/static/src/overview/overview.xml:0
+#: model:ir.model.fields.selection,name:clinic_queue.selection__clinic_appointment__state__missed
+msgid "Did not come"
+msgstr "محضرش"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__display_name
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_doctor__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: clinic_queue
+#: model:ir.model,name:clinic_queue.model_clinic_doctor
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__doctor_id
+#: model_terms:ir.ui.view,arch_db:clinic_queue.visit_search
+msgid "Doctor"
+msgstr "الدكتور"
+
+#. module: clinic_queue
+#: model:ir.actions.act_window,name:clinic_queue.doctor_action
+#: model:ir.ui.menu,name:clinic_queue.menu_doctor
+msgid "Doctors"
+msgstr "الدكاترة"
+
+#. module: clinic_queue
+#: model:ir.model.fields.selection,name:clinic_queue.selection__clinic_appointment__state__done
+msgid "Done"
+msgstr "تم"
+
+#. module: clinic_queue
+#. odoo-javascript
+#: code:addons/clinic_queue/static/src/overview/overview.xml:0
+#: model_terms:ir.ui.view,arch_db:clinic_queue.visit_form
+#: model_terms:ir.ui.view,arch_db:clinic_queue.visit_kanban
+msgid "Finished"
+msgstr "خلصوا"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__message_follower_ids
+msgid "Followers"
+msgstr "المتابعين"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعين (الشركاء)"
+
+#. module: clinic_queue
+#: model:ir.model.fields,help:clinic_queue.field_clinic_appointment__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة من Font awesome مثل fa-tasks"
+
+#. module: clinic_queue
+#: model:ir.model.fields,help:clinic_queue.field_clinic_appointment__number
+msgid "Given when the patient arrives."
+msgstr "بيتاخد لما المريض يوصل."
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__has_message
+msgid "Has Message"
+msgstr "فيه رسالة"
+
+#. module: clinic_queue
+#: model:ir.model,name:clinic_queue.model_desk_home
+msgid "Home Screen"
+msgstr "الشاشة الرئيسية"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__id
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_doctor__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: clinic_queue
+#: model:ir.model.fields,help:clinic_queue.field_clinic_appointment__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة توضح نشاط استثنائي."
+
+#. module: clinic_queue
+#: model:ir.model.fields,help:clinic_queue.field_clinic_appointment__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "لو متعلّم، فيه رسايل جديدة محتاجة تشوفها."
+
+#. module: clinic_queue
+#: model:ir.model.fields,help:clinic_queue.field_clinic_appointment__message_has_error
+#: model:ir.model.fields,help:clinic_queue.field_clinic_appointment__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "لو متعلّم، فيه رسايل موصلتش."
+
+#. module: clinic_queue
+#. odoo-javascript
+#: code:addons/clinic_queue/static/src/overview/overview.xml:0
+msgid "In the waiting room"
+msgstr "في الانتظار"
+
+#. module: clinic_queue
+#. odoo-javascript
+#: code:addons/clinic_queue/static/src/overview/overview.xml:0
+msgid "Inside"
+msgstr "جوه"
+
+#. module: clinic_queue
+#. odoo-javascript
+#: code:addons/clinic_queue/static/src/overview/overview.xml:0
+msgid "Inside now"
+msgstr "جوه دلوقت"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__write_uid
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_doctor__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__write_date
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_doctor__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في توصيل الرسالة"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__minutes
+msgid "Minutes"
+msgstr "المدة بالدقايق"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "آخر موعد لنشاطي"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_doctor__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: clinic_queue
+#. odoo-javascript
+#: code:addons/clinic_queue/static/src/overview/overview.xml:0
+msgid "New visit"
+msgstr "كشف جديد"
+
+#. module: clinic_queue
+#. odoo-javascript
+#: code:addons/clinic_queue/static/src/overview/overview.xml:0
+#: model_terms:ir.ui.view,arch_db:clinic_queue.screen
+msgid "Next"
+msgstr "اللي بعده"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث النشاط التالي"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "آخر موعد للنشاط التالي"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: clinic_queue
+#: model_terms:ir.actions.act_window,help:clinic_queue.visit_action
+msgid "No visits today"
+msgstr "مفيش كشوفات النهارده"
+
+#. module: clinic_queue
+#. odoo-javascript
+#: code:addons/clinic_queue/static/src/overview/overview.xml:0
+msgid "Nobody is waiting"
+msgstr "محدش مستني"
+
+#. module: clinic_queue
+#: model_terms:ir.ui.view,arch_db:clinic_queue.screen
+msgid "Now with the doctor"
+msgstr "عند الدكتور دلوقتي"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: clinic_queue
+#: model:ir.model.fields,help:clinic_queue.field_clinic_appointment__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل اللي محتاجة إجراء"
+
+#. module: clinic_queue
+#: model:ir.model.fields,help:clinic_queue.field_clinic_appointment__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل اللي موصلتش"
+
+#. module: clinic_queue
+#. odoo-python
+#: code:addons/clinic_queue/models/clinic_appointment.py:0
+msgid "Only a patient who is waiting can be called in."
+msgstr "الدخول للمريض اللي في الانتظار بس."
+
+#. module: clinic_queue
+#: model_terms:ir.ui.view,arch_db:clinic_queue.doctor_form
+msgid "Open Waiting Room Screen"
+msgstr "افتح شاشة الانتظار"
+
+#. module: clinic_queue
+#: model:ir.actions.client,name:clinic_queue.overview_action
+#: model:ir.ui.menu,name:clinic_queue.menu_overview
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__patient_id
+msgid "Patient"
+msgstr "المريض"
+
+#. module: clinic_queue
+#: model_terms:ir.ui.view,arch_db:clinic_queue.visit_form
+#: model_terms:ir.ui.view,arch_db:clinic_queue.visit_kanban
+msgid "Patient Arrived"
+msgstr "المريض وصل"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__phone
+msgid "Phone"
+msgstr "التليفون"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__number
+msgid "Queue No."
+msgstr "رقم الدور"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__reason
+msgid "Reason for Visit"
+msgstr "سبب الكشف"
+
+#. module: clinic_queue
+#: model:res.groups,name:clinic_queue.group_reception
+msgid "Reception"
+msgstr "الاستقبال"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__activity_user_id
+msgid "Responsible User"
+msgstr "المسؤول"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في توصيل الرسالة القصيرة"
+
+#. module: clinic_queue
+#: model_terms:ir.ui.view,arch_db:clinic_queue.doctor_list
+msgid "Screen"
+msgstr "الشاشة"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_doctor__screen_token
+msgid "Screen Token"
+msgstr "رمز الشاشة"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_doctor__specialty
+msgid "Specialty"
+msgstr "التخصص"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__start
+msgid "Start"
+msgstr "الميعاد"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: clinic_queue
+#: model:ir.model.fields,help:clinic_queue.field_clinic_appointment__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "الحالة حسب الأنشطة\nمتأخر: ميعاده فات\nاليوم: ميعاده النهارده\nمخطط: أنشطة جاية."
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__stop
+msgid "Stop"
+msgstr "النهاية"
+
+#. module: clinic_queue
+#. odoo-javascript
+#: code:addons/clinic_queue/static/src/overview/overview.xml:0
+msgid "The day as a line"
+msgstr "اليوم على خط واحد"
+
+#. module: clinic_queue
+#: model_terms:ir.ui.view,arch_db:clinic_queue.doctor_form
+msgid "The old screen link will stop working. Continue?"
+msgstr "رابط الشاشة القديم هيقف. نكمل؟"
+
+#. module: clinic_queue
+#. odoo-python
+#: code:addons/clinic_queue/models/clinic_appointment.py:0
+msgid "The patient is not with the doctor."
+msgstr "المريض مش عند الدكتور."
+
+#. module: clinic_queue
+#. odoo-javascript
+#: code:addons/clinic_queue/static/src/overview/overview.xml:0
+msgid "The queue right now"
+msgstr "الدور دلوقت"
+
+#. module: clinic_queue
+#. odoo-javascript
+#: code:addons/clinic_queue/static/src/overview/overview.xml:0
+msgid "The room is empty"
+msgstr "الأوضة فاضية"
+
+#. module: clinic_queue
+#: model:ir.model.constraint,message:clinic_queue.constraint_clinic_doctor_token_uniq
+msgid "This screen link is already in use."
+msgstr "رابط الشاشة ده مستخدم."
+
+#. module: clinic_queue
+#. odoo-python
+#: code:addons/clinic_queue/models/clinic_appointment.py:0
+msgid "This visit already started."
+msgstr "الكشف ده بدأ بالفعل."
+
+#. module: clinic_queue
+#. odoo-python
+#: code:addons/clinic_queue/models/clinic_appointment.py:0
+msgid "This visit is not today."
+msgstr "الكشف ده مش النهارده."
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__start_time
+msgid "Time"
+msgstr "الميعاد"
+
+#. module: clinic_queue
+#: model_terms:ir.ui.view,arch_db:clinic_queue.visit_search
+msgid "Today"
+msgstr "النهارده"
+
+#. module: clinic_queue
+#: model:ir.actions.act_window,name:clinic_queue.visit_action
+#: model:ir.ui.menu,name:clinic_queue.menu_queue
+msgid "Today's Queue"
+msgstr "دور النهارده"
+
+#. module: clinic_queue
+#: model:ir.model.fields,help:clinic_queue.field_clinic_appointment__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي."
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_doctor__visit_minutes
+msgid "Usual Visit (minutes)"
+msgstr "مدة الكشف بالدقايق"
+
+#. module: clinic_queue
+#. odoo-javascript
+#: code:addons/clinic_queue/static/src/overview/overview.xml:0
+msgid "Visit finished"
+msgstr "خلص الكشف"
+
+#. module: clinic_queue
+#. odoo-javascript
+#: code:addons/clinic_queue/static/src/overview/overview.xml:0
+#: model:ir.model.fields.selection,name:clinic_queue.selection__clinic_appointment__state__waiting
+msgid "Waiting"
+msgstr "في الانتظار"
+
+#. module: clinic_queue
+#: model:ir.model.fields,field_description:clinic_queue.field_clinic_appointment__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع"
+
+#. module: clinic_queue
+#: model:ir.model.fields,help:clinic_queue.field_clinic_appointment__website_message_ids
+msgid "Website communication history"
+msgstr "سجل تواصل الموقع"
+
+#. module: clinic_queue
+#. odoo-javascript
+#: code:addons/clinic_queue/static/src/overview/overview.xml:0
+msgid "With a doctor"
+msgstr "عند الدكتور"
+
+#. module: clinic_queue
+#: model:ir.model.fields.selection,name:clinic_queue.selection__clinic_appointment__state__inside
+msgid "With the doctor"
+msgstr "عند الدكتور"
+
+#. module: clinic_queue
+#: model_terms:ir.ui.view,arch_db:clinic_queue.screen
+msgid "Your turn"
+msgstr "دورك"
+
+#. module: clinic_queue
+#: model_terms:ir.ui.view,arch_db:clinic_queue.screen
+msgid "minutes"
+msgstr "دقيقة"
+
+#. module: clinic_queue
+#. odoo-python
+#: code:addons/clinic_queue/models/overview.py:0
+msgid "patients in the waiting room"
+msgstr "مرضى في الانتظار"
+
+#. module: clinic_queue
+#: model_terms:ir.ui.view,arch_db:clinic_queue.screen
+msgid "waiting, about"
+msgstr "في الانتظار، حوالي"

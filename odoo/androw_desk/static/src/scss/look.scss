@@ -1,0 +1,132 @@
+// One accent for each app, set on <body> by desk_theme.js
+body {
+    --acc: #d6f25f; --on-acc: #141a0a;
+    --g1: rgba(255, 255, 255, .05); --g2: rgba(255, 255, 255, .08); --line: rgba(255, 255, 255, .1); --hl: rgba(255, 255, 255, .14);
+    --ink: #f1f3ef; --soft: #c5cbca; --mute: #a2aaab;
+    --good: #4fd59a; --bad: #ff7a70; --warn: #ffc24a; --cool: #6cc7f2;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    &[data-desk="branch_closing"] { --acc: #6fe0ae; --on-acc: #08201a; }
+    &[data-desk="sale_installments"], &[data-desk="sale"] { --acc: #ff9f5a; --on-acc: #261204; }
+    &[data-desk="branch_request"], &[data-desk="stock"] { --acc: #6fd0f0; --on-acc: #051c25; }
+    &[data-desk="clinic_queue"] { --acc: #ff9a8c; --on-acc: #2b0d08; }
+    &[data-desk="rent_contracts"] { --acc: #ffd75e; --on-acc: #241a02; }
+    &[data-desk="pos_stamps"], &[data-desk="point_of_sale"] { --acc: #e3b07c; --on-acc: #24150a; }
+    &[data-desk="garage_jobs"] { --acc: #ff8a5c; --on-acc: #2a0f04; }
+    &[data-desk="driver_cash"] { --acc: #b9e769; --on-acc: #16200a; }
+    &[data-desk="dish_cost"] { --acc: #ffb3a1; --on-acc: #2b100a; }
+    &[data-desk="shift_clock"] { --acc: #8fbcff; --on-acc: #071631; }
+}
+
+.o_web_client {
+    background:
+        radial-gradient(60rem 40rem at 100% -10%, rgba(74, 96, 108, .5), transparent 65%),
+        radial-gradient(50rem 42rem at -5% 110%, rgba(96, 64, 42, .45), transparent 65%),
+        linear-gradient(160deg, #1d2326, #161818 48%, #1f1813);
+    background-attachment: fixed;
+    > .o_action_manager, .o_action { background: transparent; }
+}
+.o_web_client .o_content { scrollbar-color: #4d5557 transparent; }
+.o_web_client :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.o_searchview_input:focus-visible, .o_input:focus-visible, .o_list_renderer :focus-visible, .desk:focus-visible { outline: 0; }
+.o_searchview:focus-within { border-color: var(--acc) !important; }
+.btn-outline-primary { --btn-color: var(--acc); --btn-border-color: color-mix(in srgb, var(--acc) 45%, transparent); --btn-hover-bg: color-mix(in srgb, var(--acc) 18%, transparent); --btn-hover-color: #fff; --btn-hover-border-color: var(--acc); --btn-active-bg: var(--acc); --btn-active-color: var(--on-acc); }
+.o_searchview_dropdown_toggler { border-color: var(--line) !important; color: var(--soft) !important; }
+.o_back_button a, .breadcrumb-item { background: transparent !important; }
+
+// ---- top bar
+.o_main_navbar {
+    backdrop-filter: blur(18px); background: rgba(24, 28, 30, .6); padding-inline: 10px; gap: 2px;
+    .o_menu_brand { font-weight: 600; color: #fff !important; }
+    .o_navbar_apps_menu button { color: var(--acc) !important; }
+    .o_menu_sections .o_nav_entry, .o_menu_sections .dropdown-toggle { border-radius: 10px; margin-block: 9px; height: 38px; line-height: 38px; }
+    .o_menu_sections .o_nav_entry.desk_here { background: color-mix(in srgb, var(--acc) 16%, transparent); color: var(--acc) !important; }
+}
+.o-dropdown--menu, .dropdown-menu, .o-autocomplete--dropdown-menu {
+    background: #24292c; border: 1px solid var(--line); border-radius: 14px; padding: 6px; box-shadow: 0 24px 60px -18px rgba(0, 0, 0, .75);
+    .dropdown-item { border-radius: 9px; }
+}
+.desk_apps { display: grid !important; grid-template-columns: repeat(3, 6.6rem); gap: 4px; padding: 10px !important; max-height: 82vh;
+    .dropdown-item.o_app { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 6px; white-space: normal; text-align: center; font-size: 13px; line-height: 1.35;
+        img { width: 46px; height: 46px; border-radius: 12px; }
+    }
+}
+
+// ---- control panel, search
+.o_control_panel { background: transparent !important; border: 0 !important; padding-block: 16px 12px !important; }
+.o_control_panel .o_breadcrumb .active, .o_last_breadcrumb_item { font-weight: 600; font-size: 1.08rem; }
+.o_searchview { background: var(--g1) !important; border: 1px solid var(--line) !important; border-radius: 12px !important; min-height: 40px;
+    .o_searchview_facet { background: color-mix(in srgb, var(--acc) 16%, transparent); border: 0; }
+    .o_searchview_facet_label { background: var(--acc) !important; color: var(--on-acc) !important; }
+}
+.btn { border-radius: 10px; }
+.btn-primary, .btn-fill-primary { --btn-bg: var(--acc); --btn-color: var(--on-acc); --btn-border-color: var(--acc); --btn-hover-bg: color-mix(in srgb, var(--acc) 88%, #fff); --btn-hover-color: var(--on-acc);
+    --btn-active-bg: var(--acc); --btn-active-color: var(--on-acc); --btn-hover-border-color: transparent; --btn-active-border-color: transparent; --btn-disabled-bg: var(--acc); --btn-disabled-color: var(--on-acc);
+    font-weight: 600; transition: background-color .15s, transform .15s; &:active { transform: scale(.98); } }
+.btn-secondary, .btn-light { --btn-bg: var(--g2); --btn-color: var(--ink); --btn-border-color: var(--line); --btn-hover-bg: rgba(255, 255, 255, .14); --btn-hover-color: #fff; --btn-hover-border-color: var(--line);
+    --btn-active-bg: color-mix(in srgb, var(--acc) 20%, transparent); --btn-active-color: var(--acc); --btn-active-border-color: transparent; --btn-disabled-bg: var(--g1); --btn-disabled-color: var(--mute); }
+.btn-link, .o_form_uri, .o_external_button, .o_form_view a:not(.btn) { color: var(--acc); }
+.btn-link:hover { color: #fff; }
+
+// ---- lists
+.o_list_view .o_list_renderer { margin: 0 var(--ControlPanel-padding-x, 16px) 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--g1); box-shadow: inset 0 1px 0 var(--hl); }
+.o_list_renderer { --ListRenderer-thead-bg-color: transparent;
+    .o_list_table { --table-bg: transparent; --table-striped-bg: transparent; --table-hover-bg: rgba(255, 255, 255, .05);
+        > thead { background: #252b2d !important; th { color: var(--mute); font-weight: 500; font-size: 13px; padding-block: 12px !important; border-color: var(--line) !important; } }
+        > tbody > tr > td { border-color: rgba(255, 255, 255, .06) !important; padding-block: 11px; }
+        > tfoot { background: transparent; td { border-color: var(--line) !important; font-weight: 600; padding-block: 12px; } }
+    }
+}
+.badge { font-weight: 500; border-radius: 7px; padding: .38em .7em; }
+.badge.text-bg-success { background: rgba(79, 213, 154, .17) !important; color: #7fe6b9 !important; }
+.badge.text-bg-info { background: rgba(108, 199, 242, .17) !important; color: #97d9f7 !important; }
+.badge.text-bg-warning { background: rgba(255, 194, 74, .17) !important; color: #ffd27a !important; }
+.badge.text-bg-danger { background: rgba(255, 122, 112, .18) !important; color: #ffa39b !important; }
+.badge.text-bg-300, .badge.text-bg-secondary, .badge.text-bg-light, .badge.text-bg-muted { background: var(--g2) !important; color: var(--soft) !important; }
+
+// ---- forms
+.o_form_view .o_form_sheet_bg { background: transparent !important; border: 0 !important; }
+.o_form_view .o_form_sheet { background: var(--g1) !important; border: 1px solid var(--line) !important; border-radius: 20px !important; box-shadow: inset 0 1px 0 var(--hl), 0 30px 60px -40px #000 !important; }
+.o_form_view .o_form_statusbar { background: transparent !important; border: 0 !important; padding-block: 4px 12px; }
+.o_form_view .oe_title h1 { font-weight: 600; }
+.o_form_label { color: var(--mute) !important; font-weight: 400 !important; }
+.o_notebook { --notebook-link-border-color: transparent;
+    .nav-tabs { border: 0; gap: 4px; background: var(--g1); border-radius: 12px; padding: 4px; width: fit-content; max-width: 100%;
+        .nav-link { border: 0 !important; border-radius: 9px !important; color: var(--mute); margin: 0; &.active { background: var(--g2) !important; color: #fff !important; } } }
+}
+.o_field_x2many .o_list_renderer { border: 1px solid var(--line); border-radius: 14px; }
+.o_statusbar_status { gap: 6px;
+    .o_arrow_button { background: var(--g1) !important; border: 1px solid var(--line) !important; border-radius: 9px !important; color: var(--mute) !important; padding-inline: 14px !important; margin: 0 !important; clip-path: none !important; opacity: 1 !important;
+        &::before, &::after { display: none !important; }
+        &.o_arrow_button_current { background: color-mix(in srgb, var(--acc) 20%, transparent) !important; color: var(--acc) !important; border-color: transparent !important; font-weight: 600; } }
+}
+.o_input, .o_field_widget .o_input { &:focus, &:hover { border-color: var(--acc) !important; } }
+.o_required_modifier .o_input { border-color: color-mix(in srgb, var(--acc) 50%, transparent); }
+.form-check-input:checked { background-color: var(--acc) !important; border-color: var(--acc) !important; }
+.alert { border-radius: 12px; border: 0; }
+.alert-danger { background: rgba(255, 122, 112, .14); color: #ffb3ac; }
+.alert-success { background: rgba(79, 213, 154, .14); color: #8fe9c2; }
+.alert-warning { background: rgba(255, 194, 74, .14); color: #ffd98c; }
+.alert-info { background: rgba(108, 199, 242, .14); color: #a5def8; }
+.o-mail-Form-chatter, .o-mail-Chatter { background: transparent !important; }
+.o-mail-Chatter-top { background: transparent !important; }
+.o-mail-Message-bubble { background: var(--g1) !important; border-color: var(--line) !important; }
+
+// ---- cards, dialogs, calendar
+.o_kanban_view .o_kanban_renderer { --KanbanRecord__background-color: transparent; background: transparent; }
+.o_kanban_group { background: rgba(0, 0, 0, .16) !important; border: 1px solid rgba(255, 255, 255, .06) !important; border-radius: 18px; margin-inline: 5px; }
+.o_kanban_group .o_kanban_header { background: transparent !important; }
+.o_kanban_record { background: var(--g2) !important; border: 1px solid var(--line) !important; border-radius: 14px !important; box-shadow: inset 0 1px 0 var(--hl); transition: transform .2s var(--ease), border-color .2s;
+    &:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--acc) 50%, transparent) !important; } }
+.modal-content { background: #22282b; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 40px 90px -20px #000; overflow: hidden; }
+.modal-header, .modal-footer { border-color: var(--line); }
+.o_calendar_container .fc { --fc-border-color: rgba(255, 255, 255, .08); --fc-page-bg-color: transparent; --fc-now-indicator-color: var(--acc); background: transparent !important; }
+.o_calendar_view .o_calendar_container, .o_calendar_sidebar_container { background: transparent !important; }
+.o_graph_renderer, .o_pivot { background: var(--g1); border: 1px solid var(--line); border-radius: 18px; margin: 0 16px 24px; padding: 12px; }
+.o_pivot table { --table-bg: transparent; th, td { border-color: rgba(255, 255, 255, .08) !important; background-color: transparent; } .o_pivot_header_cell_closed, .o_pivot_header_cell_opened { background: var(--g2) !important; } }
+.o_notification { border-radius: 14px; background: #2a3033; }
+.popover { --popover-bg: #262c2f; --popover-border-color: var(--line); border-radius: 14px; }
+.o_app_menu_sidebar { background: #1b2022 !important; }
+
+@media (prefers-reduced-motion: reduce) { .o_web_client *, .o_web_client *::before, .o_web_client *::after { animation: none !important; transition: none !important; } }
+
+.o_control_panel .breadcrumb, .o_control_panel .o_breadcrumb ol { background: none; }

@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+shift,work.shift,model_work_shift,group_manager,1,1,1,1
+shift_staff,work.shift staff,model_work_shift,base.group_user,1,0,0,0
+excuse,shift.excuse,model_shift_excuse,group_manager,1,1,1,1
+sheet,shift.sheet,model_shift_sheet,group_manager,1,1,1,1
+sheet_line,shift.sheet.line,model_shift_sheet_line,group_manager,1,0,0,0

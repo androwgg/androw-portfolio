@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="quote_page">
+        <t t-call="androw_desk.page_frame">
+            <t t-set="title" t-value="job.car_id.display_name"/><t t-set="css" t-value="'/garage_jobs/static/src/quote.css'"/>
+            <header><small t-esc="job.company_id.name"/><h1 t-field="job.car_id.model"/><p class="plate" t-field="job.car_id.plate"/></header>
+            <form method="post">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <p>Tick what you agree to. Nothing is done without your yes.</p>
+                <label t-foreach="lines" t-as="line" class="line">
+                    <input type="checkbox" t-att-name="'line_%s' % line.id" t-att-checked="line.urgent or None"/>
+                    <span><b t-field="line.name"/><small t-if="line.urgent" class="now">Cannot wait</small><small t-else="">Can wait</small></span>
+                    <strong t-field="line.subtotal"/>
+                </label>
+                <label class="name">Your name<input name="name" maxlength="60" autocomplete="name" required="required"/></label>
+                <p t-if="missing" class="error" role="alert">Write your name so the garage knows who answered.</p>
+                <button type="submit">Send my answer</button>
+            </form>
+        </t>
+    </template>
+    <template id="quote_thanks">
+        <t t-call="androw_desk.page_frame">
+            <t t-set="title" t-value="job.car_id.display_name"/><t t-set="css" t-value="'/garage_jobs/static/src/quote.css'"/>
+            <header><small t-esc="job.company_id.name"/><h1>Your answer arrived</h1></header>
+            <section class="sum"><p>The work you agreed to</p><strong t-field="job.total"/><p t-if="job.promised">Your car is promised for <b t-field="job.promised"/></p></section>
+        </t>
+    </template>
+</odoo>

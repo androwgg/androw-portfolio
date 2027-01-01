@@ -1,0 +1,660 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sale_installments
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+
+#. module: sale_installments
+#. odoo-python
+#: code:addons/sale_installments/models/sale_installment.py:0
+msgid "%(customer)s is %(days)s days late"
+msgstr "%(customer)s متأخر %(days)s يوم"
+
+#. module: sale_installments
+#. odoo-python
+#: code:addons/sale_installments/models/sale_installment.py:0
+msgid "%s is already paid."
+msgstr "%s مدفوع بالفعل."
+
+#. module: sale_installments
+#: model_terms:ir.ui.view,arch_db:sale_installments.sale_order_form
+msgid "<span class=\"o_stat_text\">Still to collect</span>"
+msgstr "<span class=\"o_stat_text\">باقي التحصيل</span>"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: sale_installments
+#. odoo-javascript
+#: code:addons/sale_installments/static/src/overview/overview.xml:0
+msgid "All installments"
+msgstr "كل الأقساط"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__amount
+#: model_terms:ir.ui.view,arch_db:sale_installments.report_schedule
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: sale_installments
+#: model:ir.model.constraint,message:sale_installments.constraint_sale_installment_amount_positive
+msgid "An installment must be more than zero."
+msgstr "القسط لازم يكون أكبر من صفر."
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: sale_installments
+#. odoo-javascript
+#: code:addons/sale_installments/static/src/overview/overview.xml:0
+msgid "Call these first"
+msgstr "كلّم دول الأول"
+
+#. module: sale_installments
+#: model_terms:ir.ui.view,arch_db:sale_installments.plan_wizard_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: sale_installments
+#. odoo-python
+#: code:addons/sale_installments/wizard/plan_wizard.py:0
+msgid "Choose between 1 and 60 installments."
+msgstr "اختار من قسط لـ 60 قسط."
+
+#. module: sale_installments
+#. odoo-javascript
+#: code:addons/sale_installments/static/src/overview/overview.xml:0
+#: model_terms:ir.ui.view,arch_db:sale_installments.installment_list
+msgid "Collect"
+msgstr "تحصيل"
+
+#. module: sale_installments
+#. odoo-javascript
+#. odoo-python
+#: code:addons/sale_installments/models/sale_installment.py:0
+#: code:addons/sale_installments/static/src/overview/overview.xml:0
+#: model_terms:ir.ui.view,arch_db:sale_installments.installment_list
+#: model_terms:ir.ui.view,arch_db:sale_installments.report_schedule
+msgid "Collected"
+msgstr "اتحصّل"
+
+#. module: sale_installments
+#. odoo-javascript
+#: code:addons/sale_installments/static/src/overview/overview.xml:0
+msgid "Collected so far"
+msgstr "اتحصّل لحد دلوقت"
+
+#. module: sale_installments
+#: model:ir.model.fields,help:sale_installments.field_sale_installment_plan__down_payment
+msgid "Collected today, when you create the plan."
+msgstr "بيتحصّل النهارده مع عمل الخطة."
+
+#. module: sale_installments
+#. odoo-javascript
+#: code:addons/sale_installments/static/src/overview/overview.xml:0
+msgid "Coming"
+msgstr "جاي"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: sale_installments
+#. odoo-python
+#: code:addons/sale_installments/models/sale_order.py:0
+msgid "Confirm the order first, then split it into installments."
+msgstr "أكّد الأوردر الأول وبعدين قسّطه."
+
+#. module: sale_installments
+#: model_terms:ir.ui.view,arch_db:sale_installments.plan_wizard_form
+msgid "Create the Plan"
+msgstr "اعمل الخطة"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__create_uid
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment_plan__create_uid
+msgid "Created by"
+msgstr "أنشأه"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__create_date
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment_plan__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__currency_id
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment_plan__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__partner_id
+#: model_terms:ir.ui.view,arch_db:sale_installments.installment_search
+#: model_terms:ir.ui.view,arch_db:sale_installments.report_schedule
+msgid "Customer"
+msgstr "العميل"
+
+#. module: sale_installments
+#: model_terms:ir.ui.view,arch_db:sale_installments.report_schedule
+msgid "Customer signature"
+msgstr "توقيع العميل"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__days_late
+msgid "Days Late"
+msgstr "أيام التأخير"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__display_name
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment_plan__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment_plan__down_payment
+msgid "Down Payment"
+msgstr "المقدم"
+
+#. module: sale_installments
+#: model_terms:ir.ui.view,arch_db:sale_installments.report_schedule
+msgid "Down payment"
+msgstr "المقدم"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__due_date
+msgid "Due Date"
+msgstr "تاريخ الاستحقاق"
+
+#. module: sale_installments
+#: model_terms:ir.ui.view,arch_db:sale_installments.report_schedule
+msgid "Due date"
+msgstr "تاريخ الاستحقاق"
+
+#. module: sale_installments
+#. odoo-javascript
+#: code:addons/sale_installments/static/src/overview/overview.xml:0
+msgid "Due in the next seven days"
+msgstr "مستحق خلال سبع أيام"
+
+#. module: sale_installments
+#: model:ir.model.fields.selection,name:sale_installments.selection__sale_installment__status__due
+msgid "Due this week"
+msgstr "الأسبوع ده"
+
+#. module: sale_installments
+#. odoo-python
+#: code:addons/sale_installments/models/sale_installment.py:0
+msgid "Enter the amount you collected."
+msgstr "اكتب المبلغ اللي حصّلته."
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment_plan__first_date
+msgid "First Date"
+msgstr "أول قسط"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__message_follower_ids
+msgid "Followers"
+msgstr "المتابعين"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعين (الشركاء)"
+
+#. module: sale_installments
+#: model:ir.model.fields,help:sale_installments.field_sale_installment__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة من Font awesome مثل fa-tasks"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__has_message
+msgid "Has Message"
+msgstr "فيه رسالة"
+
+#. module: sale_installments
+#: model:ir.model,name:sale_installments.model_desk_home
+msgid "Home Screen"
+msgstr "الشاشة الرئيسية"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__id
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment_plan__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: sale_installments
+#: model:ir.model.fields,help:sale_installments.field_sale_installment__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة توضح نشاط استثنائي."
+
+#. module: sale_installments
+#: model:ir.model.fields,help:sale_installments.field_sale_installment__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "لو متعلّم، فيه رسايل جديدة محتاجة تشوفها."
+
+#. module: sale_installments
+#: model:ir.model.fields,help:sale_installments.field_sale_installment__message_has_error
+#: model:ir.model.fields,help:sale_installments.field_sale_installment__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "لو متعلّم، فيه رسايل موصلتش."
+
+#. module: sale_installments
+#. odoo-python
+#: code:addons/sale_installments/models/sale_installment.py:0
+msgid "Installment %(number)s: collected %(amount)s, still due %(left)s."
+msgstr "القسط %(number)s: اتحصّل %(amount)s، والباقي %(left)s."
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_order__installment_count
+msgid "Installment Count"
+msgstr "عدد الأقساط"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_order__installment_late
+msgid "Installment Late"
+msgstr "فيه قسط متأخر"
+
+#. module: sale_installments
+#: model:ir.actions.report,name:sale_installments.action_report_schedule
+msgid "Installment Schedule"
+msgstr "جدول الأقساط"
+
+#. module: sale_installments
+#: model_terms:ir.ui.view,arch_db:sale_installments.report_schedule
+msgid "Installment schedule for"
+msgstr "جدول أقساط"
+
+#. module: sale_installments
+#: model:ir.actions.act_window,name:sale_installments.installment_action
+#: model:ir.model.fields,field_description:sale_installments.field_sale_order__installment_ids
+#: model:ir.ui.menu,name:sale_installments.menu_installments
+#: model:ir.ui.menu,name:sale_installments.menu_root
+msgid "Installments"
+msgstr "الأقساط"
+
+#. module: sale_installments
+#: model:ir.actions.server,name:sale_installments.cron_remind_ir_actions_server
+msgid "Installments: call customers who are late"
+msgstr "الأقساط: اتصال بالعملاء المتأخرين"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment_plan__last
+msgid "Last Installment"
+msgstr "آخر قسط"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__write_uid
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment_plan__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__write_date
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment_plan__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: sale_installments
+#. odoo-javascript
+#: code:addons/sale_installments/static/src/overview/overview.xml:0
+#: model:ir.model.fields.selection,name:sale_installments.selection__sale_installment__status__late
+#: model_terms:ir.ui.view,arch_db:sale_installments.installment_search
+msgid "Late"
+msgstr "متأخر"
+
+#. module: sale_installments
+#: model:ir.model.fields.selection,name:sale_installments.selection__sale_installment__status__later
+msgid "Later"
+msgstr "بعدين"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في توصيل الرسالة"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: sale_installments
+#. odoo-python
+#: code:addons/sale_installments/wizard/plan_wizard.py:0
+msgid ""
+"Money was already collected on the current plan, so it cannot be replaced."
+msgstr "فيه فلوس اتحصّلت على الخطة الحالية، فمينفعش تتبدّل."
+
+#. module: sale_installments
+#. odoo-python
+#: code:addons/sale_installments/models/sale_order.py:0
+msgid ""
+"Money was already collected on this order. Return it before you cancel."
+msgstr "فيه فلوس اتحصّلت على الأوردر ده. رجّعها قبل ما تلغيه."
+
+#. module: sale_installments
+#: model_terms:ir.ui.view,arch_db:sale_installments.installment_search
+msgid "Month"
+msgstr "الشهر"
+
+#. module: sale_installments
+#. odoo-javascript
+#: code:addons/sale_installments/static/src/overview/overview.xml:0
+msgid "Month by month"
+msgstr "شهر بشهر"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment_plan__monthly
+msgid "Monthly"
+msgstr "كل شهر"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "آخر موعد لنشاطي"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث النشاط التالي"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "آخر موعد للنشاط التالي"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: sale_installments
+#: model_terms:ir.actions.act_window,help:sale_installments.installment_action
+msgid "No installments yet"
+msgstr "لسه مفيش أقساط"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__sequence
+#: model_terms:ir.ui.view,arch_db:sale_installments.report_schedule
+msgid "No."
+msgstr "رقم"
+
+#. module: sale_installments
+#. odoo-javascript
+#: code:addons/sale_installments/static/src/overview/overview.xml:0
+msgid "Nobody is late. Good month."
+msgstr "مفيش حد متأخر. شهر كويس."
+
+#. module: sale_installments
+#: model_terms:ir.ui.view,arch_db:sale_installments.installment_search
+msgid "Not paid"
+msgstr "مش مدفوع"
+
+#. module: sale_installments
+#. odoo-javascript
+#: code:addons/sale_installments/static/src/overview/overview.xml:0
+msgid "Nothing falls due this week."
+msgstr "مفيش حاجة مستحقة الأسبوع ده."
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment_plan__months
+msgid "Number of Installments"
+msgstr "عدد الأقساط"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: sale_installments
+#: model:ir.model.fields,help:sale_installments.field_sale_installment__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل اللي محتاجة إجراء"
+
+#. module: sale_installments
+#: model:ir.model.fields,help:sale_installments.field_sale_installment__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل اللي موصلتش"
+
+#. module: sale_installments
+#: model_terms:ir.actions.act_window,help:sale_installments.installment_action
+msgid "Open a confirmed order and press Split into Installments."
+msgstr "افتح أوردر مؤكد ودوس «تقسيط»."
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__order_id
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment_plan__order_id
+msgid "Order"
+msgstr "الأوردر"
+
+#. module: sale_installments
+#: model:ir.actions.client,name:sale_installments.overview_action
+#: model:ir.ui.menu,name:sale_installments.menu_overview
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#. module: sale_installments
+#. odoo-javascript
+#: code:addons/sale_installments/static/src/overview/overview.xml:0
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__paid
+#: model:ir.model.fields.selection,name:sale_installments.selection__sale_installment__status__paid
+msgid "Paid"
+msgstr "مدفوع"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__paid_date
+msgid "Paid Date"
+msgstr "تاريخ الدفع"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__phone
+msgid "Phone"
+msgstr "التليفون"
+
+#. module: sale_installments
+#. odoo-javascript
+#: code:addons/sale_installments/static/src/overview/overview.xml:0
+msgid "Press a month to see its installments."
+msgstr "دوس على أي شهر وشوف أقساطه."
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__activity_user_id
+msgid "Responsible User"
+msgstr "المسؤول"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في توصيل الرسالة القصيرة"
+
+#. module: sale_installments
+#: model:ir.model,name:sale_installments.model_sale_installment
+msgid "Sale Installment"
+msgstr "قسط بيع"
+
+#. module: sale_installments
+#: model:ir.model,name:sale_installments.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__user_id
+msgid "Salesperson"
+msgstr "البائع"
+
+#. module: sale_installments
+#. odoo-python
+#: code:addons/sale_installments/models/sale_installment.py:0
+msgid "Search late installments with “more than” a number of days."
+msgstr "ابحث عن المتأخر بـ«أكتر من» عدد أيام."
+
+#. module: sale_installments
+#: model_terms:ir.ui.view,arch_db:sale_installments.report_schedule
+msgid "Seller signature"
+msgstr "توقيع البائع"
+
+#. module: sale_installments
+#: model:ir.model,name:sale_installments.model_sale_installment_plan
+msgid "Split an Order into Installments"
+msgstr "تقسيط أوردر"
+
+#. module: sale_installments
+#. odoo-python
+#: code:addons/sale_installments/models/sale_order.py:0
+#: model_terms:ir.ui.view,arch_db:sale_installments.sale_order_form
+msgid "Split into Installments"
+msgstr "تقسيط"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__status
+msgid "Status"
+msgstr "الحالة"
+
+#. module: sale_installments
+#: model:ir.model.fields,help:sale_installments.field_sale_installment__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "الحالة حسب الأنشطة\nمتأخر: ميعاده فات\nاليوم: ميعاده النهارده\nمخطط: أنشطة جاية."
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__residual
+msgid "Still Due"
+msgstr "الباقي"
+
+#. module: sale_installments
+#: model_terms:ir.ui.view,arch_db:sale_installments.installment_list
+#: model_terms:ir.ui.view,arch_db:sale_installments.report_schedule
+msgid "Still due"
+msgstr "الباقي"
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_order__installment_due
+msgid "Still to Collect"
+msgstr "باقي التحصيل"
+
+#. module: sale_installments
+#: model_terms:ir.ui.view,arch_db:sale_installments.report_schedule
+msgid "Still to collect:"
+msgstr "باقي التحصيل:"
+
+#. module: sale_installments
+#. odoo-python
+#: code:addons/sale_installments/wizard/plan_wizard.py:0
+msgid "The down payment must be less than the order total."
+msgstr "المقدم لازم يكون أقل من إجمالي الأوردر."
+
+#. module: sale_installments
+#. odoo-python
+#: code:addons/sale_installments/models/sale_installment.py:0
+msgid "The installments of %s are more than the order itself."
+msgstr "أقساط %s أكبر من الأوردر نفسه."
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment_plan__amount_total
+#: model_terms:ir.ui.view,arch_db:sale_installments.installment_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: sale_installments
+#: model:ir.model.fields,help:sale_installments.field_sale_installment__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي."
+
+#. module: sale_installments
+#. odoo-python
+#: code:addons/sale_installments/models/sale_installment.py:0
+msgid "Use “Collect” to register money."
+msgstr "سجّل الفلوس من زرار «تحصيل»."
+
+#. module: sale_installments
+#: model:ir.model.fields,field_description:sale_installments.field_sale_installment__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع"
+
+#. module: sale_installments
+#: model:ir.model.fields,help:sale_installments.field_sale_installment__website_message_ids
+msgid "Website communication history"
+msgstr "سجل تواصل الموقع"
+
+#. module: sale_installments
+#. odoo-javascript
+#: code:addons/sale_installments/static/src/overview/overview.xml:0
+msgid "Who pays, and when"
+msgstr "مين هيدفع وإمتى"
+
+#. module: sale_installments
+#. odoo-python
+#: code:addons/sale_installments/models/sale_installment.py:0
+#: model:ir.model.constraint,message:sale_installments.constraint_sale_installment_paid_range
+msgid "You cannot collect more than the installment."
+msgstr "مينفعش تحصّل أكتر من القسط."
+
+#. module: sale_installments
+#. odoo-javascript
+#: code:addons/sale_installments/static/src/overview/overview.xml:0
+msgid "customers are late"
+msgstr "عملاء متأخرين"
+
+#. module: sale_installments
+#. odoo-python
+#: code:addons/sale_installments/models/overview.py:0
+msgid "late installments"
+msgstr "أقساط متأخرة"

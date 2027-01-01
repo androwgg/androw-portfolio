@@ -1,0 +1,14 @@
+html, body { height: 100%; margin: 0; }
+.cq { min-height: 100vh; box-sizing: border-box; padding: 5vmin; display: grid; grid-template: auto 1fr / 3fr 2fr; gap: 4vmin;
+  background: #07353a; color: #f2fbf7; font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
+.cq header { grid-column: 1 / -1; }
+.cq h1 { margin: 0; font-size: 6vmin; }
+.cq p { margin: 0; font-size: 3.4vmin; color: #b9dcd3; }
+.cq section { border-radius: 3vmin; padding: 4vmin; }
+.cq .now { background: #ffd34e; color: #1d2b1f; display: grid; place-content: center; justify-items: center; }
+.cq .now p { color: #1d2b1f; }
+.cq .now strong { font-size: 44vmin; line-height: 1; font-variant-numeric: tabular-nums; }
+.cq .next { background: #0d4a50; }
+.cq ol { list-style: none; margin: 2vmin 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2vmin; }
+.cq li { background: #07353a; border-radius: 2vmin; text-align: center; font-size: 11vmin; font-weight: 700; }
+@media (max-width: 700px) { .cq { grid-template: auto / 1fr; } }

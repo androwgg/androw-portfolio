@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_unit_company" model="ir.rule"><field name="name">Rent unit: company</field><field name="model_id" ref="model_rent_unit"/><field name="domain_force">[('company_id', 'in', company_ids)]</field></record>
+    <record id="rule_contract_company" model="ir.rule"><field name="name">Rent contract: company</field><field name="model_id" ref="model_rent_contract"/><field name="domain_force">[('company_id', 'in', company_ids)]</field></record>
+    <record id="rule_due_company" model="ir.rule"><field name="name">Rent due: company</field><field name="model_id" ref="model_rent_due"/><field name="domain_force">[('company_id', 'in', company_ids)]</field></record>
+</odoo>

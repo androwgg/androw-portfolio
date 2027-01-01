@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clinic_queue.Overview">
+        <div class="desk door_page">
+            <div class="desk_top"><div><h1>The queue right now</h1><p t-esc="day(state.d.today, { weekday: 'long', day: 'numeric', month: 'long' })"/></div>
+                <div class="desk_acts"><button type="button" class="btn btn-secondary" t-on-click="() => this.go('clinic_queue.visit_calendar_action')">Calendar</button><button type="button" class="btn btn-primary" t-on-click="() => this.go('clinic_queue.visit_action', { viewType: 'form' })">New visit</button></div></div>
+            <div class="nums">
+                <div class="num acc"><b t-esc="waiting"/><span>In the waiting room</span></div><div class="num"><b t-esc="total('inside')"/><span>With a doctor</span></div>
+                <div class="num"><b t-esc="total('booked')"/><span>Booked, not here yet</span></div><div class="num good"><b t-esc="total('done')"/><span>Finished</span></div>
+            </div>
+            <div class="doors">
+                <section t-foreach="doctors" t-as="doctor" t-key="doctor.id" class="pane door">
+                    <header><span class="face" t-esc="first(doctor.name)"/><span><b t-esc="doctor.name"/><small t-esc="doctor.specialty"/></span></header>
+                    <t t-set="inside" t-value="of(doctor, 'inside')[0]"/><t t-set="next" t-value="queue(doctor)"/>
+                    <div class="door_now" t-att-class="{ empty: !inside }">
+                        <small t-if="inside">Inside now</small><small t-else="">The room is empty</small>
+                        <strong t-esc="inside ? inside.number : '·'"/><span t-esc="inside ? inside.name : ' '"/>
+                    </div>
+                    <div class="door_next"><small>Next</small><t t-foreach="next.slice(0, 5)" t-as="visit" t-key="visit.id"><i t-att-class="{ first: visit_first }" t-esc="visit.number"/></t><em t-if="!next.length">Nobody is waiting</em></div>
+                    <button t-if="next.length" type="button" class="btn btn-primary" t-on-click="() => this.call(next[0], 'action_call')">Call number <t t-esc="next[0].number"/></button>
+                    <button t-elif="inside" type="button" class="btn btn-secondary" t-on-click="() => this.call(inside, 'action_done')">Visit finished</button>
+                    <div class="rows"><div t-foreach="of(doctor, 'booked').slice(0, 3)" t-as="visit" t-key="visit.id" class="row1"><b class="t" t-esc="visit.time"/><span class="grow"><b t-esc="visit.name"/><small t-esc="visit.reason"/></span><button type="button" class="btn btn-secondary" t-on-click="() => this.call(visit, 'action_arrive')">Arrived</button></div></div>
+                </section>
+            </div>
+            <section class="pane">
+                <div class="pane_h"><h2>The day as a line</h2><div class="key"><span><i class="done"/>Finished</span><span><i class="inside"/>Inside</span><span><i class="waiting"/>Waiting</span><span><i class="booked"/>Booked</span><span><i class="missed"/>Did not come</span></div></div>
+                <div class="line"><div class="line_in">
+                    <div class="hours"><span t-foreach="hours" t-as="hour" t-key="hour.at" t-attf-style="inset-inline-start:{{hour.at}}%" t-esc="hour.text"/></div>
+                    <div t-foreach="state.d.doctors" t-as="doctor" t-key="doctor.id" class="lane"><b t-esc="doctor.name"/><div>
+                        <button t-foreach="doctor.visits" t-as="visit" t-key="visit.id" type="button" t-att-class="visit.state" t-attf-style="inset-inline-start:{{at(visit.from)}}%;width:calc({{visit.minutes / span.size * 100}}% - 3px)" t-att-title="visit.time + ' ' + visit.name + ' (' + visit.state_name + ')'" t-on-click="() => this.open('clinic.appointment', visit.id)"><span t-esc="visit.name"/></button>
+                    </div></div>
+                    <i t-if="at(state.d.now) &gt; 0 and at(state.d.now) &lt; 100" class="now_line"><u t-attf-style="inset-inline-start:{{at(state.d.now)}}%"/></i>
+                </div></div>
+            </section>
+        </div>
+    </t>
+</templates>

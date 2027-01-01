@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="screen" name="Waiting Room Screen">
+        <t t-call="web.layout">
+            <t t-set="title">Your turn</t>
+            <t t-set="head">
+                <link rel="stylesheet" href="/clinic_queue/static/src/screen.css"/>
+                <script defer="defer" src="/clinic_queue/static/src/screen.js"/>
+            </t>
+            <main class="cq" t-att-data-url="'/clinic/screen/%s/data' % token" t-att-dir="request.env['res.lang']._get_data(code=request.env.lang).direction or 'ltr'">
+                <header><h1 data-k="doctor" t-out="data['doctor']"/><p data-k="specialty" t-out="data['specialty']"/></header>
+                <section class="now" aria-live="polite">
+                    <p>Now with the doctor</p>
+                    <strong data-k="now" t-out="data['now'] or '...'"/>
+                </section>
+                <section class="next">
+                    <p>Next</p>
+                    <ol data-k="next"><li t-foreach="data['next']" t-as="number" t-out="number"/></ol>
+                    <p class="wait"><span data-k="waiting" t-out="data['waiting']"/> waiting, about <span data-k="minutes" t-out="data['minutes']"/> minutes</p>
+                </section>
+            </main>
+        </t>
+    </template>
+</odoo>

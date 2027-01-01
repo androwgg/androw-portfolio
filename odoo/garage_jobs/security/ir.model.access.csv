@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+car_user,garage.car user,model_garage_car,group_user,1,1,1,0
+car_manager,garage.car manager,model_garage_car,group_manager,1,1,1,1
+bay_user,garage.bay user,model_garage_bay,group_user,1,0,0,0
+bay_manager,garage.bay manager,model_garage_bay,group_manager,1,1,1,1
+job_user,garage.job user,model_garage_job,group_user,1,1,1,0
+job_manager,garage.job manager,model_garage_job,group_manager,1,1,1,1
+line_user,garage.job.line user,model_garage_job_line,group_user,1,1,1,1

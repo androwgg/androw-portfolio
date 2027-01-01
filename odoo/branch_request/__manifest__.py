@@ -1,0 +1,20 @@
+{
+    "name": "Branch Stock Requests",
+    "version": "18.0.1.0.0",
+    "summary": "Branches ask the main warehouse for goods, and the approved quantity becomes a real transfer",
+    "author": "Androw Kaoud",
+    "website": "https://androwgg.github.io/androw-portfolio/",
+    "license": "LGPL-3",
+    "category": "Inventory/Inventory",
+    "depends": ["androw_desk", "stock"],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/rules.xml",
+        "data/sequence.xml",
+        "views/request_views.xml",
+        "views/warehouse_views.xml",
+        "views/overview.xml",
+    ],
+    "assets": {"web.assets_backend": ["branch_request/static/src/overview/*"]},
+    "application": True,
+}

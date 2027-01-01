@@ -1,0 +1,511 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dish_cost
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+
+#. module: dish_cost
+#. odoo-python
+#: code:addons/dish_cost/models/dish.py:0
+msgid "%s is not marked as a sauce or a base."
+msgstr "%s مش متعلم عليه إنه صوص أو تجهيز."
+
+#. module: dish_cost
+#. odoo-python
+#: code:addons/dish_cost/models/dish.py:0
+msgid "%s would be made of itself."
+msgstr "%s كده هيبقى داخل في مكونات نفسه."
+
+#. module: dish_cost
+#. odoo-javascript
+#: code:addons/dish_cost/static/src/overview/overview.xml:0
+#: model:ir.model.fields.selection,name:dish_cost.selection__kitchen_dish__status__tight
+msgid "Above target"
+msgstr "أعلى من المستهدف"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: dish_cost
+#: model:ir.model.constraint,message:dish_cost.constraint_kitchen_dish_numbers
+msgid "Check the numbers of the dish."
+msgstr "راجع أرقام الطبق."
+
+#. module: dish_cost
+#: model:ir.model.constraint,message:dish_cost.constraint_kitchen_ingredient_size_positive
+msgid "Check the pack size and its price."
+msgstr "راجع حجم العبوة وسعرها."
+
+#. module: dish_cost
+#: model:ir.model.constraint,message:dish_cost.constraint_kitchen_dish_line_one_source
+msgid "Choose an ingredient or a sauce, not both."
+msgstr "اختار مكوّن أو صوص، مش الاتنين."
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__company_id
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_ingredient__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish_line__cost
+#: model_terms:ir.ui.view,arch_db:dish_cost.dish_form
+msgid "Cost"
+msgstr "التكلفة"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__share
+msgid "Cost %"
+msgstr "نسبة التكلفة %"
+
+#. module: dish_cost
+#. odoo-javascript
+#: code:addons/dish_cost/static/src/overview/overview.xml:0
+msgid "Costs"
+msgstr "بيتكلف"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__create_uid
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish_line__create_uid
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_ingredient__create_uid
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_price__create_uid
+msgid "Created by"
+msgstr "أنشأه"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__create_date
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish_line__create_date
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_ingredient__create_date
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_price__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__currency_id
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish_line__currency_id
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_ingredient__currency_id
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_price__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_price__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: dish_cost
+#: model:ir.model,name:dish_cost.model_kitchen_dish
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish_line__dish_id
+msgid "Dish"
+msgstr "طبق"
+
+#. module: dish_cost
+#: model:ir.ui.menu,name:dish_cost.menu_root
+msgid "Dish Cost"
+msgstr "تكلفة الأطباق"
+
+#. module: dish_cost
+#: model_terms:ir.ui.view,arch_db:dish_cost.dish_form
+msgid "Dish name"
+msgstr "اسم الطبق"
+
+#. module: dish_cost
+#: model:ir.actions.act_window,name:dish_cost.dish_action
+#: model:ir.ui.menu,name:dish_cost.menu_dish
+msgid "Dishes"
+msgstr "الأطباق"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__display_name
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish_line__display_name
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_ingredient__display_name
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_price__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__message_follower_ids
+msgid "Followers"
+msgstr "المتابعين"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعين (الشركاء)"
+
+#. module: dish_cost
+#. odoo-javascript
+#: code:addons/dish_cost/static/src/overview/overview.xml:0
+#: model:ir.model.fields.selection,name:dish_cost.selection__kitchen_dish__status__good
+msgid "Good"
+msgstr "تمام"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__has_message
+msgid "Has Message"
+msgstr "فيه رسالة"
+
+#. module: dish_cost
+#: model:ir.model,name:dish_cost.model_desk_home
+msgid "Home Screen"
+msgstr "الشاشة الرئيسية"
+
+#. module: dish_cost
+#: model:ir.model.fields,help:dish_cost.field_kitchen_dish__makes
+msgid "How many grams or millilitres the recipe makes."
+msgstr "الوصفة بتطلع كام جرام أو ملّي."
+
+#. module: dish_cost
+#: model:ir.model.fields,help:dish_cost.field_kitchen_ingredient__pack_size
+msgid "How many grams, millilitres or pieces are in what you buy."
+msgstr "العبوة اللي بتشتريها فيها كام جرام أو ملّي أو قطعة."
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__id
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish_line__id
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_ingredient__id
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_price__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: dish_cost
+#: model:ir.model.fields,help:dish_cost.field_kitchen_dish__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "لو متعلّم، فيه رسايل جديدة محتاجة تشوفها."
+
+#. module: dish_cost
+#: model:ir.model.fields,help:dish_cost.field_kitchen_dish__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "لو متعلّم، فيه رسايل موصلتش."
+
+#. module: dish_cost
+#: model:ir.model,name:dish_cost.model_kitchen_ingredient
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish_line__ingredient_id
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_price__ingredient_id
+msgid "Ingredient"
+msgstr "المكوّن"
+
+#. module: dish_cost
+#. odoo-javascript
+#: code:addons/dish_cost/static/src/overview/overview.xml:0
+#: model:ir.actions.act_window,name:dish_cost.ingredient_action
+#: model:ir.ui.menu,name:dish_cost.menu_ingredient
+msgid "Ingredients"
+msgstr "المكونات"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: dish_cost
+#: model:res.groups,name:dish_cost.group_manager
+msgid "Kitchen: Manager"
+msgstr "المطبخ: مدير"
+
+#. module: dish_cost
+#: model:res.groups,name:dish_cost.group_user
+msgid "Kitchen: See Costs"
+msgstr "المطبخ: مشاهدة التكلفة"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_ingredient__change
+msgid "Last Change %"
+msgstr "آخر تغيير %"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__write_uid
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish_line__write_uid
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_ingredient__write_uid
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_price__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__write_date
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish_line__write_date
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_ingredient__write_date
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_price__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__margin
+msgid "Left After Cost"
+msgstr "الباقي بعد التكلفة"
+
+#. module: dish_cost
+#: model:ir.model.fields,help:dish_cost.field_kitchen_dish__is_base
+msgid "Made once and used in other dishes."
+msgstr "بيتعمل مرة ويدخل في أطباق تانية."
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__makes
+msgid "Makes"
+msgstr "بيطلع"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__price
+msgid "Menu Price"
+msgstr "سعر المنيو"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في توصيل الرسالة"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__name
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_ingredient__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: dish_cost
+#. odoo-javascript
+#: code:addons/dish_cost/static/src/overview/overview.xml:0
+msgid "New dish"
+msgstr "طبق جديد"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: dish_cost
+#: model:ir.model.fields,help:dish_cost.field_kitchen_dish__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل اللي محتاجة إجراء"
+
+#. module: dish_cost
+#: model:ir.model.fields,help:dish_cost.field_kitchen_dish__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل اللي موصلتش"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_ingredient__price_ids
+msgid "Old Prices"
+msgstr "الأسعار القديمة"
+
+#. module: dish_cost
+#: model:ir.model.fields,help:dish_cost.field_kitchen_ingredient__unit_cost
+msgid "One usable unit, after the waste."
+msgstr "الوحدة الصالحة للاستخدام بعد الهالك."
+
+#. module: dish_cost
+#: model:ir.actions.client,name:dish_cost.overview_action
+#: model:ir.ui.menu,name:dish_cost.menu_overview
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_ingredient__pack_price
+msgid "Pack Price"
+msgstr "سعر العبوة"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_ingredient__pack_size
+msgid "Pack Size"
+msgstr "حجم العبوة"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_price__price
+msgid "Price"
+msgstr "السعر"
+
+#. module: dish_cost
+#: model:ir.model,name:dish_cost.model_kitchen_price
+msgid "Price Paid Before"
+msgstr "سعر سابق"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish_line__quantity
+msgid "Quantity"
+msgstr "العدد"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__line_ids
+msgid "Recipe"
+msgstr "الوصفة"
+
+#. module: dish_cost
+#: model:ir.model,name:dish_cost.model_kitchen_dish_line
+msgid "Recipe Line"
+msgstr "سطر في الوصفة"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__is_base
+msgid "Sauce or Base"
+msgstr "صوص أو تجهيز"
+
+#. module: dish_cost
+#. odoo-javascript
+#: code:addons/dish_cost/static/src/overview/overview.xml:0
+msgid "Sells for"
+msgstr "بيتباع بـ"
+
+#. module: dish_cost
+#. odoo-javascript
+#: code:addons/dish_cost/static/src/overview/overview.xml:0
+msgid "Should be"
+msgstr "المفروض"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_price__size
+msgid "Size"
+msgstr "الحجم"
+
+#. module: dish_cost
+#. odoo-javascript
+#: code:addons/dish_cost/static/src/overview/overview.xml:0
+#: model:ir.model.fields.selection,name:dish_cost.selection__kitchen_dish__status__loss
+msgid "Sold at a loss"
+msgstr "بيخسّر"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__status
+msgid "Status"
+msgstr "الحالة"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__suggested
+msgid "Suggested Price"
+msgstr "السعر المقترح"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish__target
+msgid "Target Cost %"
+msgstr "التكلفة المستهدفة %"
+
+#. module: dish_cost
+#. odoo-javascript
+#: code:addons/dish_cost/static/src/overview/overview.xml:0
+msgid "The coloured rim is what each plate is made of."
+msgstr "الحلقة الملونة هي مكونات كل طبق."
+
+#. module: dish_cost
+#: model:ir.model.constraint,message:dish_cost.constraint_kitchen_dish_line_quantity_positive
+msgid "The quantity must be more than zero."
+msgstr "الكمية لازم تكون أكبر من صفر."
+
+#. module: dish_cost
+#: model:ir.model.constraint,message:dish_cost.constraint_kitchen_dish_target_range
+msgid "The target is between 1 and 100%."
+msgstr "المستهدف من 1 لـ 100%."
+
+#. module: dish_cost
+#: model:ir.model.constraint,message:dish_cost.constraint_kitchen_ingredient_waste_range
+msgid "The waste is between 0 and 99%."
+msgstr "الهالك من 0 لـ 99%."
+
+#. module: dish_cost
+#: model_terms:ir.ui.view,arch_db:dish_cost.dish_form
+msgid "This dish costs more than its price."
+msgstr "الطبق ده بيتكلف أكتر من سعره."
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_ingredient__unit
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_ingredient__unit_cost
+msgid "Unit Cost"
+msgstr "تكلفة الوحدة"
+
+#. module: dish_cost
+#: model_terms:ir.ui.view,arch_db:dish_cost.dish_form
+msgid "Use the Suggested Price"
+msgstr "استخدم السعر المقترح"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_ingredient__waste
+msgid "Waste %"
+msgstr "الهالك %"
+
+#. module: dish_cost
+#. odoo-javascript
+#: code:addons/dish_cost/static/src/overview/overview.xml:0
+msgid "What if a price goes up?"
+msgstr "لو سعر حاجة زاد؟"
+
+#. module: dish_cost
+#: model:ir.model.fields,help:dish_cost.field_kitchen_ingredient__waste
+msgid "What is peeled, trimmed or spoiled before it reaches the plate."
+msgstr "اللي بيتقشر أو يتشال أو يتلف قبل ما يوصل الطبق."
+
+#. module: dish_cost
+#. odoo-javascript
+#: code:addons/dish_cost/static/src/overview/overview.xml:0
+msgid "What the menu really costs"
+msgstr "المنيو بيتكلف كام بجد"
+
+#. module: dish_cost
+#. odoo-javascript
+#: code:addons/dish_cost/static/src/overview/overview.xml:0
+msgid "average cost"
+msgstr "متوسط التكلفة"
+
+#. module: dish_cost
+#. odoo-javascript
+#: code:addons/dish_cost/static/src/overview/overview.xml:0
+msgid "cost"
+msgstr "تكلفة"
+
+#. module: dish_cost
+#. odoo-javascript
+#: code:addons/dish_cost/static/src/overview/overview.xml:0
+msgid "dishes above target"
+msgstr "أطباق فوق المستهدف"
+
+#. module: dish_cost
+#. odoo-python
+#: code:addons/dish_cost/models/overview.py:0
+msgid "dishes cost more than they should"
+msgstr "أطباق بتتكلف أكتر من اللازم"
+
+#. module: dish_cost
+#: model:ir.model.fields.selection,name:dish_cost.selection__kitchen_ingredient__unit__g
+msgid "gram"
+msgstr "جرام"
+
+#. module: dish_cost
+#: model:ir.model.fields.selection,name:dish_cost.selection__kitchen_ingredient__unit__ml
+msgid "millilitre"
+msgstr "ملّي"
+
+#. module: dish_cost
+#: model:ir.model.fields,field_description:dish_cost.field_kitchen_dish_line__base_id
+msgid "or Sauce"
+msgstr "أو صوص"
+
+#. module: dish_cost
+#: model:ir.model.fields.selection,name:dish_cost.selection__kitchen_ingredient__unit__piece
+msgid "piece"
+msgstr "قطعة"

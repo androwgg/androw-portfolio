@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="job_form" model="ir.ui.view">
+        <field name="name">garage.job.form</field>
+        <field name="model">garage.job</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_ask" type="object" string="Send the Quote" class="btn-primary" invisible="state not in ('in', 'working') or not unanswered"/>
+                    <button name="action_open_quote" type="object" string="Open the Quote Page" invisible="state != 'waiting'"/>
+                    <button name="action_ready" type="object" string="Car Is Ready" class="btn-primary" invisible="state != 'working' or unanswered"/>
+                    <button name="action_deliver" type="object" string="Hand It Over" class="btn-primary" invisible="state != 'ready'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <div class="row">
+                        <div class="col-lg-5"><field name="marks" widget="car_marks" nolabel="1" readonly="state != 'in'"/></div>
+                        <div class="col-lg-7">
+                            <group>
+                                <field name="car_id" readonly="state != 'in'"/>
+                                <field name="owner_id"/>
+                                <field name="phone" widget="phone" options="{'enable_sms': false}"/>
+                                <field name="kilometers"/>
+                                <field name="bay_id" options="{'no_create': True}"/>
+                                <field name="promised"/>
+                                <field name="answered_by" invisible="not answered_by"/>
+                                <field name="unanswered" invisible="1"/>
+                                <field name="currency_id" invisible="1"/>
+                            </group>
+                            <field name="complaint" placeholder="For example: a noise when braking"/>
+                        </div>
+                    </div>
+                    <notebook>
+                        <page string="Work and Parts" name="lines">
+                            <field name="line_ids" readonly="state not in ('in', 'working')">
+                                <list editable="bottom" decoration-muted="answer == 'no'">
+                                    <field name="kind"/>
+                                    <field name="name"/>
+                                    <field name="urgent" widget="boolean_toggle"/>
+                                    <field name="quantity"/>
+                                    <field name="price"/>
+                                    <field name="subtotal"/>
+                                    <field name="answer" widget="badge" decoration-success="answer == 'yes'" decoration-danger="answer == 'no'"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer"><field name="asked_total"/><field name="total" class="oe_subtotal_footer_separator"/></group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="job_kanban" model="ir.ui.view">
+        <field name="name">garage.job.kanban</field>
+        <field name="model">garage.job</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" records_draggable="0" group_create="0">
+                <field name="currency_id"/>
+                <templates><t t-name="card">
+                    <field name="car_id" class="fw-bold"/>
+                    <field name="owner_id"/>
+                    <footer><field name="bay_id"/><field name="asked_total" widget="monetary" class="ms-auto fw-bold"/></footer>
+                </t></templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="job_list" model="ir.ui.view">
+        <field name="name">garage.job.list</field>
+        <field name="model">garage.job</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="car_id"/><field name="owner_id"/><field name="bay_id"/><field name="promised"/><field name="total" sum="Total"/><field name="state" widget="badge"/><field name="currency_id" column_invisible="1"/></list>
+        </field>
+    </record>
+    <record id="job_search" model="ir.ui.view">
+        <field name="name">garage.job.search</field>
+        <field name="model">garage.job</field>
+        <field name="arch" type="xml">
+            <search><field name="name"/><field name="car_id"/><field name="owner_id"/><filter name="here" string="In the garage" domain="[('state', '!=', 'out')]"/></search>
+        </field>
+    </record>
+    <record id="job_action" model="ir.actions.act_window">
+        <field name="name">Jobs</field>
+        <field name="res_model">garage.job</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+    <menuitem id="menu_root" name="Garage" web_icon="garage_jobs,static/description/icon.png" groups="group_user"/>
+    <menuitem id="menu_job" parent="menu_root" action="job_action" sequence="1"/>
+</odoo>

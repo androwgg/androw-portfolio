@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="garage_jobs.CarMarks">
+        <div class="car_marks" t-att-class="{ locked: props.readonly }">
+            <div t-if="!props.readonly" class="kinds"><button t-foreach="kinds" t-as="kind" t-key="kind[0]" type="button" t-att-class="kind[0]" t-att-aria-pressed="state.kind === kind[0] ? 'true' : 'false'" t-on-click="() => state.kind = kind[0]"><i/><t t-esc="kind[1]"/></button></div>
+            <div class="plan" t-on-click="press">
+                <svg viewBox="0 0 200 400" aria-hidden="true">
+                    <path d="M54 40q46-30 92 0 18 14 20 60v200q-2 52-20 66-46 18-92 0-18-14-20-66V100q2-46 20-60z" fill="#8fa5b0"/><path d="M54 40q46-30 92 0 18 14 20 60v200q-2 52-20 66-46 18-92 0-18-14-20-66V100q2-46 20-60z" fill="none" stroke="#dbe6ea" stroke-width="2"/>
+                    <path d="M48 128q52-26 104 0l-12 44q-40-12-80 0z" fill="#1b2428"/><path d="M58 286q42 10 84 0l10 40q-52 16-104 0z" fill="#1b2428"/><path d="M44 140l10 40v94l-10 36zM156 140l-10 40v94l10 36z" fill="#26333a"/><path d="M60 176q40-10 80 0v106q-40 8-80 0z" fill="#9db3bd"/>
+                    <path d="M62 52q38-20 76 0M66 62l-6 52M134 62l6 52M36 226h20M144 226h20" fill="none" stroke="#5e737d" stroke-width="2"/><path d="M50 48l20-10-6 16zM150 48l-20-10 6 16z" fill="#fff6d8"/><path d="M52 360l20 6-4-12zM148 360l-20 6 4-12z" fill="#ff6a5c"/><path d="M30 134l-14 10v10l16-6zM170 134l14 10v10l-16-6z" fill="#8fa5b0"/>
+                    <path d="M26 84h8v44h-8zM166 84h8v44h-8zM26 286h8v44h-8zM166 286h8v44h-8z" fill="#0e1214"/>
+                </svg>
+                <button t-foreach="marks" t-as="mark" t-key="mark_index" type="button" class="mark" t-att-class="mark.kind" t-attf-style="left:{{mark.x}}%;top:{{mark.y}}%" t-att-disabled="props.readonly" t-att-title="mark.kind" t-on-click.stop="() => this.remove(mark_index)" t-esc="mark_index + 1"/>
+            </div>
+            <small t-if="props.readonly"><t t-esc="marks.length"/> marks when the car came in</small><small t-else="">Press the car where the mark is. Press a mark to remove it.</small>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,10 @@
+.road_page {
+    .road_map { padding: 8px; margin-bottom: 16px; overflow-x: auto; svg { width: 100%; height: auto; } }
+    .road_shop { cursor: pointer; outline: 0; .hit { fill: rgba(255, 255, 255, .03); stroke: transparent; stroke-width: 2; transition: fill .15s; } &:hover .hit, &[aria-pressed="true"] .hit { fill: rgba(255, 255, 255, .09); } &:focus-visible .hit, &[aria-pressed="true"] .hit { stroke: var(--acc); } }
+    .truck { offset-distance: 52%; animation: brDrive 9s linear infinite; }
+    .req .chip { font-style: normal; } .req small { display: block; white-space: normal; }
+    .stock { display: grid; gap: 14px; span { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; } b { font-weight: 500; } small { color: var(--mute); font-size: 13px; }
+        i { display: block; position: relative; height: 12px; border-radius: 6px; background: rgba(255, 255, 255, .08); } u { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 6px; background: var(--acc); } s { position: absolute; top: -4px; width: 3px; height: 20px; border-radius: 2px; background: #fff; } .bad u { background: var(--bad); } .bad small { color: #ffa39b; } }
+    @media (max-width: 575px) { .req { flex-wrap: wrap; .grow { flex-basis: 100%; } .btn { margin-inline-start: auto; } } }
+}
+@keyframes brDrive { from { offset-distance: 2%; } to { offset-distance: 96%; } }

@@ -1,0 +1,12 @@
+.driver_page {
+    .lane1 { display: grid; grid-template-columns: 11.5rem 1fr 8.5rem auto; gap: 14px 22px; align-items: center; margin-bottom: 12px; &.over { border-color: var(--bad); } &.shut { opacity: .78; }
+        header { display: flex; gap: 11px; align-items: center; flex-wrap: wrap; b, small { display: block; } b { font-weight: 600; } small { color: var(--mute); font-size: 13px; } .chip { margin-inline-start: 47px; } } .btn { min-height: 44px; } }
+    .way { position: relative; height: 92px; margin-inline: 26px 30px; }
+    .tar { position: absolute; top: 40px; inset-inline: -18px; height: 18px; border-radius: 9px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .5) 0 12px, transparent 12px 26px) center / 100% 2px no-repeat, #2f3739; i { display: block; height: 100%; border-radius: 9px; background: color-mix(in srgb, var(--acc) 42%, transparent); } }
+    .bike { position: absolute; top: 2px; width: 62px; margin-inline-start: -31px; z-index: 2; transition: inset-inline-start .6s var(--ease); }
+    ol { list-style: none; margin: 0; padding: 0; } li { position: absolute; top: 40px; width: 74px; margin-inline-start: -37px; display: grid; justify-items: center; gap: 7px; i { width: 18px; height: 18px; border-radius: 50%; border: 3px solid #7d8688; background: #1a1f21; } small { font-size: 13px; color: var(--mute); white-space: nowrap; overflow: hidden; max-width: 100%; text-overflow: ellipsis; }
+        &.delivered i { background: var(--acc); border-color: var(--acc); } &.returned i { background: var(--bad); border-color: var(--bad); } &.later i { background: var(--warn); border-color: var(--warn); } }
+    .bag1 { display: flex; align-items: center; gap: 10px; b, small { display: block; } b { font-size: 20px; font-weight: 600; } small { color: var(--mute); font-size: 13px; } }
+    .low { margin-top: 16px; } .why { display: grid; gap: 12px; > div { display: grid; grid-template-columns: 11rem 1fr 1.5rem; gap: 12px; align-items: center; } i { height: 12px; border-radius: 6px; background: rgba(255, 255, 255, .07); } u { display: block; height: 100%; border-radius: 6px; background: var(--bad); } }
+    @media (max-width: 991px) { .lane1 { grid-template-columns: 1fr auto; .way { grid-column: 1 / -1; grid-row: 2; } .btn { grid-column: 1 / -1; } } li small { display: none; } .way { height: 66px; } .why > div { grid-template-columns: 8rem 1fr 1.5rem; } }
+}

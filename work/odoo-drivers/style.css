@@ -1,0 +1,2 @@
+:root{--hue:#bdea6e;--hue2:#97cc3b;--hi:#18240a}
+.pc{align-items:center;min-height:68px}.pc small{display:block;font-size:14px}.pc .row{flex-wrap:nowrap}.pc [aria-pressed=true]{background:var(--hue);border-color:var(--hue2);color:var(--hi)}

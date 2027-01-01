@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stamp_list" model="ir.ui.view">
+        <field name="name">stamp.move.list</field>
+        <field name="model">stamp.move</field>
+        <field name="arch" type="xml">
+            <list editable="top">
+                <field name="create_date" readonly="1" string="Date"/><field name="partner_id"/>
+                <field name="kind" widget="badge" decoration-success="kind == 'earn'" decoration-info="kind == 'spend'" readonly="1"/>
+                <field name="quantity" sum="Balance"/><field name="order_id" readonly="1"/><field name="note"/><field name="user_id" widget="many2one_avatar_user"/>
+            </list>
+        </field>
+    </record>
+    <record id="stamp_search" model="ir.ui.view">
+        <field name="name">stamp.move.search</field>
+        <field name="model">stamp.move</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <filter name="free" string="Free cups" domain="[('kind', '=', 'spend')]"/>
+                <filter name="manual" string="Corrections" domain="[('kind', '=', 'manual')]"/>
+                <group><filter name="by_customer" string="Customer" context="{'group_by': 'partner_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="stamp_action" model="ir.actions.act_window">
+        <field name="name">Stamp Cards</field><field name="res_model">stamp.move</field><field name="view_mode">list</field>
+    </record>
+    <menuitem id="menu_stamps" parent="menu_root" action="stamp_action" sequence="1"/>
+</odoo>

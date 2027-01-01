@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="branch_closing.Overview">
+        <div class="desk drawer_page">
+            <div class="desk_top">
+                <div><h1>Tonight's drawers</h1><p t-esc="day(state.d.day, { weekday: 'long', day: 'numeric', month: 'long' })"/></div>
+                <div class="desk_acts">
+                    <button type="button" class="btn btn-secondary" t-on-click="() => this.move(-1)">Day before</button>
+                    <button type="button" class="btn btn-secondary" t-att-disabled="state.d.last" t-on-click="() => this.move(1)">Day after</button>
+                    <button type="button" class="btn btn-primary" t-on-click="() => this.go('branch_closing.closing_action', { viewType: 'form' })">New closing</button>
+                </div>
+            </div>
+            <div class="desk_row">
+                <section class="pane w8">
+                    <div class="drawer_tabs">
+                        <button type="button" t-att-aria-pressed="state.branch ? 'false' : 'true'" t-on-click="() => state.branch = 0">All branches</button>
+                        <button t-foreach="state.d.branches" t-as="branch" t-key="branch.id" type="button" t-att-aria-pressed="state.branch === branch.id ? 'true' : 'false'" t-on-click="() => state.branch = branch.id" t-esc="branch.name"/>
+                    </div>
+                    <div class="drawer">
+                        <svg viewBox="0 0 760 412" role="img" aria-label="The cash drawer by banknote">
+                            <defs>
+                                <linearGradient id="bcSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b5558"/><stop offset=".5" stop-color="#2d3436"/><stop offset="1" stop-color="#1d2224"/></linearGradient>
+                                <linearGradient id="bcWell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#090b0c"/><stop offset="1" stop-color="#1a1f20"/></linearGradient>
+                            </defs>
+                            <rect x="6" y="14" width="748" height="352" rx="20" fill="url(#bcSteel)"/>
+                            <rect x="20" y="28" width="720" height="316" rx="12" fill="#111415"/>
+                            <g t-foreach="slots" t-as="slot" t-key="slot.note">
+                                <rect t-att-x="slot.x - 6" t-att-y="slot.y - 38" width="164" height="136" rx="9" fill="url(#bcWell)" stroke="rgba(255,255,255,.07)"/>
+                                <t t-if="slot.coin">
+                                    <g t-foreach="slot.layers" t-as="layer" t-key="layer">
+                                        <ellipse t-att-cx="slot.x + 50 + (layer % 2) * 48" t-att-cy="slot.y + 44 - Math.floor(layer / 2) * 9" rx="27" ry="11" fill="#8b949a"/>
+                                        <ellipse t-att-cx="slot.x + 50 + (layer % 2) * 48" t-att-cy="slot.y + 40 - Math.floor(layer / 2) * 9" rx="27" ry="11" fill="#d9dfe1"/>
+                                        <ellipse t-att-cx="slot.x + 50 + (layer % 2) * 48" t-att-cy="slot.y + 40 - Math.floor(layer / 2) * 9" rx="18" ry="7" fill="none" stroke="#9aa3a8"/>
+                                    </g>
+                                </t>
+                                <t t-else="">
+                                    <g t-foreach="slot.layers" t-as="layer" t-key="layer" t-att-transform="'translate(' + (slot.x + 6 + layer % 2) + ' ' + (slot.y - 2 - layer * 4) + ')'">
+                                        <rect width="140" height="62" rx="5" t-att-fill="slot.ink"/><rect y="58" width="140" height="4" rx="2" fill="rgba(0,0,0,.35)"/>
+                                        <t t-if="layer_last">
+                                            <rect x="6" y="6" width="128" height="48" rx="3" fill="none" stroke="rgba(255,255,255,.55)"/>
+                                            <circle cx="70" cy="30" r="17" fill="rgba(255,255,255,.28)"/><path d="M14 46q28-26 56 0t56 0M14 40q28-26 56 0t56 0" fill="none" stroke="rgba(255,255,255,.3)"/>
+                                            <text x="70" y="37" text-anchor="middle" font-size="20" font-weight="600" fill="#0f1412" t-esc="slot.note"/>
+                                        </t>
+                                    </g>
+                                </t>
+                                <text t-att-x="slot.x + 10" t-att-y="slot.y + 84" font-size="16" font-weight="600" fill="#f1f3ef" direction="ltr" text-anchor="start" t-esc="'× ' + n(slot.count)"/>
+                                <text t-att-x="slot.x + 142" t-att-y="slot.y + 84" font-size="15" fill="#a2aaab" direction="ltr" text-anchor="end" t-esc="slot.coin ? slot.note : n(slot.total)"/>
+                            </g>
+                            <path d="M0 356h760l-12 42a14 14 0 0 1-14 10H26a14 14 0 0 1-14-10z" fill="url(#bcSteel)"/><path d="M0 356h760" stroke="rgba(255,255,255,.22)"/>
+                            <rect x="300" y="372" width="160" height="14" rx="7" fill="#0e1112"/><circle cx="700" cy="380" r="10" fill="#c9a25a"/><path d="M700 375v10" stroke="#3b2b0c" stroke-width="3"/>
+                        </svg>
+                    </div>
+                    <div class="drawer_sum">
+                        <span><small>Should be there</small><b t-esc="n(totals.expected)"/></span>
+                        <span><small>Counted</small><b t-esc="n(totals.counted)"/></span>
+                        <span t-att-class="{ bad: totals.diff &lt; 0, good: totals.diff === 0, warn: totals.diff &gt; 0 }"><small>Difference</small><b class="ltr" dir="ltr" t-esc="signed(totals.diff)"/></span>
+                    </div>
+                </section>
+                <section class="w4 scales">
+                    <button t-foreach="state.d.branches" t-as="branch" t-key="branch.id" type="button" class="pane scale" t-on-click="() => branch.now ? this.open('branch.closing', branch.now.id) : this.go('branch_closing.closing_action', { viewType: 'form' })">
+                        <span class="scale_h"><b t-esc="branch.name"/>
+                            <i t-if="branch.now" class="chip" t-att-class="{ good: branch.now.state === 'approved', warn: branch.now.state === 'submitted', bad: branch.now.state === 'draft' and branch.now.flag }" t-esc="branch.now.state_name"/>
+                            <i t-else="" class="chip">Not counted yet</i></span>
+                        <span class="scale_b" t-if="branch.now">
+                            <svg width="132" height="74" viewBox="0 0 132 74" aria-hidden="true">
+                                <path d="M66 20v44M46 68h40" stroke="#7d8688" stroke-width="4" stroke-linecap="round"/>
+                                <g t-att-transform="'rotate(' + lean(branch) + ' 66 20)'" stroke="var(--acc)" fill="none" stroke-width="3" stroke-linecap="round">
+                                    <path d="M18 20h96"/><path d="M18 20l-12 24h24zM114 20l-12 24h24z" stroke-width="1.5" opacity=".7"/>
+                                    <path d="M4 44h28a14 9 0 0 1-28 0zM100 44h28a14 9 0 0 1-28 0z" fill="var(--acc)" stroke="none"/>
+                                </g><circle cx="66" cy="20" r="5" fill="#f1f3ef"/>
+                            </svg>
+                            <span><b class="ltr" dir="ltr" t-att-class="{ bad: branch.now.diff &lt; 0 and branch.now.flag }" t-esc="signed(branch.now.diff)"/><small t-esc="branch.now.cashier"/></span>
+                        </span>
+                    </button>
+                </section>
+            </div>
+            <section class="pane">
+                <div class="pane_h"><h2>The last seven days</h2>
+                    <div class="key"><span><i class="k_even"/>Matches</span><span><i class="k_near"/>Small difference</span><span><i class="k_short"/>Short</span><span><i class="k_over"/>Over</span></div></div>
+                <div class="week" role="table">
+                    <div role="row"><span role="columnheader"/><span t-foreach="state.d.days" t-as="each" t-key="each" role="columnheader" t-esc="day(each)"/></div>
+                    <div t-foreach="state.d.branches" t-as="branch" t-key="branch.id" role="row"><b role="rowheader" t-esc="branch.name"/>
+                        <span t-foreach="branch.week" t-as="closing" t-key="closing_index" role="cell"><button t-if="closing" type="button" t-att-class="cell(closing)" t-att-title="closing.reason" t-on-click="() => this.open('branch.closing', closing.id)"><span class="ltr" dir="ltr" t-esc="signed(closing.diff)"/></button><i t-else="" class="none"/></span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </t>
+</templates>

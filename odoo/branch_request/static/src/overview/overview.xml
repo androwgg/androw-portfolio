@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="branch_request.Overview">
+        <div class="desk road_page">
+            <div class="desk_top"><div><h1>From the warehouse to the branches</h1><p>Press a branch to see only its requests.</p></div>
+                <div class="desk_acts"><button type="button" class="btn btn-primary" t-on-click="() => this.go('branch_request.request_action', { viewType: 'form' })">New request</button></div></div>
+            <section class="pane road_map">
+                <svg t-attf-viewBox="0 0 {{size[0]}} {{size[1]}}" role="group" aria-label="The warehouse and its branches">
+                    <defs><pattern id="brDots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="rgba(255,255,255,.09)"/></pattern></defs>
+                    <rect t-att-width="size[0]" t-att-height="size[1]" fill="url(#brDots)"/>
+                    <g t-foreach="roads" t-as="road" t-key="road.id" fill="none">
+                        <path t-att-d="road.path" stroke="#2f3638" stroke-width="26" stroke-linecap="round"/>
+                        <path t-att-d="road.path" stroke-width="2" stroke-dasharray="10 11" t-att-stroke="road.truck ? 'var(--acc)' : '#6b7577'"/>
+                    </g>
+                    <g t-att-transform="'translate(' + hub + ')'">
+                        <path d="M-112 70v-98L0-82l112 54v98z" fill="#38464c"/><path d="M-112-28L0-82l112 54-6 12L0-68-106-16z" fill="var(--acc)"/>
+                        <rect x="-76" y="-6" width="152" height="76" fill="#1a2124"/><path d="M-76 8h152M-76 22h152M-76 36h152" stroke="#38464c" stroke-width="3"/>
+                        <g fill="#d9a86a" stroke="#8c6230" stroke-width="2"><rect x="-62" y="42" width="30" height="28"/><rect x="-30" y="42" width="30" height="28"/><rect x="-46" y="16" width="30" height="26"/><rect x="26" y="46" width="28" height="24"/></g>
+                        <text y="102" text-anchor="middle" font-size="19" font-weight="600" fill="#f1f3ef" t-esc="state.d.hub"/>
+                    </g>
+                    <g t-foreach="roads" t-as="road" t-key="road.id" class="road_shop" role="button" tabindex="0" t-att-aria-pressed="state.branch === road.id ? 'true' : 'false'" t-att-aria-label="road.name" t-att-transform="'translate(' + road.x + ' ' + road.y + ')'" t-on-click="() => state.branch = state.branch === road.id ? 0 : road.id" t-on-keydown="(ev) => (ev.key === 'Enter' || ev.key === ' ') and (state.branch = state.branch === road.id ? 0 : road.id)">
+                        <rect class="hit" x="-62" y="-52" width="124" height="112" rx="14"/>
+                        <rect x="-44" y="-22" width="88" height="50" rx="4" fill="#4a565b"/><rect x="-36" y="-8" width="40" height="26" rx="2" fill="#ffe2a8"/><rect x="12" y="-10" width="22" height="38" rx="2" fill="#242b2e"/>
+                        <path d="M-50-38h100l6 18H-56z" fill="#e9efec"/><path d="M-30-38l-3 18h16l2-18zM5-38v18h17l-3-18zM40-38l5 18h11l-6-18z" fill="var(--acc)"/>
+                        <text y="50" text-anchor="middle" font-size="16" fill="#f1f3ef" t-esc="road.name"/>
+                        <g t-if="road.asked" t-att-transform="'translate(' + (rtl ? -46 : 46) + ' -46)'"><circle r="14" t-att-fill="road.short ? 'var(--bad)' : 'var(--warn)'"/><text y="5" text-anchor="middle" font-size="15" font-weight="600" fill="#1c1205" t-esc="road.asked"/></g>
+                    </g>
+                    <g t-foreach="roads" t-as="road" t-key="road.id" t-if="road.truck" class="truck" t-attf-style="offset-path:path('{{road.path}}');offset-rotate:{{turn}}">
+                        <g t-att-transform="rtl ? 'scale(-1 1)' : ''">
+                            <rect x="-27" y="-20" width="34" height="25" rx="3" fill="#f1f3ef"/><path d="M9-12h11l8 9v8H9z" fill="var(--acc)"/><circle cx="-16" cy="7" r="6" fill="#0c0f10" stroke="#c5cbca" stroke-width="2.5"/><circle cx="17" cy="7" r="6" fill="#0c0f10" stroke="#c5cbca" stroke-width="2.5"/>
+                        </g>
+                    </g>
+                </svg>
+            </section>
+            <div class="nums">
+                <div class="num warn"><b t-esc="count('sent')"/><span>Waiting for the warehouse</span></div>
+                <div class="num"><b t-esc="count('approved')"/><span>On the road now</span></div>
+                <div class="num good"><b t-esc="count('done')"/><span>Received</span></div>
+                <div class="num"><b t-esc="count('draft')"/><span>Still being written</span></div>
+            </div>
+            <div class="desk_row">
+                <section class="pane w7">
+                    <div class="pane_h"><h2>Requests</h2></div>
+                    <div class="rows">
+                        <div t-foreach="rows" t-as="request" t-key="request.id" class="row1 req">
+                            <span class="grow"><b><t t-esc="request.branch_name"/> <i t-if="request.urgent" class="chip bad">Urgent</i></b>
+                                <small><t t-foreach="request.lines" t-as="line" t-key="line_index"><t t-esc="n(line.asked)"/> <t t-esc="line.name"/><t t-if="!line_last">، </t></t></small></span>
+                            <span class="chip" t-att-class="{ warn: request.state === 'sent', acc: request.state === 'approved', good: request.state === 'done' }" t-esc="request.state_name"/>
+                            <button t-if="request.state === 'sent' and state.d.may_approve" type="button" class="btn btn-primary" t-on-click="() => this.approve(request)">Send what is there</button>
+                            <button t-else="" type="button" class="btn btn-secondary" t-on-click="() => this.open('branch.request', request.id)">Open</button>
+                        </div>
+                    </div>
+                </section>
+                <section class="pane w5">
+                    <div class="pane_h"><h2>Is there enough?</h2><small>In the warehouse, against what was asked</small></div>
+                    <div class="stock"><div t-foreach="state.d.stock" t-as="row" t-key="row.name" t-att-class="{ bad: row.asked > row.there }">
+                        <span><b t-esc="row.name"/><small><t t-esc="n(row.there)"/> there, <t t-esc="n(row.asked)"/> asked</small></span>
+                        <i><u t-attf-style="width:{{level(row)}}%"/><s t-if="row.asked" t-attf-style="inset-inline-start:{{Math.min(100, row.asked / Math.max(row.there, row.asked, 1) * 100)}}%"/></i></div></div>
+                </section>
+            </div>
+        </div>
+    </t>
+</templates>

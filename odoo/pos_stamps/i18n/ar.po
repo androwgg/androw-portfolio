@@ -1,0 +1,377 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_stamps
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+
+#. module: pos_stamps
+#: model:ir.model.constraint,message:pos_stamps.constraint_stamp_move_quantity_not_zero
+msgid "A move cannot be zero."
+msgstr "الحركة مينفعش تكون صفر."
+
+#. module: pos_stamps
+#. odoo-javascript
+#: code:addons/pos_stamps/static/src/till/stamp_card.xml:0
+msgid "Add the cup to the order first."
+msgstr "ضيف الكوباية على الأوردر الأول."
+
+#. module: pos_stamps
+#: model_terms:ir.ui.view,arch_db:pos_stamps.stamp_list
+msgid "Balance"
+msgstr "الرصيد"
+
+#. module: pos_stamps
+#: model:ir.model.constraint,message:pos_stamps.constraint_pos_config_stamps_needed_range
+msgid "Choose between 0 and 50 stamps."
+msgstr "اختار من 0 لـ 50 ختم."
+
+#. module: pos_stamps
+#. odoo-javascript
+#: code:addons/pos_stamps/static/src/till/stamp_card.xml:0
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: pos_stamps
+#: model:ir.model,name:pos_stamps.model_res_config_settings
+msgid "Config Settings"
+msgstr "الإعدادات"
+
+#. module: pos_stamps
+#: model:ir.model,name:pos_stamps.model_res_partner
+msgid "Contact"
+msgstr "جهة اتصال"
+
+#. module: pos_stamps
+#: model:ir.model.fields.selection,name:pos_stamps.selection__stamp_move__kind__manual
+msgid "Correction"
+msgstr "تصحيح"
+
+#. module: pos_stamps
+#: model_terms:ir.ui.view,arch_db:pos_stamps.stamp_search
+msgid "Corrections"
+msgstr "التصحيحات"
+
+#. module: pos_stamps
+#: model:ir.model.fields,field_description:pos_stamps.field_stamp_move__create_uid
+msgid "Created by"
+msgstr "أنشأه"
+
+#. module: pos_stamps
+#: model:ir.model.fields,field_description:pos_stamps.field_stamp_move__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: pos_stamps
+#: model:ir.model.fields.selection,name:pos_stamps.selection__stamp_move__kind__earn
+msgid "Cups bought"
+msgstr "مشروبات اتدفعت"
+
+#. module: pos_stamps
+#. odoo-javascript
+#: code:addons/pos_stamps/static/src/overview/overview.xml:0
+msgid "Cups stamped this month"
+msgstr "كوبايات اتختمت الشهر ده"
+
+#. module: pos_stamps
+#: model:ir.model.fields,field_description:pos_stamps.field_stamp_move__partner_id
+#: model_terms:ir.ui.view,arch_db:pos_stamps.stamp_search
+msgid "Customer"
+msgstr "العميل"
+
+#. module: pos_stamps
+#. odoo-javascript
+#: code:addons/pos_stamps/static/src/overview/overview.xml:0
+msgid "Customers with a card"
+msgstr "عملاء معاهم كارت"
+
+#. module: pos_stamps
+#: model_terms:ir.ui.view,arch_db:pos_stamps.stamp_list
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: pos_stamps
+#: model:ir.model.fields,field_description:pos_stamps.field_stamp_move__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: pos_stamps
+#. odoo-javascript
+#: code:addons/pos_stamps/static/src/till/stamp_card.js:0
+msgid "Every free cup needs its own full card."
+msgstr "كل كوباية مجانية محتاجة كارت كامل لوحدها."
+
+#. module: pos_stamps
+#: model:ir.model.fields,help:pos_stamps.field_product_product__gives_stamp
+#: model:ir.model.fields,help:pos_stamps.field_product_template__gives_stamp
+msgid "Every paid unit adds one stamp to the customer's card."
+msgstr "كل وحدة مدفوعة بتزوّد ختم على كارت العميل."
+
+#. module: pos_stamps
+#: model:ir.model.fields,field_description:pos_stamps.field_pos_order_line__is_stamp_reward
+msgid "Free From the Stamp Card"
+msgstr "مجاني من كارت الأختام"
+
+#. module: pos_stamps
+#. odoo-javascript
+#: code:addons/pos_stamps/static/src/till/stamp_card.js:0
+#: code:addons/pos_stamps/static/src/till/stamp_card.xml:0
+msgid "Free cup"
+msgstr "كوباية مجانية"
+
+#. module: pos_stamps
+#. odoo-javascript
+#: code:addons/pos_stamps/static/src/overview/overview.xml:0
+msgid "Free cup ready"
+msgstr "كوبايته الهدية جاهزة"
+
+#. module: pos_stamps
+#: model:ir.model.fields.selection,name:pos_stamps.selection__stamp_move__kind__spend
+#: model_terms:ir.ui.view,arch_db:pos_stamps.stamp_search
+msgid "Free cups"
+msgstr "مشروبات مجانية"
+
+#. module: pos_stamps
+#. odoo-javascript
+#: code:addons/pos_stamps/static/src/overview/overview.xml:0
+msgid "Free cups given this month"
+msgstr "كوبايات هدية الشهر ده"
+
+#. module: pos_stamps
+#. odoo-javascript
+#: code:addons/pos_stamps/static/src/overview/overview.xml:0
+msgid "Free cups waiting"
+msgstr "كوبايات هدية مستنية"
+
+#. module: pos_stamps
+#: model:ir.model.fields,field_description:pos_stamps.field_product_product__gives_stamp
+#: model:ir.model.fields,field_description:pos_stamps.field_product_template__gives_stamp
+msgid "Gives a Stamp"
+msgstr "عليه ختم"
+
+#. module: pos_stamps
+#: model:ir.model,name:pos_stamps.model_desk_home
+msgid "Home Screen"
+msgstr "الشاشة الرئيسية"
+
+#. module: pos_stamps
+#: model:ir.model.fields,field_description:pos_stamps.field_stamp_move__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: pos_stamps
+#: model:ir.model.fields,field_description:pos_stamps.field_stamp_move__kind
+msgid "Kind"
+msgstr "النوع"
+
+#. module: pos_stamps
+#: model:ir.model.fields,field_description:pos_stamps.field_stamp_move__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: pos_stamps
+#: model:ir.model.fields,field_description:pos_stamps.field_stamp_move__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: pos_stamps
+#. odoo-javascript
+#: code:addons/pos_stamps/static/src/till/stamp_card.xml:0
+msgid "Make one cup free"
+msgstr "اعمل كوباية مجانية"
+
+#. module: pos_stamps
+#. odoo-javascript
+#: code:addons/pos_stamps/static/src/overview/overview.xml:0
+msgid "Name or phone"
+msgstr "الاسم أو الموبايل"
+
+#. module: pos_stamps
+#. odoo-javascript
+#: code:addons/pos_stamps/static/src/overview/overview.xml:0
+msgid "No card with this name."
+msgstr "مفيش كارت بالاسم ده."
+
+#. module: pos_stamps
+#. odoo-javascript
+#: code:addons/pos_stamps/static/src/till/stamp_card.xml:0
+msgid "No connection: this is the last balance the till knew."
+msgstr "مفيش نت: ده آخر رصيد الكاشير عارفه."
+
+#. module: pos_stamps
+#: model:ir.model.fields,field_description:pos_stamps.field_stamp_move__note
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: pos_stamps
+#: model:ir.model.fields,field_description:pos_stamps.field_stamp_move__order_id
+msgid "Order"
+msgstr "الأوردر"
+
+#. module: pos_stamps
+#: model:ir.actions.client,name:pos_stamps.overview_action
+#: model:ir.ui.menu,name:pos_stamps.menu_overview
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#. module: pos_stamps
+#: model_terms:ir.ui.view,arch_db:pos_stamps.settings_form
+msgid "Paid cups before one is free. 0 turns it off."
+msgstr "عدد المشروبات المدفوعة قبل المجاني. صفر يوقفه."
+
+#. module: pos_stamps
+#: model:ir.model.fields,help:pos_stamps.field_pos_config__stamps_needed
+#: model:ir.model.fields,help:pos_stamps.field_res_config_settings__pos_stamps_needed
+msgid "Paid cups before one is free. 0 turns the stamp card off."
+msgstr "عدد المشروبات المدفوعة قبل المجاني. صفر يوقف كارت الأختام."
+
+#. module: pos_stamps
+#: model:ir.model,name:pos_stamps.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "تهيئة نقطة البيع"
+
+#. module: pos_stamps
+#: model:ir.model,name:pos_stamps.model_pos_order_line
+msgid "Point of Sale Order Lines"
+msgstr "بنود أوامر نقطة البيع"
+
+#. module: pos_stamps
+#: model:ir.model,name:pos_stamps.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "أوامر نقطة البيع"
+
+#. module: pos_stamps
+#: model:ir.model,name:pos_stamps.model_product_template
+msgid "Product"
+msgstr "الصنف"
+
+#. module: pos_stamps
+#: model:ir.model,name:pos_stamps.model_product_product
+msgid "Product Variant"
+msgstr "متغير المنتج"
+
+#. module: pos_stamps
+#: model:ir.model.fields,field_description:pos_stamps.field_stamp_move__quantity
+msgid "Quantity"
+msgstr "العدد"
+
+#. module: pos_stamps
+#. odoo-javascript
+#: code:addons/pos_stamps/static/src/overview/overview.xml:0
+msgid "Search by name or phone"
+msgstr "دوّر بالاسم أو الموبايل"
+
+#. module: pos_stamps
+#: model:ir.model,name:pos_stamps.model_stamp_move
+msgid "Stamp Card Move"
+msgstr "حركة كارت الأختام"
+
+#. module: pos_stamps
+#: model:ir.actions.act_window,name:pos_stamps.stamp_action
+#: model:ir.ui.menu,name:pos_stamps.menu_root
+#: model:ir.ui.menu,name:pos_stamps.menu_stamps
+msgid "Stamp Cards"
+msgstr "كروت الأختام"
+
+#. module: pos_stamps
+#: model:ir.model.fields,field_description:pos_stamps.field_res_partner__stamp_move_ids
+#: model:ir.model.fields,field_description:pos_stamps.field_res_users__stamp_move_ids
+msgid "Stamp Move"
+msgstr "حركة ختم"
+
+#. module: pos_stamps
+#. odoo-javascript
+#: code:addons/pos_stamps/static/src/till/stamp_card.xml:0
+#: model_terms:ir.ui.view,arch_db:pos_stamps.settings_form
+msgid "Stamp card"
+msgstr "كارت الأختام"
+
+#. module: pos_stamps
+#: model:ir.model.fields,field_description:pos_stamps.field_res_partner__stamp_balance
+#: model:ir.model.fields,field_description:pos_stamps.field_res_users__stamp_balance
+msgid "Stamps"
+msgstr "الأختام"
+
+#. module: pos_stamps
+#: model:ir.model.fields,field_description:pos_stamps.field_pos_config__stamps_needed
+#: model:ir.model.fields,field_description:pos_stamps.field_res_config_settings__pos_stamps_needed
+msgid "Stamps Needed"
+msgstr "عدد الأختام المطلوب"
+
+#. module: pos_stamps
+#. odoo-javascript
+#: code:addons/pos_stamps/static/src/till/stamp_card.xml:0
+msgid "The card is full. One cup in this order can be free."
+msgstr "الكارت كمل. كوباية في الأوردر ده ممكن تبقى مجانية."
+
+#. module: pos_stamps
+#. odoo-javascript
+#: code:addons/pos_stamps/static/src/overview/overview.xml:0
+msgid "The stamp cards"
+msgstr "كروت الأختام"
+
+#. module: pos_stamps
+#. odoo-python
+#: code:addons/pos_stamps/models/pos_order.py:0
+msgid "This free cup was not covered by the customer's stamps."
+msgstr "الكوباية المجانية دي رصيد أختام العميل مكانش مكفيها."
+
+#. module: pos_stamps
+#: model:ir.model.constraint,message:pos_stamps.constraint_stamp_move_order_kind_uniq
+msgid "This order was already stamped."
+msgstr "الأوردر ده أختامه اتحسبت."
+
+#. module: pos_stamps
+#: model:ir.model.fields,field_description:pos_stamps.field_stamp_move__user_id
+msgid "User"
+msgstr "المستخدم"
+
+#. module: pos_stamps
+#. odoo-javascript
+#: code:addons/pos_stamps/static/src/overview/overview.xml:0
+msgid "and"
+msgstr "و"
+
+#. module: pos_stamps
+#. odoo-javascript
+#: code:addons/pos_stamps/static/src/overview/overview.xml:0
+msgid "cups to go"
+msgstr "كوبايات وتكمل"
+
+#. module: pos_stamps
+#. odoo-javascript
+#: code:addons/pos_stamps/static/src/overview/overview.xml:0
+msgid "cups, and the next one is free."
+msgstr "كوبايات، واللي بعدهم هدية."
+
+#. module: pos_stamps
+#. odoo-python
+#: code:addons/pos_stamps/models/overview.py:0
+msgid "free cups waiting for their owners"
+msgstr "كوبايات هدية مستنية أصحابها"
+
+#. module: pos_stamps
+#. odoo-javascript
+#: code:addons/pos_stamps/static/src/till/stamp_card.xml:0
+msgid "more stamps for a free cup."
+msgstr "أختام باقيين على الكوباية المجانية."
+
+#. module: pos_stamps
+#. odoo-javascript
+#: code:addons/pos_stamps/static/src/overview/overview.xml:0
+msgid "on the next card"
+msgstr "على الكارت اللي بعده"
+
+#. module: pos_stamps
+#. odoo-javascript
+#: code:addons/pos_stamps/static/src/till/stamp_card.xml:0
+msgid "will be added when this order is paid."
+msgstr "هيتضافوا لما الأوردر يتدفع."

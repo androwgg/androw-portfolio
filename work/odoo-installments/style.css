@@ -1,0 +1,2 @@
+:root{--hue:#ff9f5a;--hue2:#f07f31;--hi:#2a1202}
+.pots{display:flex;gap:5px;height:110px;align-items:flex-end}.pots li{flex:1;height:calc(var(--h)*100%);background:var(--hue2);border-radius:6px 6px 3px 3px}.pots li:last-child{background:var(--hi)}

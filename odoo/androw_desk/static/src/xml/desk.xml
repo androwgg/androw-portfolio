@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="androw_desk.Ring">
+        <div class="ring">
+            <svg t-att-width="props.size" t-att-height="props.size" role="img" t-att-aria-label="props.label">
+                <circle t-att-cx="props.size / 2" t-att-cy="props.size / 2" t-att-r="(props.size - props.thick) / 2" fill="none" stroke="rgba(255,255,255,.08)" t-att-stroke-width="props.thick"/>
+                <circle t-foreach="arcs" t-as="arc" t-key="arc_index" t-att-cx="props.size / 2" t-att-cy="props.size / 2" t-att-r="arc.r" fill="none" t-att-stroke="arc.c" t-att-stroke-width="props.thick" t-att-stroke-dasharray="arc.dash" t-att-transform="'rotate(' + arc.turn + ' ' + props.size / 2 + ' ' + props.size / 2 + ')'"/>
+            </svg>
+            <div class="in"><t t-slot="default"/></div>
+        </div>
+    </t>
+
+    <t t-name="androw_desk.Home">
+        <div class="desk home">
+            <div class="desk_top"><div><h1>Welcome, <t t-esc="state.d.name"/></h1><p t-esc="day(state.d.today, { weekday: 'long', day: 'numeric', month: 'long' })"/></div></div>
+            <div class="home_grid">
+                <button t-foreach="apps.live" t-as="tile" t-key="tile.menu" type="button" class="home_app" t-att-class="{ alert_: tile.alert }" t-on-click="() => this.openApp(tile.app)">
+                    <img t-att-src="tile.app.webIconData" alt=""/><b t-esc="tile.app.name"/>
+                    <span class="live"><strong t-esc="tile.value"/><small t-esc="tile.label"/></span>
+                </button>
+            </div>
+            <div class="home_small" t-if="apps.rest.length">
+                <button t-foreach="apps.rest" t-as="app" t-key="app.id" type="button" t-on-click="() => this.openApp(app)"><img t-if="app.webIconData" t-att-src="app.webIconData" alt=""/><t t-esc="app.name"/></button>
+            </div>
+        </div>
+    </t>
+
+    <t t-inherit="web.NavBar.AppsMenu" t-inherit-mode="extension">
+        <xpath expr="//Dropdown" position="attributes"><attribute name="menuClass">'desk_apps'</attribute></xpath>
+        <xpath expr="//DropdownItem[@t-foreach='apps']" position="attributes"><attribute name="t-esc"/></xpath>
+        <xpath expr="//DropdownItem[@t-foreach='apps']" position="inside"><img t-if="app.webIconData" t-att-src="app.webIconData" alt=""/><span t-esc="app.name"/></xpath>
+    </t>
+</templates>

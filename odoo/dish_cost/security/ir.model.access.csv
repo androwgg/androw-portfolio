@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+kitchen_ingredient_u,kitchen.ingredient user,model_kitchen_ingredient,group_user,1,0,0,0
+kitchen_ingredient_m,kitchen.ingredient manager,model_kitchen_ingredient,group_manager,1,1,1,1
+kitchen_price_u,kitchen.price user,model_kitchen_price,group_user,1,0,0,0
+kitchen_price_m,kitchen.price manager,model_kitchen_price,group_manager,1,0,0,0
+kitchen_dish_u,kitchen.dish user,model_kitchen_dish,group_user,1,0,0,0
+kitchen_dish_m,kitchen.dish manager,model_kitchen_dish,group_manager,1,1,1,1
+kitchen_dish_line_u,kitchen.dish.line user,model_kitchen_dish_line,group_user,1,0,0,0
+kitchen_dish_line_m,kitchen.dish.line manager,model_kitchen_dish_line,group_manager,1,1,1,1

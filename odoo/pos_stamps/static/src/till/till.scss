@@ -1,0 +1,44 @@
+// The till in the same dark glass as the desk. Odoo's own sheet still has a few light colours written in it.
+.pos {
+    --acc: #e3b07c;
+    background: radial-gradient(60rem 36rem at 100% -10%, rgba(74, 92, 106, .5), transparent 62%), radial-gradient(54rem 34rem at -6% 110%, rgba(122, 76, 46, .42), transparent 60%), linear-gradient(160deg, #1c2124, #151717 50%, #1f1712) !important;
+    color: #d6dad7;
+}
+.pos .login-overlay { background: inherit; }
+.pos .pos-content, .pos .pos-topheader, .pos .screen, .pos .product-screen, .pos .rightpane, .pos .leftpane, .pos .payment-screen, .pos .main-content { background: transparent !important; }
+.pos .pos-topheader { border-bottom: 1px solid rgba(255, 255, 255, .08) !important; }
+.pos .pos-logo { filter: grayscale(1) brightness(2.4); }
+.pos :is(.bg-white, .bg-view, .bg-100, .bg-200, .bg-300, .order-container, .order-summary) { background-color: rgba(255, 255, 255, .055) !important; }
+.pos .order-container { border-radius: 16px 16px 0 0; }
+.pos .order-summary { border: 0 !important; color: #f4f6f1 !important; }
+.pos :is(.modal-content, .popup, .dropdown-menu) { background: #23292b !important; border: 1px solid rgba(255, 255, 255, .12); border-radius: 18px; }
+.pos .btn-close { filter: invert(1); }
+.pos input:not([type="checkbox"]) { background: transparent !important; color: #f1f3ef !important; }
+.pos .input-group, .pos .o_searchview { background: rgba(255, 255, 255, .07) !important; border-color: transparent !important; }
+
+// buttons
+.pos .btn-light, .pos .btn-secondary, .pos .numpad .btn, .pos .pos-topheader .btn { --btn-bg: rgba(255, 255, 255, .09); --btn-color: #f1f3ef; --btn-border-color: transparent; --btn-hover-bg: rgba(255, 255, 255, .16); --btn-hover-color: #fff; --btn-hover-border-color: transparent; --btn-active-bg: rgba(255, 255, 255, .2); --btn-active-color: #fff; color: #f1f3ef; }
+.pos .btn-primary { --btn-bg: #e3b07c; --btn-color: #24160a; --btn-border-color: transparent; --btn-hover-bg: #efc295; --btn-hover-color: #24160a; --btn-active-bg: #d49c63; --btn-active-color: #24160a; --btn-disabled-bg: #6b5745; --btn-disabled-color: #d8cabd; font-weight: 600; }
+.pos .btn-success { --btn-bg: #6fe0ae; --btn-color: #0b2a1c; --btn-hover-bg: #8cebc0; --btn-hover-color: #0b2a1c; }
+.pos .numpad .btn { min-height: 48px; font-size: 20px; &.active { --btn-active-bg: rgba(227, 176, 124, .24); box-shadow: inset 0 0 0 1.5px var(--acc); } &[class*="o_colorlist_item"] { background-image: linear-gradient(rgba(30, 36, 38, .74), rgba(30, 36, 38, .74)) !important; color: #f4f6f1 !important; } }
+.pos .text-primary, .pos .set-partner, .pos .set-partner * { color: #f0c79d !important; }
+
+// what is sold: the category colour stays as a stripe, and the name is easy to read
+.pos :is(.product, .category-button) { position: relative; border: 1px solid rgba(255, 255, 255, .09) !important; border-radius: 15px !important; color: #f4f6f1 !important; background-image: linear-gradient(rgba(30, 36, 38, .86), rgba(30, 36, 38, .86)) !important; background-position: right; background-repeat: no-repeat; background-size: calc(100% - 7px) 100%; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); overflow: hidden;
+    .product-content, .product-name, span { color: inherit !important; }
+    .product-cart-qty { color: var(--acc) !important; opacity: 1; }
+    &:hover { background-image: linear-gradient(rgba(30, 36, 38, .72), rgba(30, 36, 38, .72)) !important; } }
+.pos .product { min-height: 84px; font-size: 16px; }
+.pos .product .product-information-tag { opacity: .45; }
+
+// the order
+.pos .orderline { border-radius: 12px !important; &.selected { background: rgba(227, 176, 124, .16) !important; border-color: var(--acc) !important; } .qty { background: rgba(255, 255, 255, .12) !important; border: 0 !important; color: #fff; } &.stamp-reward { box-shadow: inset 4px 0 0 #6fe0ae; .price { color: #6fe0ae; } } }
+.pos .alert-success, .pos .receipt-screen .alert { background: rgba(111, 224, 174, .13) !important; border-color: rgba(111, 224, 174, .5) !important; color: #8ff0c4 !important; }
+
+// the receipt is paper, on the screen and in the printer
+.pos .pos-receipt, .pos .pos-receipt * { color: #16130f !important; }
+.pos .pos-receipt { background: #fff !important; border-radius: 4px; .orderline, .order-container { background: transparent !important; border: 0 !important; box-shadow: none !important; } .qty { background: #ece7e0 !important; } }
+
+// the card itself
+.stamp-card li { box-shadow: inset 0 2px 0 rgba(255, 255, 255, .14); }
+.pos .receipt-screen [class*="text-bg-success"], .pos .receipt-screen [class*="bg-success"], .pos .receipt-screen .bg-success-subtle { background: rgba(111, 224, 174, .13) !important; color: #8ff0c4 !important; .badge { background: #6fe0ae !important; color: #0b2a1c !important; } }

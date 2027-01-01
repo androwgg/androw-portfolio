@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sale_installments.Overview">
+        <div class="desk pay_page">
+            <div class="desk_top"><div><h1>Who pays, and when</h1><p>Press a month to see its installments.</p></div>
+                <div class="desk_acts"><button type="button" class="btn btn-primary" t-on-click="() => this.go('sale_installments.installment_action')">All installments</button></div></div>
+            <div class="desk_row">
+                <section class="pane w8">
+                    <div class="pane_h"><h2>Month by month</h2><div class="key"><span><i style="background:var(--good)"/>Collected</span><span><i style="background:var(--bad)"/>Late</span><span><i class="k_left"/>Coming</span></div></div>
+                    <div class="tubes">
+                        <button t-foreach="tubes" t-as="tube" t-key="tube.key" type="button" t-att-class="{ now: tube.key === state.d.now }" t-att-aria-pressed="state.month === tube.key ? 'true' : 'false'" t-on-click="() => this.pick(tube.key)">
+                            <b t-esc="tube.total ? n(tube.total / 1000, 1) + 'k' : ''"/>
+                            <span class="tube"><i class="left" t-attf-style="height:{{tube.h.left}}%"/><i class="late" t-attf-style="height:{{tube.h.late}}%"/><i class="paid" t-attf-style="height:{{tube.h.paid}}%"/></span>
+                            <small t-esc="day(tube.key, { month: 'short' })"/>
+                        </button>
+                    </div>
+                </section>
+                <section class="pane w4 pay_ring">
+                    <h2>Collected so far</h2>
+                    <Ring parts="parts" size="196" thick="18"><b t-esc="share + '%'"/><small t-esc="n(state.d.paid)"/></Ring>
+                    <div class="pay_two"><span class="bad"><small>Late</small><b t-esc="n(state.d.late)"/></span><span><small>Coming</small><b t-esc="n(state.d.left)"/></span></div>
+                </section>
+            </div>
+            <div class="desk_row">
+                <section class="pane w7">
+                    <div class="pane_h"><h2 t-if="state.month" t-esc="day(state.month, { month: 'long', year: 'numeric' })"/><h2 t-else="">Call these first</h2><small t-if="!state.month"><t t-esc="state.d.late_people"/> customers are late</small></div>
+                    <div class="rows">
+                        <div t-foreach="rows" t-as="row" t-key="row.id" class="row1">
+                            <span class="face" t-esc="first(row.customer)"/>
+                            <span class="grow"><b t-esc="row.customer"/><small><t t-esc="row.order"/> · <span class="ltr" dir="ltr" t-esc="row.phone"/></small></span>
+                            <span class="chip" t-att-class="{ bad: row.status === 'late', good: row.status === 'paid', warn: row.status === 'due' }"><t t-if="row.status === 'late'" t-esc="lateWord(row.late)"/><t t-elif="row.status === 'paid'">Paid</t><t t-else="" t-esc="day(row.date, { day: 'numeric', month: 'short' })"/></span>
+                            <span class="amt" t-esc="n(row.left || row.amount)"/>
+                            <button t-if="row.left" type="button" class="btn btn-primary" t-on-click="() => this.press('sale.installment', [row.id], 'action_collect')">Collect</button>
+                        </div>
+                        <p t-if="!rows.length" class="nothing">Nobody is late. Good month.</p>
+                    </div>
+                </section>
+                <section class="pane w5">
+                    <div class="pane_h"><h2>Due in the next seven days</h2></div>
+                    <div class="rows">
+                        <div t-foreach="soon" t-as="row" t-key="row.id" class="row1"><span class="date_tile"><b t-esc="day(row.date, { day: 'numeric' })"/><small t-esc="day(row.date, { month: 'short' })"/></span><span class="grow"><b t-esc="row.customer"/><small class="ltr" dir="ltr" t-esc="row.phone"/></span><span class="amt" t-esc="n(row.left)"/></div>
+                        <p t-if="!soon.length" class="nothing">Nothing falls due this week.</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,774 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* branch_closing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+
+#. module: branch_closing
+#: model_terms:ir.ui.view,arch_db:branch_closing.closing_form
+msgid ". Write the reason before you submit."
+msgstr ". اكتب السبب قبل ما تسلّم."
+
+#. module: branch_closing
+#: model_terms:ir.ui.view,arch_db:branch_closing.report_closing
+msgid "<strong>Counted</strong>"
+msgstr "<strong>المعدود</strong>"
+
+#. module: branch_closing
+#: model_terms:ir.ui.view,arch_db:branch_closing.report_closing
+msgid "<strong>Difference</strong>"
+msgstr "<strong>الفرق</strong>"
+
+#. module: branch_closing
+#: model_terms:ir.ui.view,arch_db:branch_closing.report_closing
+msgid "<strong>Expected</strong>"
+msgstr "<strong>المفروض</strong>"
+
+#. module: branch_closing
+#: model:ir.model.constraint,message:branch_closing.constraint_branch_closing_count_positive
+msgid "A count cannot be negative."
+msgstr "العدد مينفعش يكون بالسالب."
+
+#. module: branch_closing
+#: model:ir.model.fields,help:branch_closing.field_shop_branch__tolerance
+msgid "A difference up to this amount needs no explanation."
+msgstr "الفرق لحد المبلغ ده مش محتاج سبب."
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_shop_branch__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: branch_closing
+#. odoo-javascript
+#: code:addons/branch_closing/static/src/overview/overview.xml:0
+msgid "All branches"
+msgstr "كل الفروع"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing_expense__amount
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: branch_closing
+#: model:ir.model.constraint,message:branch_closing.constraint_shop_branch_amounts_positive
+msgid "Amounts cannot be negative."
+msgstr "المبالغ مينفعش تكون بالسالب."
+
+#. module: branch_closing
+#: model_terms:ir.ui.view,arch_db:branch_closing.closing_form
+msgid "Approve"
+msgstr "اعتماد"
+
+#. module: branch_closing
+#: model:ir.model.fields.selection,name:branch_closing.selection__branch_closing__state__approved
+msgid "Approved"
+msgstr "معتمد"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__approved_by_id
+msgid "Approved By"
+msgstr "اعتمده"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing_count__banknote
+#: model_terms:ir.ui.view,arch_db:branch_closing.report_closing
+msgid "Banknote"
+msgstr "الفئة"
+
+#. module: branch_closing
+#: model:ir.model,name:branch_closing.model_branch_closing_count
+msgid "Banknote Count"
+msgstr "عدّ الفئات"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__count_ids
+#: model_terms:ir.ui.view,arch_db:branch_closing.closing_form
+msgid "Banknotes"
+msgstr "الفئات النقدية"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__branch_id
+#: model_terms:ir.ui.view,arch_db:branch_closing.closing_search
+msgid "Branch"
+msgstr "الفرع"
+
+#. module: branch_closing
+#: model:ir.model,name:branch_closing.model_branch_closing
+msgid "Branch Daily Closing"
+msgstr "قفلة اليوم للفروع"
+
+#. module: branch_closing
+#: model:res.groups,name:branch_closing.group_manager
+msgid "Branch Manager"
+msgstr "مدير فرع"
+
+#. module: branch_closing
+#: model:ir.actions.act_window,name:branch_closing.branch_action
+#: model:ir.ui.menu,name:branch_closing.menu_branch
+msgid "Branches"
+msgstr "الفروع"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__expense_ids
+#: model_terms:ir.ui.view,arch_db:branch_closing.closing_form
+msgid "Cash Paid Out"
+msgstr "مصروفات من الدرج"
+
+#. module: branch_closing
+#: model:ir.model,name:branch_closing.model_branch_closing_expense
+msgid "Cash Paid Out of the Drawer"
+msgstr "مصروف من الدرج"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__cash_sales
+msgid "Cash Sales"
+msgstr "مبيعات الكاش"
+
+#. module: branch_closing
+#: model:ir.model.fields,help:branch_closing.field_shop_branch__default_float
+msgid "Cash left in the drawer every morning."
+msgstr "العهدة اللي بتفضل في الدرج كل يوم الصبح."
+
+#. module: branch_closing
+#: model_terms:ir.ui.view,arch_db:branch_closing.report_closing
+msgid "Cash sales"
+msgstr "مبيعات الكاش"
+
+#. module: branch_closing
+#: model:ir.model.fields,help:branch_closing.field_branch_closing__cash_sales
+msgid "Cash sales of the day, from the till report."
+msgstr "مبيعات الكاش في اليوم من تقرير الكاشير."
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__cashier_id
+#: model:res.groups,name:branch_closing.group_cashier
+#: model_terms:ir.ui.view,arch_db:branch_closing.closing_search
+msgid "Cashier"
+msgstr "الكاشير"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_shop_branch__user_ids
+msgid "Cashiers"
+msgstr "الكاشيرات"
+
+#. module: branch_closing
+#: model_terms:ir.actions.act_window,help:branch_closing.closing_action
+msgid "Close your first day"
+msgstr "اقفل أول يوم"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing_count__closing_id
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing_expense__closing_id
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing_line_mixin__closing_id
+msgid "Closing"
+msgstr "القفلة"
+
+#. module: branch_closing
+#: model:ir.actions.report,name:branch_closing.action_report_closing
+msgid "Closing Sheet"
+msgstr "ورقة القفلة"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__company_id
+#: model:ir.model.fields,field_description:branch_closing.field_shop_branch__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: branch_closing
+#: model_terms:ir.actions.act_window,help:branch_closing.closing_action
+msgid ""
+"Count the drawer by banknote and Odoo compares it with the cash that should "
+"be there."
+msgstr "عدّ الدرج بالفئات، وOdoo يقارنه بالمبلغ اللي المفروض يكون موجود."
+
+#. module: branch_closing
+#. odoo-javascript
+#: code:addons/branch_closing/static/src/overview/overview.xml:0
+#: model_terms:ir.ui.view,arch_db:branch_closing.closing_form
+#: model_terms:ir.ui.view,arch_db:branch_closing.closing_list
+msgid "Counted"
+msgstr "المعدود"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__counted_cash
+msgid "Counted Cash"
+msgstr "المعدود"
+
+#. module: branch_closing
+#: model:ir.model.fields.selection,name:branch_closing.selection__branch_closing__state__draft
+msgid "Counting"
+msgstr "بيتعدّ"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__create_uid
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing_count__create_uid
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing_expense__create_uid
+#: model:ir.model.fields,field_description:branch_closing.field_shop_branch__create_uid
+msgid "Created by"
+msgstr "أنشأه"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__create_date
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing_count__create_date
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing_expense__create_date
+#: model:ir.model.fields,field_description:branch_closing.field_shop_branch__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__currency_id
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing_count__currency_id
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing_expense__currency_id
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing_line_mixin__currency_id
+#: model:ir.model.fields,field_description:branch_closing.field_shop_branch__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: branch_closing
+#: model:ir.module.category,name:branch_closing.module_category_closing
+#: model:ir.ui.menu,name:branch_closing.menu_root
+msgid "Daily Closing"
+msgstr "قفلة اليوم"
+
+#. module: branch_closing
+#: model:ir.actions.act_window,name:branch_closing.closing_action
+#: model:ir.ui.menu,name:branch_closing.menu_closing
+msgid "Daily Closings"
+msgstr "قفلات اليوم"
+
+#. module: branch_closing
+#: model_terms:ir.ui.view,arch_db:branch_closing.report_closing
+msgid "Daily closing"
+msgstr "قفلة اليوم"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: branch_closing
+#. odoo-javascript
+#: code:addons/branch_closing/static/src/overview/overview.xml:0
+msgid "Day after"
+msgstr "اليوم اللي بعده"
+
+#. module: branch_closing
+#. odoo-javascript
+#: code:addons/branch_closing/static/src/overview/overview.xml:0
+msgid "Day before"
+msgstr "اليوم اللي قبله"
+
+#. module: branch_closing
+#. odoo-javascript
+#: code:addons/branch_closing/static/src/overview/overview.xml:0
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__difference
+#: model_terms:ir.ui.view,arch_db:branch_closing.closing_list
+msgid "Difference"
+msgstr "الفرق"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__display_name
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing_count__display_name
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing_expense__display_name
+#: model:ir.model.fields,field_description:branch_closing.field_shop_branch__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: branch_closing
+#: model_terms:ir.ui.view,arch_db:branch_closing.closing_list
+msgid "Expected"
+msgstr "المفروض"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__expected_cash
+msgid "Expected Cash"
+msgstr "المفروض"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__message_follower_ids
+msgid "Followers"
+msgstr "المتابعين"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعين (الشركاء)"
+
+#. module: branch_closing
+#: model:ir.model.fields,help:branch_closing.field_branch_closing__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة من Font awesome مثل fa-tasks"
+
+#. module: branch_closing
+#: model_terms:ir.ui.view,arch_db:branch_closing.closing_form
+msgid "For example: a refund was paid and not recorded"
+msgstr "مثال: مرتجع اتدفع ومتسجلش"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__has_message
+msgid "Has Message"
+msgstr "فيه رسالة"
+
+#. module: branch_closing
+#: model:ir.model,name:branch_closing.model_desk_home
+msgid "Home Screen"
+msgstr "الشاشة الرئيسية"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__id
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing_count__id
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing_expense__id
+#: model:ir.model.fields,field_description:branch_closing.field_shop_branch__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: branch_closing
+#: model:ir.model.fields,help:branch_closing.field_branch_closing__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة توضح نشاط استثنائي."
+
+#. module: branch_closing
+#: model:ir.model.fields,help:branch_closing.field_branch_closing__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "لو متعلّم، فيه رسايل جديدة محتاجة تشوفها."
+
+#. module: branch_closing
+#: model:ir.model.fields,help:branch_closing.field_branch_closing__message_has_error
+#: model:ir.model.fields,help:branch_closing.field_branch_closing__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "لو متعلّم، فيه رسايل موصلتش."
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__write_uid
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing_count__write_uid
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing_expense__write_uid
+#: model:ir.model.fields,field_description:branch_closing.field_shop_branch__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__write_date
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing_count__write_date
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing_expense__write_date
+#: model:ir.model.fields,field_description:branch_closing.field_shop_branch__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: branch_closing
+#: model:ir.model,name:branch_closing.model_branch_closing_line_mixin
+msgid "Line Locked With Its Closing"
+msgstr "سطر بيتقفل مع القفلة"
+
+#. module: branch_closing
+#. odoo-javascript
+#: code:addons/branch_closing/static/src/overview/overview.xml:0
+msgid "Matches"
+msgstr "مظبوط"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في توصيل الرسالة"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "آخر موعد لنشاطي"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__name
+#: model:ir.model.fields,field_description:branch_closing.field_shop_branch__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__needs_reason
+msgid "Needs Reason"
+msgstr "محتاج سبب"
+
+#. module: branch_closing
+#. odoo-javascript
+#: code:addons/branch_closing/static/src/overview/overview.xml:0
+msgid "New closing"
+msgstr "تقفيلة جديدة"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث النشاط التالي"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "آخر موعد للنشاط التالي"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: branch_closing
+#. odoo-javascript
+#: code:addons/branch_closing/static/src/overview/overview.xml:0
+msgid "Not counted yet"
+msgstr "لسه متعدتش"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: branch_closing
+#: model:ir.model.fields,help:branch_closing.field_branch_closing__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل اللي محتاجة إجراء"
+
+#. module: branch_closing
+#: model:ir.model.fields,help:branch_closing.field_branch_closing__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل اللي موصلتش"
+
+#. module: branch_closing
+#. odoo-python
+#: code:addons/branch_closing/models/branch_closing.py:0
+msgid "Only a branch manager can approve a closing."
+msgstr "مدير الفرع بس اللي يعتمد القفلة."
+
+#. module: branch_closing
+#. odoo-python
+#: code:addons/branch_closing/models/branch_closing.py:0
+msgid "Only a branch manager can send a closing back."
+msgstr "مدير الفرع بس اللي يرجّع القفلة."
+
+#. module: branch_closing
+#. odoo-python
+#: code:addons/branch_closing/models/branch_closing.py:0
+msgid "Only a closing that is still being counted can be deleted."
+msgstr "القفلة بتتمسح بس وهي لسه بتتعدّ."
+
+#. module: branch_closing
+#. odoo-python
+#: code:addons/branch_closing/models/branch_closing.py:0
+msgid "Only a submitted closing can be approved."
+msgstr "الاعتماد للقفلة اللي اتسلّمت بس."
+
+#. module: branch_closing
+#. odoo-python
+#: code:addons/branch_closing/models/branch_closing.py:0
+msgid "Only a submitted closing can be sent back."
+msgstr "الرجوع للقفلة اللي اتسلّمت بس."
+
+#. module: branch_closing
+#: model:ir.model.fields,help:branch_closing.field_shop_branch__user_ids
+msgid "Only these users see this branch."
+msgstr "دول بس اللي يشوفوا الفرع ده."
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__opening_float
+#: model:ir.model.fields,field_description:branch_closing.field_shop_branch__default_float
+msgid "Opening Float"
+msgstr "عهدة أول اليوم"
+
+#. module: branch_closing
+#: model_terms:ir.ui.view,arch_db:branch_closing.report_closing
+msgid "Opening float"
+msgstr "عهدة أول اليوم"
+
+#. module: branch_closing
+#. odoo-javascript
+#: code:addons/branch_closing/static/src/overview/overview.xml:0
+msgid "Over"
+msgstr "زيادة"
+
+#. module: branch_closing
+#: model:ir.actions.client,name:branch_closing.overview_action
+#: model:ir.ui.menu,name:branch_closing.menu_overview
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__paid_out
+msgid "Paid Out"
+msgstr "المصروف"
+
+#. module: branch_closing
+#: model_terms:ir.ui.view,arch_db:branch_closing.closing_form
+#: model_terms:ir.ui.view,arch_db:branch_closing.report_closing
+msgid "Paid out"
+msgstr "المصروف"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing_count__quantity
+#: model_terms:ir.ui.view,arch_db:branch_closing.report_closing
+msgid "Quantity"
+msgstr "العدد"
+
+#. module: branch_closing
+#: model_terms:ir.ui.view,arch_db:branch_closing.report_closing
+msgid "Reason"
+msgstr "السبب"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__activity_user_id
+msgid "Responsible User"
+msgstr "المسؤول"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في توصيل الرسالة القصيرة"
+
+#. module: branch_closing
+#: model_terms:ir.ui.view,arch_db:branch_closing.closing_form
+msgid "Send Back for Recount"
+msgstr "رجّعها للعدّ"
+
+#. module: branch_closing
+#: model:ir.model,name:branch_closing.model_shop_branch
+msgid "Shop Branch"
+msgstr "فرع"
+
+#. module: branch_closing
+#. odoo-javascript
+#: code:addons/branch_closing/static/src/overview/overview.xml:0
+msgid "Short"
+msgstr "عجز"
+
+#. module: branch_closing
+#: model_terms:ir.ui.view,arch_db:branch_closing.closing_search
+msgid "Short of cash"
+msgstr "فيها عجز"
+
+#. module: branch_closing
+#. odoo-javascript
+#: code:addons/branch_closing/static/src/overview/overview.xml:0
+msgid "Should be there"
+msgstr "المفروض موجود"
+
+#. module: branch_closing
+#. odoo-javascript
+#: code:addons/branch_closing/static/src/overview/overview.xml:0
+msgid "Small difference"
+msgstr "فرق بسيط"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: branch_closing
+#: model:ir.model.fields,help:branch_closing.field_branch_closing__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "الحالة حسب الأنشطة\nمتأخر: ميعاده فات\nاليوم: ميعاده النهارده\nمخطط: أنشطة جاية."
+
+#. module: branch_closing
+#: model_terms:ir.ui.view,arch_db:branch_closing.closing_form
+msgid "Submit"
+msgstr "تسليم القفلة"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing_count__subtotal
+msgid "Subtotal"
+msgstr "الإجمالي"
+
+#. module: branch_closing
+#: model:ir.model.constraint,message:branch_closing.constraint_branch_closing_expense_positive
+msgid "The amount must be more than zero."
+msgstr "المبلغ لازم يكون أكبر من صفر."
+
+#. module: branch_closing
+#. odoo-javascript
+#: code:addons/branch_closing/static/src/overview/overview.xml:0
+msgid "The cash drawer by banknote"
+msgstr "الدرج فئة فئة"
+
+#. module: branch_closing
+#: model_terms:ir.ui.view,arch_db:branch_closing.closing_form
+msgid "The difference is"
+msgstr "الفرق"
+
+#. module: branch_closing
+#. odoo-python
+#: code:addons/branch_closing/models/branch_closing.py:0
+msgid "The drawer is off by %s. Write the reason before you submit."
+msgstr "الدرج فيه فرق %s. اكتب السبب قبل ما تسلّم."
+
+#. module: branch_closing
+#: model_terms:ir.ui.view,arch_db:branch_closing.closing_form
+msgid "The drawer matches to the pound."
+msgstr "الدرج مظبوط بالجنيه."
+
+#. module: branch_closing
+#. odoo-javascript
+#: code:addons/branch_closing/static/src/overview/overview.xml:0
+msgid "The last seven days"
+msgstr "آخر سبع أيام"
+
+#. module: branch_closing
+#: model:ir.model.constraint,message:branch_closing.constraint_branch_closing_count_note_uniq
+msgid "This banknote is already in the list."
+msgstr "الفئة دي موجودة في القايمة."
+
+#. module: branch_closing
+#: model:ir.model.constraint,message:branch_closing.constraint_shop_branch_name_company_uniq
+msgid "This branch already exists."
+msgstr "الفرع ده موجود بالفعل."
+
+#. module: branch_closing
+#: model:ir.model.constraint,message:branch_closing.constraint_branch_closing_branch_date_uniq
+msgid "This branch already has a closing on this date."
+msgstr "الفرع ده ليه قفلة في اليوم ده."
+
+#. module: branch_closing
+#. odoo-python
+#: code:addons/branch_closing/models/branch_closing.py:0
+msgid "This closing was already submitted."
+msgstr "القفلة دي اتسلّمت بالفعل."
+
+#. module: branch_closing
+#. odoo-python
+#: code:addons/branch_closing/models/branch_closing.py:0
+msgid ""
+"This closing was submitted. Ask the branch manager to send it back before "
+"you change it."
+msgstr "القفلة اتسلّمت. اطلب من مدير الفرع يرجّعها قبل ما تعدّل."
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_shop_branch__tolerance
+msgid "Tolerance"
+msgstr "الفرق المسموح"
+
+#. module: branch_closing
+#. odoo-javascript
+#: code:addons/branch_closing/static/src/overview/overview.xml:0
+msgid "Tonight's drawers"
+msgstr "أدراج الليلة"
+
+#. module: branch_closing
+#: model_terms:ir.ui.view,arch_db:branch_closing.report_closing
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: branch_closing
+#: model:ir.model.fields,help:branch_closing.field_branch_closing__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي."
+
+#. module: branch_closing
+#. odoo-python
+#: code:addons/branch_closing/models/branch_closing.py:0
+msgid "Use the buttons to move a closing forward."
+msgstr "استخدم الأزرار عشان تنقل القفلة."
+
+#. module: branch_closing
+#: model:ir.model.fields.selection,name:branch_closing.selection__branch_closing__state__submitted
+#: model_terms:ir.ui.view,arch_db:branch_closing.closing_search
+msgid "Waiting for approval"
+msgstr "مستنية اعتماد"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع"
+
+#. module: branch_closing
+#: model:ir.model.fields,help:branch_closing.field_branch_closing__website_message_ids
+msgid "Website communication history"
+msgstr "سجل تواصل الموقع"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing_expense__name
+msgid "What for"
+msgstr "السبب"
+
+#. module: branch_closing
+#: model:ir.model.fields,field_description:branch_closing.field_branch_closing__reason
+msgid "Why is there a difference?"
+msgstr "ليه فيه فرق؟"
+
+#. module: branch_closing
+#. odoo-python
+#: code:addons/branch_closing/models/branch_closing.py:0
+msgid "You cannot approve a drawer that you counted yourself."
+msgstr "مينفعش تعتمد درج إنت اللي عدّيته."
+
+#. module: branch_closing
+#. odoo-python
+#: code:addons/branch_closing/models/branch_closing.py:0
+msgid "You cannot close a day that has not come yet."
+msgstr "مينفعش تقفل يوم لسه مجاش."
+
+#. module: branch_closing
+#. odoo-python
+#: code:addons/branch_closing/models/overview.py:0
+msgid "closings waiting for approval"
+msgstr "تقفيلات مستنية اعتماد"

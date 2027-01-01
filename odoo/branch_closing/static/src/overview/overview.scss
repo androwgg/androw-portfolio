@@ -1,0 +1,13 @@
+.drawer_page {
+    .drawer_tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; button { border: 1px solid transparent; background: var(--g2); color: var(--soft); border-radius: 10px; min-height: 40px; padding: 0 14px; &[aria-pressed="true"] { background: var(--acc); color: var(--on-acc); font-weight: 600; } } }
+    .drawer svg { width: 100%; height: auto; }
+    .drawer_sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; small { display: block; color: var(--mute); font-size: 13px; } b { font-size: clamp(20px, 2.2vw, 28px); font-weight: 600; } .bad b { color: var(--bad); } .good b { color: var(--good); } .warn b { color: var(--warn); } }
+    .scales { display: grid; gap: 16px; align-content: stretch; }
+    .scale { color: inherit; text-align: start; padding: 15px 17px; display: grid; gap: 10px; align-content: center; transition: border-color .15s; &:hover { border-color: var(--acc); } .chip { font-style: normal; } }
+    .scale_h { display: flex; justify-content: space-between; align-items: center; gap: 8px; > b { font-weight: 500; } }
+    .scale_b { display: flex; align-items: center; justify-content: space-between; gap: 10px; > span { text-align: end; } b { display: block; font-size: 24px; font-weight: 600; &.bad { color: var(--bad); } } small { color: var(--mute); font-size: 13px; } svg g { transition: transform .5s var(--ease); } }
+    .week { display: grid; gap: 6px; overflow-x: auto; > div { display: grid; grid-template-columns: 7.5rem repeat(7, minmax(4.4rem, 1fr)); gap: 6px; align-items: center; } [role="columnheader"] { color: var(--mute); font-size: 13px; text-align: center; } b { font-weight: 500; }
+        button, .none { display: grid; place-items: center; width: 100%; height: 44px; border: 0; border-radius: 10px; color: var(--ink); } }
+    .none { background: rgba(255, 255, 255, .03); } .even, .k_even { background: rgba(79, 213, 154, .2); } .near, .k_near { background: rgba(255, 255, 255, .1); }
+    .week .short, .k_short { background: var(--bad); color: #260805; font-weight: 600; } .week .over, .k_over { background: var(--warn); color: #2a1d02; font-weight: 600; }
+}

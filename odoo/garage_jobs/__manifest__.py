@@ -1,0 +1,21 @@
+{
+    "name": "Garage Jobs",
+    "version": "18.0.1.0.0",
+    "summary": "Mark the scratches when the car comes in, send a quote the owner answers line by line, and see every lift",
+    "author": "Androw Kaoud",
+    "website": "https://androwgg.github.io/androw-portfolio/",
+    "license": "LGPL-3",
+    "category": "Services/Repair",
+    "depends": ["androw_desk", "mail"],
+    "data": [
+        "security/groups.xml",
+        "security/ir.model.access.csv",
+        "data/data.xml",
+        "views/quote_templates.xml",
+        "views/job_views.xml",
+        "views/car_views.xml",
+        "views/overview.xml",
+    ],
+    "assets": {"web.assets_backend": ["garage_jobs/static/src/overview/*", "garage_jobs/static/src/marks/*"]},
+    "application": True,
+}

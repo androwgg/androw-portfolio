@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_closing" model="ir.actions.report">
+        <field name="name">Closing Sheet</field>
+        <field name="model">branch.closing</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">branch_closing.report_closing</field>
+        <field name="binding_model_id" ref="model_branch_closing"/>
+    </record>
+    <template id="report_closing">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Daily closing <span t-field="doc.name"/></h2>
+                        <p><span t-field="doc.branch_id"/>, <span t-field="doc.date"/>, <span t-field="doc.cashier_id"/></p>
+                        <table class="table table-sm">
+                            <thead><tr><th>Banknote</th><th class="text-end">Quantity</th><th class="text-end">Total</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.count_ids.filtered('quantity')" t-as="line">
+                                    <td><span t-field="line.banknote"/></td><td class="text-end"><span t-field="line.quantity"/></td><td class="text-end"><span t-field="line.subtotal"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="table table-sm w-50 ms-auto">
+                            <tr><td>Opening float</td><td class="text-end"><span t-field="doc.opening_float"/></td></tr>
+                            <tr><td>Cash sales</td><td class="text-end"><span t-field="doc.cash_sales"/></td></tr>
+                            <tr><td>Paid out</td><td class="text-end"><span t-field="doc.paid_out"/></td></tr>
+                            <tr t-foreach="doc.expense_ids" t-as="expense" class="text-muted small"><td class="ps-4"><span t-field="expense.name"/></td><td class="text-end"><span t-field="expense.amount"/></td></tr>
+                            <tr><td><strong>Expected</strong></td><td class="text-end"><span t-field="doc.expected_cash"/></td></tr>
+                            <tr><td><strong>Counted</strong></td><td class="text-end"><span t-field="doc.counted_cash"/></td></tr>
+                            <tr><td><strong>Difference</strong></td><td class="text-end"><span dir="ltr"><span t-field="doc.difference"/></span></td></tr>
+                        </table>
+                        <div t-if="doc.reason"><div class="small text-muted">Reason</div><div t-field="doc.reason"/></div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

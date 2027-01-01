@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="run_form" model="ir.ui.view">
+        <field name="name">delivery.run.form</field>
+        <field name="model">delivery.run</field>
+        <field name="arch" type="xml">
+            <form>
+                <header><button name="action_settle" type="object" string="Settle" class="btn-primary" invisible="state != 'out'"/><field name="state" widget="statusbar"/></header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group><field name="driver_id" readonly="state != 'out'"/><field name="date" readonly="state != 'out'"/><field name="open_count"/><field name="settled_by_id" invisible="state != 'settled'"/></group>
+                        <group><field name="cash_due" class="fw-bold"/><field name="cash_in" readonly="state != 'out'"/><field name="difference" decoration-danger="difference &lt; 0"/><field name="reason" readonly="state != 'out'"/><field name="currency_id" invisible="1"/></group>
+                    </group>
+                    <field name="parcel_ids" readonly="state != 'out'">
+                        <list editable="bottom" decoration-danger="state == 'returned'" decoration-success="state == 'delivered'">
+                            <field name="sequence" widget="handle"/><field name="reference"/><field name="customer"/><field name="phone"/><field name="area"/><field name="address" optional="hide"/><field name="amount" sum="Total"/><field name="by_card" widget="boolean_toggle"/><field name="state"/><field name="note"/><field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="run_list" model="ir.ui.view">
+        <field name="name">delivery.run.list</field>
+        <field name="model">delivery.run</field>
+        <field name="arch" type="xml"><list><field name="name"/><field name="date"/><field name="driver_id"/><field name="open_count"/><field name="cash_due" sum="Cash"/><field name="cash_in" sum="Received"/><field name="difference" sum="Difference" decoration-danger="difference &lt; 0"/><field name="state" widget="badge" decoration-success="state == 'settled'"/><field name="currency_id" column_invisible="1"/></list></field>
+    </record>
+    <record id="run_action" model="ir.actions.act_window">
+        <field name="name">Runs</field><field name="res_model">delivery.run</field><field name="view_mode">list,form</field>
+    </record>
+    <record id="driver_form" model="ir.ui.view">
+        <field name="name">delivery.driver.form</field>
+        <field name="model">delivery.driver</field>
+        <field name="arch" type="xml">
+            <form>
+                <header><button name="action_open_page" type="object" string="Open the Driver's Page" class="btn-primary"/><button name="action_new_link" type="object" string="New Link" groups="driver_cash.group_manager" confirm="The old link stops working at once. Continue?"/></header>
+                <sheet><group><group><field name="name"/><field name="phone"/></group><group><field name="cash_limit"/><field name="balance"/><field name="currency_id" invisible="1"/></group></group></sheet>
+            </form>
+        </field>
+    </record>
+    <record id="driver_action" model="ir.actions.act_window">
+        <field name="name">Drivers</field><field name="res_model">delivery.driver</field><field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_root" name="Drivers" web_icon="driver_cash,static/description/icon.png" groups="group_user"/>
+    <menuitem id="menu_run" parent="menu_root" action="run_action" sequence="1"/>
+    <menuitem id="menu_driver" parent="menu_root" action="driver_action" sequence="2"/>
+</odoo>
