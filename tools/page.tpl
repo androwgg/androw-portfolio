@@ -272,7 +272,7 @@ h1 u{text-decoration:none;background:url("data:image/svg+xml,%3Csvg xmlns='http:
 .toall{margin-top:26px}
 .js .grp:not(.all) .card[data-more]{display:none}
 .grp.all .more,.more{margin-top:28px}.grp.all .more{display:none}html:not(.js) .more,html:not(.js) .bar-f,html:not(.js) .find{display:none}.nxt{margin-top:36px}.nxt[hidden]{display:none}.nxt svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}[dir="ltr"] .nxt svg{transform:scaleX(-1)}
-.meta{position:relative;padding:2px 18px 16px;flex:1}
+.meta{padding:2px 18px 16px;flex:1}
 .meta h4{font-size:18px;line-height:1.5}
 .meta p{font-size:15px;color:var(--so);line-height:1.7;margin-top:2px}
 .meta .tag{display:block;margin-top:5px;padding-inline-end:48px}
