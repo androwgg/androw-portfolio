@@ -1,0 +1,18 @@
+import { h, ic, mount, demoBar, btn } from '../_kit/kit.js';
+import { read, ACC, TESTED } from './logic.js';
+let go, R = [], sel = 0, S = [], cur = null; const W = 900, H = 300;
+const cv = h('canvas', { width: W, height: H, 'aria-label': 'لوحة الكتابة: اكتب رقم بالصباع أو الماوس' }), cx = cv.getContext('2d', { willReadFrequently: true });
+const paint = () => { cx.fillStyle = '#000'; cx.fillRect(0, 0, W, H); cx.strokeStyle = '#fff'; cx.lineWidth = 20; cx.lineCap = cx.lineJoin = 'round'; for (const p of S) { cx.beginPath(); p.forEach(([x, y], i) => i ? cx.lineTo(x, y) : cx.moveTo(x, y)); if (p.length === 1) cx.lineTo(p[0][0] + .1, p[0][1]); cx.stroke(); } };
+const look = () => { paint(); const d = cx.getImageData(0, 0, W, H).data, a = new Uint8Array(W * H); for (let i = 0; i < a.length; i++) a[i] = d[i * 4]; R = read(a, W, H); sel = Math.min(Math.max(0, sel), Math.max(0, R.length - 1)); go(); };
+const at = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
+cv.onpointerdown = (e) => { cv.setPointerCapture(e.pointerId); cur = [at(e)]; S.push(cur); paint(); }; cv.onpointermove = (e) => { if (cur) { cur.push(at(e)); paint(); } }; cv.onpointerup = cv.onpointercancel = () => { if (cur) { cur = null; sel = 99; look(); } };
+const Q = (x, y) => (p) => p.map(([a, b]) => [x + a, y + b]), DEMO = () => [Q(170, 70)([[0, 20], [30, 0], [70, 10], [72, 50], [40, 90], [0, 140], [90, 140]]), Q(330, 70)([[80, 0], [20, 10], [10, 60], [60, 55], [85, 90], [60, 135], [5, 130]]), Q(500, 66)([[0, 6], [90, 0], [50, 80], [30, 145]]), Q(665, 66)([[60, 0], [20, 50], [5, 100], [35, 140], [75, 120], [65, 80], [15, 95]])];
+const mini = (x) => { const c = h('canvas', { width: 14, height: 14, 'aria-hidden': 'true' }), g = c.getContext('2d'), I = g.createImageData(14, 14); for (let i = 0; i < 196; i++) { const v = x[i] * 255; I.data.set([v, v, v, 255], i * 4); } g.putImageData(I, 0, 0); return c; };
+go = mount(document.getElementById('app'), () => {
+  const r = R[sel], mh = r ? Math.max(...r.h, .01) : 1;
+  return [demoBar(() => { S = DEMO(); sel = 0; look(); }, 'الرسمة بتتقري في جهازك ومبتتبعتش.'), h('main', { id: 'main' }, h('section.pad', cv, h('div.row', btn('امسح', () => { S = []; R = []; paint(); go(); }, { i: 'trash', k: 'cl', off: !S.length }), btn('رجوع خطوة', () => { S.pop(); look(); }, { k: 'un', off: !S.length }), btn('مثال', () => { S = DEMO(); sel = 0; look(); }, { c: 'g', k: 'ex' }), h('span', 'اكتب الأرقام 0 لـ 9 بالشكل الإنجليزي، وسيب مسافة بينهم.'))),
+    h('section.out', h('div', h('p', 'قراها'), h('h1', { 'aria-live': 'polite', dir: 'ltr' }, R.length ? R.map((x, i) => h('button', { type: 'button', class: x.c < .75 ? 'low' : '', 'aria-pressed': String(i === sel), 'aria-label': `الرقم ${x.d}، واثق ${Math.round(x.c * 100)}%`, 'data-k': 'd' + i, onclick: () => { sel = i; go(); } }, String(x.d))) : h('span.no', 'اكتب فوق')), R.some((x) => x.c < .75) ? h('p', 'الرقم المنقّط مش متأكد منه، راجعه بعينك.') : null),
+      r ? h('div.in', h('figure', mini(r.x), h('figcaption', 'اللي هو شايفه')), h('figure', h('div.hid', { 'aria-hidden': 'true' }, r.h.map((v) => h('i', { css: { '--v': v / mh } }))), h('figcaption', '64 خلية')), h('ol', { 'aria-label': 'نسبة كل رقم' }, r.p.map((p, i) => h('li', { class: i === r.d ? 'w' : '' }, h('b', String(i)), h('i', { css: { '--p': p } }), h('small', p > .005 ? Math.round(p * 100) + '%' : ''))))) : null),
+    h('p.ft', `اتجرّب على ${TESTED} صورة عمره ما شافها، وقرا ${ACC}% منهم صح. يعني في فاتورة حقيقية لازم حد يراجع وراه. نفس الفكرة بتتعمل على قراية العداد أو أرقام الفواتير.`))];
+});
+S = DEMO(); look();

@@ -1,0 +1,11 @@
+import { h, s, ic, store, mount, demoBar, btn, toast, pl } from '../_kit/kit.js';
+import { P, ROLES, seed, has, toggle, setRole, warn, apply } from './logic.js';
+const st = store('perms-map', seed), d = () => st.d; let go; const up = () => { st.save(); go(); }, K = Object.keys(P), FX = { off: 'اقفل الحساب', split: 'حساب لكل واحد', void: 'شيل الإلغاء', price: 'شيل تغيير السعر', stock: 'شيل تعديل المخزن', pay: 'شيل الصرف', export: 'شيل التنزيل' };
+const key = (on) => s('svg', { viewBox: '0 0 48 20', class: 'ky' + (on ? ' on' : ''), 'aria-hidden': 'true' }, s('circle', { cx: 10, cy: 10, r: 7 }), s('path', { d: 'M17 10h26v6M35 10v5' }));
+go = mount(document.getElementById('app'), () => {
+  const W = warn(d()), me = d().people.find((p) => p.id === d().me), H = has(me);
+  return [demoBar(() => { st.reset(); up(); }), h('main', { id: 'main' }, h('header', h('h1', W.length ? `${pl(W.length, ['باب مفتوح', 'بابين مفتوحين', 'أبواب مفتوحة'])}` : 'كل واحد معاه مفاتيحه بس'), h('p', 'دوس على اسم تشوف مفاتيحه، وعلى مفتاح تشيله أو تدّيه.')),
+    h('section.bd', h('ul.pp', d().people.map((p) => h('li', h('button', { type: 'button', 'aria-pressed': String(p.id === me.id), class: W.some((w) => w.p?.id === p.id) ? 'w' : '', 'data-k': 'p' + p.id, onclick: () => { d().me = p.id; up(); } }, h('b', p.n), h('small', ROLES[p.role][0]), h('em', { 'aria-label': `${has(p).length} مفاتيح` }, has(p).length))))),
+      h('div.rg', h('div.row.between', h('h2', me.n), h('select', { 'aria-label': 'الدور', 'data-k': 'rl', value: me.role, onchange: (e) => { setRole(me, e.target.value); up(); } }, Object.entries(ROLES).map(([k, v]) => h('option', { value: k, selected: k === me.role }, v[0])))), h('ul.ks', K.map((k) => h('li', h('button', { type: 'button', role: 'switch', 'aria-checked': String(H.includes(k)), class: me.plus.includes(k) ? 'ex' : '', 'data-k': 'k' + k, onclick: () => { toggle(me, k); up(); } }, key(H.includes(k)), h('span', P[k]), me.plus.includes(k) ? h('small', 'زيادة عن دوره') : me.minus.includes(k) ? h('small', 'متشالة منه') : null)))))),
+    h('section.wn', { 'aria-live': 'polite' }, W.length ? h('ol', W.map((w, i) => h('li', h('p', h('b', w.t), h('span', w.why)), w.fix ? btn(FX[w.fix], () => { apply(d(), w); up(); toast('اتعملت'); }, { k: 'w' + i }) : null))) : h('p.ok2', ic('check'), 'مفيش حد يقدر يعمل العملية ويخبّيها لوحده.')))];
+});

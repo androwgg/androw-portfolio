@@ -1,0 +1,15 @@
+// Dates that matter for a dairy herd. Everything is counted from the last heat, service, calving or dose.
+import { iso, day } from '../_kit/kit.js';
+export const GEST = { cow: 283, buff: 312 }, KIND = { cow: 'بقرة', buff: 'جاموسة' }, HEAT = 21, DRY = 60;
+const MS = 864e5, D = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / MS); export const add = (s, n) => iso(new Date(Date.parse(s + 'T12:00') + n * MS));
+export const seed = () => ({ v: 1, H: [
+  { id: 1, n: 'وردة', k: 'cow', calved: iso(day(-330)), served: iso(day(-279)), preg: true, milk: [0], dose: null }, { id: 2, n: 'ست الحسن', k: 'buff', calved: iso(day(-310)), served: iso(day(-254)), preg: true, milk: [6, 5.8, 5.5, 5.2, 5, 4.9, 4.7], dose: null }, { id: 3, n: 'عسلية', k: 'cow', calved: iso(day(-64)), served: iso(day(-21)), preg: null, milk: [19, 19.5, 20, 19.8, 20.2, 20, 19.9], dose: null }, { id: 4, n: 'نجمة', k: 'cow', calved: iso(day(-120)), served: iso(day(-62)), preg: true, milk: [17, 17, 16.8, 16.5, 12.9, 12, 11.5], dose: { n: 'مضاد للضرع', on: iso(day(-1)), wait: 4 } }, { id: 5, n: 'بدر', k: 'buff', calved: iso(day(-95)), served: null, preg: null, milk: [8, 8.1, 8, 8.2, 8.1, 8, 8.1], dose: null }, { id: 6, n: 'حلاوة', k: 'cow', calved: iso(day(-18)), served: null, preg: null, milk: [15, 16, 17, 17.5, 18, 18.6, 19], dose: null }] });
+export function state(a, now = iso(day(0))) {
+  const g = GEST[a.k], o = { due: null, left: null, dry: null, st: 'فاضية', go: [] }, hold = a.dose ? a.dose.wait - D(a.dose.on, now) : 0, M = a.milk || [], last = M.at(-1) || 0, avg = M.length > 3 ? M.slice(0, -3).reduce((x, y) => x + y, 0) / (M.length - 3) : last;
+  if (a.served) { o.due = add(a.served, g); o.left = D(now, o.due); o.dry = add(o.due, -DRY); o.st = a.preg ? 'عشار' : 'متلقّحة'; }
+  if (a.preg && o.left <= 14) o.go.push([1, o.left < 0 ? `فات ميعاد ولادتها بـ${-o.left} يوم، كلّم الدكتور` : o.left ? `تولد بعد ${o.left} يوم تقريبًا، جهّز مكانها` : 'ميعاد ولادتها النهارده']); if (a.preg && last > 0 && D(now, o.dry) <= 7) o.go.push([1, D(now, o.dry) <= 0 ? 'وقّف الحليب، ميعاد التجفيف جه' : `التجفيف بعد ${D(now, o.dry)} يوم`]);
+  if (a.served && a.preg === null) { const x = D(a.served, now); if (x >= 18 && x <= 24) o.go.push([2, 'راقبها النهارده: لو شيّعت يبقى العشار مركبش']); else if (x > 30) o.go.push([2, 'كشف عشار']); } if (!a.served && D(a.calved, now) > 60) o.go.push([2, `عدّى ${D(a.calved, now)} يوم من ولادتها ومتلقحتش`]);
+  if (hold > 0) o.go.push([0, `لبنها ميتباعش: فاضل ${hold} يوم من «${a.dose.n}»`]); if (avg && last < avg * .8 && last > 0) o.go.push([1, `لبنها نزل ${Math.round((1 - last / avg) * 100)}% في 3 أيام`]); o.hold = Math.max(0, hold); o.last = last; o.turn = a.preg ? 1 - Math.max(0, Math.min(g, o.left)) / g : a.served ? D(a.served, now) / g : 0; o.go.sort((x, y) => x[0] - y[0]); return o;
+}
+export const today = (H, now) => H.flatMap((a) => state(a, now).go.map(([p, t]) => ({ a, p, t }))).sort((x, y) => x.p - y.p);
+export const sell = (H, now) => H.reduce((t, a) => { const s = state(a, now); return t + (s.hold ? 0 : s.last); }, 0);

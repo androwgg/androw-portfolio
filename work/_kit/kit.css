@@ -63,3 +63,7 @@ select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:
 [dir="ltr"] select:not([multiple]){background-position:right 18px center,right 13px center!important}
 /* iOS zooms the page when a field under 16px gets focus */
 @media (hover:none) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}}
+
+/* what is inside the database (db.js) */
+.dbt{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.dbt section{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.dbt h3,.dbt li{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.dbt small{font-size:13px;color:var(--mut);font-weight:400}.dbt li{font-size:13.5px;padding:2px 0}.dbt b{font-size:12.5px;font-weight:500;color:var(--mut)}
+.dbl{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;text-align:left}.dbl li{padding:8px 12px;border-bottom:1px solid var(--line);display:grid;gap:2px}.dbl li:last-child{border:0}.dbl code{font:400 13px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.dbl small{color:var(--mut);font-size:12.5px}

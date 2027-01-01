@@ -1,0 +1,14 @@
+// Arabic Braille, grade 1. Cells are read left to right, unlike print. Dots: 1 2 3 down the left, 4 5 6 down the right.
+export const MAP = { 'ا': '1', 'ب': '12', 'ت': '2345', 'ث': '1456', 'ج': '245', 'ح': '156', 'خ': '1346', 'د': '145', 'ذ': '2346', 'ر': '1235', 'ز': '1356', 'س': '234', 'ش': '146', 'ص': '12346', 'ض': '1246', 'ط': '23456', 'ظ': '123456', 'ع': '12356', 'غ': '126', 'ف': '124', 'ق': '12345', 'ك': '13', 'ل': '123', 'م': '134', 'ن': '1345', 'ه': '125', 'و': '2456', 'ي': '24', 'ى': '135', 'ة': '16', 'ء': '3', 'أ': '34', 'إ': '46', 'آ': '345', 'ؤ': '1256', 'ئ': '13456', 'لا': '1236', '.': '256', '،': '5', '؟': '236', '!': '235', ':': '25', '-': '36' };
+const NUM = { 1: '1', 2: '12', 3: '14', 4: '145', 5: '15', 6: '124', 7: '1245', 8: '125', 9: '24', 0: '245' }, AR = '٠١٢٣٤٥٦٧٨٩';
+/** [{ch, d}] per cell; a number sign (3456) opens each run of digits. Unknown signs come back in `skip`. */
+export function cells(t) { const o = [], skip = new Set(); let num = false; for (let i = 0; i < t.length; i++) { let c = t[i]; const k = AR.indexOf(c); if (k >= 0) c = String(k); if (/\d/.test(c)) { if (!num) o.push({ ch: 'عدد', d: '3456' }); num = true; o.push({ ch: c, d: NUM[c] }); continue; } num = false; if (c === ' ') { o.push({ ch: ' ', d: '' }); continue; } if (c === '\n') { o.push({ ch: '\n', d: '' }); continue; } if (/[\u064B-\u0652\u0640]/.test(c)) continue; if (c === 'ل' && t[i + 1] === 'ا') { o.push({ ch: 'لا', d: MAP['لا'] }); i++; continue; } if (MAP[c]) o.push({ ch: c, d: MAP[c] }); else skip.add(c); } return { o, skip: [...skip] }; }
+export const uni = (d) => String.fromCharCode(0x2800 + [...d].reduce((a, x) => a | 1 << (+x - 1), 0));
+export const text = (o) => o.map((c) => c.ch === '\n' ? '\n' : uni(c.d)).join('');
+/** Breaks between words so that no line is longer than the sheet. */
+export function wrap(o, w) { const L = [[]]; let word = []; const put = () => { if (!word.length) return; const l = L.at(-1); if (l.length && l.length + 1 + word.length > w) L.push(word.splice(0)); else { if (l.length) l.push({ ch: ' ', d: '' }); l.push(...word.splice(0)); } while (L.at(-1).length > w) { const l2 = L.at(-1); L.push(l2.splice(w)); } }; for (const c of o) { if (c.ch === ' ') put(); else if (c.ch === '\n') { put(); L.push([]); } else word.push(c); } put(); return L; }
+/** On a slate you punch from the back, so each line and each cell is flipped. */
+export const flip = (d) => [...d].map((x) => ({ 1: 4, 2: 5, 3: 6, 4: 1, 5: 2, 6: 3 })[x]).sort().join('');
+export const mirror = (l, w) => [...Array(w - l.length).fill({ ch: ' ', d: '' }), ...[...l].reverse().map((c) => ({ ch: c.ch, d: flip(c.d) }))];
+export const LET = Object.entries(MAP).filter(([k]) => /[\u0621-\u064A]/.test(k));
+export const seed = () => ({ v: 1, t: 'الدور الثاني\nغرفة 204، دكتور الأسنان', w: 24, back: false, ok: 0, lvl: 8 });
