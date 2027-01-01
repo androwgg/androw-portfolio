@@ -304,6 +304,10 @@ h1 u{text-decoration:none;background:url("data:image/svg+xml,%3Csvg xmlns='http:
 /* about, contact */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,96px);align-items:start}
 .about p{color:var(--muted);font-size:17px;margin-top:16px;max-width:36em}
+.tech{grid-column:1/-1}.tech h3{font:500 clamp(25px,3vw,38px)/1.400 var(--fh)}.about .tech p{margin-top:6px}
+.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}.tg a{display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:148px;padding:16px 18px;border-radius:12px;background:var(--c);color:#14170c;text-decoration:none;transition:transform .2s var(--ease),box-shadow .2s}.tg a:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(0,0,0,.6)}.tg b{font:600 clamp(20px,2vw,27px)/1.200 var(--fh);text-align:left;overflow-wrap:anywhere}.tg span{font-size:15.500px;line-height:1.600}
+.tg .od{grid-column:span 2;background:#0b6e73;color:#fff;flex-flow:row wrap;align-items:flex-end}.tg .od b{font-size:clamp(34px,4.600vw,62px);flex:1 0 100%;order:-1}.tg .od small{font-size:15px;background:#fff;color:#064347;padding:4px 10px;border-radius:6px}
+@media (max-width:900px){.tg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tg a{min-height:128px;padding:14px}}@media (prefers-reduced-motion:reduce){.tg a{transition:none}.tg a:hover{transform:none}}
 .stack{grid-column:1/-1}.stack h3{font:500 21px/1.5 var(--fh);margin-bottom:8px}
 .stack dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(28px,4vw,56px)}.stack dl>div{padding:20px 0 22px;border-top:1px solid var(--bd)}
 .stack dt{font:500 17px/1.6 var(--fh);color:var(--acc)}.stack dd{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;color:var(--ink);font-size:16px;line-height:1.7}[dir="rtl"] .stack dd{justify-content:flex-end}
@@ -528,6 +532,11 @@ select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:
           <li>{{NO}}<div><b data-en="Start before you know the price">أبدأ وانت مش عارف السعر</b><span data-en="You get the number first, and any addition is agreed before I make it.">الرقم بيتقال الأول، وأي إضافة بنتفق عليها قبل ما تتعمل.</span></div></li>
           <li>{{NO}}<div><b data-en="Collect your visitors' data for nothing">أجمع بيانات زوارك من غير لازمة</b><span data-en="If the site doesn't need it, the site won't ask for it. The privacy page is ready before launch.">اللي الموقع مش محتاجه مش هيطلبه، وصفحة الخصوصية بتتعمل قبل الإطلاق.</span></div></li>
         </ul>
+      </div>
+      <div class="tech">
+        <h3 data-en="What companies ask for, built and open to try">اللي الشركات بتطلبه، متنفّذ وتقدر تجربه</h3>
+        <p data-en="Each square opens a small project built with that technology and tested. Each page says what is recorded and what runs live.">كل مربع بيفتح مشروع صغير اتبنى بالتقنية دي واتعمله اختبارات. ومكتوب في كل صفحة إيه المتسجّل وإيه اللي شغال قدامك.</p>
+        <div class="tg">{{TECH}}</div>
       </div>
       <div class="stack">
         <h3 data-en="What I work with">بشتغل بإيه</h3>

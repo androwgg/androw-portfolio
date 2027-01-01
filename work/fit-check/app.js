@@ -1,0 +1,14 @@
+import { h, s, store, mount, demoBar, num } from '../_kit/kit.js';
+import { SAMPLES, LV, seed, read, fit } from './logic.js';
+const st = store('fit-check', seed); let go; const up = () => { st.save(); go(); };
+const SAY = { go: ['قدّم النهارده', 'اللي ناقصك قليل، واكتبه بصراحة في الرسالة.'], try: ['قدّم، بس اعترف بالناقص', 'عندك الأساس. قول بتتعلم إيه وخلصت منه قد إيه.'], no: ['وفّر وقتك ووقتهم', 'الفرق كبير دلوقتي. احفظ الإعلان كخطة تعلّم.'], wait: ['الصق الإعلان', 'عربي أو إنجليزي، زي ما هو.'] };
+// one ring per asked skill, the outer ones matter more
+function target(rows) { const n = rows.length || 1, R = 150, r0 = 34, w = (R - r0) / n; return s('svg', { viewBox: '0 0 320 320', class: 'tg', 'aria-hidden': 'true' }, [...rows].sort((a, b) => b.must - a.must).map((x, i) => { const r = R - w * (i + 0.5), c = 2 * Math.PI * r; return [s('circle', { cx: 160, cy: 160, r, class: 'b', 'stroke-width': w - 3 }), s('circle', { cx: 160, cy: 160, r, class: 'f l' + x.lv + (x.must ? '' : ' nc'), 'stroke-width': w - 3, 'stroke-dasharray': `${c * [0, 0.4, 1][x.lv]} ${c}`, transform: 'rotate(-90 160 160)' })]; })); }
+go = mount(document.getElementById('app'), () => {
+  const d = st.d, f = fit(read(d.ad), d.me), row = (x) => h('li', h('b', x.skill), h('div.lv', { role: 'group', 'aria-label': x.skill }, LV.map((t, i) => h('button', { type: 'button', class: 'v' + i, 'aria-pressed': String(x.lv === i), 'data-k': x.skill + i, onclick: () => { d.me[x.skill] = i; up(); } }, t))));
+  const must = f.rows.filter((x) => x.must), nice = f.rows.filter((x) => !x.must);
+  return [demoBar(() => { st.reset(); up(); }, 'إعلانات مكتوبة للتجربة. كل حاجة على جهازك.'), h('main', { id: 'main' }, h('section.tp', { class: f.say }, h('div.wrap', h('div.say', { role: 'status' }, h('h1', SAY[f.say][0]), h('p', SAY[f.say][1]), f.gap.length ? h('p.gp', 'المطلوب اللي مش عندك: ', h('b', f.gap.map((x) => x.skill).join('، '))) : null), h('div.tw', target(f.rows), h('strong', num(f.p), h('small', '%'))))),
+    h('div.wrap.bd', h('section.ad', h('div.ah', h('label', { for: 'ad' }, 'إعلان الوظيفة'), h('div.row', SAMPLES.map(([n, t]) => h('button.btn', { type: 'button', 'data-k': n, 'aria-pressed': String(d.ad === t), onclick: () => { d.ad = t; up(); } }, n)))), h('textarea', { id: 'ad', 'data-k': 'ad', rows: 17, maxlength: 6000, value: d.ad, oninput: (e) => { d.ad = e.target.value; up(); } })),
+      h('section', f.rows.length ? [h('h2', `المطلوب (${num(must.length)})`), must.length ? h('ul.nd', must.map(row)) : h('p.mut', 'الإعلان مش كاتب حاجة أساسية.'), nice.length ? [h('h2', `ميزة لو عندك (${num(nice.length)})`), h('ul.nd', nice.map(row))] : null] : h('p.empty', 'مفيش مهارات معروفة في الكلام ده.'))),
+    h('p.wrap.ft', 'الأداة بتعرف 18 مهارة بس، والنسبة تقريبية مش حكم. "عملت بيه حاجة" يعني عندك شغل تقدر توريه في المقابلة. في بحث LinkedIn يناير 2025، 73% من مسؤولي التوظيف قالوا إن أقل من نص الطلبات بتطابق كل المطلوب.'))];
+});

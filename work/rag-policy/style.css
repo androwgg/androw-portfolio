@@ -1,0 +1,4 @@
+:root{--hue:#c8e86b;--hue2:#7ba428;--hi:#1e2a05;--see:#eef3e0;--see-ink:#1e2a05}
+.ch{max-width:600px;margin:auto;display:grid;gap:16px}.ch .me{justify-self:start;background:#3d5510;color:#fff;border-radius:16px 4px 16px 16px;padding:12px 18px;font-size:18px;max-width:85%}
+.bo{justify-self:end;background:#fff;border-radius:4px 16px 16px 16px;padding:18px 20px;display:grid;gap:14px;max-width:94%;box-shadow:0 24px 34px -30px #3d5510}.bo>p{font-size:clamp(18px,2.200vw,22px);line-height:1.65;font-weight:500}.bo blockquote{margin:0;border-inline-start:4px solid #7ba428;padding-inline-start:14px;color:#41502a;font-size:15.500px;line-height:1.75}.bo cite{display:flex;gap:7px;align-items:center;font-style:normal;font-weight:600;color:#3d5510}.bo cite .ic{width:18px;height:18px}
+.bo.no{background:#fff6dd}.bo small{display:flex;gap:7px;align-items:center;font-size:14.500px;font-weight:600;color:#6d4e00}.bo small .ic{width:18px;height:18px}

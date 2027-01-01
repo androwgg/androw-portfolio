@@ -1,0 +1,10 @@
+:root{--hue:#ffa3cf;--hue2:#d63384;--hi:#3d0722;--see:#fdeaf3;--see-ink:#3d0722}
+.sf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,22px);max-width:720px;margin:auto}.sf.one{grid-template-columns:minmax(0,260px);justify-content:center}.sf li{background:#fff;border-radius:16px;padding:16px;display:grid;gap:4px;box-shadow:0 24px 34px -30px #7a1148}.sf strong{font-weight:600;font-size:17px}.sf b{font-size:24px;font-weight:600;color:#a81f64}.sf small{font-size:14px;font-weight:400;color:#6d3752}
+.pi{display:block;height:clamp(84px,12vw,128px);border-radius:10px;background:#fbd3e5;position:relative;margin-bottom:8px;overflow:hidden}.pi::before,.pi::after{content:"";position:absolute}
+.pi.notebook::before{inset:14% 32%;background:#2c6fd1;border-radius:4px 8px 8px 4px;border-left:8px solid #143f80}.pi.notebook::after{inset:28% 38% 58%;background:#fff;border-radius:2px}
+.pi.pen::before{width:12px;height:84%;left:calc(50% - 6px);top:6%;background:linear-gradient(#1f9d6b 78%,#f6d7a8 78% 92%,#222 92%);border-radius:5px 5px 50% 50%;transform:rotate(38deg)}
+.pi.ruler::before{width:78%;height:26%;left:11%;top:37%;background:repeating-linear-gradient(90deg,#7c5200 0 2px,transparent 2px 9px) 0 0/100% 38% no-repeat,#f2b632;border-radius:3px;transform:rotate(-12deg)}
+.pi.stapler::before{width:62%;height:20%;left:19%;top:36%;background:#d63384;border-radius:12px 12px 4px 4px;transform:rotate(-8deg);transform-origin:left}.pi.stapler::after{width:66%;height:12%;left:17%;top:62%;background:#3d0722;border-radius:4px}
+.pi.folder::before{inset:26% 26% 22%;background:#f0a81e;border-radius:6px}.pi.folder::after{width:22%;height:12%;left:26%;top:18%;background:#f0a81e;border-radius:5px 5px 0 0}
+.stk{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;max-width:620px;margin:auto}.stk i{height:clamp(90px,15vw,170px);border-radius:8px;background:#f3bfd8;border:2px dashed #b9568b}.stk .y{background:#d63384;border-style:solid;border-color:#d63384}
+@media (max-width:520px){.sf:not(.one){grid-template-columns:repeat(2,minmax(0,1fr))}.sf li{padding:12px}}

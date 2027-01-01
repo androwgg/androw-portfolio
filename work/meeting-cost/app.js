@@ -1,0 +1,18 @@
+import { h, s, ic, store, mount, demoBar, toast, num, egp, seg } from '../_kit/kit.js';
+import { ASK, perMin, verdict, week, note, seed } from './logic.js';
+const st = store('meeting-cost', seed), still = matchMedia('(prefers-reduced-motion:reduce)').matches; let go, run = null, sec = 0; const up = () => { st.save(); go(); };
+function table(n) { // everybody around the table
+  const big = n > 12 ? 12 : n; return s('svg', { viewBox: '0 0 480 330', class: 'tb', 'aria-hidden': 'true' }, Array.from({ length: big }, (_, i) => { const a = i / big * Math.PI * 2 - Math.PI / 2, x = 240 + Math.cos(a) * 196, y = 165 + Math.sin(a) * 122; return s('g', { class: 'p' + (i % 4) }, s('circle', { cx: x, cy: y, r: 27 }), s('circle', { cx: x, cy: y, r: 13, class: 'hd' })); }), s('ellipse', { cx: 240, cy: 165, rx: 158, ry: 88, class: 'dk' }));
+}
+const stop = () => { clearInterval(run); run = null; };
+go = mount(document.getElementById('app'), () => {
+  const d = st.d, m = perMin(d.n, d.pay), v = verdict(d.q, d.n), pts = d.pts.split('\n').map((x) => x.trim()).filter(Boolean), now = run || sec ? m * sec / 60 : m * d.min;
+  const sl = (k, t, lo, hi, by, show) => h('label.sl', h('span', t), h('output', show(d[k])), h('input', { type: 'range', min: lo, max: hi, step: by, value: d[k], 'data-k': k, 'aria-valuetext': show(d[k]), oninput: (e) => { d[k] = +e.target.value; up(); } }));
+  return [demoBar(() => { stop(); sec = 0; st.reset(); up(); }, 'الأرقام اللي بتكتبها مبتخرجش من جهازك.'), h('main', { id: 'main' }, h('section.tp', h('div.wrap', h('div.tt', h('h1', 'الاجتماع ده بكام؟'), h('div.mt', table(d.n), h('div.mn', h('b', num(now, run ? 1 : 0)), h('small', run || sec ? `جنيه لحد دلوقتي، ${num(Math.floor(sec / 60))}:${String(sec % 60).padStart(2, '0')}` : 'جنيه في المرة')))),
+      h('div.ct', sl('n', 'كام واحد؟', 2, 30, 1, num), sl('pay', 'متوسط المرتب', 4000, 80000, 1000, egp), sl('min', 'المدة', 15, 180, 15, (x) => num(x) + ' دقيقة'), seg('بيتكرر؟', [['once', 'مرة'], ['week', 'كل أسبوع'], ['day', 'كل يوم']], d.every, (x) => { d.every = x; up(); }, 'ev'),
+        d.every === 'once' ? null : h('p.yr', h('b', egp(week(d))), ' في السنة'), h('button.btn', { type: 'button', 'data-k': 'run', onclick: () => { if (run) stop(); else { sec = 0; run = setInterval(() => { sec++; go(); }, 1000); } go(); } }, ic(run ? 'stop' : 'play'), run ? 'الاجتماع خلص' : 'شغّل العدّاد في الاجتماع')))),
+    h('div.wrap.bd', h('section', h('h2', 'طب هو محتاج اجتماع؟'), ASK.map(([k, t]) => h('label.ck', h('input', { type: 'checkbox', checked: d.q[k], 'data-k': 'q' + k, onchange: () => { d.q[k] = !d.q[k]; up(); } }), t)), h('div.vd', { class: v[0], role: 'status' }, h('strong', v[1]), h('p', v[2]))),
+      h('section.nt', h('h2', v[0] === 'meet' ? 'ابعت النقط دي قبلها' : 'الرسالة بدل الاجتماع'), h('label', { for: 'tp' }, 'الموضوع'), h('input', { id: 'tp', type: 'text', maxlength: 80, value: d.topic, 'data-k': 'tp', oninput: (e) => { d.topic = e.target.value; up(); } }), h('label', { for: 'pt' }, 'النقط، كل نقطة في سطر'), h('textarea', { id: 'pt', rows: 4, maxlength: 800, value: d.pts, 'data-k': 'pt', oninput: (e) => { d.pts = e.target.value; up(); } }), h('pre', note(d, pts)),
+        h('button.btn.p', { type: 'button', 'data-k': 'cp', onclick: async () => { try { await navigator.clipboard.writeText(note(d, pts)); toast('اتنسخت'); } catch { toast('المتصفح منع النسخ. انسخها بإيدك.', true); } } }, ic('copy'), 'انسخ الرسالة'))),
+    h('p.wrap.ft', 'التكلفة = المرتب زائد 30% تقريبًا لباقي مصاريف الموظف، على 22 يوم و8 ساعات. في استطلاع لجامعة Benedictine في نوفمبر 2026، الموظفين قالوا إن نص اجتماعاتهم ممكن يتلغي أو يتبدل برسالة.'))];
+});

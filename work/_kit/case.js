@@ -45,18 +45,18 @@ function code(files) {
   go(0);
   return h('div.cs-code', h('div.cs-codebar', row), why, pre);
 }
-/** p: { icon, kicker, t, d, facts, shots, steps, rule, files, tests, testRun, note } */
+/** p: { icon, kicker, t, d, facts, shots, steps, rule, files, tests, testRun, note }, or stage() in place of steps for programs without screens */
 export function casePage(root, p) {
   const rule = h('div.cs-try');
   const sec = (id, t, d, ...kids) => h('section.cs-sec', { id }, h('div.wrap', h('header', h('h2', t), d ? h('p', d) : null), ...kids));
   root.replaceChildren(demoBar(null, p.bar), h('main', { id: 'main' },
-    h('header.cs-top', h('div.wrap', h('div.cs-id', p.icon, h('span', p.kicker)), h('h1', p.t), h('p.cs-lead', p.d), h('ul.cs-facts', p.facts.map(([b, t]) => h('li', h('b', b), ' ', t))), h('div.row', h('a.btn.p', { href: '#try' }, p.rule.cta || 'جرّبه هنا')))),
-    stage(p.steps, p.shots || 'shots/'),
-    sec('try', p.rule.t, p.rule.d, rule),
+    h('header.cs-top', h('div.wrap', h('div.cs-id', p.icon, h('span', p.kicker)), h('h1', p.t), h('p.cs-lead', p.d), h('ul.cs-facts', p.facts.map(([b, t]) => h('li', h('b', b), ' ', t))), h('div.row', p.rule ? h('a.btn.p', { href: '#try' }, p.rule.cta || 'جرّبه هنا') : h('a.btn.p', { href: '#live' }, p.cta || 'شوف الردود')))),
+    p.stage ? p.stage() : stage(p.steps, p.shots || 'shots/'),
+    p.rule ? sec('try', p.rule.t, p.rule.d, rule) : null,
     sec('code', p.codeT || 'الكود نفسه', p.codeD || 'الملفات دي من الموديول زي ما هي، مش أمثلة معمولة للصفحة.', code(p.files)),
     sec('tests', pl(p.tests.length, ['اختبار', 'اختبارين', 'اختبارات']), p.testRun, h('ol.cs-tests', p.tests.map(([id, t]) => h('li', ic('check'), h('div', h('p', t), ltr(id, 'cs-path')))))),
     h('section.cs-note', h('div.wrap', h('h2', 'بصراحة'), p.note.map((x) => h('p', x))))));
-  p.rule.view(rule);
+  p.rule?.view(rule);
 }
 /** - 3 + */
 export const step = (label, v, lo, hi, set, by = 1) => h('div.cs-step', { role: 'group', 'aria-label': label }, h('button', { type: 'button', 'aria-label': 'نقّص ' + label, 'data-k': label + '-', disabled: v <= lo, onclick: () => set(Math.max(lo, v - by)) }, ic('minus')), h('span.n', { role: 'status' }, num(v)), h('button', { type: 'button', 'aria-label': 'زوّد ' + label, 'data-k': label + '+', disabled: v >= hi, onclick: () => set(Math.min(hi, v + by)) }, ic('plus')));

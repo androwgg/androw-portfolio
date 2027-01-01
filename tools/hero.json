@@ -1,6 +1,42 @@
 {
  "gaps": [
   {
+   "slug": "job-check",
+   "ar": "جالك عرض شغل بمرتب كبير، وعايزين رسوم تدريب",
+   "en": "A big salary offer arrives, and they want a training fee",
+   "fix": [
+    "فحص الرسالة وعلامات النصب اللي فيها",
+    "A check of the message and its warning signs"
+   ]
+  },
+  {
+   "slug": "shortlist",
+   "ar": "300 واحد قدّموا، ومحدش فيهم جاله رد",
+   "en": "300 people applied and none of them got an answer",
+   "fix": [
+    "فرز بشروط واضحة، ورد لكل واحد بسببه",
+    "Clear sorting, and a reply with a reason"
+   ]
+  },
+  {
+   "slug": "pay-chaser",
+   "ar": "سلّمت الشغل من شهر، والفلوس لسه",
+   "en": "The work was delivered a month ago and is still unpaid",
+   "fix": [
+    "رسالة كل مرحلة في يومها، من اللطيف للحازم",
+    "A message for each stage, from gentle to firm"
+   ]
+  },
+  {
+   "slug": "first-reply",
+   "ar": "العميل سأل الصبح، واترد عليه بالليل",
+   "en": "A customer asked in the morning and heard back at night",
+   "fix": [
+    "طابور بيوريك مين بيبرد، ومين عليه يرد",
+    "A queue that shows who is going cold and who answers"
+   ]
+  },
+  {
    "slug": "honest-timer",
    "ar": "عرض بيخلص كل يوم ويرجع تاني، والزبون بطّل يصدق",
    "en": "The offer ends every day and comes back, so nobody believes it",
@@ -424,17 +460,17 @@
   }
  ],
  "picks": [
+  "job-check",
+  "go-stock",
+  "first-reply",
+  "k8s-release",
+  "shortlist",
+  "flutter-spend",
   "queue-sim",
   "skill-map",
   "fridge-watch",
   "clean-quote",
   "cron-talk",
-  "hiero-name",
-  "tour-group",
-  "stitch-chart",
-  "foul-cart",
-  "dune-poster",
-  "shift-swap",
-  "smart-search"
+  "hiero-name"
  ]
 }

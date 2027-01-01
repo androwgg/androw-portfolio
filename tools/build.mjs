@@ -38,6 +38,7 @@ const COLOR=/^#[0-9a-f]{3,8}$/i, SLUG=/^[a-z0-9-]+$/,
   dev:['أدوات مبرمجين','Developer tools',['الأدوات اللي بفتحها كل يوم، بشرح عربي.','Tools I open every day, explained in Arabic.'],'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.500 4l-3 16"/>'],
   art:['فن وزخرفة','Art and patterns',['رسم بيطلع من معادلة، وتحمّله وتطبعه.','Drawings that grow out of a rule, ready to save and print.'],'<path d="M12 3l2.200 5.300L19.500 6l-2.300 5.300L21 13l-4.800 1.500.8 5.500-5-3.200L7 20l.8-5.500L3 13l3.800-1.700L4.500 6l5.300 2.300z"/>'],
   odoo:['موديولات Odoo','Odoo modules',['إضافات لـ Odoo 18 بقاعدة بيانات واختبارات، وشاشة رئيسية مرسومة لكل واحدة.','Odoo 18 add-ons with a real database, tests and a drawn home screen for each.'],'<circle cx="7.500" cy="12" r="4"/><circle cx="16.500" cy="7.500" r="3.500"/><circle cx="16.500" cy="17" r="3"/>'],
+  jobs:['مشاكل الشغل','Work problems',['أكتر شكاوى الشغل والتوظيف تكرارًا، ولكل واحدة حل تجربه.','The most repeated complaints about work and hiring, each with a fix to try.'],'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/>'],
   stack:['تقنيات الشركات','Company stacks',['نفس اللي الشركات بتطلبه في إعلانات الوظايف، كل تقنية في مشروع صغير كامل.','What companies ask for in job ads, each one in a small complete project.'],'<path d="M12 3l9 4.500-9 4.500-9-4.500zM3 12l9 4.500 9-4.500M3 16.500L12 21l9-4.500"/>']},
   CATS={health:['صحة وعيادات','Health'],food:['مطاعم وأكل','Food'],trade:['تجارة وتوزيع','Trade'],edu:['تعليم','Education'],cars:['عربيات','Cars'],beauty:['جمال ورياضة','Beauty and sport'],build:['عقارات ومقاولات','Property and building'],farm:['زراعة وصناعة','Farming and industry'],social:['خير ومناسبات','Charity and events'],office:['خدمات وشركات','Services']};
 for(const p of P){
@@ -86,6 +87,7 @@ const SVC={auto:['بوت واتساب، تذكير بالمواعيد، تأكي
   dev:['أداة داخلية لفريقك بدل المواقع اللي بترفعوا عليها بيانات الشغل.','An internal tool for your team, so work data stays off random websites.'],
   art:['زخارف وبوسترات وباترونات تتولد بألوانك، جاهزة للقص أو الطباعة.','Patterns, posters and charts made in your colours, ready to cut or print.'],
   odoo:['موديول على مقاس شغلك فوق Odoo: شاشات وصلاحيات وتقارير PDF بالعربي.','A module made for your work on top of Odoo: screens, access rules and Arabic PDF reports.'],
+  jobs:['أداة لمشكلة بتتكرر عندك في الشغل: متابعة، فرز، تحصيل أو ردود.','A tool for a problem that keeps coming back at work: tracking, sorting, collecting or replying.'],
   stack:['API أو واجهة بالتقنية اللي فريقك شغال بيها، ومعاها اختباراتها.','An API or a front end in the technology your team already uses, with its tests.']};
 const DW=[480,800,1200], MW=[300,520];
 const shot=(s,t,w)=>`assets/shots/${s}-${t}${w}.webp`;
@@ -166,7 +168,8 @@ const ASK_TYPES=[['','اختار…','Choose…'],...ORDER.map(t=>[1,TYPES[t][0]
   ASK_HAVE=pick('have','checkbox',[['لوجو','Logo'],['صور','Photos'],['نصوص وأسعار','Text and prices'],['دومين','Domain'],['لسه مفيش','Nothing yet']]),
   ASK_WHEN=pick('when','radio',[['في أقرب وقت','As soon as possible'],['خلال شهر','Within a month'],['مش مستعجل','No rush']]);
 const n={all:P.length,types:Object.fromEntries(ORDER.map(t=>[t,byType(t).length]))};
-const fill={ASK_TYPES,ASK_NEEDS,ASK_HAVE,ASK_WHEN,WAICON,WA_QUOTE:WAQ,WA,CHK,N_ALL:n.all,TABS:tabs,TOPTS:topts,BNAV:bnav,N_BR:ORDER.length,N_GAP:F.gaps.length,FIELDS:chips,GROUPS:groups.join('\n'),BIG:big,GAPS:gaps,TILES:tiles,CITY:fs.readFileSync(path.join(here,'city.js'),'utf8').replace(/^\/\/.*\n/gm,''),NOTES:notes,ARR,NO:'<svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c5 4 10 9 16 15M19 3C14 9 9 14 4 21"/></svg>'};
+const TECH=`<a class="od" href="#g-odoo" data-go="odoo">${tx('small',[byType('odoo').length+' موديولات',byType('odoo').length+' modules'])}<b lang="en" dir="ltr">Odoo 18</b>${tx('span',['موديولات باختباراتها، ولكل واحد شاشة رئيسية مرسومة','Tested modules, each with a drawn home screen'])}</a>`+byType('stack').map(p=>`<a href="${p.href}" style="--c:${p.bg}"><b lang="en" dir="ltr">${esc(p.tag[1].replace(' and TypeScript',' + TS').replace(' and ',' + '))}</b>${tx('span',p.t)}</a>`).join('');
+const fill={TECH,ASK_TYPES,ASK_NEEDS,ASK_HAVE,ASK_WHEN,WAICON,WA_QUOTE:WAQ,WA,CHK,N_ALL:n.all,TABS:tabs,TOPTS:topts,BNAV:bnav,N_BR:ORDER.length,N_GAP:F.gaps.length,FIELDS:chips,GROUPS:groups.join('\n'),BIG:big,GAPS:gaps,TILES:tiles,CITY:fs.readFileSync(path.join(here,'city.js'),'utf8').replace(/^\/\/.*\n/gm,''),NOTES:notes,ARR,NO:'<svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c5 4 10 9 16 15M19 3C14 9 9 14 4 21"/></svg>'};
 let html=fs.readFileSync(path.join(here,'page.tpl'),'utf8').replace(/\{\{([A-Z_]+)\}\}/g,(m,k)=>k==='SCRIPT_HASH'?m:(k in fill?String(fill[k]):m));
 if(/\{\{(?!SCRIPT_HASH)[A-Z_]+\}\}/.test(html))throw new Error('unfilled '+html.match(/\{\{[A-Z_]+\}\}/)[0]);
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
