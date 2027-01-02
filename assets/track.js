@@ -9,8 +9,22 @@
   function gtag() { window.dataLayer.push(arguments); }
   var on = false, send = function (name, more) { if (on) gtag('event', name, more || {}); };
 
+  // Google's tag reports outside links and downloads by itself, and a WhatsApp link holds the visitor's message: only the site's name may leave
+  function wash(s) { return s.replace(/((?:^|&|\n|\?)ep\.(?:link_url|form_destination)=https?%3A%2F%2F[^%&\n]+)[^&\n]*/gi, '$1').replace(/(^|&|\n|\?)ep\.(?:link_text|file_name)=[^&\n]*/gi, '$1'); }
+  function guard() {
+    var ours = function (u) { return /^https:\/\/[^/]*(google-analytics|analytics\.google|googletagmanager)\.com\//.test(u); }, text = function (b) { return typeof b === 'string' ? wash(b) : b; };
+    var f = window.fetch, k = navigator.sendBeacon, o = XMLHttpRequest.prototype.open, x = XMLHttpRequest.prototype.send;
+    window.fetch = function (u, i) { if (typeof u === 'string' && ours(u)) { u = wash(u); if (i && i.body) i = Object.assign({}, i, { body: text(i.body) }); } return f.call(window, u, i); };
+    if (k) navigator.sendBeacon = function (u, b) { return ours(String(u)) ? k.call(navigator, wash(String(u)), text(b)) : k.call(navigator, u, b); };
+    XMLHttpRequest.prototype.open = function (m, u) { this.visits = ours(String(u)); if (this.visits) arguments[1] = wash(String(u)); return o.apply(this, arguments); };
+    XMLHttpRequest.prototype.send = function (b) { return x.call(this, this.visits ? text(b) : b); };
+    var d = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+    Object.defineProperty(HTMLImageElement.prototype, 'src', { configurable: true, enumerable: true, get: d.get, set: function (u) { d.set.call(this, ours(String(u)) ? wash(String(u)) : u); } });
+  }
+
   function start() {
     if (on) return; on = true;
+    guard();
     gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
     gtag('js', new Date());
     ids.forEach(function (id) { gtag('config', id, { page_location: location.origin + location.pathname, allow_google_signals: false }); });
