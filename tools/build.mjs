@@ -39,6 +39,9 @@ const COLOR=/^#[0-9a-f]{3,8}$/i, SLUG=/^[a-z0-9-]+$/,
   art:['فن وزخرفة','Art and patterns',['رسم بيطلع من معادلة، وتحمّله وتطبعه.','Drawings that grow out of a rule, ready to save and print.'],'<path d="M12 3l2.200 5.300L19.500 6l-2.300 5.300L21 13l-4.800 1.500.8 5.500-5-3.200L7 20l.8-5.500L3 13l3.800-1.700L4.500 6l5.300 2.300z"/>'],
   odoo:['موديولات Odoo','Odoo modules',['إضافات لـ Odoo 18 بقاعدة بيانات واختبارات، وشاشة رئيسية مرسومة لكل واحدة.','Odoo 18 add-ons with a real database, tests and a drawn home screen for each.'],'<circle cx="7.500" cy="12" r="4"/><circle cx="16.500" cy="7.500" r="3.500"/><circle cx="16.500" cy="17" r="3"/>'],
   jobs:['مشاكل الشغل','Work problems',['أكتر شكاوى الشغل والتوظيف تكرارًا، ولكل واحدة حل تجربه.','The most repeated complaints about work and hiring, each with a fix to try.'],'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/>'],
+  rights:['حقك كمشتري','Buyer rights',['خصم وهمي، واشتراك منسي، ومنتج مش بيرجع: اعرف حقك بالرقم.','Fake discounts, forgotten subscriptions and refused returns: know where you stand.'],'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9.5 9.500h5M9.500 13h5"/>'],
+  home:['مشاكل البيت','Home problems',['مية بتتسرب، وأكل بيبوظ، وفاتورة بتزيد، وشغل بيت مش متقسّم.','Leaks, spoiled food, rising bills and chores nobody shared out.'],'<path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/>'],
+  care:['العيلة والرعاية','Family and care',['الأهل والولاد والدكتور، من غير ما كل حاجة تقع على واحد.','Parents, children and doctors, without one person carrying it all.'],'<path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7a4.200 4.200 0 0 1 8 2.200C20 15 12 20 12 20z"/>'],
   stack:['تقنيات الشركات','Company stacks',['نفس اللي الشركات بتطلبه في إعلانات الوظايف، كل تقنية في مشروع صغير كامل.','What companies ask for in job ads, each one in a small complete project.'],'<path d="M12 3l9 4.500-9 4.500-9-4.500zM3 12l9 4.500 9-4.500M3 16.500L12 21l9-4.500"/>']},
   CATS={health:['صحة وعيادات','Health'],food:['مطاعم وأكل','Food'],trade:['تجارة وتوزيع','Trade'],edu:['تعليم','Education'],cars:['عربيات','Cars'],beauty:['جمال ورياضة','Beauty and sport'],build:['عقارات ومقاولات','Property and building'],farm:['زراعة وصناعة','Farming and industry'],social:['خير ومناسبات','Charity and events'],office:['خدمات وشركات','Services']};
 for(const p of P){
@@ -88,6 +91,9 @@ const SVC={auto:['بوت واتساب، تذكير بالمواعيد، تأكي
   art:['زخارف وبوسترات وباترونات تتولد بألوانك، جاهزة للقص أو الطباعة.','Patterns, posters and charts made in your colours, ready to cut or print.'],
   odoo:['موديول على مقاس شغلك فوق Odoo: شاشات وصلاحيات وتقارير PDF بالعربي.','A module made for your work on top of Odoo: screens, access rules and Arabic PDF reports.'],
   jobs:['أداة لمشكلة بتتكرر عندك في الشغل: متابعة، فرز، تحصيل أو ردود.','A tool for a problem that keeps coming back at work: tracking, sorting, collecting or replying.'],
+  rights:['أداة لعملاءك توريهم حقهم وسعرك الحقيقي، فيثقوا فيك قبل ما يشتروا.','A tool that shows customers their rights and your real price, so they trust you first.'],
+  home:['تطبيق بيت أو أداة لشركة صيانة أو كهربا، بتشرح المشكلة للعميل قبل ما يتصل.','A home app, or a tool for a repair or utility company that explains the problem first.'],
+  care:['تطبيق لعيادة أو دار رعاية أو حضانة، بيوصل الأهل ببعض وبالمكان.','An app for a clinic, care home or nursery that connects the family and the place.'],
   stack:['API أو واجهة بالتقنية اللي فريقك شغال بيها، ومعاها اختباراتها.','An API or a front end in the technology your team already uses, with its tests.']};
 const DW=[480,800,1200], MW=[300,520];
 const shot=(s,t,w)=>`assets/shots/${s}-${t}${w}.webp`;

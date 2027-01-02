@@ -60,6 +60,9 @@
       art:function(){[0,.7854].forEach(function(o,n){for(var i=0;i<4;i++){var a=o+i*1.5708,e=a+1.5708;rod([x+Math.cos(a)*.48,y+.52+Math.sin(a)*.48,z+n*.05],[x+Math.cos(e)*.48,y+.52+Math.sin(e)*.48,z+n*.05],.055,n?w:c,2,id)}});ball(x,y+.52,z+.03,.13,c,2,id,10)},
       odoo:function(){ring(x-.24,y+.42,z,.26,.085,0,6.283,c,id);ring(x+.3,y+.7,z+.02,.19,.07,0,6.283,w,id);ring(x+.3,y+.2,z+.02,.15,.06,0,6.283,c,id)},
       jobs:function(){b(0,.06,0,1,.5,.5,w);b(0,.56,0,1.040,.12,.54,c);b(0,.7,0,.4,.1,.12,w)},
+      rights:function(){b(0,.02,0,.6,.94,.08,w);[.74,.58,.42].forEach(function(h){b(0,h,.05,.42,.06,.02,k)});b(.2,.1,.1,.4,.24,.06)},
+      home:function(){b(0,.02,0,.74,.46,.56,w);rod([x-.54,y+.46,z],[x,y+.96,z],.09,c,2,id);rod([x+.54,y+.46,z],[x,y+.96,z],.09,c,2,id);b(0,.02,.29,.18,.3,.02,k)},
+      care:function(){ball(x-.19,y+.64,z,.25,c,2,id,14);ball(x+.19,y+.64,z,.25,c,2,id,14);rod([x-.35,y+.5,z],[x,y+.1,z],.13,c,2,id);rod([x+.35,y+.5,z],[x,y+.1,z],.13,c,2,id);ball(x,y+.44,z,.24,c,2,id,12)},
       stack:function(){[0,.3,.6].forEach(function(h,i){b(i%2?.07:-.07,h+.02,i%2?-.05:.05,.82,.2,.6,i===1?w:c)})},
       access:function(){ball(x,y+.86,z,.13,c,2,id,12);rod([x-.36,y+.64,z],[x+.36,y+.64,z],.06,c,2,id);rod([x,y+.66,z],[x,y+.36,z],.09,c,2,id);rod([x,y+.38,z],[x-.2,y+.02,z],.06,c,2,id);rod([x,y+.38,z],[x+.2,y+.02,z],.06,c,2,id)}}[t]||function(){b(0,.02,0,.5,.5,.5)})();}
 

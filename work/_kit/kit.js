@@ -20,7 +20,7 @@ export function h(tag, props, ...kids) {
 export function s(tag, props, ...kids) {
   const el = document.createElementNS(SVG, tag);
   if (props && (props.nodeType || typeof props !== 'object' || Array.isArray(props))) { kids.unshift(props); props = null; }
-  for (const [k, v] of Object.entries(props || {})) if (typeof v === 'function') el.addEventListener(k.slice(2), v); else if (v !== null && v !== undefined && v !== false) el.setAttribute(k, v);
+  for (const [k, v] of Object.entries(props || {})) if (typeof v === 'function') el.addEventListener(k.slice(2), v); else if (k === 'css') for (const [p, x] of Object.entries(v)) el.style.setProperty(p, x); else if (v !== null && v !== undefined && v !== false) el.setAttribute(k, v);
   return add(el, kids);
 }
 const I = {

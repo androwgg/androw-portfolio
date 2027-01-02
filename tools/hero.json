@@ -1,6 +1,42 @@
 {
  "gaps": [
   {
+   "slug": "real-deal",
+   "ar": "العرض مكتوب عليه خصم 30%، والسعر زي ما هو",
+   "en": "The sign says 30% off and the price is the same",
+   "fix": [
+    "سعر العرض قصاد أرخص سعر في آخر 30 يوم",
+    "The sale price against the 30-day low"
+   ]
+  },
+  {
+   "slug": "sub-hunt",
+   "ar": "اشتراك ناسيه بيتخصم منك كل شهر",
+   "en": "A subscription you forgot is charged every month",
+   "fix": [
+    "كشف حسابك بيطلّعلك كل اللي بيتكرر",
+    "Your statement shows everything that repeats"
+   ]
+  },
+  {
+   "slug": "leak-find",
+   "ar": "العداد بيلف ومحدش فاتح مية",
+   "en": "The water meter turns with every tap closed",
+   "fix": [
+    "تقفل محبس محبس لحد ما تلاقي التسريب",
+    "Close one valve at a time until you find it"
+   ]
+  },
+  {
+   "slug": "care-circle",
+   "ar": "ماما محتاجة حد معاها، وكل واحد فاكر التاني هناك",
+   "en": "Mum needs someone, and each one thinks another is there",
+   "fix": [
+    "أسبوع متوزع بالعدل، ودفتر تسليم",
+    "A week shared fairly, with handover notes"
+   ]
+  },
+  {
    "slug": "job-check",
    "ar": "جالك عرض شغل بمرتب كبير، وعايزين رسوم تدريب",
    "en": "A big salary offer arrives, and they want a training fee",
@@ -460,17 +496,17 @@
   }
  ],
  "picks": [
+  "real-deal",
+  "care-circle",
+  "leak-find",
+  "last-call",
+  "sub-hunt",
+  "eat-first",
   "job-check",
   "go-stock",
   "first-reply",
   "k8s-release",
   "shortlist",
-  "flutter-spend",
-  "queue-sim",
-  "skill-map",
-  "fridge-watch",
-  "clean-quote",
-  "cron-talk",
-  "hiero-name"
+  "flutter-spend"
  ]
 }

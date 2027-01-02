@@ -1,0 +1,14 @@
+import { h, s, store, mount, demoBar, num, egp, field, seg } from '../_kit/kit.js';
+import { seed, compare, rank, per } from './logic.js';
+const st = store('shrink-check', seed); let go; const up = () => { st.save(); go(); }, n1 = (v) => num(v, 1);
+const pack = (c, k, t) => s('svg', { viewBox: '0 0 200 260', class: 'pack', 'aria-hidden': 'true', css: { '--k': k } }, s('path', { d: 'M22 20l10-8 11 8 11-8 11 8 11-8 12 8 12-8 11 8 11-8 11 8 11-8 12 8 11-8 11 8-6 110 6 110-11 8-11-8-12 8-11-8-11 8-11-8-11 8-12-8-12 8-11-8-11 8-11-8-11 8-10-8 6-110z', fill: c }), s('path', { d: 'M44 34q-10 96 0 192', stroke: '#fff', 'stroke-opacity': .35, 'stroke-width': 10, fill: 'none', 'stroke-linecap': 'round' }), s('circle', { cx: 104, cy: 130, r: 52, fill: '#fff' }), s('text', { x: 104, y: 140, 'text-anchor': 'middle', class: 'pt' }, t));
+go = mount(document.getElementById('app'), () => {
+  const d = st.d, it = d.items.find((x) => x.id === d.id), r = compare(it.a, it.b), big = Math.max(it.a.w, it.b.w) || 1, rk = rank(d.shelf), best = rk[0];
+  const inp = (o, k, key, t) => field(t, h('input', { type: 'number', min: 1, inputmode: 'numeric', value: o[k], 'data-k': key, oninput: (e) => { o[k] = Math.min(1e6, Math.max(0, +e.target.value || 0)); up(); } }));
+  const side = (o, t, key) => h('div.sd', h('div.pb', pack(it.c, Math.cbrt((o.w || 1) / big), num(o.w))), h('div.tk', h('b', t), h('span', r ? `${num(per(o), 2)} ج.م لكل 100 ${it.u}` : '')), h('div.in', inp(o, 'w', key + 'w', `الوزن (${it.u})`), inp(o, 'price', key + 'p', 'السعر')));
+  return [demoBar(() => { st.reset(); up(); }, 'منتجات وأسعار وهمية، غيّر الأرقام براحتك.'), h('main', { id: 'main' },
+    h('section.hd', h('div.wrap', seg('المنتج', d.items.map((x) => [x.id, x.t]), d.id, (v) => { d.id = v; up(); }, 'i'), h('h1', { 'aria-live': 'polite' }, !r ? 'اكتب الوزن والسعر' : r.rise > 0.5 ? `غلي ${n1(r.rise)}%، والسعر على الكيس ${Math.abs(r.tag) < 0.5 ? 'زي ما هو' : `زاد ${n1(r.tag)}% بس`}` : r.rise < -0.5 ? `رخص ${n1(-r.rise)}%` : 'نفس القيمة بالظبط'), r && r.less > 0.5 ? h('p', `الكمية قلّت ${n1(r.less)}%. السعر العادل للكيس الجديد ${egp(r.fair)}.`) : null)),
+    h('section.sh', h('div.wrap.two', side(it.a, 'القديم', 'a'), side(it.b, 'الجديد', 'b'))),
+    h('section.wrap.rk', h('div', h('h2', 'الكبير دايمًا أوفر؟'), h('p', best ? `الأوفر هنا هو ${best.t}، بـ${num(best.per, 2)} ج.م لكل 100 جم.` : 'اكتب الأوزان والأسعار.')), h('ul', d.shelf.map((x, i) => h('li', { class: best?.id === x.id ? 'best' : '' }, h('b', x.t), h('div.in', inp(x, 'w', 's' + i, 'جم'), inp(x, 'price', 'q' + i, 'السعر')), h('strong', num(per(x), 2), h('small', ' ج.م / 100 جم')), best?.id === x.id ? h('span.bd', 'الأوفر') : h('span', best && per(x) ? `أغلى ${n1((per(x) / best.per - 1) * 100)}%` : ''))))),
+    h('p.wrap.ft', 'رسمة الكيس بتصغر بنفس نسبة الكمية. أول ما تضايق الناس في الشرا حوالين العالم هي الأسعار، حسب استطلاع ICERTIAS في 2026.'))];
+});
