@@ -173,10 +173,11 @@ h1{font-size:clamp(34px,4.2vw,58px);line-height:1.28;text-wrap:balance}[dir="ltr
 .lead{font-size:clamp(16px,1.2vw,17.5px);color:var(--muted);max-width:33em;margin-top:16px}
 .row{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
 .tile{position:relative;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);white-space:nowrap}
-.city.on .tile{position:absolute;left:0;top:0;z-index:2;min-height:30px;padding:0 9px;border-radius:9px;font-size:13.5px;background:color-mix(in srgb,var(--panel) 84%,transparent);border:1px solid var(--bd);transition:background-color .18s,border-color .18s,opacity .22s;opacity:0;will-change:transform}.city.on .tile.off{opacity:0!important;pointer-events:none}
+.city.on .tile{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;position:absolute;left:0;top:0;z-index:2;min-height:30px;padding:0 9px;border-radius:9px;font-size:13.5px;background:color-mix(in srgb,var(--panel) 84%,transparent);border:1px solid var(--bd);transition:background-color .18s,border-color .18s,opacity .22s;opacity:0;will-change:transform}.city.on .tile.off{opacity:0!important;pointer-events:none}
 .city.on .tile::after{content:"";position:absolute;inset:-5px 0}.tile b{font-weight:600;color:var(--acc);font-variant-numeric:tabular-nums}
 .city.on .tile.on{z-index:4;background:var(--plate);border-color:var(--plate);color:var(--on-acc)}.tile.on b{color:inherit}
 /* without WebGL the same links are a bar list */
+.cgo{display:none;position:absolute;z-index:5;bottom:10px;width:46px;height:46px;place-items:center;border-radius:12px;border:1px solid var(--bd);background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--ink);cursor:pointer}.cgo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}[dir="ltr"] .cgo svg{transform:scaleX(-1)}#cgo1{inset-inline-start:16px}#cgo2{inset-inline-end:16px}.cgo:disabled{opacity:.35;cursor:default}
 .tiles{display:contents}.city:not(.on){height:auto;min-height:0;padding:clamp(340px,42vh,420px) clamp(16px,3.4vw,40px) 30px;margin:0}.city:not(.on) .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 32px}.city:not(.on) .tile{min-height:44px;justify-content:space-between;border-bottom:1px solid var(--bd)}.city:not(.on) .tile::before{content:"";order:1;height:10px;border-radius:3px;background:var(--plate);width:calc(var(--n)*4px);margin-inline-start:auto}.city:not(.on) .tile b{order:2;min-width:24px}.city:not(.on)~.hint,.city:not(.on)+.wrap .hey{display:none}.city:not(.on)+.wrap{align-items:flex-start}.city:not(.on)+.wrap .intro{max-width:620px}
 .hint{display:flex;align-items:center;justify-content:center;gap:14px;max-width:1360px;margin:-54px auto 0;position:relative;z-index:3;padding-inline:clamp(16px,3.4vw,40px);font-size:14.5px;color:var(--muted);pointer-events:none}.hint span{background:color-mix(in srgb,var(--panel) 72%,transparent);border-radius:9px;padding:4px 12px}.hint button{pointer-events:auto;flex:none}
 #pz svg{width:18px;height:18px;fill:currentColor}#pz[aria-pressed="false"] .a,#pz[aria-pressed="true"] .p{display:none}#pz[hidden]{display:none}
@@ -325,12 +326,11 @@ footer nav{display:flex;gap:10px}footer a{color:var(--muted);display:inline-bloc
 @media (max-width:999px){.hero{display:flex;flex-direction:column}.hero .wrap{position:static;order:-1;width:100%;padding-top:20px}.intro{max-width:36em;padding:0}.city.on{height:600px;min-height:0;margin-top:-26px}.hey{display:none}.city:not(.on){padding-top:20px}}
 @media (min-width:1000px){[dir="ltr"] .intro{max-width:min(28vw,400px)}}
 @media (min-width:1500px){.city{max-width:1500px;margin-inline:auto}.city canvas{-webkit-mask:linear-gradient(#000 80%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 80%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}}
-@media (min-width:700px) and (max-width:999px){.city.on{margin-top:0;height:max(1020px,139vw)}}
-@media (max-width:859px),(min-width:1000px) and (max-width:1399px){.city.on .tile b{display:none}}
+@media (min-width:700px) and (max-width:999px){.city.on{margin-top:0;height:545px}}
+@media (max-width:999px),(min-width:1000px) and (max-width:1399px){.city.on .tile b{display:none}}
 @media (min-width:1000px) and (max-width:1399px){.city.on .tile{font-size:12.5px;padding:0 7px;min-height:27px}}
-@media (max-width:999px){.city canvas{-webkit-mask:linear-gradient(#000 calc(100% - 70px),transparent);mask:linear-gradient(#000 calc(100% - 70px),transparent)}}
-@media (max-width:699px){.city.on{height:max(1180px,334vw);margin-top:-10px}.city.on .tile{font-size:12.5px;padding:0 7px;min-height:28px}.city.on .tile b{display:none}}
-@media (min-width:560px) and (max-width:699px){.city.on{height:max(880px,145vw)}}
+@media (max-width:999px){.city.on{overflow:clip}.city.on .cgo{display:grid}.city canvas{-webkit-mask:linear-gradient(#000 calc(100% - 70px),transparent);mask:linear-gradient(#000 calc(100% - 70px),transparent)}}
+@media (max-width:699px){.city.on{height:530px;margin-top:-10px}.city.on .tile{font-size:12.5px;padding:0 7px;min-height:28px}.city.on .tile b{display:none}}
 @media (max-width:1100px){
   .seg{display:none}.mbtn{display:grid}
   .about,.contact,.price,.big{grid-template-columns:minmax(0,1fr)}.big{align-content:start;padding:8px 8px 26px;gap:6px}.bt{padding-inline:clamp(12px,3vw,30px)}.bt ul{max-width:560px}
@@ -409,7 +409,7 @@ select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:
 
 <main id="main">
   <div class="hero" id="home">
-    <div class="city" id="cityb"><canvas id="city" aria-hidden="true"></canvas><nav class="tiles" aria-label="أنواع الشغل" data-en-label="Types of work">
+    <div class="city" id="cityb"><canvas id="city" aria-hidden="true"></canvas><button class="cgo" id="cgo1" type="button" aria-label="أول المدينة" data-en-label="Back along the street"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button class="cgo" id="cgo2" type="button" aria-label="باقي المدينة" data-en-label="Further along the street"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><nav class="tiles" aria-label="أنواع الشغل" data-en-label="Types of work">
       {{TILES}}
     </nav></div>
     <div class="wrap"><div class="intro">
@@ -421,7 +421,7 @@ select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:
       </div>
       <p class="hey"><span data-en="I made every one of these myself. Go in and try them.">كل دول شغلي أنا، ادخل وجرّب بنفسك</span>{{ARR}}</p>
     </div></div>
-    <div class="hint"><button class="ib glass" id="pz" type="button" aria-pressed="false" aria-label="وقّف الحركة" data-en-label="Pause the motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="a" d="M8 5v14l11-7z"/></svg></button><span data-en="Each building is a field and each floor is a working sample. Drag to look around, press to go in.">كل مبنى قسم، وكل دور فيه نموذج شغال. اسحب عشان تلف، ودوس عشان تدخل.</span></div>
+    <div class="hint"><button class="ib glass" id="pz" type="button" aria-pressed="false" aria-label="وقّف الحركة" data-en-label="Pause the motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="a" d="M8 5v14l11-7z"/></svg></button><span data-en="Each building is a field and each floor is a working sample. Drag to look around, press to go in.">كل مبنى قسم، وكل دور فيه نموذج شغال. اسحب يمين وشمال، ودوس عشان تدخل.</span></div>
   </div>
 <section class="sec" id="big" aria-labelledby="h-big">
     <div class="wrap"><h2 id="h-big" data-en="Start with these eight">ابدأ بالتمانية دول</h2>
