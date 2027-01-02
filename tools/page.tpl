@@ -325,8 +325,12 @@ footer nav{display:flex;gap:10px}footer a{color:var(--muted);display:inline-bloc
 @media (max-width:999px){.hero{display:flex;flex-direction:column}.hero .wrap{position:static;order:-1;width:100%;padding-top:20px}.intro{max-width:36em;padding:0}.city.on{height:600px;min-height:0;margin-top:-26px}.hey{display:none}.city:not(.on){padding-top:20px}}
 @media (min-width:1000px){[dir="ltr"] .intro{max-width:min(28vw,400px)}}
 @media (min-width:1500px){.city{max-width:1500px;margin-inline:auto}.city canvas{-webkit-mask:linear-gradient(#000 80%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 80%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}}
-@media (min-width:700px) and (max-width:999px){.city.on{margin-top:0;height:680px}}
-@media (max-width:699px){.city.on{height:680px;margin-top:-10px}.city.on .tile{font-size:12.5px;padding:0 7px;min-height:28px}.city.on .tile b{display:none}}
+@media (min-width:700px) and (max-width:999px){.city.on{margin-top:0;height:max(1020px,139vw)}}
+@media (max-width:859px),(min-width:1000px) and (max-width:1399px){.city.on .tile b{display:none}}
+@media (min-width:1000px) and (max-width:1399px){.city.on .tile{font-size:12.5px;padding:0 7px;min-height:27px}}
+@media (max-width:999px){.city canvas{-webkit-mask:linear-gradient(#000 calc(100% - 70px),transparent);mask:linear-gradient(#000 calc(100% - 70px),transparent)}}
+@media (max-width:699px){.city.on{height:max(1180px,334vw);margin-top:-10px}.city.on .tile{font-size:12.5px;padding:0 7px;min-height:28px}.city.on .tile b{display:none}}
+@media (min-width:560px) and (max-width:699px){.city.on{height:max(880px,145vw)}}
 @media (max-width:1100px){
   .seg{display:none}.mbtn{display:grid}
   .about,.contact,.price,.big{grid-template-columns:minmax(0,1fr)}.big{align-content:start;padding:8px 8px 26px;gap:6px}.bt{padding-inline:clamp(12px,3vw,30px)}.bt ul{max-width:560px}
